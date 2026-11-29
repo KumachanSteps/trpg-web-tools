@@ -1,7 +1,7 @@
 // node --test tools/coc-gm-session-monitor/tests/core.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -216,4 +216,54 @@ test("実データ: 6版と7版のフィクスチャで技能表が組める", (
   const dodge = t.rows.find(r => r.key === "回避");
   assert.equal(dodge.cells.c0.value, 60);
   assert.equal(dodge.cells.c1.value, 58);
+});
+
+test("V2-01 判定コマンド: 7版のボーナス・ペナルティ、6版は無視", () => {
+  assert.equal(C.rollCommand("7e", 60, "目星", 1), "CC(1)<=60 【目星】");
+  assert.equal(C.rollCommand("7e", 60, "目星", -2), "CC(-2)<=60 【目星】");
+  assert.equal(C.rollCommand("7e", 60, "目星", 5), "CC(2)<=60 【目星】");
+  assert.equal(C.rollCommand("7e", 60, "目星", 0), "CC<=60 【目星】");
+  assert.equal(C.rollCommand("6e", 60, "目星", 1), "CCB<=60 【目星】");
+});
+
+test("V2-02 組合せ・抵抗表", () => {
+  assert.equal(C.comboCommand("6e", 80, 60, "目星", "聞き耳"), "CBRB(80,60) 【目星＋聞き耳】");
+  assert.equal(C.comboCommand("7e", 80, 60, "目星", "聞き耳"), "CBR(80,60) 【目星＋聞き耳】");
+  assert.equal(C.comboCommand("6e", null, 60, "a", "b"), "");
+  assert.equal(C.resistCommand(12, 10, "AのSTR", "BのSTR"), "RESB(12-10) 【AのSTR 対 BのSTR】");
+  assert.equal(C.resistCommand(12, null, "a", "b"), "");
+});
+
+test("V2-03 コマ: 取り込んだJSONに現在値を反映（元は変えない）", () => {
+  const raw = JSON.stringify({ kind: "character", data: { name: "A", status: [{ label: "HP", value: 12, max: 12 }, { label: "SAN", value: 60, max: 99 }, { label: "幸運", value: 50, max: 50 }], commands: "CCB<=60 【目星】" } });
+  const base = C.parseKoma(raw);
+  assert.ok(base);
+  const out = C.applyKomaState(base, { hp: 9, mp: 7, san: 55, luck: 40 }, { hp: 12, mp: 13, san: 99 });
+  assert.deepEqual(out.data.status, [
+    { label: "HP", value: 9, max: 12 }, { label: "SAN", value: 55, max: 99 }, { label: "幸運", value: 40, max: 50 }, { label: "MP", value: 7, max: 13 }
+  ]);
+  assert.equal(base.data.status[0].value, 12);
+  assert.equal(out.data.commands, "CCB<=60 【目星】");
+  const off = C.applyKomaState(base, { hp: 9 }, {}, { current: false });
+  assert.equal(off.data.status[0].value, 12);
+  assert.equal(C.parseKoma("CCB<=60"), null);
+});
+
+test("V2-04 コマ: 手入力キャラの最小コマ", () => {
+  const k = C.komaFromStored({ name: "B", edition: "7e", abilities: { DEX: 60, STR: 50 }, derived: { HP: { value: 11, max: 11 }, SAN: { value: 55, max: 99 } }, skills: [{ name: "目星", value: 70 }] });
+  assert.equal(k.kind, "character");
+  assert.equal(k.data.initiative, 60);
+  assert.equal(k.data.commands, "CC<={SAN} 【正気度ロール】\nCC<=70 【目星】");
+  assert.deepEqual(k.data.status, [{ label: "HP", value: 11, max: 11 }, { label: "SAN", value: 55, max: 99 }]);
+});
+
+test("V2-05 コマ: 保管所テキストからも作れる（共通スキーマ）", () => {
+  const dir = join(FIX);
+  const files = readdirSync(dir).filter((f) => /\.txt$/.test(f));
+  assert.ok(files.length > 0);
+  const raw = readFileSync(join(dir, files[0]), "utf8");
+  const k = S.toKomaJson(raw, { injectMotherTongue: true });
+  assert.equal(k.kind, "character");
+  const out = C.applyKomaState(k, { hp: 1, mp: 1, san: 1 }, {});
+  assert.ok(out.data.status.some((s) => s.label === "SAN" && s.value === 1));
 });

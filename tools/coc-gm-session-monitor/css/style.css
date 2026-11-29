@@ -326,3 +326,15 @@ dialog p { white-space: pre-line; }
   .log-list li { flex-direction: column; gap: 0; }
   .table-switch select { max-width: 170px; }
 }
+
+/* ---------- 判定コマンド / コマ (v0.20) ---------- */
+.roll-tools { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.seg { display: inline-flex; gap: 6px; }
+.cell-btn.picked { background: var(--gold-soft); outline: 2px solid var(--gold); outline-offset: -2px; }
+.resist-grid { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 4px; }
+.resist-side { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.resist-label { font-size: 13px; color: var(--sub); }
+.resist-vs { color: var(--gold); font-weight: 700; }
+.resist-side select { width: auto; }
+.koma-btn { font-size: 13px; }
+textarea.koma-out { width: 100%; margin-top: 8px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; }
