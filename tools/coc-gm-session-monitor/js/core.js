@@ -468,6 +468,25 @@
     return out;
   }
 
+  // wanted の各技能を、それを含む選択グループへ割り当てる（グループごとに choose 個まで）。バックトラック。
+  function assignOptions(wanted, groups) {
+    var used = groups.map(function () { return 0; });
+    function go(i) {
+      if (i >= wanted.length) return true;
+      for (var g = 0; g < groups.length; g++) {
+        var grp = groups[g];
+        var cap = Math.max(1, Number(grp.choose) || 1);
+        if (used[g] >= cap) continue;
+        if (!(grp.options || []).some(function (x) { return skillHit(x, wanted[i]); })) continue;
+        used[g]++;
+        if (go(i + 1)) return true;
+        used[g]--;
+      }
+      return false;
+    }
+    return go(0);
+  }
+
   /*
    * jobs: occupations.json の配列
    * opts: { query, edition:'all'|'6e'|'7e', category, skills:[技能名], includeOptions }
@@ -487,12 +506,17 @@
         var hayKeys = (job.skills || []).concat(options).map(occSkillKey).join("|");
         if (!tokens.every(function (t) { return hay.indexOf(t) >= 0 || hayKeys.indexOf(occSkillKey(t)) >= 0; })) return;
       }
-      var hits = {};
+      var hits = {}, rest = [];
       for (var i = 0; i < skills.length; i++) {
         var sk = skills[i];
         if ((job.skills || []).some(function (x) { return skillHit(x, sk); })) hits[sk] = "fixed";
-        else if (opts.includeOptions && options.some(function (x) { return skillHit(x, sk); })) hits[sk] = "option";
+        else if (opts.includeOptions) rest.push(sk);
         else return;
+      }
+      // 選択式で当てる技能は、各グループの「choose 個まで」に収まる割り当てがあるときだけ通す
+      if (rest.length) {
+        if (!assignOptions(rest, job.skillOptions || [])) return;
+        rest.forEach(function (sk) { hits[sk] = "option"; });
       }
       out.push({ job: job, hits: hits });
     });

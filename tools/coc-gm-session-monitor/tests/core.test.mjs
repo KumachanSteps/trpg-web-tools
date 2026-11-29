@@ -297,3 +297,14 @@ test("OCC-03 職業検索: 名前・技能のキーワード", () => {
   assert.ok(C.searchOccupations(JOBS, { query: "アニマル 心理学" }).some((r) => r.job.id === "animal_therapist_2015"));
   assert.equal(C.searchOccupations(JOBS, { query: "存在しない職業xyz" }).length, 0);
 });
+
+test("OCC-04 職業検索: 選択式は各グループの選べる数を超えない", () => {
+  const nurse = JOBS.find((j) => j.ruleType === "6e" && j.name === "看護師");
+  assert.ok(nurse);
+  const one = C.searchOccupations([nurse], { skills: ["説得"], includeOptions: true });
+  assert.equal(one.length, 1);
+  assert.equal(one[0].hits["説得"], "option");
+  assert.equal(C.searchOccupations([nurse], { skills: ["言いくるめ", "説得"], includeOptions: true }).length, 0);
+  const two = { name: "x", ruleType: "7e", skills: [], skillOptions: [{ label: "2つ", choose: 2, options: ["威圧", "説得"] }] };
+  assert.equal(C.searchOccupations([two], { skills: ["威圧", "説得"], includeOptions: true }).length, 1);
+});
