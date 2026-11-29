@@ -1,9 +1,9 @@
-# CoC GMセッションモニター v0.30（限定テスト版）
+# CoC GMセッションモニター v0.40（限定テスト版）
 
 CoC 6版・7版（混在卓を含む）のGM/KP向け補助ツール。探索者を一度読み込めば、MP・SANの管理、能力値・技能の比較、choice、ダイス表、卓報告、卓後ログの受け渡しを1ページで扱う。
 
 - 限定テスト版：`noindex`、ポータル（`assets/data/tools.json`）には載せない。解析タグ（analytics.js）も読み込まない。
-- 設計：プロジェクトの `gm-session-monitor/blueprint-v0.2-review-and-v1-plan.md`（ブループリント v0.1 の改訂メモ）。v1はGM補助ページのみ。v0.20でコマ作成と組合せ・抵抗判定、v0.30で職業検索を追加。成長/統計の内蔵・呪文/神話生物/色はv2以降。
+- 設計：プロジェクトの `gm-session-monitor/blueprint-v0.2-review-and-v1-plan.md`（ブループリント v0.1 の改訂メモ）。v1はGM補助ページのみ。v0.20でコマ作成と組合せ・抵抗判定、v0.30で職業検索、v0.40で卓後ログの解析（成長候補・出目集計）を追加。呪文/神話生物/色は未着手。
 
 ## できること
 
@@ -22,7 +22,7 @@ CoC 6版・7版（混在卓を含む）のGM/KP向け補助ツール。探索者
 | choice | 対象選択、選ぶ数、シークレット、コメント、名前形式。`, [ ]` や改行を含む名前はコピー不可 |
 | ダイス表 | 複数表、重複＝重み、BCDiceオリジナル表形式のテキスト、choice形式、JSON入出力 |
 | 卓報告 | PC一覧から短文を生成。卓報告ジェネレーターへ既存の pendingImport 方式で渡す（HO・SAN・メモは渡さない） |
-| 卓後ログ | 貼付/ファイルを、既存の `trpg-web-tools:session-log-transfer` 方式で成長チェッカー・ダイス解析アナライザーへ渡す（このツールには保存しない） |
+| 卓後ログ | 貼付/ファイルを `shared/session-log`（成長チェッカー・ダイス解析と同じ解析部品）で解析し、キャラごとの成長判定候補（4つの出し方・能力値ロールの有無）と出目の集計（回数・平均・クリティカル・成功・失敗・ファンブル・成功率）を出す。ログの名前は登録PCに対応づけ（完全一致 → 2文字以上の部分一致で1人だけ）、「登録した探索者だけ」で絞れる。成長候補は成長チェッカーと同じ書式でコピー可。従来どおり `trpg-web-tools:session-log-transfer` 方式で2ツールへも渡せる。ログは保存しない |
 
 ## 未検証（実機で確認するまで注意書きを出している）
 
@@ -39,6 +39,7 @@ CoC 6版・7版（混在卓を含む）のGM/KP向け補助ツール。探索者
 ```sh
 node --test tools/coc-gm-session-monitor/tests/core.test.mjs
 node tools/chat-palette-formatter/tests/run.mjs   # 共通パーサーの回帰
+node --test shared/session-log/tests/session-log.test.mjs   # ログ解析部品の回帰（成長チェッカー・ダイス解析の移行前の結果と比較）
 ```
 
 `shared/coc-palette/parser.js` には参照用に `categorize` / `initialValueCandidates` / `INITIAL_6E` / `INITIAL_7E` を公開する追記だけをしている（既存の挙動は変えない）。

@@ -1331,7 +1331,7 @@
       var f = $("logFile").files && $("logFile").files[0];
       if (!f) return;
       if (f.size > 8 * 1024 * 1024) { toast("ログが大きすぎます（8MBまで）。", "error"); return; }
-      f.text().then(function (text) { $("logText").value = text; toast("「" + f.name + "」を読み込みました（" + Math.round(f.size / 1024) + "KB）。"); });
+      f.text().then(function (text) { $("logText").value = text; toast("「" + f.name + "」を読み込みました（" + Math.round(f.size / 1024) + "KB）。"); analyzeLog(); });
     });
     function send(target, url) {
       var text = $("logText").value;
@@ -1343,6 +1343,102 @@
     }
     $("sendGrowth").addEventListener("click", function () { send("coc-growth-checker", "../coc-growth-checker/"); });
     $("sendDice").addEventListener("click", function () { send("dice-stat-analyst", "../dice-stat-analyst/"); });
+    $("logAnalyzeBtn").addEventListener("click", analyzeLog);
+    ["growthMode", "growthParam", "logPcOnly"].forEach(function (id) { $(id).addEventListener("change", renderLogResult); });
+  }
+
+  /* ---------- 卓後ログの解析（shared/session-log） ---------- */
+
+  var GrowthLog = window.TrpgSessionLog && window.TrpgSessionLog.growth;
+  var DiceLog = window.TrpgSessionLog && window.TrpgSessionLog.dice;
+  var logAnalysis = null; // { growthRolls, dice: { rolls, detectedEdition }, labels } — メモリだけ、保存しない
+  var REASON_LABELS = { success: "成功", critical: "クリティカル", fumble: "ファンブル", initial: "初期値成功" };
+
+  function analyzeLog() {
+    var raw = $("logText").value;
+    if (!raw.trim()) { toast("ログを貼り付けるか、ファイルを読み込んでください。", "warn"); return; }
+    if (!GrowthLog || !DiceLog) { toast("解析部品を読み込めませんでした。", "error"); return; }
+    try {
+      var text = GrowthLog.normalizeEscapedNewlines(raw);
+      var dice = DiceLog.analyzeText(raw);
+      logAnalysis = {
+        growthRolls: GrowthLog.parseRolls(text),
+        dice: dice,
+        labels: dice.rolls.map(function (r) { return DiceLog.classifyRoll(r, { detectedEdition: dice.detectedEdition }); })
+      };
+    } catch (e) {
+      logAnalysis = null;
+      toast("ログを解析できませんでした：" + e.message, "error");
+    }
+    renderLogResult();
+  }
+
+  function renderLogResult() {
+    var box = clear($("logResult"));
+    if (!logAnalysis) { $("logSummary").textContent = ""; return; }
+    var a = logAnalysis;
+    var ps = T().participants;
+    var names = [];
+    a.growthRolls.concat(a.dice.rolls).forEach(function (r) { var n = r.character || "不明"; if (names.indexOf(n) < 0) names.push(n); });
+    var map = C.matchLogNames(names, ps.map(function (p) { return { id: p.id, name: charOf(p).name }; }));
+    var matched = names.filter(function (n) { return map[n]; });
+    var pcOnly = $("logPcOnly").checked && matched.length > 0;
+    function keep(n) { return !pcOnly || !!map[n]; }
+    function who(n) {
+      var p = map[n] && ps.find(function (x) { return x.id === map[n]; });
+      return el("span", { class: "log-who" }, [
+        p ? el("span", { class: "dot", style: "background:" + p.color }) : null,
+        el("b", { text: n }),
+        p && charOf(p).name !== n ? el("span", { class: "muted", text: " → " + displayName(p) }) : null
+      ]);
+    }
+    $("logSummary").textContent = (a.dice.detectedEdition === "7e" ? "7版" : "6版") + "のログ・判定 " + a.dice.rolls.length + "件・" + names.length + "人（探索者と対応 " + matched.length + "人）";
+    if (!a.growthRolls.length && !a.dice.rolls.length) { box.appendChild(el("p", { class: "muted", text: "判定のロールが見つかりませんでした。" })); return; }
+    if ($("logPcOnly").checked && !matched.length) box.appendChild(el("p", { class: "hint", text: "ログの名前と登録した探索者が対応しなかったので、全員を表示しています。" }));
+
+    // 成長判定の候補
+    var mode = $("growthMode").value;
+    var cands = GrowthLog.buildGrowthCandidates(a.growthRolls, mode, $("growthParam").checked).filter(function (c) { return keep(c.character); });
+    var grouped = {}, order = [];
+    cands.forEach(function (c) { if (!grouped[c.character]) { grouped[c.character] = []; order.push(c.character); } grouped[c.character].push(c); });
+    var textLines = [];
+    var growthBox = el("div", { class: "log-growth" });
+    if (!order.length) growthBox.appendChild(el("p", { class: "muted", text: "成長判定の候補はありません。" }));
+    order.forEach(function (n, gi) {
+      var items = grouped[n];
+      var skills = GrowthLog.sortSkillsByPriority(items);
+      if (gi) textLines.push("");
+      textLines.push("【" + n + "】【成長判定候補：" + skills.join("、") + "】");
+      items.forEach(function (it) { textLines.push(it.line); });
+      var reasonOf = {};
+      items.forEach(function (it) { var k = it.skill; if (!reasonOf[k] || GrowthLog.getGrowthSortRank(it) < GrowthLog.getGrowthSortRank({ reason: reasonOf[k] })) reasonOf[k] = it.reason; });
+      growthBox.appendChild(el("article", { class: "log-card" }, [
+        el("header", null, [who(n), el("span", { class: "muted", text: " " + skills.length + "技能" })]),
+        el("div", { class: "chips" }, skills.map(function (k) { return el("span", { class: "chip reason-" + reasonOf[k], title: REASON_LABELS[reasonOf[k]] || "", text: k + (reasonOf[k] && reasonOf[k] !== "success" ? "（" + REASON_LABELS[reasonOf[k]] + "）" : "") }); })),
+        el("details", { class: "inner" }, [el("summary", { text: "根拠のロール " + items.length + "件" }), el("ol", { class: "log-lines" }, items.map(function (it) { return el("li", { text: it.line }); }))])
+      ]));
+    });
+    var growthText = textLines.join("\n");
+    box.appendChild(el("div", { class: "log-head" }, [
+      el("h3", { class: "sub-title", text: "成長判定の候補" }),
+      order.length ? el("button", { type: "button", class: "btn ghost small", text: "成長候補をコピー", onclick: function () { copyText(growthText, "成長候補をコピーしました"); } }) : null
+    ]));
+    box.appendChild(growthBox);
+
+    // 出目の集計
+    var rolls = [], labels = [];
+    a.dice.rolls.forEach(function (r, i) { if (keep(r.character || "不明")) { rolls.push(r); labels.push(a.labels[i]); } });
+    var stats = C.diceStats(rolls, labels);
+    box.appendChild(el("h3", { class: "sub-title", text: "出目の集計" }));
+    if (!stats.length) { box.appendChild(el("p", { class: "muted", text: "集計するロールがありません。" })); return; }
+    var head = el("tr", null, ["名前", "回数", "平均出目", "クリティカル", "成功", "失敗", "ファンブル", "成功率"].map(function (h, i) { return el("th", { scope: "col", class: i ? "" : "rowhead", text: h }); }));
+    var body = stats.map(function (o) {
+      return el("tr", null, [el("th", { scope: "row", class: "rowhead" }, [who(o.character)])].concat([
+        o.count, o.avg === null ? "—" : o.avg, o.critical, o.success, o.fail, o.fumble, o.successRate === null ? "—" : o.successRate + "%"
+      ].map(function (v) { return el("td", { text: String(v) }); })));
+    });
+    box.appendChild(el("div", { class: "table-wrap" }, [el("table", { class: "grid-table log-stats" }, [el("thead", null, [head]), el("tbody", null, body)])]));
+    box.appendChild(el("p", { class: "legend muted", text: "成功・失敗にはクリティカル・ファンブルも含みます。成功率は成功÷（成功＋失敗）。目標値のない1D100などは「回数」にだけ入ります。正気度ロールと素の1D100のクリティカル・ファンブルは数えません（ダイス解析の既定と同じ）。" }));
   }
 
   /* ---------- 卓メニュー ---------- */
@@ -1529,6 +1625,7 @@
     renderRollNote();
     renderResistOptions();
     renderOccupations();
+    renderLogResult();
     renderChecklist();
     renderChoice();
     renderDice();

@@ -1,96 +1,28 @@
+function diceClassifyOptions() {
+  return {
+    includeSanityCritFumble: isCheckedOption('includeSanityCritFumble'),
+    includePlainD100CritFumble: isCheckedOption('includePlainD100CritFumble'),
+    detectedEdition: state.detectedEdition
+  };
+}
+
+// 判定の分類は shared/session-log/dice-parser.js（共通部品）にある
 function classifyRoll(roll) {
-  if (roll && roll.outcome) {
-    if (shouldDowngradeCriticalFumble(roll)) {
-      return downgradeCriticalFumble(roll);
-    }
-
-    const inferred = inferEnabledOptionalCriticalFumble(roll);
-    return inferred || roll.outcome;
-  }
-
-  const target = roll && Number.isInteger(roll.target)
-    ? roll.target
-    : extractTargetNumber(roll ? roll.line : '');
-
-  return target !== null && roll
-    ? roll.value <= target ? 'Success' : 'Fail'
-    : 'Normal';
+  return DiceLog.classifyRoll(roll, diceClassifyOptions());
 }
 
-function shouldDowngradeCriticalFumble(roll) {
-  if (!roll || (roll.outcome !== 'Critical' && roll.outcome !== 'Fumble')) return false;
-
-  if (roll.isSanityRoll) return !isCheckedOption('includeSanityCritFumble');
-  if (roll.isPlainD100Roll) return !isCheckedOption('includePlainD100CritFumble');
-
-  return false;
+function extractTargetNumber(line) {
+  return DiceLog.extractTargetNumber(line);
 }
 
-function inferEnabledOptionalCriticalFumble(roll) {
-  if (!roll || !Number.isInteger(roll.value)) return null;
 
-  const enabled = roll.isSanityRoll
-    ? isCheckedOption('includeSanityCritFumble')
-    : roll.isPlainD100Roll
-      ? isCheckedOption('includePlainD100CritFumble')
-      : false;
-
-  if (!enabled) return null;
-
-  const edition = roll.edition === '6e' || roll.edition === '7e'
-    ? roll.edition
-    : state.detectedEdition;
-  const criticalMax = edition === '7e' ? 1 : 5;
-  const fumbleMin = edition === '7e' ? 100 : 96;
-
-  if (roll.value <= criticalMax) return 'Critical';
-  if (roll.value >= fumbleMin) return 'Fumble';
-  return null;
-}
 
 function isCheckedOption(id) {
   const element = $(id);
   return !!element && !!element.checked;
 }
 
-function downgradeCriticalFumble(roll) {
-  if (roll.outcome === 'Critical') {
-    const target = Number.isInteger(roll.target) ? roll.target : extractTargetNumber(roll.line || '');
-    return target !== null ? 'Success' : 'Normal';
-  }
 
-  if (roll.outcome === 'Fumble') {
-    const target = Number.isInteger(roll.target) ? roll.target : extractTargetNumber(roll.line || '');
-    return target !== null ? 'Fail' : 'Normal';
-  }
-
-  return roll.outcome || 'Normal';
-}
-
-function extractTargetNumber(line) {
-  const text = String(line || '')
-    .replaceAll('＜=', '<=')
-    .replaceAll('≦', '<=')
-    .replaceAll('＝', '=')
-    .toUpperCase();
-
-  const diceIndex = findDiceCommandIndex(text);
-  if (diceIndex < 0) return null;
-
-  const part = text.slice(diceIndex, diceIndex + 120);
-  let operatorIndex = part.indexOf('<=');
-  let offset = 2;
-
-  if (operatorIndex < 0) {
-    operatorIndex = part.indexOf('<');
-    offset = 1;
-  }
-
-  if (operatorIndex < 0) return null;
-
-  const value = readNumberFrom(part, operatorIndex + offset);
-  return Number.isInteger(value) && value >= 1 && value <= 100 ? value : null;
-}
 
 function getOutcomeCounts(rolls) {
   const counts = {

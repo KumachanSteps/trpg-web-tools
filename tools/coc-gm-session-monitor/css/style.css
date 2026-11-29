@@ -351,3 +351,18 @@ mark.occ-hit { background: var(--gold-soft); color: var(--text); border-radius: 
 .occ-opts { margin: 4px 0 0; padding-left: 1.2em; font-size: 13px; }
 .occ-opt-hit { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; font-weight: 700; }
 .chips-row[hidden] { display: none; }
+
+/* ---------- 卓後のログ解析 (v0.40) ---------- */
+.log-controls { margin-top: 10px; }
+.log-controls select { width: auto; max-width: 100%; }
+.log-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.log-head .sub-title { flex: 1; }
+.log-growth { display: grid; gap: 8px; }
+.log-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.log-card header { margin-bottom: 6px; }
+.log-who { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.chip.reason-critical { border-color: var(--gold); color: var(--gold); }
+.chip.reason-fumble { border-color: #7a3f3a; color: var(--danger); }
+.chip.reason-initial { border-style: dashed; }
+.log-lines { margin: 4px 0 0; padding-left: 1.4em; font-size: 12px; color: var(--sub); overflow-wrap: anywhere; }
+.log-stats td { text-align: center; }
