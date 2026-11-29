@@ -1360,7 +1360,7 @@
     if (!GrowthLog || !DiceLog) { toast("解析部品を読み込めませんでした。", "error"); return; }
     try {
       var text = GrowthLog.normalizeEscapedNewlines(raw);
-      var dice = DiceLog.analyzeText(raw);
+      var dice = DiceLog.analyzeText(text); // 成長側と同じく、エスケープされた改行を戻した本文で解析する
       logAnalysis = {
         growthRolls: GrowthLog.parseRolls(text),
         dice: dice,

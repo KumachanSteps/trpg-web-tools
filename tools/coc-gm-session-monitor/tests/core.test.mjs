@@ -338,3 +338,12 @@ test("LOG-03 共通部品でテスト用ログを解析できる", () => {
   assert.equal(res.detectedEdition, "6e");
   assert.ok(res.rolls.length > 10);
 });
+
+test("LOG-04 エスケープされた改行：戻してからダイス側にも渡すと成長側と同じ行になる", () => {
+  const G = require("../../../shared/session-log/growth-parser.js");
+  const D = require("../../../shared/session-log/dice-parser.js");
+  const raw = readFileSync(join(HERE, "../../../shared/session-log/tests/fixtures/log-escaped.txt"), "utf8");
+  const res = D.analyzeText(G.normalizeEscapedNewlines(raw));
+  assert.equal(res.rolls.length, 5);
+  assert.ok(res.rolls.every((r) => r.character === "犬飼 一郎"));
+});
