@@ -420,10 +420,110 @@
     return { rows: rows, threshold: threshold };
   }
 
-  function rollCommand(edition, value, label) {
+  // bonus: 7版のみ。正＝ボーナスダイス数、負＝ペナルティダイス数（BCDice Cthulhu7th の CC(n)）
+  function rollCommand(edition, value, label, bonus) {
     if (!isNum(value)) return "";
-    var cmd = edition === "7e" ? "CC" : "CCB";
+    var cmd = "CCB";
+    if (edition === "7e") {
+      bonus = Math.max(-2, Math.min(2, Math.trunc(Number(bonus) || 0)));
+      cmd = bonus ? "CC(" + bonus + ")" : "CC";
+    }
     return cmd + "<=" + value + " 【" + label + "】";
+  }
+
+  // 組合せロール：6版 CBRB(x,y)、7版 CBR(x,y)
+  function comboCommand(edition, a, b, labelA, labelB) {
+    if (!isNum(a) || !isNum(b)) return "";
+    var cmd = edition === "7e" ? "CBR" : "CBRB";
+    return cmd + "(" + a + "," + b + ") 【" + labelA + "＋" + labelB + "】";
+  }
+
+  // 抵抗表ロール（6版）：RESB(能動側-受動側)
+  function resistCommand(active, passive, labelA, labelB) {
+    if (!isNum(active) || !isNum(passive)) return "";
+    var label = labelA && labelB ? labelA + " 対 " + labelB : (labelA || labelB || "抵抗");
+    return "RESB(" + active + "-" + passive + ") 【" + label + "】";
+  }
+
+  /* ---------- コマ出力 ---------- */
+
+  var KOMA_STATUS_KEYS = [
+    { field: "hp", re: /^(HP|耐久力)$/i },
+    { field: "mp", re: /^(MP|マジック・?ポイント)$/i },
+    { field: "san", re: /^(SAN|正気度)$/i },
+    { field: "luck", re: /^(幸運|LUCK)$/i }
+  ];
+
+  function komaField(label) {
+    var l = String(label || "").trim();
+    for (var i = 0; i < KOMA_STATUS_KEYS.length; i++) if (KOMA_STATUS_KEYS[i].re.test(l)) return KOMA_STATUS_KEYS[i].field;
+    return null;
+  }
+
+  // こま形式JSONの文字列なら（kind=character）その中身を返す
+  function parseKoma(raw) {
+    var o;
+    try { o = JSON.parse(String(raw || "").trim()); } catch (e) { return null; }
+    if (Array.isArray(o) && o.length === 1) o = o[0];
+    if (!o || typeof o !== "object" || o.kind !== "character" || !o.data || typeof o.data !== "object") return null;
+    return o;
+  }
+
+  // 手入力キャラなど原本が無いときの最小コマ
+  function komaFromStored(c) {
+    var ab = (c && c.abilities) || {};
+    var d = (c && c.derived) || {};
+    var status = [];
+    [["HP", "HP"], ["MP", "MP"], ["SAN", "SAN"]].forEach(function (k) {
+      var e = d[k[0]];
+      var v = e && toNum(e.value);
+      if (isNum(v)) status.push({ label: k[1], value: v, max: isNum(toNum(e.max)) ? toNum(e.max) : v });
+    });
+    var params = [];
+    ABILITY_KEYS.forEach(function (k) { if (isNum(toNum(ab[k]))) params.push({ label: k, value: String(toNum(ab[k])) }); });
+    var lines = [];
+    var san = d.SAN && toNum(d.SAN.value);
+    lines.push((c.edition === "7e" ? "CC" : "CCB") + "<={SAN} 【正気度ロール】");
+    (c.skills || []).forEach(function (s) {
+      var v = toNum(s.value);
+      if (isNum(v)) lines.push(rollCommand(c.edition, v, s.name));
+    });
+    if (!isNum(san)) lines.shift();
+    return {
+      kind: "character",
+      data: {
+        name: (c && c.name) || "",
+        initiative: isNum(toNum(ab.DEX)) ? toNum(ab.DEX) : 0,
+        externalUrl: (c && c.sourceUrl) || null,
+        status: status,
+        params: params,
+        commands: lines.join("\n"),
+        memo: c && c.occupation ? "職業: " + c.occupation : ""
+      }
+    };
+  }
+
+  // base（こま形式）に現在値を反映した複製を返す。state/max は参加者の値（hp/mp/san/luck）。
+  function applyKomaState(base, state, max, opts) {
+    var out = JSON.parse(JSON.stringify(base));
+    var data = out.data = out.data || {};
+    opts = opts || {};
+    if (opts.name) data.name = opts.name;
+    if (opts.current === false) return out;
+    var seen = {};
+    data.status = (Array.isArray(data.status) ? data.status : []).map(function (st) {
+      var f = komaField(st && st.label);
+      if (!f || !state || !isNum(state[f])) return st;
+      seen[f] = true;
+      var e = Object.assign({}, st, { value: state[f] });
+      if (max && isNum(max[f])) e.max = max[f];
+      return e;
+    });
+    ["hp", "mp", "san"].forEach(function (f) {
+      if (seen[f] || !state || !isNum(state[f])) return;
+      data.status.push({ label: f.toUpperCase(), value: state[f], max: max && isNum(max[f]) ? max[f] : state[f] });
+    });
+    return out;
   }
 
   /* ---------- choice ---------- */
@@ -612,6 +712,12 @@
     initialValue: initialValue,
     buildSkillTable: buildSkillTable,
     rollCommand: rollCommand,
+    comboCommand: comboCommand,
+    resistCommand: resistCommand,
+    komaField: komaField,
+    parseKoma: parseKoma,
+    komaFromStored: komaFromStored,
+    applyKomaState: applyKomaState,
     normalizeSearch: normalizeSearch,
     choiceCommand: choiceCommand,
     parseDiceTableLines: parseDiceTableLines,

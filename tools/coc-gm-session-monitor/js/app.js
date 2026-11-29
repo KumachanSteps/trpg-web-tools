@@ -410,6 +410,7 @@
         ]),
         el("div", { class: "card-tools" }, [
           c.sourceUrl && /^https:\/\//.test(c.sourceUrl) ? el("a", { class: "icon-btn", href: c.sourceUrl, target: "_blank", rel: "noopener noreferrer", title: "キャラシを開く", "aria-label": "キャラシを開く", text: "↗" }) : null,
+          el("button", { type: "button", class: "icon-btn koma-btn", title: "コマを作る（ココフォリア用JSON）", "aria-label": displayName(p) + "のコマを作る", text: "駒", onclick: function () { komaDialog(p); } }),
           el("button", { type: "button", class: "icon-btn", title: "設定", "aria-label": displayName(p) + "の設定", text: "⚙", onclick: function () { openParticipantSettings(p); } })
         ])
       ]),
@@ -782,10 +783,12 @@
         var c = charOf(p);
         var native = c.edition === "6e" && r.note ? r.note.replace(/^6版：/, "") : r.key;
         return el("td", { class: cls }, [el("button", {
-          type: "button", class: "cell-btn",
-          title: (cell.filled ? "初期値で補完 / " : "") + "クリックで判定コマンドをコピー",
+          type: "button",
+          class: "cell-btn" + (isPicked(p, r.key) ? " picked" : ""),
+          "aria-pressed": rollMode === "combo" ? String(isPicked(p, r.key)) : null,
+          title: (cell.filled ? "初期値で補完 / " : "") + (rollMode === "combo" ? "クリックで組合せ判定の技能に選ぶ" : "クリックで判定コマンドをコピー"),
           "aria-label": displayName(p) + " " + r.key + " " + cell.text + (cell.filled ? "（補完）" : ""),
-          onclick: function () { copyText(C.rollCommand(c.edition, cell.value, native), "コピー：" + C.rollCommand(c.edition, cell.value, native)); }
+          onclick: function () { onCellRoll(p, c, r.key, native, cell.value); }
         }, [cell.text, cell.star ? el("span", { class: "st", text: "★" }) : null])]);
       })));
     }
@@ -806,6 +809,143 @@
     var i = ui.pinned.indexOf(key);
     if (i >= 0) ui.pinned.splice(i, 1); else ui.pinned.push(key);
     touch(); renderSkills();
+  }
+
+  /* ---------- 判定コマンド（単一・組合せ・抵抗表） ---------- */
+
+  var rollMode = "single";
+  var comboPick = null; // { pid, key, label, value }
+
+  function isPicked(p, key) { return !!comboPick && comboPick.pid === p.id && comboPick.key === key; }
+
+  function onCellRoll(p, c, key, label, value) {
+    if (rollMode !== "combo") {
+      var cmd = C.rollCommand(c.edition, value, label, c.edition === "7e" ? $("bonusDice").value : 0);
+      copyText(cmd, "コピー：" + cmd);
+      return;
+    }
+    if (isPicked(p, key)) { comboPick = null; }
+    else if (comboPick && comboPick.pid === p.id) {
+      var combo = C.comboCommand(c.edition, comboPick.value, value, comboPick.label, label);
+      comboPick = null;
+      copyText(combo, "コピー：" + combo);
+    } else {
+      if (comboPick) toast("組合せ判定は同じ探索者の技能どうしで選びます。1つ目を選び直しました。", "warn");
+      comboPick = { pid: p.id, key: key, label: label, value: value };
+    }
+    renderRollNote();
+    renderSkills();
+  }
+
+  function renderRollNote() {
+    document.querySelectorAll("[data-roll-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-roll-mode") === rollMode)); });
+    var note = clear($("rollModeNote"));
+    if (rollMode === "single") {
+      note.append("数値をクリックすると単一判定（6版 ", el("code", { text: "CCB<=" }), " / 7版 ", el("code", { text: "CC<=" }), "）をコピーします。");
+      return;
+    }
+    var p = comboPick && T().participants.find(function (x) { return x.id === comboPick.pid; });
+    if (!p) {
+      comboPick = null;
+      note.append("組合せ判定：同じ探索者の数値を2つクリックすると、", el("code", { text: "CBRB(x,y)" }), "（7版は ", el("code", { text: "CBR(x,y)" }), "）をコピーします。");
+      return;
+    }
+    note.append("1つ目：" + displayName(p) + "の「" + comboPick.label + " " + comboPick.value + "」。同じ探索者の2つ目の数値をクリックしてください。 ",
+      el("button", { type: "button", class: "btn ghost small", text: "選び直す", onclick: function () { comboPick = null; renderRollNote(); renderSkills(); } }));
+  }
+
+  function bindRollTools() {
+    document.querySelectorAll("[data-roll-mode]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        rollMode = b.getAttribute("data-roll-mode");
+        comboPick = null;
+        renderRollNote(); renderSkills();
+      });
+    });
+    ["resActive", "resPassive"].forEach(function (id) { buildResistSide($(id)); });
+    $("resistCopy").addEventListener("click", function () { copyText($("resistOut").textContent, "コピー：" + $("resistOut").textContent); });
+  }
+
+  function buildResistSide(box) {
+    var who = el("select", { class: "res-who", "aria-label": box.id === "resActive" ? "能動側" : "受動側" });
+    var ab = el("select", { class: "res-ab", "aria-label": "能力値" }, C.ABILITY_KEYS.map(function (k) { return el("option", { value: k, text: k }); }));
+    var num = el("input", { type: "number", class: "num-sm res-num", min: "0", max: "99", inputmode: "numeric", "aria-label": "値" });
+    function fill() {
+      var p = T().participants.find(function (x) { return x.id === who.value; });
+      ab.hidden = !p;
+      if (p) { var v = C.toNum((charOf(p).abilities || {})[ab.value]); num.value = v === null ? "" : String(v); }
+      renderResist();
+    }
+    who.addEventListener("change", fill);
+    ab.addEventListener("change", fill);
+    num.addEventListener("input", renderResist);
+    box.append(who, ab, num);
+  }
+
+  function resistSideValue(box) {
+    var who = box.querySelector(".res-who"), ab = box.querySelector(".res-ab"), num = box.querySelector(".res-num");
+    var p = T().participants.find(function (x) { return x.id === who.value; });
+    return { value: C.toNum(num.value), label: p ? displayName(p, "short") + "の" + ab.value : "" };
+  }
+
+  function renderResist() {
+    var a = resistSideValue($("resActive")), b = resistSideValue($("resPassive"));
+    var cmd = C.resistCommand(a.value, b.value, a.label || "能動側", b.label || "受動側");
+    var out = $("resistOut");
+    out.textContent = cmd || "両方の値を入れてください。";
+    out.classList.toggle("error", !cmd);
+    $("resistCopy").disabled = !cmd;
+  }
+
+  var resistReady = false;
+  function renderResistOptions() {
+    var six = T().participants.filter(function (p) { return p.visible !== false && charOf(p) && charOf(p).edition === "6e"; });
+    ["resActive", "resPassive"].forEach(function (id, i) {
+      var who = $(id).querySelector(".res-who");
+      var prev = who.value;
+      clear(who);
+      who.appendChild(el("option", { value: "", text: "数値を入力" }));
+      six.forEach(function (p) { who.appendChild(el("option", { value: p.id, text: displayName(p) })); });
+      // 初回だけ能動側に最初の6版PCを入れる。以後は「数値を入力」を選んだままにする
+      who.value = six.some(function (p) { return p.id === prev; }) ? prev : (!resistReady && i === 0 && six[0] ? six[0].id : "");
+      var ab = $(id).querySelector(".res-ab");
+      ab.hidden = !who.value;
+      if (who.value) { var v = C.toNum((charOf(T().participants.find(function (x) { return x.id === who.value; })).abilities || {})[ab.value]); $(id).querySelector(".res-num").value = v === null ? "" : String(v); }
+    });
+    if (six.length) resistReady = true;
+    renderResist();
+  }
+
+  /* ---------- コマ出力 ---------- */
+
+  function komaBase(c) {
+    var k = C.parseKoma(c.raw);
+    if (k) return { koma: k, from: "取り込んだコマJSON" };
+    if (c.raw && Schema.toKomaJson) {
+      try { return { koma: Schema.toKomaJson(c.raw, { injectMotherTongue: true }), from: "取り込んだキャラシ" }; } catch (e) { /* fallthrough */ }
+    }
+    return { koma: C.komaFromStored(c), from: "登録済みの値（チャットパレットは技能の単一判定のみ）" };
+  }
+
+  function komaDialog(p) {
+    var c = charOf(p);
+    var base = komaBase(c);
+    var cur = el("input", { type: "checkbox", checked: true });
+    var out = el("textarea", { rows: "10", readonly: true, class: "koma-out", "aria-label": "コマJSON" });
+    function render() {
+      out.value = JSON.stringify(C.applyKomaState(base.koma, p.state, p.max, { current: cur.checked }));
+    }
+    cur.addEventListener("change", render);
+    render();
+    var body = el("div", null, [
+      el("p", { class: "hint", text: "コピーして、ココフォリアの盤面に貼り付けるとコマができます。元にしたデータ：" + base.from + "。" }),
+      el("label", { class: "check" }, [cur, " いまのHP・MP・SANを反映する（コマに幸運欄があれば幸運も。オフなら取込時の値）"]),
+      out
+    ]);
+    openDialog((c.name || "名称未設定") + " のコマ", body, [
+      { label: "閉じる", value: "cancel" },
+      { label: "コピー", value: "copy" }
+    ], function () { copyText(out.value, "コマJSONをコピーしました"); return null; });
   }
 
   function bindSkillControls() {
@@ -1295,6 +1435,8 @@
     renderAbility();
     renderChips();
     renderSkills();
+    renderRollNote();
+    renderResistOptions();
     renderChecklist();
     renderChoice();
     renderDice();
@@ -1340,6 +1482,7 @@
 
     bindMenu();
     bindSkillControls();
+    bindRollTools();
     bindChoice();
     bindDice();
     bindReport();

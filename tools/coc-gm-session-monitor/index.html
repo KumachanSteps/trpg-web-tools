@@ -8,13 +8,13 @@
   <title>CoC GMセッションモニター｜TRPG WEBツール観測所</title>
   <meta name="description" content="CoC 6版・7版の卓で、探索者のMP・SAN管理、能力値・技能の比較、choice、ダイス表、卓報告をまとめて扱うGM補助ツールです。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css?v=20261128-02" />
+  <link rel="stylesheet" href="./css/style.css?v=20261129-01" />
 </head>
 <body>
   <header class="app-header">
     <div class="brand">
       <a class="portal-link" href="../../">← 観測所</a>
-      <h1>CoC GMセッションモニター <span class="version">v0.11 / 2026.11.28</span></h1>
+      <h1>CoC GMセッションモニター <span class="version">v0.20 / 2026.11.29</span></h1>
       <span class="badge-test">限定テスト版</span>
     </div>
     <div class="table-switch">
@@ -127,8 +127,43 @@
               <div class="table-wrap" id="skillWrap"></div>
               <p class="legend muted">
                 <span class="lg lg-star">★</span>行の最高値　<span class="lg lg-high"></span>強調ライン以上　<span class="lg-filled">灰色の数字</span>…記載がなく初期値で補完　<span>—</span>…その版に無い技能　<span>?</span>…算出できない<br />
-                技能名をクリックすると行に色を付けて固定。数値をクリックすると判定コマンド（6版 CCB / 7版 CC）をコピーします。
+                技能名をクリックすると行に色を付けて固定。数値をクリックすると下の設定に合わせて判定コマンドをコピーします。
               </p>
+
+              <h3 class="sub-title">判定コマンド</h3>
+              <div class="roll-tools">
+                <div class="seg" role="group" aria-label="数値をクリックしたときの判定">
+                  <button type="button" class="chip" data-roll-mode="single" aria-pressed="true">単一判定</button>
+                  <button type="button" class="chip" data-roll-mode="combo" aria-pressed="false">組合せ判定</button>
+                </div>
+                <label for="bonusDice">7版のボーナス・ペナルティ</label>
+                <select id="bonusDice">
+                  <option value="-2">ペナルティ2</option>
+                  <option value="-1">ペナルティ1</option>
+                  <option value="0" selected>なし</option>
+                  <option value="1">ボーナス1</option>
+                  <option value="2">ボーナス2</option>
+                </select>
+              </div>
+              <p class="hint" id="rollModeNote" role="status">数値をクリックすると単一判定（6版 <code>CCB&lt;=</code> / 7版 <code>CC&lt;=</code>）をコピーします。</p>
+
+              <details class="inner" id="resistBox">
+                <summary>抵抗表ロール（6版）</summary>
+                <div class="resist-grid">
+                  <div class="resist-side" id="resActive">
+                    <span class="resist-label">能動側</span>
+                  </div>
+                  <span class="resist-vs">対</span>
+                  <div class="resist-side" id="resPassive">
+                    <span class="resist-label">受動側</span>
+                  </div>
+                </div>
+                <div class="output-row">
+                  <output id="resistOut" class="cmd"></output>
+                  <button type="button" class="btn" id="resistCopy">コピー</button>
+                </div>
+                <p class="hint">BCDiceの <code>RESB(能動側-受動側)</code> を作ります。7版には抵抗表がないので、7版の卓では両者が <code>CC</code> で対抗ロールしてください。組合せ判定（<code>CBRB</code> / <code>CBR</code>）・ボーナス/ペナルティ（<code>CC(1)</code>）・抵抗表はココフォリアの実機ではまだ確かめていません。</p>
+              </details>
             </details>
           </section>
         </div>
@@ -255,8 +290,8 @@
   <script src="../../shared/coc-palette/parser.js"></script>
   <script src="../../shared/coc-palette/sources.js"></script>
   <script src="../../shared/coc-palette/schema.js"></script>
-  <script src="./js/core.js?v=20261128-02"></script>
-  <script src="./js/store.js?v=20261128-02"></script>
-  <script src="./js/app.js?v=20261128-02"></script>
+  <script src="./js/core.js?v=20261129-01"></script>
+  <script src="./js/store.js?v=20261129-01"></script>
+  <script src="./js/app.js?v=20261129-01"></script>
 </body>
 </html>
