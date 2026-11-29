@@ -8,13 +8,13 @@
   <title>CoC GMセッションモニター｜TRPG WEBツール観測所</title>
   <meta name="description" content="CoC 6版・7版の卓で、探索者のMP・SAN管理、能力値・技能の比較、choice、ダイス表、卓報告をまとめて扱うGM補助ツールです。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css?v=20261129-02" />
+  <link rel="stylesheet" href="./css/style.css?v=20261129-03" />
 </head>
 <body>
   <header class="app-header">
     <div class="brand">
       <a class="portal-link" href="../../">← 観測所</a>
-      <h1>CoC GMセッションモニター <span class="version">v0.30 / 2026.11.29</span></h1>
+      <h1>CoC GMセッションモニター <span class="version">v0.40 / 2026.11.29</span></h1>
       <span class="badge-test">限定テスト版</span>
     </div>
     <div class="table-switch">
@@ -45,6 +45,7 @@
     <button type="button" data-jump="checkPanel" id="navCheck">チェック</button>
     <button type="button" data-jump="choicePanel">choice</button>
     <button type="button" data-jump="dicePanel">ダイス表</button>
+    <button type="button" data-jump="logPanel">ログ解析</button>
     <button type="button" data-jump="reportPanel">卓報告</button>
   </nav>
 
@@ -189,6 +190,32 @@
               <p class="legend muted">データは探索者ヘルパー v2.47 由来の170件（クトゥルフ2015・2026・プレイングガイド。パルプは含みません）。ルールブック原本とは照合していません。年代・別名・職業技能ポイントの式はデータに無いので出していません。<mark class="occ-hit">金色</mark>は絞り込んだ技能、<span class="occ-opt-hit">下線</span>は選択式で当たった技能、◆は三大探索技能（目星・聞き耳・図書館）が固定で入っている印です。</p>
             </details>
           </section>
+
+          <section class="panel" id="logPanel">
+            <details id="logPanelDetails">
+              <summary><span class="panel-title">卓後のログ解析</span> <span class="muted" id="logSummary"></span></summary>
+              <p class="hint">ココフォリアのログ（HTML / テキスト）を貼るか読み込むと、成長判定の候補と出目の集計をここで出します。解析は成長チェッカー・ダイス解析アナライザーと同じ部品なので、結果も同じです。ログはこのツールには保存しません。</p>
+              <textarea id="logText" rows="4" placeholder="ログを貼り付け"></textarea>
+              <div class="row gap wrap">
+                <input type="file" id="logFile" accept=".html,.htm,.txt,text/html,text/plain" aria-label="ログファイルを読み込む" />
+                <button type="button" class="btn" id="logAnalyzeBtn">解析する</button>
+                <button type="button" class="btn ghost" id="sendGrowth">成長チェッカーで開く</button>
+                <button type="button" class="btn ghost" id="sendDice">ダイス解析で開く</button>
+              </div>
+              <div class="skill-controls log-controls">
+                <label for="growthMode">成長の出し方</label>
+                <select id="growthMode">
+                  <option value="rulebook">基本ルルブ準拠（全成功技能を1回づつ表示）</option>
+                  <option value="critFumble">クリティカル / ファンブル / 初期値（該当ロールを全て表示）</option>
+                  <option value="both">合算① クリファン全件 + 成功技能1回づつ</option>
+                  <option value="bothPrime">合算② クリティカル全件 + 成功技能1回づつ</option>
+                </select>
+                <label class="check"><input type="checkbox" id="growthParam" /> アイデア、知識、能力値ロールを加える</label>
+                <label class="check"><input type="checkbox" id="logPcOnly" checked /> 登録した探索者だけ</label>
+              </div>
+              <div id="logResult"></div>
+            </details>
+          </section>
         </div>
 
         <div class="col-side">
@@ -280,14 +307,6 @@
               <p class="hint">HO名・PL名は各カードの設定の内容を使います。SAN・メモは出力しません。</p>
               <button type="button" class="btn ghost" id="repSend">卓報告ジェネレーターで続きを作る</button>
 
-              <h3 class="sub-title">卓後のログ</h3>
-              <p class="hint">ココフォリアのログ（HTML / テキスト）を貼るか読み込んで、成長チェッカーやダイス解析アナライザーへ渡します。ログはこのツールには保存しません。</p>
-              <textarea id="logText" rows="4" placeholder="ログを貼り付け"></textarea>
-              <div class="row gap wrap">
-                <input type="file" id="logFile" accept=".html,.htm,.txt,text/html,text/plain" aria-label="ログファイルを読み込む" />
-                <button type="button" class="btn ghost" id="sendGrowth">成長チェッカーで開く</button>
-                <button type="button" class="btn ghost" id="sendDice">ダイス解析で開く</button>
-              </div>
             </details>
           </section>
         </div>
@@ -313,8 +332,10 @@
   <script src="../../shared/coc-palette/parser.js"></script>
   <script src="../../shared/coc-palette/sources.js"></script>
   <script src="../../shared/coc-palette/schema.js"></script>
-  <script src="./js/core.js?v=20261129-02"></script>
-  <script src="./js/store.js?v=20261129-02"></script>
-  <script src="./js/app.js?v=20261129-02"></script>
+  <script src="../../shared/session-log/growth-parser.js?v=20261129-01"></script>
+  <script src="../../shared/session-log/dice-parser.js?v=20261129-01"></script>
+  <script src="./js/core.js?v=20261129-03"></script>
+  <script src="./js/store.js?v=20261129-03"></script>
+  <script src="./js/app.js?v=20261129-03"></script>
 </body>
 </html>

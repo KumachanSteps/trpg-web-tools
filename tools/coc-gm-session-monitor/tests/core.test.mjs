@@ -308,3 +308,42 @@ test("OCC-04 職業検索: 選択式は各グループの選べる数を超え�
   const two = { name: "x", ruleType: "7e", skills: [], skillOptions: [{ label: "2つ", choose: 2, options: ["威圧", "説得"] }] };
   assert.equal(C.searchOccupations([two], { skills: ["威圧", "説得"], includeOptions: true }).length, 1);
 });
+
+test("LOG-01 ログ名と探索者の対応", () => {
+  const pcs = [{ id: "a", name: "犬飼 一郎（鑑識課時代）" }, { id: "b", name: "猫田 花子" }, { id: "c", name: "鷹" }];
+  const m = C.matchLogNames(["犬飼 一郎", "猫田", "KP", "鷹", "鷹野 三郎"], pcs);
+  assert.equal(m["犬飼 一郎"], "a");
+  assert.equal(m["猫田"], "b");
+  assert.equal(m["KP"], undefined);
+  assert.equal(m["鷹"], "c");
+  assert.equal(m["鷹野 三郎"], undefined); // 1文字の「鷹」では部分一致させない
+});
+
+test("LOG-02 出目の集計（ダイス解析と同じ数え方）", () => {
+  const rolls = [{ character: "A", value: 3 }, { character: "A", value: 50 }, { character: "A", value: 99 }, { character: "B", value: 40 }];
+  const s = C.diceStats(rolls, ["Critical", "Fail", "Fumble", "Normal"]);
+  assert.deepEqual(s.map((x) => [x.character, x.count, x.critical, x.success, x.fail, x.fumble, x.normal, x.avg, x.successRate]), [
+    ["A", 3, 1, 1, 2, 1, 0, 50.7, 33.3], ["B", 1, 0, 0, 0, 0, 1, 40, null]
+  ]);
+});
+
+test("LOG-03 共通部品でテスト用ログを解析できる", () => {
+  const G = require("../../../shared/session-log/growth-parser.js");
+  const D = require("../../../shared/session-log/dice-parser.js");
+  const raw = readFileSync(join(HERE, "../../../shared/session-log/tests/fixtures/log-6e.txt"), "utf8");
+  const rolls = G.parseRolls(raw);
+  const cands = G.buildGrowthCandidates(rolls, "rulebook", false);
+  assert.ok(cands.some((c) => c.character === "犬飼 一郎" && c.skill === "目星"));
+  const res = D.analyzeText(raw);
+  assert.equal(res.detectedEdition, "6e");
+  assert.ok(res.rolls.length > 10);
+});
+
+test("LOG-04 エスケープされた改行：戻してからダイス側にも渡すと成長側と同じ行になる", () => {
+  const G = require("../../../shared/session-log/growth-parser.js");
+  const D = require("../../../shared/session-log/dice-parser.js");
+  const raw = readFileSync(join(HERE, "../../../shared/session-log/tests/fixtures/log-escaped.txt"), "utf8");
+  const res = D.analyzeText(G.normalizeEscapedNewlines(raw));
+  assert.equal(res.rolls.length, 5);
+  assert.ok(res.rolls.every((r) => r.character === "犬飼 一郎"));
+});

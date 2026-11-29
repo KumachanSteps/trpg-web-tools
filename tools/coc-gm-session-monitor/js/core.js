@@ -528,6 +528,62 @@
     return (wanted || []).some(function (w) { return skillHit(skill, w); });
   }
 
+  /* ---------- 卓後ログの解析（名前の対応・出目の集計） ---------- */
+
+  // ログ上の名前と探索者名を比べるキー：空白を除き、末尾の（…）を外す
+  function logNameKey(name) {
+    var s = String(name || "");
+    if (s.normalize) s = s.normalize("NFKC");
+    s = s.replace(/[\s　]+/g, "");
+    var base = s.replace(/[(（][^()（）]*[)）]$/, "");
+    return base || s;
+  }
+
+  // logNames: ログに出た名前。pcs: [{ id, name }]。完全一致 → 片方が片方を含む（2文字以上・1人だけ）の順で対応づける
+  function matchLogNames(logNames, pcs) {
+    var out = {};
+    var keys = (pcs || []).map(function (p) { return { id: p.id, key: logNameKey(p.name) }; }).filter(function (p) { return p.key; });
+    (logNames || []).forEach(function (n) {
+      var k = logNameKey(n);
+      if (!k) return;
+      var exact = keys.filter(function (p) { return p.key === k; });
+      if (exact.length === 1) { out[n] = exact[0].id; return; }
+      if (exact.length > 1) return;
+      var part = keys.filter(function (p) {
+        var a = p.key, b = k;
+        return Math.min(a.length, b.length) >= 2 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0);
+      });
+      if (part.length === 1) out[n] = part[0].id;
+    });
+    return out;
+  }
+
+  // ダイス解析の分類（Critical/Success/Fail/Fumble/Normal）をキャラごとに数える。クリティカルは成功、ファンブルは失敗にも数える（ダイス解析と同じ）
+  function diceStats(rolls, labels) {
+    var out = {}, order = [];
+    (rolls || []).forEach(function (r, i) {
+      var name = r.character || "不明";
+      if (!out[name]) { out[name] = { character: name, count: 0, sum: 0, critical: 0, fumble: 0, success: 0, fail: 0, normal: 0 }; order.push(name); }
+      var o = out[name];
+      var v = Number(r.value);
+      o.count++;
+      if (isFinite(v)) o.sum += v;
+      var l = labels ? labels[i] : r.outcome;
+      if (l === "Critical") { o.critical++; o.success++; }
+      else if (l === "Fumble") { o.fumble++; o.fail++; }
+      else if (l === "Success") o.success++;
+      else if (l === "Fail") o.fail++;
+      else o.normal++;
+    });
+    return order.map(function (n) {
+      var o = out[n];
+      var judged = o.success + o.fail;
+      o.avg = o.count ? round(o.sum / o.count, 1) : null;
+      o.successRate = judged ? round(o.success / judged * 100, 1) : null;
+      return o;
+    });
+  }
+
   /* ---------- コマ出力 ---------- */
 
   var KOMA_STATUS_KEYS = [
@@ -800,6 +856,9 @@
     searchOccupations: searchOccupations,
     occSkillMatched: occSkillMatched,
     occupationOptions: occupationOptions,
+    logNameKey: logNameKey,
+    matchLogNames: matchLogNames,
+    diceStats: diceStats,
     komaField: komaField,
     parseKoma: parseKoma,
     komaFromStored: komaFromStored,
