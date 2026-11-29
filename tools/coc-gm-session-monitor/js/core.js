@@ -264,7 +264,7 @@
   function normalizeSearch(s) {
     s = String(s || "");
     if (s.normalize) s = s.normalize("NFKC");
-    return s.toLowerCase().replace(/[\s　]+/g, "").replace(/[（(]/g, "：").replace(/[)）]/g, "");
+    return s.toLowerCase().replace(/[\s　]+/g, "").replace(/[（(:：]/g, "：").replace(/[)）]/g, "");
   }
 
   function searchTokens(q) {
@@ -443,6 +443,89 @@
     if (!isNum(active) || !isNum(passive)) return "";
     var label = labelA && labelB ? labelA + " 対 " + labelB : (labelA || labelB || "抵抗");
     return "RESB(" + active + "-" + passive + ") 【" + label + "】";
+  }
+
+  /* ---------- 職業検索 ---------- */
+
+  // 技能名の比較用キー。6版の旧名称は7版名に寄せ、括弧は「：」にそろえる
+  function occSkillKey(name) {
+    var n = String(name || "").trim();
+    if (RENAMED_6E_TO_7E[n]) n = RENAMED_6E_TO_7E[n];
+    return normalizeSearch(n);
+  }
+
+  // 検索語 token が技能名 skill に当たるか：完全一致、または「芸術」→「芸術：写真」のような小項目
+  function skillHit(skill, token) {
+    var k = occSkillKey(skill);
+    var t = occSkillKey(token);
+    if (!t) return false;
+    return k === t || k.indexOf(t + "：") === 0;
+  }
+
+  function occupationOptions(job) {
+    var out = [];
+    (job.skillOptions || []).forEach(function (o) { (o.options || []).forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); }); });
+    return out;
+  }
+
+  // wanted の各技能を、それを含む選択グループへ割り当てる（グループごとに choose 個まで）。バックトラック。
+  function assignOptions(wanted, groups) {
+    var used = groups.map(function () { return 0; });
+    function go(i) {
+      if (i >= wanted.length) return true;
+      for (var g = 0; g < groups.length; g++) {
+        var grp = groups[g];
+        var cap = Math.max(1, Number(grp.choose) || 1);
+        if (used[g] >= cap) continue;
+        if (!(grp.options || []).some(function (x) { return skillHit(x, wanted[i]); })) continue;
+        used[g]++;
+        if (go(i + 1)) return true;
+        used[g]--;
+      }
+      return false;
+    }
+    return go(0);
+  }
+
+  /*
+   * jobs: occupations.json の配列
+   * opts: { query, edition:'all'|'6e'|'7e', category, skills:[技能名], includeOptions }
+   * 戻り値: [{ job, hits:{ 技能名: 'fixed'|'option' } }]（データの順）
+   */
+  function searchOccupations(jobs, opts) {
+    opts = opts || {};
+    var tokens = searchTokens(opts.query);
+    var skills = (opts.skills || []).map(function (x) { return String(x || "").trim(); }).filter(Boolean);
+    var out = [];
+    (jobs || []).forEach(function (job) {
+      if (opts.edition && opts.edition !== "all" && job.ruleType !== opts.edition) return;
+      if (opts.category && job.occupationCategory !== opts.category) return;
+      var options = occupationOptions(job);
+      if (tokens.length) {
+        var hay = normalizeSearch([job.name, job.occupationCategory, job.source].concat(job.skills || [], options).join("|"));
+        var hayKeys = (job.skills || []).concat(options).map(occSkillKey).join("|");
+        if (!tokens.every(function (t) { return hay.indexOf(t) >= 0 || hayKeys.indexOf(occSkillKey(t)) >= 0; })) return;
+      }
+      var hits = {}, rest = [];
+      for (var i = 0; i < skills.length; i++) {
+        var sk = skills[i];
+        if ((job.skills || []).some(function (x) { return skillHit(x, sk); })) hits[sk] = "fixed";
+        else if (opts.includeOptions) rest.push(sk);
+        else return;
+      }
+      // 選択式で当てる技能は、各グループの「choose 個まで」に収まる割り当てがあるときだけ通す
+      if (rest.length) {
+        if (!assignOptions(rest, job.skillOptions || [])) return;
+        rest.forEach(function (sk) { hits[sk] = "option"; });
+      }
+      out.push({ job: job, hits: hits });
+    });
+    return out;
+  }
+
+  // 職業の技能1つが、検索した技能のどれかに当たるか
+  function occSkillMatched(skill, wanted) {
+    return (wanted || []).some(function (w) { return skillHit(skill, w); });
   }
 
   /* ---------- コマ出力 ---------- */
@@ -714,6 +797,9 @@
     rollCommand: rollCommand,
     comboCommand: comboCommand,
     resistCommand: resistCommand,
+    searchOccupations: searchOccupations,
+    occSkillMatched: occSkillMatched,
+    occupationOptions: occupationOptions,
     komaField: komaField,
     parseKoma: parseKoma,
     komaFromStored: komaFromStored,
