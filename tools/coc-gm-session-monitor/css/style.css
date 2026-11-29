@@ -338,3 +338,16 @@ dialog p { white-space: pre-line; }
 .resist-side select { width: auto; }
 .koma-btn { font-size: 13px; }
 textarea.koma-out { width: 100%; margin-top: 8px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; }
+
+/* ---------- 職業検索 (v0.30) ---------- */
+.occ-results { display: grid; gap: 8px; margin-top: 8px; }
+.occ-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.occ-head { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-bottom: 4px; }
+.occ-name { font-size: 16px; }
+.occ-src { font-size: 12px; }
+.occ-skills { font-size: 14px; }
+mark.occ-hit { background: var(--gold-soft); color: var(--text); border-radius: 3px; padding: 0 2px; font-weight: 700; }
+.occ-core { color: var(--gold); font-size: 9px; margin-left: 1px; }
+.occ-opts { margin: 4px 0 0; padding-left: 1.2em; font-size: 13px; }
+.occ-opt-hit { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; font-weight: 700; }
+.chips-row[hidden] { display: none; }

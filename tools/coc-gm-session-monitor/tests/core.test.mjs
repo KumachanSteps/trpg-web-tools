@@ -267,3 +267,33 @@ test("V2-05 コマ: 保管所テキストからも作れる（共通スキーマ
   const out = C.applyKomaState(k, { hp: 1, mp: 1, san: 1 }, {});
   assert.ok(out.data.status.some((s) => s.label === "SAN" && s.value === 1));
 });
+
+const JOBS = JSON.parse(readFileSync(join(HERE, "../../three-skills-occupation-filter/occupations.json"), "utf8"));
+
+test("OCC-01 職業検索: 170件、版・カテゴリで絞る", () => {
+  assert.equal(C.searchOccupations(JOBS, {}).length, 170);
+  assert.equal(C.searchOccupations(JOBS, { edition: "6e" }).length, 73);
+  assert.equal(C.searchOccupations(JOBS, { edition: "7e" }).length, 97);
+  const cat = C.searchOccupations(JOBS, { category: "医療・保険・福祉系" });
+  assert.equal(cat.length, 22);
+});
+
+test("OCC-02 職業検索: 技能AND、選択肢を含めるか、名称差と小項目", () => {
+  const fixed = C.searchOccupations(JOBS, { skills: ["目星", "聞き耳", "図書館"] });
+  const withOpt = C.searchOccupations(JOBS, { skills: ["目星", "聞き耳", "図書館"], includeOptions: true });
+  assert.ok(fixed.length > 0 && withOpt.length >= fixed.length);
+  fixed.forEach((r) => assert.ok(["目星", "聞き耳", "図書館"].every((s) => r.job.skills.includes(s))));
+  // 6版「薬学」で7版「科学（薬学）」の薬剤師にも当たる
+  const ph = C.searchOccupations(JOBS, { skills: ["薬学"], edition: "7e" });
+  assert.ok(ph.some((r) => r.job.name === "薬剤師"));
+  // 「科学」で小項目つきに当たる
+  assert.ok(C.searchOccupations(JOBS, { skills: ["科学"], edition: "7e" }).some((r) => r.job.name === "薬剤師"));
+  assert.equal(C.occSkillMatched("科学（化学）", ["化学"]), true);
+  assert.equal(C.occSkillMatched("目星", ["聞き耳"]), false);
+});
+
+test("OCC-03 職業検索: 名前・技能のキーワード", () => {
+  assert.ok(C.searchOccupations(JOBS, { query: "薬剤" }).some((r) => r.job.name === "薬剤師"));
+  assert.ok(C.searchOccupations(JOBS, { query: "アニマル 心理学" }).some((r) => r.job.id === "animal_therapist_2015"));
+  assert.equal(C.searchOccupations(JOBS, { query: "存在しない職業xyz" }).length, 0);
+});

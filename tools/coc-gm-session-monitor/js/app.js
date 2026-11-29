@@ -916,6 +916,97 @@
     renderResist();
   }
 
+  /* ---------- 職業検索 ---------- */
+
+  var occJobs = null, occLoading = false, occLimit = 30;
+  var OCC_URL = "../three-skills-occupation-filter/occupations.json";
+
+  function loadOccupations() {
+    if (occJobs || occLoading) return;
+    occLoading = true;
+    $("occResults").textContent = "職業データを読み込んでいます…";
+    fetch(OCC_URL, { cache: "force-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (jobs) {
+      if (!Array.isArray(jobs)) throw new Error("形式が違います");
+      occJobs = jobs;
+      var eds = {};
+      visibleParticipants().forEach(function (p) { var e = charOf(p).edition; if (e === "6e" || e === "7e") eds[e] = true; });
+      if (Object.keys(eds).length === 1) $("occEdition").value = Object.keys(eds)[0];
+      var cats = [];
+      jobs.forEach(function (j) { if (j.occupationCategory && cats.indexOf(j.occupationCategory) < 0) cats.push(j.occupationCategory); });
+      var sel = $("occCategory");
+      cats.forEach(function (c) { sel.appendChild(el("option", { value: c, text: c })); });
+      renderOccupations();
+    }).catch(function (e) {
+      $("occResults").textContent = "職業データを読み込めませんでした（" + e.message + "）。";
+    }).then(function () { occLoading = false; });
+  }
+
+  function occSkillList() { return String($("occSkills").value || "").split(/[\s　,，、]+/).filter(Boolean); }
+
+  function renderOccPcChips() {
+    var names = [];
+    visibleParticipants().forEach(function (p) {
+      var o = (charOf(p).occupation || "").trim();
+      if (o && names.indexOf(o) < 0) names.push(o);
+    });
+    $("occPcRow").hidden = !names.length;
+    var box = clear($("occPcChips"));
+    names.forEach(function (n) {
+      box.appendChild(el("button", { type: "button", class: "chip", text: n, onclick: function () {
+        $("occQuery").value = n.replace(/[（(].*$/, "").trim(); $("occSkills").value = ""; occLimit = 30; renderOccupations();
+      } }));
+    });
+  }
+
+  function renderOccupations() {
+    renderOccPcChips();
+    if (!occJobs) return;
+    var wanted = occSkillList();
+    var res = C.searchOccupations(occJobs, {
+      query: $("occQuery").value, edition: $("occEdition").value, category: $("occCategory").value,
+      skills: wanted, includeOptions: $("occOptions").checked
+    });
+    $("occCount").textContent = res.length + " / " + occJobs.length + "件";
+    var box = clear($("occResults"));
+    if (!res.length) { box.appendChild(el("p", { class: "muted", text: "条件に合う職業がありません。" })); return; }
+    res.slice(0, occLimit).forEach(function (r) {
+      var j = r.job;
+      var skills = (j.skills || []).map(function (sk, i) {
+        var hit = C.occSkillMatched(sk, wanted);
+        var core = (j.coreSkillsFixed || []).indexOf(sk) >= 0;
+        return [i ? "、" : "", hit ? el("mark", { class: "occ-hit", text: sk }) : el("span", { text: sk }), core ? el("sup", { class: "occ-core", title: "三大探索技能（固定）", text: "◆" }) : null];
+      });
+      var opts = (j.skillOptions || []).map(function (o) {
+        var list = (o.options || []).filter(function (x) { return x && x !== "任意の技能"; });
+        return el("li", null, [el("span", { class: "muted", text: o.label + (list.length ? "：" : "") })].concat(list.map(function (x, i) {
+          return [i ? "、" : "", C.occSkillMatched(x, wanted) ? el("span", { class: "occ-opt-hit", text: x }) : x];
+        }).reduce(function (a, b) { return a.concat(b); }, [])));
+      });
+      box.appendChild(el("article", { class: "occ-item" }, [
+        el("header", { class: "occ-head" }, [
+          el("b", { class: "occ-name", text: j.name }),
+          el("span", { class: "chip ed", text: EDITION_LABELS[j.ruleType] || j.ruleType }),
+          j.occupationCategory ? el("span", { class: "chip", text: j.occupationCategory }) : null,
+          el("span", { class: "muted occ-src", text: (j.sourceShort || j.source || "") + (j.page ? " " + j.page : "") })
+        ]),
+        el("div", { class: "occ-skills" }, [el("span", { class: "muted", text: "職業技能：" })].concat([].concat.apply([], skills))),
+        opts.length ? el("ul", { class: "occ-opts" }, opts) : null
+      ]));
+    });
+    if (res.length > occLimit) {
+      box.appendChild(el("button", { type: "button", class: "btn ghost small", text: "さらに表示（残り " + (res.length - occLimit) + "件）", onclick: function () { occLimit += 50; renderOccupations(); } }));
+    }
+  }
+
+  function bindOccupations() {
+    $("occDetails").addEventListener("toggle", function () { if ($("occDetails").open) loadOccupations(); });
+    ["occQuery", "occSkills"].forEach(function (id) { $(id).addEventListener("input", function () { occLimit = 30; renderOccupations(); }); });
+    ["occEdition", "occCategory", "occOptions"].forEach(function (id) { $(id).addEventListener("change", function () { occLimit = 30; renderOccupations(); }); });
+  }
+
   /* ---------- コマ出力 ---------- */
 
   function komaBase(c) {
@@ -1437,6 +1528,7 @@
     renderSkills();
     renderRollNote();
     renderResistOptions();
+    renderOccupations();
     renderChecklist();
     renderChoice();
     renderDice();
@@ -1483,6 +1575,7 @@
     bindMenu();
     bindSkillControls();
     bindRollTools();
+    bindOccupations();
     bindChoice();
     bindDice();
     bindReport();
