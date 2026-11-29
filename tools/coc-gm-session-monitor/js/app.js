@@ -897,6 +897,7 @@
     $("resistCopy").disabled = !cmd;
   }
 
+  var resistReady = false;
   function renderResistOptions() {
     var six = T().participants.filter(function (p) { return p.visible !== false && charOf(p) && charOf(p).edition === "6e"; });
     ["resActive", "resPassive"].forEach(function (id, i) {
@@ -905,11 +906,13 @@
       clear(who);
       who.appendChild(el("option", { value: "", text: "数値を入力" }));
       six.forEach(function (p) { who.appendChild(el("option", { value: p.id, text: displayName(p) })); });
-      who.value = six.some(function (p) { return p.id === prev; }) ? prev : (i === 0 && six[0] ? six[0].id : "");
+      // 初回だけ能動側に最初の6版PCを入れる。以後は「数値を入力」を選んだままにする
+      who.value = six.some(function (p) { return p.id === prev; }) ? prev : (!resistReady && i === 0 && six[0] ? six[0].id : "");
       var ab = $(id).querySelector(".res-ab");
       ab.hidden = !who.value;
       if (who.value) { var v = C.toNum((charOf(T().participants.find(function (x) { return x.id === who.value; })).abilities || {})[ab.value]); $(id).querySelector(".res-num").value = v === null ? "" : String(v); }
     });
+    if (six.length) resistReady = true;
     renderResist();
   }
 
