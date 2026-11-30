@@ -45,20 +45,25 @@ function portraitWithFlash(g, fx, fy, fw, t0, t, o = {}) {
   if (k > 0 && k < 1 && !o.noFlash && FL > 0) {
     const a = Math.min(1, Math.pow(1 - k, 1.6) * FL);
     face(g, o.white || P.white, fx, fy, fw, { ...o, alpha: (o.alpha ?? 1) * a });
-    g.save(); g.globalCompositeOperation = 'lighter';
+    // にじむ光も、すでに絵のある所にだけ乗せる（透明な所は透明のまま）
+    g.save(); g.globalCompositeOperation = 'source-atop';
     g.filter = `blur(${10 + 20 * k}px)`;
     face(g, o.white || P.white, fx, fy, fw, { ...o, alpha: (o.alpha ?? 1) * a * 0.8 });
     g.restore();
   }
 }
+// フラッシュはカットインの絵がある所だけを白くする（透明な所は透明のまま）。
+// ココフォリアでは画面の一部に重ねるので、960×540 の四角ごと光ると不自然になるため
 function screenFlash(g, t, t0, dur, amt = 0.9, color = '255,255,255') {
   const k = seg(t, t0, t0 + dur); if (k <= 0 || k >= 1) return;
-  g.fillStyle = `rgba(${color},${Math.min(1, amt * FL) * Math.pow(1 - k, 2)})`; g.fillRect(0, 0, W, H);
+  g.save(); g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = `rgba(${color},${Math.min(1, amt * FL) * Math.pow(1 - k, 2)})`; g.fillRect(-W, -H, W * 3, H * 3);
+  g.restore();
 }
 // 光の筋が斜めに走る（表示の瞬間の閃光）
 function glint(g, t, t0, dur, ang = -0.35) {
   const k = seg(t, t0, t0 + dur); if (k <= 0 || k >= 1) return;
-  g.save(); g.globalCompositeOperation = 'lighter';
+  g.save(); g.globalCompositeOperation = 'source-atop';
   g.translate(-200 + k * 1400, H / 2); g.rotate(ang);
   const gr = g.createLinearGradient(-60, 0, 60, 0);
   gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, `rgba(255,255,255,${0.75 * (1 - k)})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
@@ -415,14 +420,29 @@ export function fontFamily(key, localName) {
  * 1コマ描く。g は w×h のキャンバス。opts は型の文字・色・書体、portrait は立ち絵（prepared）。
  *   t: 速さ1倍のときの秒。exit=false なら HOLD_END で止める。
  */
+// カットインは透明な別のキャンバスに描いてから重ねる。
+// そうしないと、フラッシュがプレビューの背景（部屋やサムネイルの地）まで白くしてしまう
+const layers = new Map();
+function layerFor(w, h) {
+  const key = `${w}x${h}`;
+  let c = layers.get(key);
+  if (!c) { c = mk(w, h); layers.set(key, c); }
+  return c;
+}
 export function render(g, w, h, tpl, t, opts, portrait, rival = null) {
   P = portrait; P2 = rival; FL = opts.flash ?? 1;
+  const layer = layerFor(w, h), L = layer.getContext('2d');
+  L.save();
+  L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, w, h);
+  L.globalAlpha = 1; L.filter = 'none'; L.globalCompositeOperation = 'source-over';
+  L.scale(w / W, h / H);
+  L.textAlign = 'left'; L.textBaseline = 'alphabetic'; L.letterSpacing = '0px';
+  try { tpl.draw(L, t, opts); } finally { L.restore(); P = null; P2 = null; }
   g.save();
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalAlpha = 1; g.filter = 'none'; g.globalCompositeOperation = 'source-over';
-  g.scale(w / W, h / H);
-  g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.letterSpacing = '0px';
-  try { tpl.draw(g, t, opts); } finally { g.restore(); P = null; P2 = null; }
+  g.drawImage(layer, 0, 0);
+  g.restore();
 }
 
 /* ---------- 立ち絵の下ごしらえ ---------- */
