@@ -491,6 +491,9 @@ function refreshEstimate() {
   estimateTimer = setTimeout(runEstimate, 500);
 }
 function frameCount(s, fps) { return Math.max(2, Math.round(durationOf(s) * fps)); }
+// i コマ目の時刻。最後のコマはかならず終わりの時刻にする
+// （速さを上げたり FPS を下げたりしても、退場しきらないまま止まらないように）
+function frameTime(i, n, s) { return i >= n - 1 ? durationOf(s) : i * durationOf(s) / (n - 1); }
 async function runEstimate() {
   if (!C || !C.isCompressionSupported()) return;
   const token = ++app.estimateToken;
@@ -505,7 +508,7 @@ async function runEstimate() {
     for (let i = 0; i < k; i++) {
       await yieldToUi();
       if (token !== app.estimateToken) return;
-      pixels.push(frameAt(Math.floor(i * (n - 1) / Math.max(1, k - 1)) / o.fps));
+      pixels.push(frameAt(frameTime(Math.floor(i * (n - 1) / Math.max(1, k - 1)), n, s)));
     }
     let quantizer = null;
     if (o.colors) {
@@ -586,7 +589,7 @@ async function exportFile(format) {
       const an = new C.FrameAnalyzer(w, h, { quantizer });
       for (let i = 0; i < n; i++) {
         if (job.cancelled) throw Object.assign(new Error('cancel'), { code: 'CANCELLED' });
-        an.add(frameAt(i / o.fps));
+        an.add(frameAt(frameTime(i, n, s)));
         if (i % 3 === 0) { setProgress((i + 1) / n * share, `色を調べています… ${i + 1} / ${n}`); await yieldToUi(); }
       }
       quantizer.build();
@@ -596,7 +599,7 @@ async function exportFile(format) {
       : new C.ApngEncoder({ width: w, height: h, fps: o.fps, loops, quantizer });
     for (let i = 0; i < n; i++) {
       if (job.cancelled) throw Object.assign(new Error('cancel'), { code: 'CANCELLED' });
-      await enc.addFrame(frameAt(i / o.fps));
+      await enc.addFrame(frameAt(frameTime(i, n, s)));
       if (i % 2 === 0 || i === n - 1) { setProgress(share + (i + 1) / n * (1 - share), `書き出しています… ${i + 1} / ${n}`); await yieldToUi(); }
     }
     const blob = await enc.finish();

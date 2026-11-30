@@ -394,7 +394,7 @@ function tate(g, t, o) {
 /* ===== 8 目ヂカラ ===== */
 // 光の線が走った瞬間に、細い帯がパッと開いて目元が横から滑り込む。短く鋭い一撃
 function glare(g, t, o) {
-  const acc = o.color, ang = -4 * Math.PI / 180, cy = 236, out = inCubic(seg(t, 2.05, 2.4));
+  const acc = o.color, ang = -4 * Math.PI / 180, cy = 236, out = inCubic(seg(t, 1.95, 2.3)); // 2.3 秒で退場しきり、最後の数コマは何も映らない
   const [sx, sy] = shake(t, 0.16, 0.2, 8);
   g.save(); g.translate(sx, sy);
   g.translate(W / 2, cy); g.rotate(ang);
