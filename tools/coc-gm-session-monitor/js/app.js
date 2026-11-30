@@ -1156,7 +1156,10 @@
     updateStickyTop();
     window.addEventListener("resize", updateStickyTop);
     var sel = $("palTheme");
-    C.PALETTE_THEMES.forEach(function (t) { sel.appendChild(el("option", { value: t.key, text: t.label })); });
+    C.PALETTE_GROUPS.forEach(function (g) {
+      var themes = C.PALETTE_THEMES.filter(function (t) { return t.group === g.key; });
+      sel.appendChild(el("optgroup", { label: g.label + "（" + themes.length + "）" }, [el("option", { value: "group:" + g.key, text: g.label + "からおまかせ" })].concat(themes.map(function (t) { return el("option", { value: t.key, text: t.label }); }))));
+    });
     $("palGenBtn").addEventListener("click", function () { generatePal(); });
     $("palBackBtn").addEventListener("click", palBack);
     sel.addEventListener("change", function () { palLocks = []; generatePal(); });

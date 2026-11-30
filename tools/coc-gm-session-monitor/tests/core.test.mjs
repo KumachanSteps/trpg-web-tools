@@ -404,7 +404,12 @@ test("COLOR-04 系統・コントラスト", () => {
 });
 
 test("COLOR-05 配色ジェネレーター：テーマ・固定・再現性・範囲", () => {
-  assert.ok(C.PALETTE_THEMES.length >= 12);
+  assert.ok(C.PALETTE_THEMES.length >= 100);
+  assert.equal(new Set(C.PALETTE_THEMES.map((t) => t.key)).size, C.PALETTE_THEMES.length);
+  const groupKeys = C.PALETTE_GROUPS.map((g) => g.key);
+  assert.ok(C.PALETTE_THEMES.every((t) => groupKeys.includes(t.group) && t.label && t.note), "テーマの分類・名前・説明");
+  // 分類からおまかせ
+  for (const seed of [1, 2, 3, 4, 5]) assert.equal(C.generatePalette({ theme: "group:wa", seed }).theme.group, "wa");
   for (const t of C.PALETTE_THEMES) {
     for (const seed of [1, 2, 3, 99]) {
       for (const count of [3, 5, 7]) {
