@@ -705,6 +705,485 @@
     return out;
   }
 
+  /* ---------- 配色ジェネレーター ---------- */
+
+  // OKLCH（知覚的に均等な色空間）→ sRGB。範囲外は彩度を下げて収める
+  function oklchToRgb(L, C, h) {
+    function conv(c) {
+      var a = c * Math.cos(h * Math.PI / 180), b = c * Math.sin(h * Math.PI / 180);
+      var l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+      var m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+      var s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+      var l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;
+      return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+        -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+        -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+    }
+    function inGamut(v) { return v.every(function (x) { return x >= -0.0005 && x <= 1.0005; }); }
+    var lin = conv(C);
+    if (!inGamut(lin)) {
+      var lo = 0, hi = C;
+      for (var i = 0; i < 20; i++) { var mid = (lo + hi) / 2; if (inGamut(conv(mid))) lo = mid; else hi = mid; }
+      lin = conv(lo);
+    }
+    var out = lin.map(function (x) {
+      x = Math.min(1, Math.max(0, x));
+      return Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055));
+    });
+    var hex = "#" + out.map(function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join("");
+    return { r: out[0], g: out[1], b: out[2], hex: hex };
+  }
+
+  function rgbToOklch(c) {
+    function lin(v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    var r = lin(c.r), g = lin(c.g), b = lin(c.b);
+    var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    var m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    var s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    var L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+    var A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+    var B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+    var h = Math.atan2(B, A) * 180 / Math.PI;
+    return { L: L, C: Math.sqrt(A * A + B * B), h: h < 0 ? h + 360 : h };
+  }
+
+  /*
+   * テーマ：hue は基準色相の範囲、harmony は色相の組み方の候補、L/C は明るさ・鮮やかさの範囲。
+   * roles を書いたテーマは、色ごとの役割（明るさ・鮮やかさ・色相のずらし）を順に使う。
+   */
+  var HARMONIES = {
+    analogous: { label: "類似色", offsets: [0, 25, -25, 50, -50, 12, -12] },
+    mono: { label: "同系色", offsets: [0, 6, -6, 10, -10, 3, -3] },
+    complementary: { label: "補色", offsets: [0, 180, 15, 195, -15, 165, 0] },
+    split: { label: "分裂補色", offsets: [0, 150, 210, 20, 170, 190, -20] },
+    triad: { label: "トライアド", offsets: [0, 120, 240, 15, 135, 255, -15] },
+    tetrad: { label: "テトラード", offsets: [0, 90, 180, 270, 20, 110, 200] }
+  };
+
+  var PALETTE_THEMES = [
+    { key: "deepsea", group: "horror", label: "深海の囁き", note: "インスマスの海。暗い青緑に、ぬめる緑の差し色", hue: [175, 230], harmony: ["analogous", "mono"], L: [0.18, 0.72], C: [0.03, 0.11], accent: { dh: -70, C: 0.13, L: 0.68 } },
+    { key: "library", group: "place", label: "古書と蝋燭", note: "羊皮紙・革表紙・インクと蝋燭の灯", hue: [40, 75], hueClamp: [25, 100], harmony: ["analogous"], L: [0.24, 0.93], C: [0.025, 0.1], accent: { dh: -35, C: 0.12, L: 0.5 } },
+    { key: "fog", group: "place", label: "霧の港町", note: "ガス灯と霧、濡れた石畳の灰青", hue: [200, 250], harmony: ["mono", "analogous"], L: [0.3, 0.92], C: [0.008, 0.045], accent: { dh: -150, C: 0.1, L: 0.72 } },
+    { key: "bloodmoon", group: "horror", label: "血と月夜", note: "深い赤と夜の藍、月明かりの白", roles: [{ L: 0.3, C: 0.12, h: 22 }, { L: 0.5, C: 0.19, h: 25 }, { L: 0.22, C: 0.06, h: 265 }, { L: 0.91, C: 0.03, h: 90 }, { L: 0.13, C: 0.02, h: 280 }, { L: 0.66, C: 0.1, h: 35 }, { L: 0.42, C: 0.08, h: 258 }], jitter: { L: 0.04, C: 0.02, h: 8 } },
+    { key: "cosmic", group: "horror", label: "宇宙的恐怖", note: "星の彼方の紫、名状しがたい蛍光", roles: [{ L: 0.16, C: 0.05, h: 295 }, { L: 0.4, C: 0.17, h: 300 }, { L: 0.7, C: 0.15, h: 312 }, { L: 0.84, C: 0.15, h: 165 }, { L: 0.55, C: 0.14, h: 272 }, { L: 0.92, C: 0.04, h: 300 }, { L: 0.3, C: 0.09, h: 250 }], jitter: { L: 0.05, C: 0.025, h: 14 } },
+    { key: "artdeco", group: "era", label: "1920年代アールデコ", note: "黒・金・クリームに、エメラルドとバーガンディ", roles: [{ L: 0.17, C: 0.01, dh: 0 }, { L: 0.74, C: 0.12, h: 85 }, { L: 0.94, C: 0.03, h: 90 }, { L: 0.45, C: 0.1, h: 165 }, { L: 0.38, C: 0.12, h: 15 }, { L: 0.6, C: 0.06, h: 60 }, { L: 0.28, C: 0.05, h: 240 }], jitter: { L: 0.04, C: 0.02, h: 10 } },
+    { key: "wamodern", group: "wa", label: "和モダン", note: "藍・朱・抹茶・生成りのくすんだ伝統色", roles: [{ L: 0.33, C: 0.08, h: 255 }, { L: 0.62, C: 0.16, h: 35 }, { L: 0.68, C: 0.1, h: 120 }, { L: 0.94, C: 0.02, h: 85 }, { L: 0.25, C: 0.02, h: 50 }, { L: 0.78, C: 0.08, h: 350 }, { L: 0.55, C: 0.07, h: 200 }], jitter: { L: 0.05, C: 0.025, h: 14 } },
+    { key: "sakura", soft: true, group: "nature", label: "桜と若葉", note: "春の淡い桃色と新緑", hue: [340, 360], harmony: ["complementary", "split"], L: [0.7, 0.95], C: [0.03, 0.11] },
+    { key: "autumn", group: "nature", label: "紅葉", note: "朱・山吹・焦茶の秋色", hue: [25, 60], hueClamp: [18, 95], harmony: ["analogous"], L: [0.32, 0.82], C: [0.07, 0.16] },
+    { key: "nordic", group: "style", label: "北欧ミニマル", note: "白木と石の無彩色に、くすんだ差し色ひとつ", hue: [30, 90], harmony: ["mono"], L: [0.3, 0.96], C: [0.004, 0.03], accent: { dh: 160, C: 0.07, L: 0.6 } },
+    { key: "pastel", soft: true, group: "style", label: "パステル", note: "やわらかく明るい色の組み合わせ", hue: [0, 360], harmony: ["triad", "tetrad", "analogous"], L: [0.83, 0.95], C: [0.04, 0.09] },
+    { key: "neon", group: "style", label: "ネオン・サイバー", note: "暗闇に光る蛍光色", hue: [0, 360], harmony: ["triad", "split", "complementary"], L: [0.62, 0.86], C: [0.16, 0.26], base: { L: 0.16, C: 0.04 } },
+    { key: "forest", group: "nature", label: "森とハーブ", note: "苔・葉・樹皮の緑と茶", hue: [115, 160], hueClamp: [95, 180], harmony: ["analogous"], L: [0.25, 0.85], C: [0.04, 0.12], accent: { dh: -85, C: 0.08, L: 0.45 } },
+    { key: "desert", group: "place", label: "砂漠の遺跡", note: "砂・テラコッタ・黄土に、乾いた空色", hue: [40, 70], hueClamp: [30, 95], harmony: ["analogous"], L: [0.42, 0.9], C: [0.05, 0.12], accent: { dh: 170, C: 0.08, L: 0.72 } },
+    { key: "pop", group: "style", label: "ビビッド・ポップ", note: "鮮やかで元気な補色の組み合わせ", hue: [0, 360], harmony: ["complementary", "triad", "tetrad"], L: [0.55, 0.85], C: [0.14, 0.22] },
+    { key: "mono", group: "style", label: "モノトーン", note: "ひとつの色相の濃淡", hue: [0, 360], harmony: ["mono"], L: [0.18, 0.95], C: [0.02, 0.12] }
+  ];
+
+  // テーマの分類（セレクトの見出し。「○○からおまかせ」もこの単位）
+  var PALETTE_GROUPS = [
+    { key: "horror", label: "クトゥルフ・ホラー" },
+    { key: "place", label: "場所・風景" },
+    { key: "era", label: "時代・様式" },
+    { key: "nature", label: "季節・自然" },
+    { key: "wa", label: "和の色" },
+    { key: "material", label: "素材・食べ物・宝石" },
+    { key: "style", label: "スタイル" }
+  ];
+
+  /*
+   * 役割で決める追加テーマ。roles は「明るさL 鮮やかさC 色相h」を ; で区切って並べる（OKLCH）。
+   * jitter.h を大きくしたテーマ（デュオトーンなど）は、色相ごと毎回ずらして別の色の組にする。
+   */
+  var J_STD = { L: 0.04, C: 0.02, h: 10 };
+  // 淡い色だけで組むテーマ（ベース色・明暗差のルールをかけない）
+  var SOFT_THEMES = ["candy", "rococo", "wedding", "belleepoque"];
+  [
+    // クトゥルフ・ホラー
+    ["rlyeh", "horror", "ルルイエ浮上", "沈んだ都の緑青と、海底の闇", ".18 .04 200; .38 .08 180; .58 .11 160; .78 .09 140; .9 .03 120; .3 .06 230"],
+    ["shoggoth", "horror", "ショゴスの粘体", "玉虫色に光る黒い原形質", ".15 .02 280; .35 .09 150; .55 .14 320; .75 .12 190; .88 .08 100; .25 .05 230", { L: 0.05, C: 0.03, h: 25 }],
+    ["yellowking", "horror", "黄衣の王", "色褪せた黄の衣と、カルコサの黒い星", ".82 .14 95; .62 .12 85; .2 .03 280; .45 .05 70; .93 .04 95; .35 .07 300"],
+    ["dreamlands", "horror", "ドリームランド", "夢の国の薄紫の空と、月の木の金", ".75 .09 300; .55 .12 285; .85 .1 85; .4 .08 260; .93 .04 320; .62 .09 190"],
+    ["nyarla", "horror", "這い寄る混沌", "黒い男の影と、ファラオの金、灼けた赤", ".14 .02 60; .38 .04 50; .74 .13 85; .55 .1 300; .9 .05 85; .3 .1 25"],
+    ["tindalos", "horror", "ティンダロスの猟犬", "鋭角の時間、青黒い膿と冷たい光", ".15 .03 240; .32 .07 220; .55 .1 200; .82 .12 170; .45 .06 130; .92 .03 200"],
+    ["outerColour", "horror", "宇宙からの色", "灰色に枯れる農場と、名状しがたい色", ".55 .01 100; .4 .02 120; .75 .02 90; .8 .17 330; .65 .18 150; .28 .02 80", { L: 0.04, C: 0.02, h: 30 }],
+    ["migo", "horror", "ミ＝ゴの研究所", "冷たい金属と、脳髄缶の青白い光", ".25 .02 250; .5 .03 240; .78 .09 200; .9 .07 180; .62 .12 150; .38 .08 280"],
+    ["ritual", "horror", "邪教の儀式", "松明の炎、祭壇の黒、生贄の赤", ".18 .02 30; .45 .17 28; .7 .16 60; .85 .13 85; .32 .07 300; .58 .06 45"],
+    ["cult", "horror", "白い教団", "清潔すぎる白と信者の灰、金の紋章", ".96 .01 90; .85 .02 80; .7 .02 250; .5 .01 250; .78 .12 85; .3 .02 260"],
+    ["asylum", "horror", "精神病院", "剥がれた白壁、薬品の緑、錆の茶", ".9 .01 100; .72 .05 150; .5 .07 160; .45 .08 50; .28 .02 90; .62 .02 230"],
+    ["madness", "horror", "正気度の喪失", "ぐにゃりと歪む極彩色", ".65 .2 0; .8 .17 120; .55 .18 270; .88 .14 90; .4 .14 330; .7 .13 200", { L: 0.05, C: 0.02, h: 60 }],
+    ["haunted", "horror", "幽霊屋敷", "埃の灰色、くすんだ壁紙、蝋燭の黄", ".22 .02 300; .45 .04 340; .65 .03 30; .85 .1 90; .92 .02 100; .35 .05 200"],
+    ["crimescene", "horror", "殺人現場", "黒ずんだ血痕、警察灯の青、規制線の黄", ".2 .01 0; .38 .13 20; .55 .14 255; .85 .16 95; .9 .01 0; .6 .03 60"],
+    ["swamp", "horror", "腐った沼", "淀んだ水、腐葉土、毒々しい黄緑", ".2 .03 120; .4 .06 110; .6 .12 125; .78 .15 115; .5 .05 70; .3 .04 160"],
+    ["catacomb", "horror", "地下墓地", "骨の白、湿った石、ひと筋の苔", ".9 .03 90; .72 .03 80; .5 .02 70; .3 .02 60; .55 .06 130; .17 .01 40"],
+    ["grimoire", "horror", "禁断の書", "人皮の装丁と褪せたインク、血の朱", ".7 .06 55; .45 .07 45; .25 .04 40; .88 .04 85; .5 .15 28; .35 .03 260"],
+    ["ghoul", "horror", "グールの墓所", "墓場の夜、土気色の肌、白い骨", ".3 .03 140; .55 .05 120; .72 .05 100; .2 .02 100; .9 .03 90; .45 .06 60"],
+    ["abyss", "horror", "深淵", "光の届かない底と、ひとすじの燐光", ".1 .02 260; .18 .04 250; .28 .06 240; .4 .07 230; .82 .13 190; .6 .1 200"],
+    // 場所・風景
+    ["arkham", "place", "アーカムの街", "煉瓦・灰色の石・古びた緑の看板", ".45 .1 35; .6 .02 250; .35 .06 155; .8 .03 80; .25 .02 260; .65 .08 60"],
+    ["miskatonic", "place", "ミスカトニック大学", "えんじの校旗、蔦、古い石壁", ".35 .13 15; .5 .1 135; .75 .03 85; .25 .03 40; .9 .03 90; .6 .06 60"],
+    ["newyork", "place", "1920年代ニューヨーク", "摩天楼の灰、タクシーの黄、夜の灯", ".3 .02 260; .55 .02 250; .85 .17 95; .75 .12 70; .15 .02 270; .92 .02 90"],
+    ["london", "place", "ロンドンの街角", "赤いバス、灰色の空、公園の緑", ".5 .19 27; .35 .03 250; .7 .02 240; .25 .07 155; .88 .04 90; .6 .08 70"],
+    ["paris", "place", "雨のパリ", "濡れた屋根の灰青、カフェの臙脂、街灯", ".55 .04 245; .35 .05 250; .4 .11 15; .82 .1 85; .9 .02 80; .7 .04 300"],
+    ["venice", "place", "ヴェネツィアの夕暮れ", "運河の緑青、古い桃色の壁、夕陽", ".55 .07 190; .75 .08 30; .7 .13 55; .9 .04 80; .35 .06 220; .6 .1 10"],
+    ["tokyonight", "place", "東京の夜", "ネオンの紫と青、雨のアスファルト", ".18 .03 270; .55 .2 320; .65 .15 240; .82 .13 200; .35 .05 280; .9 .06 330"],
+    ["kyoto", "place", "京都の寺", "朱の鳥居、苔、黒漆、白壁", ".58 .18 33; .5 .09 135; .18 .02 40; .93 .02 90; .72 .08 85; .4 .04 60"],
+    ["antarctic", "place", "南極の山脈", "氷河の青白と、狂気の山脈の黒い岩", ".95 .02 220; .82 .05 225; .65 .07 235; .4 .04 250; .2 .02 260; .75 .1 195"],
+    ["tropical", "place", "南洋の島", "ターコイズの海、ヤシ、ハイビスカス", ".75 .13 195; .55 .14 150; .65 .2 15; .9 .1 95; .45 .11 230; .95 .03 90"],
+    ["jungle", "place", "密林の遺跡", "深い緑、苔むした石、隠れた金", ".3 .09 150; .5 .13 140; .7 .1 125; .55 .04 100; .78 .13 85; .22 .05 160"],
+    ["cabin", "place", "山小屋", "松の緑、丸太の茶、雪、夕焼け", ".35 .07 160; .45 .08 55; .94 .01 230; .65 .13 45; .25 .03 50; .7 .05 240"],
+    ["seaside", "place", "夏の海辺", "空色・砂・白波・珊瑚", ".78 .1 225; .88 .06 85; .96 .01 220; .72 .13 30; .55 .12 240; .65 .09 195"],
+    ["village", "place", "閉ざされた村", "藁葺き、くすんだ田、古い社の朱", ".7 .07 85; .55 .08 115; .5 .14 35; .3 .03 60; .85 .04 90; .42 .04 150"],
+    ["hospital", "place", "夜の病院", "非常灯の緑、蛍光灯の白、ステンレス", ".95 .01 200; .7 .02 220; .55 .13 155; .3 .02 220; .85 .05 180; .45 .12 25"],
+    ["station", "place", "廃駅", "タイルの白、錆、消えかけの蛍光灯", ".88 .02 180; .45 .09 45; .3 .02 200; .62 .04 150; .8 .12 100; .2 .01 90"],
+    ["lighthouse", "place", "灯台と荒海", "灯台の赤と白、荒れた海の灰青", ".55 .17 27; .95 .01 90; .45 .05 230; .65 .04 220; .25 .04 240; .85 .1 90"],
+    ["spacestation", "place", "宇宙ステーション", "宇宙の紺、パネルの白、警告の橙", ".15 .05 270; .92 .01 250; .7 .02 250; .68 .17 50; .5 .12 240; .4 .03 260"],
+    // 時代・様式
+    ["victorian", "era", "ヴィクトリアン", "臙脂・深緑・真鍮と黒", ".3 .1 15; .3 .07 160; .7 .11 80; .17 .01 0; .88 .03 80; .5 .07 340"],
+    ["belleepoque", "era", "ベル・エポック", "淡い若草と藤、金の装飾", ".85 .07 130; .75 .07 300; .78 .1 85; .6 .07 160; .93 .03 90; .45 .06 330"],
+    ["artnouveau", "era", "アール・ヌーヴォー", "植物の曲線、オリーブ・からし・くすみ桃", ".55 .08 120; .75 .11 95; .72 .06 30; .38 .05 150; .9 .04 90; .48 .06 50"],
+    ["taisho", "era", "大正浪漫", "矢絣の紫、えんじ、レトロな若草", ".4 .12 315; .4 .13 10; .8 .1 125; .93 .03 85; .65 .1 350; .3 .05 260"],
+    ["showa", "era", "昭和レトロ", "喫茶店の橙、クリーム、チョコ色、くすんだ水色", ".7 .15 55; .92 .05 95; .32 .05 50; .75 .07 210; .55 .14 30; .82 .1 90"],
+    ["noir", "era", "フィルム・ノワール", "モノクロに、口紅の赤ひとつ", ".12 0 0; .32 0 0; .55 0 0; .78 0 0; .94 0 0; .5 .19 25"],
+    ["sepia", "era", "セピア写真", "古い写真の茶と、褪せた白", ".25 .03 60; .42 .05 60; .6 .06 65; .78 .05 70; .92 .03 80; .5 .03 55"],
+    ["diner50s", "era", "1950年代ダイナー", "ミントとチェリー、白黒のタイル", ".86 .08 170; .55 .2 20; .95 .01 0; .15 0 0; .85 .13 95; .72 .1 200"],
+    ["psyche60s", "era", "1960年代サイケ", "うねる極彩色のポスター", ".65 .2 340; .75 .16 55; .85 .17 110; .55 .17 290; .7 .14 190; .4 .15 320"],
+    ["retro70s", "era", "1970年代レトロ", "ブラウン・オレンジ・マスタード・アボカド", ".35 .07 50; .65 .15 50; .78 .14 85; .55 .1 120; .88 .05 85; .48 .12 35"],
+    ["memphis80s", "era", "1980年代メンフィス", "ショッキングピンク・ターコイズ・黄の幾何学", ".65 .22 350; .78 .13 195; .9 .16 100; .15 0 0; .95 0 0; .55 .18 285"],
+    ["y2k", "era", "Y2K", "メタリックな銀と、透けるキャンディ色", ".85 .02 250; .72 .12 300; .82 .12 200; .9 .08 340; .55 .02 250; .7 .15 150"],
+    ["baroque", "era", "バロック", "深紅のベルベット、金、濃い影", ".28 .13 15; .15 .03 30; .72 .13 80; .45 .08 50; .9 .05 85; .35 .06 300"],
+    ["rococo", "era", "ロココ", "淡い桃色・水色・金のクリーム", ".88 .05 0; .88 .05 220; .82 .1 85; .95 .02 90; .75 .07 150; .7 .08 340"],
+    ["manuscript", "era", "中世の写本", "ラピスラズリの青、朱、金箔と羊皮紙", ".4 .15 265; .55 .18 30; .75 .13 85; .9 .04 85; .45 .09 145; .22 .03 50"],
+    ["gothic", "era", "ゴシック", "黒・ワインレッド・くすんだ紫・銀", ".15 .02 320; .3 .12 10; .4 .08 310; .75 .01 260; .55 .05 330; .9 .01 0"],
+    ["steampunk", "era", "スチームパンク", "真鍮・銅・革・煤", ".7 .12 80; .55 .12 50; .4 .07 55; .2 .01 60; .85 .06 85; .5 .05 190"],
+    ["egypt", "era", "古代エジプト", "ラピス・金・赤土・ナイルの緑", ".4 .15 265; .76 .14 85; .55 .13 40; .55 .1 165; .92 .04 85; .2 .02 60"],
+    ["greece", "era", "古代ギリシャ", "大理石の白、エーゲ海の青、オリーブ", ".95 .01 90; .5 .14 255; .7 .1 230; .55 .08 120; .4 .1 30; .8 .03 80"],
+    ["bauhaus", "era", "バウハウス", "赤・青・黄の原色と黒", ".55 .2 28; .45 .17 260; .85 .17 95; .15 0 0; .94 .01 90; .65 0 0"],
+    // 季節・自然
+    ["freshgreen", "nature", "初夏の新緑", "若葉・青空・白い雲", ".8 .14 130; .6 .13 140; .75 .1 230; .95 .01 220; .45 .1 150; .88 .1 110"],
+    ["sunflower", "nature", "真夏の向日葵", "向日葵の黄、濃い緑、青空", ".85 .17 95; .45 .12 145; .65 .14 240; .4 .08 60; .93 .05 100; .7 .17 60"],
+    ["hydrangea", "nature", "梅雨の紫陽花", "紫陽花の青紫と、雨の灰緑", ".6 .12 280; .7 .1 250; .78 .08 330; .5 .05 160; .85 .02 220; .4 .07 270"],
+    ["wintermorning", "nature", "冬の朝", "雪・氷・冬枯れの木", ".97 .01 230; .85 .03 230; .7 .04 240; .45 .02 60; .25 .02 260; .78 .06 200"],
+    ["holynight", "nature", "聖夜", "ヒイラギの緑と赤、金、雪", ".4 .1 155; .5 .18 25; .78 .13 85; .95 .01 90; .25 .05 160; .35 .12 20"],
+    ["halloween", "nature", "ハロウィン", "かぼちゃの橙、魔女の紫、夜の黒", ".7 .18 55; .35 .14 305; .15 .01 0; .85 .15 110; .5 .15 45; .55 .12 300"],
+    ["sunset", "nature", "夕焼け", "茜・橙・紫の空と残光", ".65 .19 35; .75 .16 60; .5 .13 340; .38 .1 300; .87 .1 80; .25 .06 280"],
+    ["daybreak", "nature", "夜明け", "藍から薄桃、金色の日の出", ".3 .08 270; .55 .07 280; .8 .07 0; .88 .1 70; .95 .04 90; .7 .07 230"],
+    ["aurora", "nature", "オーロラ", "夜空にゆらめく緑と紫の光", ".15 .04 260; .82 .17 155; .6 .15 175; .55 .16 310; .35 .1 280; .9 .1 165"],
+    ["openocean", "nature", "外洋", "深い紺から波頭の白まで", ".2 .07 255; .38 .12 250; .55 .12 235; .72 .1 215; .9 .04 200; .62 .1 190"],
+    ["coralreef", "nature", "珊瑚礁", "珊瑚の桃、熱帯魚の黄、海の青", ".72 .14 30; .85 .14 95; .6 .15 230; .8 .1 190; .5 .17 20; .93 .04 80"],
+    ["lavender", "nature", "ラベンダー畑", "紫の花畑、黄緑の葉、夕方の空", ".65 .13 300; .78 .08 295; .5 .14 290; .75 .11 125; .88 .05 70; .4 .06 290"],
+    ["citrus", "nature", "柑橘", "レモン・オレンジ・ライムの葉", ".9 .17 105; .75 .17 60; .7 .16 130; .5 .13 145; .96 .04 100; .62 .19 45"],
+    ["storm", "nature", "嵐の前", "鉛色の雲、稲光の黄白、暗い緑", ".35 .03 250; .5 .03 245; .2 .03 260; .92 .1 100; .4 .05 160; .65 .03 240"],
+    ["mossgarden", "nature", "苔庭", "苔・石・木漏れ日", ".45 .09 130; .6 .1 125; .32 .06 140; .7 .02 80; .85 .1 105; .25 .02 60"],
+    ["volcano", "nature", "火山", "溶岩の赤橙、黒い岩、硫黄の黄", ".15 .01 30; .5 .2 30; .7 .19 50; .88 .15 100; .32 .04 30; .4 .15 25"],
+    ["starrysky", "nature", "星空", "濃紺の夜空と星の瞬き", ".15 .05 270; .25 .08 270; .38 .1 275; .92 .03 90; .82 .1 90; .6 .08 250"],
+    // 和の色
+    ["heian", "wa", "平安の襲", "紅梅・萌黄・蘇芳の重ね", ".7 .11 0; .78 .14 130; .45 .12 0; .9 .04 85; .55 .1 300; .35 .07 10"],
+    ["edo", "wa", "江戸の粋", "藍・鼠・茶の「四十八茶百鼠」", ".3 .07 255; .55 .02 250; .45 .06 55; .7 .03 80; .2 .02 260; .85 .03 85"],
+    ["furisode", "wa", "振袖", "朱・金・黒・白の晴れ着", ".58 .19 30; .77 .13 85; .15 .01 0; .95 .01 90; .65 .12 350; .45 .1 255"],
+    ["aizome", "wa", "藍染", "濃淡の藍と、生成り", ".2 .06 265; .32 .09 260; .45 .1 255; .6 .08 250; .75 .05 245; .93 .02 85"],
+    ["wagashi", "wa", "抹茶と和菓子", "抹茶・小豆・白餡・桜", ".65 .12 125; .45 .09 130; .35 .07 15; .94 .02 85; .82 .07 0; .75 .07 100"],
+    ["zen", "wa", "禅寺", "墨・砂紋・苔・古木", ".18 .01 60; .9 .02 85; .55 .08 130; .45 .04 60; .72 .03 80; .32 .02 90"],
+    ["jinja", "wa", "神社", "朱塗り・白木・榊の緑", ".58 .18 33; .88 .05 80; .45 .1 145; .3 .03 40; .95 .01 90; .7 .08 120"],
+    ["ukiyoe", "wa", "浮世絵", "ベロ藍、紅、黄土、生成り", ".4 .12 255; .6 .16 20; .7 .11 75; .9 .04 85; .25 .05 240; .55 .07 180"],
+    ["wabisabi", "wa", "侘び寂び", "土・灰・枯れ草の静けさ", ".5 .03 60; .65 .04 70; .35 .03 50; .8 .03 85; .58 .04 110; .25 .02 50"],
+    // 素材・食べ物・宝石
+    ["jewelbox", "material", "宝石箱", "ルビー・サファイア・エメラルド・金", ".45 .19 15; .4 .17 265; .5 .14 160; .78 .14 85; .55 .16 310; .15 .02 280"],
+    ["blackgold", "material", "金と黒", "黒地に金の濃淡", ".14 .01 60; .55 .1 75; .72 .13 80; .85 .12 90; .3 .04 70; .93 .05 95"],
+    ["silverware", "material", "銀器", "銀・鋼・白", ".4 .01 250; .6 .01 250; .78 .01 250; .9 .01 250; .25 .01 260; .7 .04 220"],
+    ["verdigris", "material", "銅と緑青", "銅の赤茶と、緑青のさび", ".55 .12 45; .4 .09 40; .7 .1 55; .65 .08 180; .5 .07 175; .85 .05 70"],
+    ["marble", "material", "大理石", "白と灰の大理石に、金の筋", ".95 .005 90; .85 .01 90; .7 .01 250; .5 .01 250; .75 .11 85; .3 .01 250"],
+    ["leather", "material", "革と木", "サドルレザー・オーク・真鍮", ".45 .09 50; .3 .05 45; .6 .09 60; .75 .11 80; .88 .04 80; .2 .02 40"],
+    ["coffee", "material", "珈琲", "エスプレッソ・ラテ・ミルク", ".2 .03 50; .35 .05 55; .55 .06 60; .72 .05 65; .9 .03 80; .45 .1 40"],
+    ["wine", "material", "ワイン", "ボルドー・ロゼ・葡萄の葉・コルク", ".3 .12 5; .45 .14 0; .75 .09 10; .5 .09 130; .7 .07 70; .2 .05 350"],
+    ["chocolate", "material", "チョコレート", "ビター・ミルク・苺・ピスタチオ", ".25 .04 40; .45 .07 50; .75 .1 10; .75 .1 130; .9 .04 80; .6 .06 55"],
+    ["candy", "material", "キャンディ", "苺・ミント・レモンの砂糖菓子", ".8 .12 0; .87 .09 165; .92 .1 105; .78 .1 300; .85 .08 230; .95 .02 90"],
+    ["teatime", "material", "紅茶の時間", "紅茶・ミルク・薔薇・磁器の青", ".5 .1 45; .85 .05 80; .7 .1 5; .55 .1 250; .95 .01 90; .35 .06 40"],
+    ["fruitbasket", "material", "果物籠", "苺・オレンジ・バナナ・キウイ・葡萄", ".55 .2 25; .72 .17 55; .9 .15 100; .7 .15 135; .45 .13 310; .35 .1 140"],
+    // スタイル
+    ["earth", "style", "アースカラー", "土・砂・オリーブ・テラコッタ", ".4 .05 60; .6 .1 50; .55 .07 115; .8 .05 80; .3 .04 50; .7 .06 90"],
+    ["muted", "style", "くすみカラー", "灰を混ぜた落ち着いた色", ".65 .05 20; .7 .05 160; .6 .05 260; .78 .05 80; .5 .04 320; .85 .02 90", { L: 0.04, C: 0.015, h: 40 }],
+    ["business", "style", "ビジネス", "紺・灰・白に、信頼の青と差し色", ".3 .08 260; .55 .14 255; .7 .01 250; .95 .005 250; .45 .02 250; .75 .13 70"],
+    ["minimal", "style", "ミニマル", "白と黒と、ひとつだけの色", ".97 .005 90; .15 .005 260; .55 .005 260; .8 .005 260; .62 .18 30; .35 .005 260", { L: 0.03, C: 0.01, h: 180 }],
+    ["duotone", "style", "デュオトーン", "補色の2色相の濃淡だけで組む", ".25 .1 0; .45 .14 0; .7 .11 0; .35 .1 180; .6 .12 180; .88 .05 180", { L: 0.04, C: 0.02, h: 180 }],
+    ["contrast", "style", "ハイコントラスト", "黒と白に、鮮やかな二色", ".1 0 0; .97 0 0; .6 .2 30; .7 .15 210; .4 .01 0; .8 .01 0", { L: 0.03, C: 0.02, h: 180 }],
+    ["retrogame", "style", "レトロゲーム", "ブラウン管の8ビット原色", ".2 .05 280; .62 .2 25; .72 .17 145; .55 .17 260; .88 .16 100; .95 .01 90"],
+    ["vaporwave", "style", "ヴェイパーウェイヴ", "桃色・水色・紫の夢", ".75 .15 340; .85 .1 200; .55 .17 300; .9 .08 90; .35 .12 290; .8 .12 160"],
+    ["glitch", "style", "グリッチ", "黒い画面に走る緑・マゼンタ・シアン", ".15 .02 280; .85 .19 140; .62 .25 340; .7 .15 220; .9 .15 105; .4 .1 290"],
+    ["crayon", "style", "子ども部屋", "クレヨンの明るい原色", ".65 .2 30; .85 .17 100; .65 .17 145; .6 .15 255; .72 .15 330; .78 .14 60"],
+    ["wedding", "style", "ウェディング", "白・シャンパン・ブラッシュピンク・セージ", ".97 .01 90; .88 .05 80; .85 .05 10; .75 .05 140; .7 .08 85; .6 .03 260"]
+  ].forEach(function (d) {
+    PALETTE_THEMES.push({
+      key: d[0], group: d[1], label: d[2], note: d[3],
+      roles: d[4].split(";").map(function (r) { var v = r.trim().split(/\s+/).map(Number); return { L: v[0], C: v[1], h: v[2] }; }),
+      jitter: d[5] || J_STD,
+      soft: SOFT_THEMES.indexOf(d[0]) >= 0
+    });
+  });
+
+  // 0〜1 の乱数を返す関数（テスト用に差し替え可）から、再現できる配色を作る
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /*
+   * 配色の組み立てルール（配色ガイドでよく言われる原則を、どのテーマにも後からかける）
+   * 1. 鮮やかな色は3〜4色の配色で1色、5色以上で2色まで（60-30-10：大半は落ち着いた色、強い色は少し）
+   *    ※ 鮮やかな色が3色以上あるテーマ（ポップ・ネオン等）は「鮮やか系」として除外
+   * 2. 暗いか明るい「ベース」を必ず1色入れる（背景・文字に使える無彩色寄りの色）
+   * 3. いちばん暗い色といちばん明るい色の明るさの差を 0.5 以上にする（文字が読める差）
+   * soft: true のテーマ（パステル・桜など）は 2・3 をかけない
+   */
+  function applyDesignRules(specs, theme, rnd) {
+    if (theme.rules === false || specs.length < 3) return;
+    var vivid = specs.filter(function (s) { return s.C >= 0.15; }).length >= 3;
+    var idx = specs.map(function (s, i) { return i; });
+    if (!vivid) {
+      var byC = idx.slice().sort(function (a, b) { return specs[b].C - specs[a].C; });
+      var keep = specs.length >= 5 ? 2 : 1;
+      byC.slice(keep).forEach(function (i) { if (specs[i].C > 0.13) specs[i].C = 0.08 + rnd() * 0.04; });
+    }
+    if (theme.soft) return;
+    var hasAnchor = specs.some(function (s) { return (s.L <= 0.3 || s.L >= 0.9) && (vivid || s.C <= 0.05); });
+    if (!hasAnchor) {
+      // いちばん地味な色をベースにする（アクセント＝いちばん鮮やかな色には触らない）
+      var acc = idx.slice().sort(function (a, b) { return specs[b].C - specs[a].C; })[0];
+      var cand = idx.filter(function (i) { return i !== acc; }).sort(function (a, b) { return specs[a].C - specs[b].C; })[0];
+      var sp = specs[cand];
+      sp.L = sp.L < 0.6 ? 0.17 + rnd() * 0.08 : 0.92 + rnd() * 0.04;
+      if (!vivid) sp.C = Math.min(sp.C, 0.035);
+    }
+    var lo = idx.slice().sort(function (a, b) { return specs[a].L - specs[b].L; });
+    var minI = lo[0], maxI = lo[lo.length - 1];
+    var gap = specs[maxI].L - specs[minI].L;
+    if (gap < 0.5) {
+      var need = 0.5 - gap;
+      var down = Math.min(need / 2 + Math.max(0, specs[maxI].L + need / 2 - 0.97), specs[minI].L - 0.12);
+      specs[minI].L -= down;
+      specs[maxI].L = Math.min(0.97, specs[maxI].L + (need - down));
+    }
+  }
+
+  // 配色の各色の役割（ベース／メイン／サブ／アクセント）。並び順は変えず、表示用のラベルだけ返す
+  function paletteRoles(colors) {
+    var n = colors.length, out = colors.map(function () { return "サブ"; });
+    if (!n) return out;
+    var idx = colors.map(function (c, i) { return i; });
+    var acc = idx.slice().sort(function (a, b) { return colors[b].C - colors[a].C; })[0];
+    if (colors[acc].C >= 0.08) out[acc] = "アクセント"; else acc = -1;
+    var base = idx.filter(function (i) { return i !== acc; }).sort(function (a, b) {
+      function score(c) { return c.C * 4 + Math.min(Math.abs(c.L - 0.15), Math.abs(c.L - 0.95)); }
+      return score(colors[a]) - score(colors[b]);
+    })[0];
+    out[base] = "ベース";
+    var rest = idx.filter(function (i) { return i !== acc && i !== base; }).sort(function (a, b) { return colors[b].C - colors[a].C; });
+    if (rest.length) out[rest[0]] = "メイン";
+    return out;
+  }
+
+  /* ---------- 厳選配色（COLOURlovers 上位パレット、CC BY-NC-SA 3.0） ---------- */
+
+  var CURATED_MOODS = [
+    { key: "dark", label: "暗い・重い" },
+    { key: "light", label: "明るい・淡い" },
+    { key: "vivid", label: "鮮やか" },
+    { key: "muted", label: "くすみ・落ち着き" },
+    { key: "warm", label: "暖色" },
+    { key: "cool", label: "寒色" }
+  ];
+
+  // 5色の統計からムードを付ける（複数つくこともある）
+  function curatedMoods(hexes) {
+    var cs = hexes.map(function (h) { return rgbToOklch(parseHex(h)); });
+    var meanL = cs.reduce(function (a, c) { return a + c.L; }, 0) / cs.length;
+    var maxC = Math.max.apply(null, cs.map(function (c) { return c.C; }));
+    var strong = cs.filter(function (c) { return c.C > 0.15; }).length;
+    var sumC = 0, warm = 0, cool = 0;
+    cs.forEach(function (c) {
+      if (c.C < 0.03) return;
+      sumC += c.C;
+      if (c.h < 100 || c.h >= 345) warm += c.C; else if (c.h >= 140 && c.h < 310) cool += c.C;
+    });
+    var tags = [];
+    if (meanL < 0.5) tags.push("dark");
+    if (meanL > 0.76) tags.push("light");
+    if (strong >= 2) tags.push("vivid");
+    if (maxC < 0.1) tags.push("muted");
+    if (sumC > 0.12 && warm / sumC > 0.7) tags.push("warm");
+    if (sumC > 0.1 && cool / sumC > 0.6) tags.push("cool");
+    return tags;
+  }
+
+  /*
+   * opts: { palettes: [[hex×5]...], mood: ""|"dark"..., count, locked, seed }
+   * 元の5色はそのまま使う。3〜4色なら似ている色から外し、6〜7色なら明るさの差がいちばん大きい2色の中間色を足す。
+   */
+  function generateCuratedPalette(opts) {
+    var seed = opts.seed != null ? opts.seed >>> 0 : Math.floor(Math.random() * 4294967296);
+    var rnd = mulberry32(seed);
+    var count = Math.max(3, Math.min(7, opts.count || 5));
+    var all = opts.palettes || [];
+    var pool = [];
+    for (var i = 0; i < all.length; i++) if (!opts.mood || curatedMoods(all[i]).indexOf(opts.mood) >= 0) pool.push(i);
+    if (!pool.length) for (var a = 0; a < all.length; a++) pool.push(a);
+    var index = pool[Math.floor(rnd() * pool.length)];
+    var list = all[index].map(function (h) { var c = parseHex(h); var o = rgbToOklch(c); return { hex: c.hex, r: c.r, g: c.g, b: c.b, L: o.L, C: o.C, h: o.h, locked: false }; });
+    function labOf(c) { return c._lab || (c._lab = rgbToLab(c)); }
+    while (list.length > count) {
+      var worst = 0, wd = Infinity;
+      list.forEach(function (c, k) {
+        var md = Infinity;
+        list.forEach(function (d, m) { if (m !== k) md = Math.min(md, deltaE(labOf(c), labOf(d))); });
+        if (md < wd) { wd = md; worst = k; }
+      });
+      list.splice(worst, 1);
+    }
+    while (list.length < count) {
+      // 足す色：明るい色がなければ淡い色、暗い色がなければ濃い色（いちばん鮮やかな色の色相）、両方あれば中間色
+      var vividC = list.slice().sort(function (x, y) { return y.C - x.C; })[0];
+      var hasLight = list.some(function (c) { return c.L > 0.88; }), hasDark = list.some(function (c) { return c.L < 0.25; });
+      if (!hasLight || !hasDark) {
+        var tint = hasLight ? oklchToRgb(0.2, Math.min(0.04, vividC.C), vividC.h) : oklchToRgb(0.94, Math.min(0.03, vividC.C), vividC.h);
+        var to = rgbToOklch(tint);
+        list.push({ hex: tint.hex, r: tint.r, g: tint.g, b: tint.b, L: to.L, C: to.C, h: to.h, locked: false });
+        continue;
+      }
+      var byL = list.slice().sort(function (x, y) { return x.L - y.L; });
+      var gi = 0, gap = -1;
+      for (var g = 0; g < byL.length - 1; g++) if (byL[g + 1].L - byL[g].L > gap) { gap = byL[g + 1].L - byL[g].L; gi = g; }
+      var lo = byL[gi], hi = byL[gi + 1];
+      var dh = ((hi.h - lo.h + 540) % 360) - 180;
+      var mid = oklchToRgb((lo.L + hi.L) / 2, (lo.C + hi.C) / 2, lo.C < 0.02 ? hi.h : hi.C < 0.02 ? lo.h : lo.h + dh / 2);
+      var mo = rgbToOklch(mid);
+      list.push({ hex: mid.hex, r: mid.r, g: mid.g, b: mid.b, L: mo.L, C: mo.C, h: mo.h, locked: false });
+    }
+    var locked = opts.locked || [];
+    var colors = new Array(count), rest = list.slice();
+    for (var q = 0; q < count; q++) {
+      var lc = locked[q] ? parseHex(locked[q]) : null;
+      if (lc) { var lo2 = rgbToOklch(lc); colors[q] = { hex: lc.hex, r: lc.r, g: lc.g, b: lc.b, L: lo2.L, C: lo2.C, h: lo2.h, locked: true }; }
+    }
+    for (var w = 0; w < count; w++) {
+      if (colors[w]) continue;
+      colors[w] = rest.shift();
+    }
+    colors.forEach(function (c) { delete c._lab; });
+    var moodLabel = "";
+    CURATED_MOODS.forEach(function (m) { if (m.key === opts.mood) moodLabel = "・" + m.label; });
+    return {
+      theme: { key: "curated", label: "厳選配色" + moodLabel, note: "COLOURlovers 上位 No." + (index + 1) + "（CC BY-NC-SA 3.0）" },
+      harmony: null, seed: seed, colors: colors, curatedIndex: index
+    };
+  }
+
+  /*
+   * opts: { theme: key|""（おまかせ）, count: 3〜7, locked: [hex|null...], seed }
+   * 戻り値：{ theme, harmony, seed, colors:[{hex,r,g,b,L,C,h,locked}] }（明るさ順ではなく役割順）
+   */
+  function generatePalette(opts) {
+    opts = opts || {};
+    var seed = opts.seed != null ? opts.seed >>> 0 : Math.floor(Math.random() * 4294967296);
+    var rnd = mulberry32(seed);
+    function between(r) { return r[0] + (r[1] - r[0]) * rnd(); }
+    var count = Math.max(3, Math.min(7, opts.count || 5));
+    var theme = null;
+    for (var i = 0; i < PALETTE_THEMES.length; i++) if (PALETTE_THEMES[i].key === opts.theme) theme = PALETTE_THEMES[i];
+    if (!theme) {
+      // "group:horror" のように分類を指定すると、その分類の中からおまかせ
+      var g = /^group:(.+)$/.exec(opts.theme || "");
+      var pool = g ? PALETTE_THEMES.filter(function (t) { return t.group === g[1]; }) : [];
+      if (!pool.length) pool = PALETTE_THEMES;
+      theme = pool[Math.floor(rnd() * pool.length)];
+    }
+    var locked = opts.locked || [];
+    var specs = [], harmony = null;
+
+    if (theme.roles) {
+      // 役割の並びを少し入れ替えて、毎回同じ順にならないようにする
+      var roles = theme.roles.slice(0, Math.max(count, 5));
+      for (var k = roles.length - 1; k > 0; k--) { var j = Math.floor(rnd() * (k + 1)); var tmp = roles[k]; roles[k] = roles[j]; roles[j] = tmp; }
+      var jt = theme.jitter || { L: 0, C: 0, h: 0 };
+      var shift = (rnd() - 0.5) * 2 * jt.h;
+      for (var q = 0; q < count; q++) {
+        var ro = roles[q % roles.length];
+        specs.push({ L: ro.L + (rnd() - 0.5) * 2 * jt.L, C: Math.max(0, ro.C + (rnd() - 0.5) * 2 * jt.C), h: (ro.h != null ? ro.h : 0) + shift });
+      }
+    } else {
+      harmony = theme.harmony[Math.floor(rnd() * theme.harmony.length)];
+      var h0 = between(theme.hue);
+      var offs = HARMONIES[harmony].offsets;
+      // 明るさを範囲内に散らして、暗い〜明るいが揃うようにする
+      var Ls = [];
+      for (var n = 0; n < count; n++) Ls.push(theme.L[0] + (theme.L[1] - theme.L[0]) * ((n + 0.15 + rnd() * 0.7) / count));
+      for (var z = Ls.length - 1; z > 0; z--) { var y = Math.floor(rnd() * (z + 1)); var t2 = Ls[z]; Ls[z] = Ls[y]; Ls[y] = t2; }
+      for (var p = 0; p < count; p++) {
+        var hp = h0 + offs[p % offs.length] + (rnd() - 0.5) * 10;
+        // 色相の幅が決まっているテーマ（紅葉など）は、範囲の外へ出た分を折り返して内側に収める
+        if (theme.hueClamp) { var hc = theme.hueClamp; if (hp < hc[0]) hp = Math.min(hc[1], 2 * hc[0] - hp); if (hp > hc[1]) hp = Math.max(hc[0], 2 * hc[1] - hp); }
+        specs.push({ L: Ls[p], C: between(theme.C), h: hp });
+      }
+      if (theme.accent && count >= 4) specs[count - 1] = { L: theme.accent.L + (rnd() - 0.5) * 0.1, C: theme.accent.C, h: h0 + theme.accent.dh + (rnd() - 0.5) * 20 };
+      if (theme.base) specs[0] = { L: theme.base.L + rnd() * 0.06, C: theme.base.C, h: h0 + 180 };
+    }
+
+    applyDesignRules(specs, theme, rnd);
+
+    function make(s) {
+      var hh = ((s.h % 360) + 360) % 360;
+      var rgb = oklchToRgb(Math.max(0.05, Math.min(0.98, s.L)), s.C, hh);
+      var ok = rgbToOklch(rgb);
+      return { hex: rgb.hex, r: rgb.r, g: rgb.g, b: rgb.b, L: ok.L, C: ok.C, h: ok.h, locked: false };
+    }
+    var colors = specs.map(function (s, idx) {
+      var lockHex = locked[idx];
+      var c = lockHex ? parseHex(lockHex) : null;
+      if (c) { var o = rgbToOklch(c); return { hex: c.hex, r: c.r, g: c.g, b: c.b, L: o.L, C: o.C, h: o.h, locked: true }; }
+      return null;
+    });
+    // 似すぎた色（色差 ΔE が小さい）が並ばないよう、明るさをずらして作り直す
+    for (var u = 0; u < colors.length; u++) {
+      if (colors[u]) continue;
+      var sp = specs[u], cand = make(sp);
+      for (var tries = 0; tries < 8; tries++) {
+        var lab = rgbToLab(cand), close = false;
+        for (var v = 0; v < colors.length; v++) if (colors[v] && deltaE(lab, rgbToLab(colors[v])) < 14) { close = true; break; }
+        if (!close) break;
+        var lr = theme.L || [0.12, 0.96];
+        var step = (0.06 + rnd() * 0.05) * (tries % 2 ? -1 : 1) * (1 + (tries >> 1));
+        var nl = specs[u].L + step;
+        if (nl < lr[0] || nl > lr[1]) nl = specs[u].L - step;
+        sp = { L: Math.max(lr[0], Math.min(lr[1], nl)), C: sp.C, h: sp.h + (rnd() - 0.5) * 30 };
+        cand = make(sp);
+      }
+      colors[u] = cand;
+    }
+    return { theme: theme, harmony: harmony, seed: seed, colors: colors };
+  }
+
+  // 配色の各色に、色名辞典でいちばん近い名前を付ける（lang で和名・英名を選ぶ）
+  // 配色の名前には出したくない英名（XKCD などに含まれる下品な名前）
+  var UNSAVORY_NAME = /poo|puke|vomit|barf|snot|piss|shit|booger|diarr|bile|pee\b|fart|sick|ugly|gross|dirt|mud|sewage|scum|vomit/i;
+
+  function nearestColorName(rows, c, lang) {
+    var lab = rgbToLab(c), best = null, bd = Infinity;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (lang && r.lang !== lang) continue;
+      if (r.lang === "en" && UNSAVORY_NAME.test(r.name)) continue;
+      var rc = r._rgb || (r._rgb = parseHex(r.hex));
+      if (!rc) continue;
+      var d = deltaE(lab, r._lab || (r._lab = rgbToLab(rc)));
+      if (d < bd) { bd = d; best = r; }
+    }
+    return best ? { row: best, dist: bd } : null;
+  }
+
   /* ---------- コマ出力 ---------- */
 
   var KOMA_STATUS_KEYS = [
@@ -989,6 +1468,17 @@
     colorFamily: colorFamily,
     kanaFold: kanaFold,
     searchColors: searchColors,
+    oklchToRgb: oklchToRgb,
+    rgbToOklch: rgbToOklch,
+    HARMONIES: HARMONIES,
+    PALETTE_THEMES: PALETTE_THEMES,
+    PALETTE_GROUPS: PALETTE_GROUPS,
+    paletteRoles: paletteRoles,
+    CURATED_MOODS: CURATED_MOODS,
+    curatedMoods: curatedMoods,
+    generateCuratedPalette: generateCuratedPalette,
+    generatePalette: generatePalette,
+    nearestColorName: nearestColorName,
     komaField: komaField,
     parseKoma: parseKoma,
     komaFromStored: komaFromStored,

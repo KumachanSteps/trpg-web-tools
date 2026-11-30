@@ -402,3 +402,69 @@ test("COLOR-04 系統・コントラスト", () => {
   const famOnly = C.searchColors(COLOR_ROWS, { family: "blue", lang: "ja" });
   assert.ok(famOnly.length > 5 && famOnly.every((r) => C.colorFamily(r.row._rgb) === "blue"));
 });
+
+test("COLOR-05 配色ジェネレーター：テーマ・固定・再現性・範囲", () => {
+  assert.ok(C.PALETTE_THEMES.length >= 100);
+  assert.equal(new Set(C.PALETTE_THEMES.map((t) => t.key)).size, C.PALETTE_THEMES.length);
+  const groupKeys = C.PALETTE_GROUPS.map((g) => g.key);
+  assert.ok(C.PALETTE_THEMES.every((t) => groupKeys.includes(t.group) && t.label && t.note), "テーマの分類・名前・説明");
+  // 分類からおまかせ
+  for (const seed of [1, 2, 3, 4, 5]) assert.equal(C.generatePalette({ theme: "group:wa", seed }).theme.group, "wa");
+  for (const t of C.PALETTE_THEMES) {
+    for (const seed of [1, 2, 3, 99]) {
+      for (const count of [3, 5, 7]) {
+        const p = C.generatePalette({ theme: t.key, seed, count });
+        assert.equal(p.theme.key, t.key);
+        assert.equal(p.colors.length, count);
+        assert.ok(p.colors.every((c) => /^#[0-9a-f]{6}$/.test(c.hex)), t.key);
+        assert.equal(new Set(p.colors.map((c) => c.hex)).size, count, t.key + " に同じ色が並んだ");
+      }
+    }
+  }
+  // 配色ルール：明暗差・ベース色・役割ラベル
+  let narrow = 0, total = 0;
+  for (const t of C.PALETTE_THEMES) {
+    if (t.soft) continue;
+    for (let seed = 1; seed <= 20; seed++) {
+      const cs = C.generatePalette({ theme: t.key, seed, count: 5 }).colors;
+      const Ls = cs.map((c) => c.L);
+      total++;
+      if (Math.max(...Ls) - Math.min(...Ls) < 0.45) narrow++;
+      const roles = C.paletteRoles(cs);
+      assert.equal(roles.filter((r) => r === "ベース").length, 1, t.key);
+      assert.ok(roles.filter((r) => r === "アクセント").length <= 1, t.key);
+    }
+  }
+  assert.ok(narrow / total < 0.02, "明暗差が小さい配色 " + narrow + "/" + total);
+  // 厳選配色
+  const cur = JSON.parse(readFileSync(new URL("../../../shared/color-palettes/colourlovers-top.json", import.meta.url), "utf8")).palettes;
+  assert.ok(cur.length > 900);
+  for (const mood of ["", ...C.CURATED_MOODS.map((m) => m.key)]) {
+    for (const count of [3, 5, 7]) {
+      const cp = C.generateCuratedPalette({ palettes: cur, mood, count, seed: 7 });
+      assert.equal(cp.colors.length, count);
+      assert.equal(new Set(cp.colors.map((c) => c.hex)).size, count, "厳選 " + mood + " " + count);
+      if (mood) assert.ok(C.curatedMoods(cur[cp.curatedIndex]).includes(mood));
+      if (count === 5) assert.deepEqual(cp.colors.map((c) => c.hex), cur[cp.curatedIndex]);
+    }
+  }
+  assert.equal(C.generateCuratedPalette({ palettes: cur, seed: 7, locked: [null, "#ff0000"] }).colors[1].hex, "#ff0000");
+  // 同じ seed なら同じ配色、違う seed なら違う配色
+  assert.deepEqual(C.generatePalette({ seed: 5 }).colors, C.generatePalette({ seed: 5 }).colors);
+  assert.notDeepEqual(C.generatePalette({ theme: "pastel", seed: 5 }).colors, C.generatePalette({ theme: "pastel", seed: 6 }).colors);
+  // 固定した色はそのまま残る
+  const p = C.generatePalette({ theme: "deepsea", seed: 8, locked: [null, "#ff0000", null, null, null] });
+  assert.equal(p.colors[1].hex, "#ff0000");
+  assert.ok(p.colors[1].locked && !p.colors[0].locked);
+  // パステルは明るく、ネオンは1色目が暗い背景色
+  for (const seed of [1, 2, 3]) {
+    assert.ok(C.generatePalette({ theme: "pastel", seed }).colors.every((c) => c.L > 0.78));
+    assert.ok(C.generatePalette({ theme: "neon", seed }).colors[0].L < 0.3);
+  }
+  // OKLCH の往復
+  const o = C.rgbToOklch(C.parseHex("#7b2d26"));
+  assert.equal(C.oklchToRgb(o.L, o.C, o.h).hex, "#7b2d26");
+  // 近い色名
+  const near = C.nearestColorName(COLOR_ROWS, C.parseHex("#feeeed"), "ja");
+  assert.equal(near.dist, 0);
+});

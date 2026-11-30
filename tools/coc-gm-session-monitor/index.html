@@ -8,13 +8,13 @@
   <title>CoC GMセッションモニター｜TRPG WEBツール観測所</title>
   <meta name="description" content="CoC 6版・7版の卓で、探索者のMP・SAN管理、能力値・技能の比較、choice、ダイス表、卓報告をまとめて扱うGM補助ツールです。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css?v=20261130-01" />
+  <link rel="stylesheet" href="./css/style.css?v=20261130-07" />
 </head>
 <body>
   <header class="app-header">
     <div class="brand">
       <a class="portal-link" href="../../">← 観測所</a>
-      <h1>CoC GMセッションモニター <span class="version">v0.50 / 2026.11.30</span></h1>
+      <h1>CoC GMセッションモニター <span class="version">v0.72 / 2026.11.30</span></h1>
       <span class="badge-test">限定テスト版</span>
     </div>
     <div class="table-switch">
@@ -42,7 +42,7 @@
     <button type="button" data-jump="cardsPanel">探索者</button>
     <button type="button" data-jump="comparePanel">比較</button>
     <button type="button" data-jump="occPanel">職業</button>
-    <button type="button" data-jump="colorPanel">色</button>
+    <button type="button" data-jump="colorPanel">色・配色</button>
     <button type="button" data-jump="checkPanel" id="navCheck">チェック</button>
     <button type="button" data-jump="choicePanel">choice</button>
     <button type="button" data-jump="dicePanel">ダイス表</button>
@@ -192,24 +192,6 @@
             </details>
           </section>
 
-          <section class="panel" id="colorPanel">
-            <details id="colorDetails">
-              <summary><span class="panel-title">テーマカラー検索</span> <span class="muted" id="colorCount"></span></summary>
-              <div class="skill-controls">
-                <input type="search" id="colorQuery" placeholder="色名・読み・色コード（例：桜、あさぎ、crimson、#7b2d26）" aria-label="色名・読み・色コードで検索" />
-                <select id="colorLang" aria-label="和名・英名">
-                  <option value="all">和名・英名</option>
-                  <option value="ja">和名だけ</option>
-                  <option value="en">英名だけ</option>
-                </select>
-                <select id="colorAction" aria-label="色をクリックしたとき"><option value="copy">クリックで色コードをコピー</option></select>
-              </div>
-              <div class="chips" id="colorFamilies" role="group" aria-label="色の系統"></div>
-              <div id="colorResults" class="color-results"></div>
-              <p class="legend muted" id="colorLegend">色コードを入れると、近い色の順に並べます（数字は色差 ΔE。小さいほど近い）。系統は明るさと色相からの機械的な分け方です。</p>
-            </details>
-          </section>
-
           <section class="panel" id="logPanel">
             <details id="logPanelDetails">
               <summary><span class="panel-title">卓後のログ解析</span> <span class="muted" id="logSummary"></span></summary>
@@ -330,6 +312,51 @@
           </section>
         </div>
       </div>
+
+      <section class="panel" id="colorPanel">
+        <details id="colorDetails">
+          <summary><span class="panel-title">テーマカラー</span> <span class="muted" id="colorCount"></span></summary>
+          <div class="color-layout">
+          <div class="pal-box" id="palBox">
+            <div class="pal-head">
+              <h3 class="pal-title">配色ジェネレーター</h3>
+              <div class="skill-controls">
+            <select id="palTheme" aria-label="配色のテーマ"><option value="">全テーマからおまかせ</option></select>
+            <select id="palCount" aria-label="色の数">
+              <option value="3">3色</option><option value="4">4色</option><option value="5" selected>5色</option><option value="6">6色</option><option value="7">7色</option>
+            </select>
+            <button type="button" class="btn" id="palGenBtn">配色を作る <kbd>Space</kbd></button>
+            <button type="button" class="btn ghost" id="palBackBtn" disabled>ひとつ前</button>
+              </div>
+            </div>
+            <p class="pal-caption" id="palCaption"></p>
+            <div class="pal-strip" id="palStrip" aria-live="polite"></div>
+            <div class="row gap wrap pal-actions">
+              <button type="button" class="btn small" id="palCopyHex">色コードをまとめてコピー</button>
+              <button type="button" class="btn small" id="palCopyCss">CSS変数でコピー</button>
+              <button type="button" class="btn small" id="palToPcs">探索者の色に配る</button>
+            </div>
+            <div class="pal-history" id="palHistory" aria-label="最近の配色"></div>
+            <p class="legend muted">テーマごとに明るさ・鮮やかさ・色相の組み方（類似色・補色・トライアドなど）を決めて、その範囲で色をランダムに選びます。鍵アイコンで固定した色は残して、ほかの色だけ作り直します。辞典の色をドラッグして枠に落とすと入れ替わり、その色は固定されます（タッチ操作では、枠をタップして選んでから辞典の「クリックで…」を「選んだ枠に入れる」に）。色名は辞典でいちばん近い色です。どのテーマも、鮮やかな色はアクセント1〜2色まで、暗いか明るいベース色を1色、いちばん暗い色と明るい色に十分な明暗差、という配色の原則で整えています。各色の「ベース／メイン／サブ／アクセント」は使い方の目安です。「厳選配色」は COLOURlovers（colourlovers.com）で評価の高い配色992件を、nice-color-palettes 経由でそのまま使っています（CC BY-NC-SA 3.0、クレジット表示・非営利）。</p>
+          </div>
+          <div class="dict-box">
+          <h3 class="pal-title">色名辞典</h3>
+          <div class="skill-controls">
+            <input type="search" id="colorQuery" placeholder="色名・読み・色コード（例：桜、あさぎ、crimson、#7b2d26）" aria-label="色名・読み・色コードで検索" />
+            <select id="colorLang" aria-label="和名・英名">
+              <option value="all">和名・英名</option>
+              <option value="ja">和名だけ</option>
+              <option value="en">英名だけ</option>
+            </select>
+            <select id="colorAction" aria-label="色をクリックしたとき"><option value="copy">クリックで色コードをコピー</option></select>
+          </div>
+          <div class="chips" id="colorFamilies" role="group" aria-label="色の系統"></div>
+          <div id="colorResults" class="color-results"></div>
+          <p class="legend muted" id="colorLegend">色コードを入れると、近い色の順に並べます（数字は色差 ΔE。小さいほど近い）。系統は明るさと色相からの機械的な分け方です。</p>
+          </div>
+          </div>
+        </details>
+      </section>
     </fieldset>
   </main>
 
@@ -353,8 +380,8 @@
   <script src="../../shared/coc-palette/schema.js"></script>
   <script src="../../shared/session-log/growth-parser.js?v=20261129-01"></script>
   <script src="../../shared/session-log/dice-parser.js?v=20261129-01"></script>
-  <script src="./js/core.js?v=20261130-01"></script>
-  <script src="./js/store.js?v=20261130-01"></script>
-  <script src="./js/app.js?v=20261130-01"></script>
+  <script src="./js/core.js?v=20261130-07"></script>
+  <script src="./js/store.js?v=20261130-07"></script>
+  <script src="./js/app.js?v=20261130-07"></script>
 </body>
 </html>

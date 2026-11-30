@@ -47,6 +47,22 @@
 
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); return node; }
 
+  // 単色の線アイコン（文字色 currentColor を使うので色カードの上でも目立ちすぎない）
+  var ICON_PATHS = {
+    lock: ["M7 11V8a5 5 0 0 1 10 0v3", "M5 11h14v10H5z"],
+    unlock: ["M7 11V8a5 5 0 0 1 9.6-2", "M5 11h14v10H5z"],
+    search: ["M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z", "M15.5 15.5L20 20"]
+  };
+  function svgIcon(name) {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("width", "18"); svg.setAttribute("height", "18");
+    svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round"); svg.setAttribute("aria-hidden", "true");
+    ICON_PATHS[name].forEach(function (d) { var path = document.createElementNS(NS, "path"); path.setAttribute("d", d); svg.appendChild(path); });
+    return svg;
+  }
+
   function toast(message, kind, action) {
     var t = el("div", { class: "toast " + (kind || ""), role: kind === "error" ? "alert" : "status" }, [el("span", { text: message })]);
     if (action) t.appendChild(el("button", { type: "button", class: "btn small", text: action.label, onclick: function () { action.run(); t.remove(); } }));
@@ -1007,10 +1023,194 @@
     ["occEdition", "occCategory", "occOptions"].forEach(function (id) { $(id).addEventListener("change", function () { occLimit = 30; renderOccupations(); }); });
   }
 
+  /* ---------- 配色ジェネレーター ---------- */
+
+  var palCurrent = null, palHistory = [], palLocks = [], palTarget = -1;
+  var DRAG_COLOR = "application/x-trpg-color", DRAG_SLOT = "application/x-trpg-pal-slot";
+
+  function palName(c) {
+    if (!colorRows) return null;
+    if (!c._nm) c._nm = { ja: C.nearestColorName(colorRows, c, "ja"), en: C.nearestColorName(colorRows, c, "en") };
+    return c._nm;
+  }
+
+  function palTextColor(c) {
+    return C.contrastRatio(c, { r: 0, g: 0, b: 0 }) >= C.contrastRatio(c, { r: 255, g: 255, b: 255 }) ? "#1b1813" : "#fffdf8";
+  }
+
+  // 厳選配色（COLOURlovers 上位、CC BY-NC-SA 3.0）は選んだときに読み込む
+  var CURATED_URL = "../../shared/color-palettes/colourlovers-top.json?v=20261130-01";
+  var curatedData = null, curatedLoading = false;
+  function loadCurated(done) {
+    if (curatedLoading) return;
+    curatedLoading = true;
+    $("palCaption").textContent = "厳選配色を読み込み中…";
+    fetch(CURATED_URL, { cache: "force-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) { curatedData = j.palettes || []; curatedLoading = false; done(); })
+      .catch(function (e) { curatedLoading = false; $("palCaption").textContent = "厳選配色を読み込めませんでした（" + e.message + "）"; });
+  }
+
+  function generatePal(pushHistory) {
+    var count = Number($("palCount").value) || 5;
+    var locked = [];
+    for (var i = 0; i < count; i++) locked.push(palLocks[i] && palCurrent && palCurrent.colors[i] ? palCurrent.colors[i].hex : null);
+    var mode = $("palTheme").value;
+    var cm = /^curated(?::(.+))?$/.exec(mode);
+    if (cm && !curatedData) { loadCurated(function () { generatePal(pushHistory); }); return; }
+    var p = cm ? C.generateCuratedPalette({ palettes: curatedData, mood: cm[1] || "", count: count, locked: locked })
+      : C.generatePalette({ theme: mode, count: count, locked: locked });
+    p.mode = $("palTheme").value; // おまかせ（""）かテーマ指定か。戻したときにセレクトも戻す
+    if (pushHistory !== false && palCurrent) { palHistory.unshift(palCurrent); palHistory = palHistory.slice(0, 12); }
+    palCurrent = p;
+    palLocks = p.colors.map(function (c) { return c.locked; });
+    if (palTarget >= p.colors.length) palTarget = -1;
+    renderPalette();
+  }
+
+  // 配色の i 番目を指定の色に入れ替えて固定する（辞典からのドラッグ・クリック、枠どうしの入れ替えで使う）
+  function placeColor(i, hex) {
+    if (!palCurrent || i < 0 || i >= palCurrent.colors.length) return;
+    var c = C.parseHex(hex);
+    if (!c) return;
+    var o = C.rgbToOklch(c);
+    palHistory.unshift(palCurrent); palHistory = palHistory.slice(0, 12);
+    var colors = palCurrent.colors.slice();
+    colors[i] = { hex: c.hex, r: c.r, g: c.g, b: c.b, L: o.L, C: o.C, h: o.h, locked: true };
+    palCurrent = { theme: palCurrent.theme, harmony: palCurrent.harmony, seed: palCurrent.seed, mode: palCurrent.mode, colors: colors };
+    palLocks = palLocks.slice(); palLocks[i] = true;
+    renderPalette();
+  }
+
+  function swapSlots(a, b) {
+    if (!palCurrent || a === b) return;
+    palHistory.unshift(palCurrent); palHistory = palHistory.slice(0, 12);
+    var colors = palCurrent.colors.slice(), t = colors[a]; colors[a] = colors[b]; colors[b] = t;
+    var lk = palLocks.slice(), tl = lk[a]; lk[a] = lk[b]; lk[b] = tl;
+    palCurrent = { theme: palCurrent.theme, harmony: palCurrent.harmony, seed: palCurrent.seed, mode: palCurrent.mode, colors: colors };
+    palLocks = lk;
+    renderPalette();
+  }
+
+  function hasDragType(e, type) { return Array.prototype.indexOf.call(e.dataTransfer.types || [], type) >= 0; }
+
+  function renderPalette() {
+    if (!palCurrent) return;
+    var p = palCurrent;
+    $("palCaption").textContent = p.theme.label + "：" + p.theme.note + (p.harmony ? "（" + C.HARMONIES[p.harmony].label + "）" : "");
+    var strip = clear($("palStrip"));
+    var roles = C.paletteRoles(p.colors);
+    p.colors.forEach(function (c, i) {
+      var fg = palTextColor(c);
+      var nm = palName(c);
+      var lockBtn = el("button", { type: "button", class: "pal-icon", "aria-pressed": String(!!palLocks[i]), title: palLocks[i] ? "固定を外す" : "この色を固定", "aria-label": (palLocks[i] ? "固定を外す " : "固定する ") + c.hex, onclick: function () { palLocks[i] = !palLocks[i]; renderPalette(); } }, [svgIcon(palLocks[i] ? "lock" : "unlock")]);
+      strip.appendChild(el("div", {
+        class: "pal-swatch" + (palLocks[i] ? " locked" : "") + (palTarget === i ? " target" : ""), style: "background:" + c.hex + ";color:" + fg,
+        draggable: "true", "data-slot": String(i), title: "クリックで入れ先に選ぶ／辞典の色や他の枠をドラッグして入れ替え",
+        onclick: function (e) { if (e.target.closest("button")) return; palTarget = palTarget === i ? -1 : i; renderPalette(); },
+        ondragstart: function (e) { e.dataTransfer.setData(DRAG_SLOT, String(i)); e.dataTransfer.setData("text/plain", c.hex); e.dataTransfer.effectAllowed = "move"; },
+        ondragover: function (e) { if (hasDragType(e, DRAG_COLOR) || hasDragType(e, DRAG_SLOT)) { e.preventDefault(); e.dataTransfer.dropEffect = hasDragType(e, DRAG_SLOT) ? "move" : "copy"; } },
+        ondragenter: function (e) { if (hasDragType(e, DRAG_COLOR) || hasDragType(e, DRAG_SLOT)) e.currentTarget.classList.add("drop-over"); },
+        ondragleave: function (e) { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.classList.remove("drop-over"); },
+        ondrop: function (e) {
+          e.preventDefault();
+          e.currentTarget.classList.remove("drop-over");
+          var slot = e.dataTransfer.getData(DRAG_SLOT);
+          if (slot !== "") { swapSlots(Number(slot), i); return; }
+          var hex = e.dataTransfer.getData(DRAG_COLOR);
+          if (hex) { placeColor(i, hex); toast(hex + " を配色の " + (i + 1) + " 番目に入れました（固定）。"); }
+        }
+      }, [
+        el("div", { class: "pal-tools" }, [
+          lockBtn,
+          el("button", { type: "button", class: "pal-icon", title: "辞典で似た色を探す", "aria-label": c.hex + " に似た色を辞典で探す", onclick: function () {
+            $("colorQuery").value = c.hex; colorFamilyKey = ""; colorLimit = 120; renderColorFamilies(); renderColors();
+            $("colorQuery").scrollIntoView({ behavior: "smooth", block: "center" });
+          } }, [svgIcon("search")])
+        ]),
+        el("button", { type: "button", class: "pal-hex", title: "クリックで色コードをコピー", text: c.hex.toUpperCase(), onclick: function () { copyText(c.hex, c.hex + " をコピーしました"); } }),
+        nm && nm.ja ? el("span", { class: "pal-name", title: "いちばん近い和名（ΔE " + nm.ja.dist.toFixed(1) + "）", text: (nm.ja.dist > 6 ? "≈" : "") + nm.ja.row.name }) : el("span", { class: "pal-name", text: colorRows ? "" : "…" }),
+        el("span", { class: "pal-role", title: "配色での役割の目安（ベース＝背景や文字、メイン・サブ＝面積の大きい色、アクセント＝少しだけ使う強い色）", text: roles[i] }),
+        nm && nm.en ? el("span", { class: "pal-en", title: "いちばん近い英名（ΔE " + nm.en.dist.toFixed(1) + "）", text: nm.en.row.name }) : null
+      ]));
+    });
+    $("palBackBtn").disabled = !palHistory.length;
+    $("palToPcs").disabled = !visibleParticipants().length;
+    var hist = clear($("palHistory"));
+    palHistory.forEach(function (h, idx) {
+      hist.appendChild(el("button", { type: "button", class: "pal-mini", title: h.theme.label + "：" + h.colors.map(function (c) { return c.hex; }).join(" "), "aria-label": "以前の配色に戻す（" + h.theme.label + "）", onclick: function () {
+        palHistory.splice(idx, 1); palHistory.unshift(palCurrent); palCurrent = h;
+        palLocks = h.colors.map(function () { return false; });
+        $("palCount").value = String(h.colors.length);
+        $("palTheme").value = h.mode || "";
+        renderPalette();
+      } }, h.colors.map(function (c) { return el("span", { style: "background:" + c.hex }); })));
+    });
+  }
+
+  function palBack() {
+    if (!palHistory.length) return;
+    palCurrent = palHistory.shift();
+    palLocks = palCurrent.colors.map(function () { return false; });
+    $("palCount").value = String(palCurrent.colors.length);
+    $("palTheme").value = palCurrent.mode || "";
+    renderPalette();
+  }
+
+  function palNamesList() {
+    return palCurrent.colors.map(function (c) {
+      var nm = palName(c);
+      return { hex: c.hex, name: nm && nm.ja ? nm.ja.row.name : "" };
+    });
+  }
+
+  function updateStickyTop() {
+    var nav = document.querySelector(".subnav");
+    var top = nav ? Math.max(0, Math.round(nav.getBoundingClientRect().bottom)) : 0;
+    if (nav && getComputedStyle(nav).position !== "sticky") top = 0;
+    document.documentElement.style.setProperty("--sticky-top", (top + 10) + "px");
+  }
+
+  function bindPalette() {
+    updateStickyTop();
+    window.addEventListener("resize", updateStickyTop);
+    var sel = $("palTheme");
+    sel.appendChild(el("optgroup", { label: "厳選配色（COLOURlovers 上位992）" }, [el("option", { value: "curated", text: "厳選からおまかせ" })].concat(C.CURATED_MOODS.map(function (m) { return el("option", { value: "curated:" + m.key, text: "厳選：" + m.label }); }))));
+    C.PALETTE_GROUPS.forEach(function (g) {
+      var themes = C.PALETTE_THEMES.filter(function (t) { return t.group === g.key; });
+      sel.appendChild(el("optgroup", { label: g.label + "（" + themes.length + "）" }, [el("option", { value: "group:" + g.key, text: g.label + "からおまかせ" })].concat(themes.map(function (t) { return el("option", { value: t.key, text: t.label }); }))));
+    });
+    $("palGenBtn").addEventListener("click", function () { generatePal(); });
+    $("palBackBtn").addEventListener("click", palBack);
+    sel.addEventListener("change", function () { palLocks = []; generatePal(); });
+    $("palCount").addEventListener("change", function () { generatePal(); });
+    $("palCopyHex").addEventListener("click", function () { copyText(palCurrent.colors.map(function (c) { return c.hex; }).join(" "), "色コードをコピーしました"); });
+    $("palCopyCss").addEventListener("click", function () {
+      var lines = palNamesList().map(function (x, i) { return "  --color-" + (i + 1) + ": " + x.hex + ";" + (x.name ? " /* " + x.name + " */" : ""); });
+      copyText(":root {\n" + lines.join("\n") + "\n}", "CSS変数をコピーしました");
+    });
+    $("palToPcs").addEventListener("click", function () {
+      var ps = visibleParticipants();
+      if (!ps.length || !palCurrent) return;
+      ps.forEach(function (p, i) { p.color = palCurrent.colors[i % palCurrent.colors.length].hex; });
+      touch(); renderAll();
+      toast(ps.length + "人の探索者に配色を配りました。");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.code !== "Space" && e.key !== " ") return;
+      if (!$("colorDetails").open || $("dialog").open) return;
+      var a = document.activeElement;
+      if (a && /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A)$/.test(a.tagName) && a.id !== "palGenBtn") return;
+      var r = $("palBox").getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      e.preventDefault();
+      generatePal();
+    });
+  }
+
   /* ---------- テーマカラー検索 ---------- */
 
   var colorRows = null, colorMeta = null, colorLoading = false, colorLimit = 120, colorFamilyKey = "";
-  var COLOR_URLS = ["../../shared/color-names/colors-ja.json?v=20261130-01", "../../shared/color-names/colors-en.json?v=20261130-01"];
+  var COLOR_URLS = ["../../shared/color-names/colors-ja.json?v=20261130-02", "../../shared/color-names/colors-en.json?v=20261130-02"];
 
   function loadColors() {
     if (colorRows || colorLoading) return;
@@ -1026,6 +1226,7 @@
       }).concat(en.colors.map(function (c) { return { name: c[0], sub: "", hex: "#" + c[1], lang: "en", src: c[2] }; }));
       renderColorLegend();
       renderColors();
+      renderPalette();
     }).catch(function (e) {
       $("colorResults").textContent = "色データを読み込めませんでした（" + e.message + "）。";
     }).then(function () { colorLoading = false; });
@@ -1065,6 +1266,7 @@
     clear(sel);
     sel.appendChild(el("option", { value: "copy", text: "クリックで色コードをコピー" }));
     sel.appendChild(el("option", { value: "copyName", text: "クリックで「色名 色コード」をコピー" }));
+    sel.appendChild(el("option", { value: "palette", text: "クリックで配色の選んだ枠に入れる" }));
     T().participants.forEach(function (p) { sel.appendChild(el("option", { value: "pc:" + p.id, text: "クリックで " + displayName(p, "short") + " の色にする" })); });
     sel.value = Array.prototype.some.call(sel.options, function (o) { return o.value === cur; }) ? cur : "copy";
   }
@@ -1076,6 +1278,12 @@
       if (!p) return;
       p.color = row.hex; touch(); renderAll();
       toast(displayName(p, "short") + " の色を " + row.name + "（" + row.hex + "）にしました。");
+    } else if (act === "palette") {
+      if (!palCurrent) return;
+      var slot = palTarget >= 0 ? palTarget : palLocks.indexOf(false);
+      if (slot < 0) { toast("入れる枠がありません。配色の枠をクリックして選んでください。", "warn"); return; }
+      placeColor(slot, row.hex);
+      toast(row.name + " を配色の " + (slot + 1) + " 番目に入れました（固定）。");
     } else if (act === "copyName") copyText(row.name + " " + row.hex, row.name + " をコピーしました");
     else copyText(row.hex, row.hex + " をコピーしました");
   }
@@ -1093,7 +1301,9 @@
       var row = r.row, c = row._rgb;
       var dark = C.contrastRatio(c, { r: 0, g: 0, b: 0 }) >= C.contrastRatio(c, { r: 255, g: 255, b: 255 });
       grid.appendChild(el("div", { class: "color-tile" + (row.lang === "ja" ? " ja" : "") }, [
-        el("button", { type: "button", class: "color-swatch" + (dark ? " on-light" : " on-dark"), style: "background:" + row.hex, title: colorSourceTitle(row) + (row.jis ? "（JIS慣用色名）" : ""), onclick: function () { pickColor(row); } }, [
+        el("button", { type: "button", class: "color-swatch" + (dark ? " on-light" : " on-dark"), style: "background:" + row.hex, title: colorSourceTitle(row) + (row.jis ? "（JIS慣用色名）" : "") + "／配色の枠へドラッグで入れ替え", draggable: "true",
+          ondragstart: function (e) { e.dataTransfer.setData(DRAG_COLOR, row.hex); e.dataTransfer.setData("text/plain", row.hex); e.dataTransfer.effectAllowed = "copy"; },
+          onclick: function () { pickColor(row); } }, [
           el("span", { class: "color-name", text: row.name }),
           row.kana || row.jis ? el("span", { class: "color-kana", text: (row.kana || "") + (row.jis ? "　JIS" : "") }) : null,
           el("span", { class: "color-hex", text: row.hex + (r.dist != null ? "　ΔE " + r.dist.toFixed(1) : "") })
@@ -1112,7 +1322,12 @@
 
   function bindColors() {
     renderColorFamilies();
-    $("colorDetails").addEventListener("toggle", function () { if ($("colorDetails").open) loadColors(); });
+    $("colorDetails").addEventListener("toggle", function () {
+      if (!$("colorDetails").open) return;
+      updateStickyTop();
+      if (!palCurrent) generatePal(false);
+      loadColors();
+    });
     var timer = null;
     $("colorQuery").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { colorLimit = 120; renderColors(); }, 120); });
     $("colorLang").addEventListener("change", function () { colorLimit = 120; renderColors(); });
@@ -1714,7 +1929,10 @@
     if (!node) return;
     var d = node.querySelector("details");
     if (node.tagName !== "DETAILS" && d) d.open = true;
-    node.scrollIntoView({ behavior: "smooth", block: "start" });
+    // 上に固定されたヘッダーとナビの下にパネルの見出しが隠れないよう、その高さ分ずらす
+    var nav = document.querySelector(".subnav");
+    var offset = nav ? Math.max(0, nav.getBoundingClientRect().bottom) + 8 : 8;
+    window.scrollTo({ top: window.scrollY + node.getBoundingClientRect().top - offset, behavior: "smooth" });
     var focusable = node.querySelector("summary, input, button");
     if (focusable) focusable.focus({ preventScroll: true });
   }
@@ -1737,6 +1955,7 @@
     renderResistOptions();
     renderOccupations();
     renderColorActions();
+    if (palCurrent) $("palToPcs").disabled = !visibleParticipants().length;
     renderLogResult();
     renderChecklist();
     renderChoice();
@@ -1785,6 +2004,7 @@
     bindSkillControls();
     bindRollTools();
     bindOccupations();
+    bindPalette();
     bindColors();
     bindChoice();
     bindDice();
