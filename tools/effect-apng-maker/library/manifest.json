@@ -1286,6 +1286,175 @@
    "thumb": "thumb.webp?v=3"
   },
   {
+   "id": "transition.paper-burn",
+   "version": 1,
+   "status": "test",
+   "added": "2026-11-30",
+   "order": 9,
+   "category": "transition",
+   "kind": "procedural",
+   "type": "transition",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "name": {
+    "ja": "紙が燃える",
+    "en": "Paper burning",
+    "ko": "종이가 타오름",
+    "zh": "纸张燃烧"
+   },
+   "desc": {
+    "ja": "場面が紙のように焼けていく。赤く光る燃えさしの線が広がり、火の粉と灰が舞う。現れるときは、覆った色の紙が焼け落ちて次の場面が見える。",
+    "en": "The scene burns like paper: a glowing ember line spreads, with sparks and ash flying. When revealing, a sheet in the cover colour burns away to show the next scene.",
+    "ko": "장면이 종이처럼 타들어 간다. 붉게 빛나는 불씨의 선이 번지고 불똥과 재가 날린다. 나타날 때는 덮은 색의 종이가 타서 떨어지며 다음 장면이 보인다.",
+    "zh": "画面像纸一样燃烧，发光的余烬线蔓延开来，火星与灰烬飞舞。显现时，覆盖颜色的纸张烧尽，露出下一个场景。"
+   },
+   "tags": [
+    "紙",
+    "燃える",
+    "焼ける",
+    "炎",
+    "灰",
+    "paper",
+    "burn",
+    "fire",
+    "종이",
+    "불",
+    "纸张燃烧",
+    "燃烧"
+   ],
+   "use": [
+    "transition"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 0.8,
+    "max": 5
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "color",
+     "type": "color",
+     "label": {
+      "ja": "焼けたあと・紙の色",
+      "en": "Burnt / paper colour",
+      "ko": "탄 뒤·종이 색",
+      "zh": "烧后／纸张颜色"
+     },
+     "default": "#0b0806",
+     "swatches": [
+      "#0b0806",
+      "#000000",
+      "#d9c7a1",
+      "#f4efe4",
+      "#3a0a0a"
+     ]
+    },
+    {
+     "key": "from",
+     "type": "select",
+     "label": {
+      "ja": "燃えはじめ",
+      "en": "Starts burning at",
+      "ko": "타기 시작하는 곳",
+      "zh": "起火位置"
+     },
+     "default": "bottom",
+     "options": [
+      {
+       "value": "bottom",
+       "label": {
+        "ja": "下",
+        "en": "Bottom",
+        "ko": "아래",
+        "zh": "下"
+       }
+      },
+      {
+       "value": "top",
+       "label": {
+        "ja": "上",
+        "en": "Top",
+        "ko": "위",
+        "zh": "上"
+       }
+      },
+      {
+       "value": "left",
+       "label": {
+        "ja": "左",
+        "en": "Left",
+        "ko": "왼쪽",
+        "zh": "左"
+       }
+      },
+      {
+       "value": "right",
+       "label": {
+        "ja": "右",
+        "en": "Right",
+        "ko": "오른쪽",
+        "zh": "右"
+       }
+      },
+      {
+       "value": "center",
+       "label": {
+        "ja": "中央",
+        "en": "Centre",
+        "ko": "중앙",
+        "zh": "中央"
+       }
+      },
+      {
+       "value": "spots",
+       "label": {
+        "ja": "あちこちから",
+        "en": "Several spots",
+        "ko": "여러 곳에서",
+        "zh": "多处"
+       }
+      }
+     ]
+    },
+    {
+     "key": "sparks",
+     "type": "range",
+     "label": {
+      "ja": "火の粉と灰",
+      "en": "Sparks and ash",
+      "ko": "불똥과 재",
+      "zh": "火星与灰烬"
+     },
+     "min": 0,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "transition/paper-burn",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "weather.rain",
    "version": 2,
    "status": "test",
