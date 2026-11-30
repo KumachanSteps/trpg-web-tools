@@ -35,6 +35,7 @@
       choice: { selected: [], count: 1, secret: false, comment: "", nameMode: "name" },
       dice: { tables: [], current: null },
       report: { scenario: "", kp: "", edition: "auto", date: "" },
+      libOut: { text: "", mode: "kp", open: true },
       ui: { pinned: [], skill: { query: "", filter: "all", sort: "category", fill: true, rare: false, starFilled: true, threshold: 70, category: "", tag: "" } }
     };
   }
@@ -61,6 +62,7 @@
       out.choice = Object.assign({ selected: [], count: 1, secret: false, comment: "", nameMode: "name" }, t.choice || {});
       out.dice = Object.assign({ tables: [], current: null }, t.dice || {});
       out.report = Object.assign({ scenario: "", kp: "", edition: "auto", date: "" }, t.report || {});
+      out.libOut = Object.assign({ text: "", mode: "kp", open: true }, t.libOut || {});
       out.ui = Object.assign({ pinned: [] }, t.ui || {});
       out.ui.skill = Object.assign({}, newTable().ui.skill, (t.ui && t.ui.skill) || {});
       out.participants = (Array.isArray(t.participants) ? t.participants : []).filter(function (p) {

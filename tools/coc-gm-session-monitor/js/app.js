@@ -2028,6 +2028,11 @@
     if ((it.tags || []).length) box.appendChild(el("div", { class: "lib-links", style: "margin-top:6px" }, it.tags.map(function (t) {
       return el("button", { type: "button", class: "chip", text: t, onclick: function () { $("libTag").value = t; renderLibrary(); } });
     })));
+    var lint = C.lintLibraryEntry(libKind, it);
+    if (lint.length) box.appendChild(el("div", { class: "lib-lint", role: "note" }, [
+      el("b", { text: "テキスト規則の注意（" + lint.length + "）" }),
+      el("ul", null, lint.map(function (w) { return el("li", { text: w.rule + "：" + w.text }); }))
+    ]));
     if (libKind === "spell") renderSpellBody(box, it);
     else if (libKind === "weapon") renderWeaponBody(box, it);
     else if (libKind === "artifact") renderArtifactBody(box, it);
@@ -2035,7 +2040,8 @@
     if (it.source) box.appendChild(libSection("出典", [el("p", { class: "lib-text", text: it.source })]));
     if (it.memo) box.appendChild(libSection("メモ", [el("p", { class: "lib-text", text: it.memo })]));
     var btns = [
-      el("button", { type: "button", class: "btn small", text: "編集", onclick: function () { libEdit(libKind, it); } }),
+      el("button", { type: "button", class: "btn small", text: "テキストに追加", title: "右の出力パネルに、規則に沿ったテキストを足す", onclick: function () { libOutAdd([[libKind, it]]); } }),
+      el("button", { type: "button", class: "btn small ghost", text: "編集", onclick: function () { libEdit(libKind, it); } }),
       el("button", { type: "button", class: "btn small ghost", text: "複製", onclick: function () {
         var copy = C.normalizeLibraryEntry(libKind, Object.assign({}, it, { id: null, name: it.name + "（複製）" }));
         copy.updatedAt = Store.nowIso();
@@ -2211,10 +2217,12 @@
     } else if (kind === "artifact") {
       parts.push(text("category", "種類", { placeholder: "例：書物、道具、装置" }), text("sanLoss", "正気度喪失", { placeholder: "例：1D6、または 0/1D4" }),
         text("mythos", "クトゥルフ神話技能", { placeholder: "例：+5%" }), text("study", "研究・使用にかかる時間"), text("cost", "使用コスト"), text("spells", "含まれる呪文（、区切り）"),
-        text("effect", "効果・内容（自分用の要約）", { rows: "4" }, true, "ルールブックの文章をそのまま写さず、卓で使う分だけ要約するのがおすすめです。"));
+        text("effect", "効果・内容（自分用の要約、120字以内）", { rows: "4" }, true, "ルールブックの文章をそのまま写さず、卓で使う分だけ要約します（規則 R1・R5）。"),
+        text("public", "PL向けの描写（PL公開用テキストに出す。120字以内）", { rows: "2" }, true));
     } else if (kind === "spell") {
       parts.push(text("cost", "コスト", { placeholder: "例：MP 5、正気度 1D4" }), text("castTime", "詠唱時間"), text("duration", "持続"), text("range", "範囲・対象"),
-        text("effect", "効果（自分用の要約）", { rows: "4" }, true, "ルールブックの文章をそのまま写さず、卓で使う分だけ要約するのがおすすめです。"));
+        text("effect", "効果（自分用の要約、120字以内）", { rows: "4" }, true, "ルールブックの文章をそのまま写さず、卓で使う分だけ要約します（規則 R1・R5）。"),
+        text("public", "PL向けの描写（空ならPL公開用には効果の要約を出す）", { rows: "2" }, true));
     } else {
       var grid = el("div", { class: "stat-grid" });
       inputs.stats = {};
@@ -2229,9 +2237,10 @@
         text("mov", "MOV"), text("armor", "装甲"),
         text("attacks", "攻撃（1行に1つ：名前 成功率 ダメージ メモ）", { rows: "3", placeholder: "触手 50% 1D6+DB\n噛みつき 35% 1D8 つかみ" }, true),
         text("sanLoss", "正気度喪失（成功/失敗）", { placeholder: "例：1/1D6" }), text("spells", "呪文（、区切り）"),
-        text("abilities", "特殊能力", { rows: "3" }, true));
+        text("abilities", "特殊能力（120字以内）", { rows: "3" }, true),
+        text("public", "PL向けの描写（PL公開用テキストに出す。120字以内）", { rows: "2" }, true));
     }
-    parts.push(text("source", "出典（書名・ページ）", null, true), text("memo", "メモ", { rows: "2" }, true));
+    parts.push(text("source", "出典（書名・ページ。自作・改変なら「（改変）」等も）", { placeholder: "例：基本ルールブック p.123" }, true), text("memo", "メモ", { rows: "2" }, true));
     var form = el("div", { class: "lib-form" }, parts);
     openDialog((isNew ? "登録：" : "編集：") + kindLabel(kind), form, [
       { label: "やめる", value: "cancel" },
@@ -2274,7 +2283,64 @@
     return { added: added, updated: updated };
   }
 
+  /* 右の出力パネル（卓ごとに保存。自由に編集できる） */
+  function OUT() { var t = T(); return t.libOut || (t.libOut = { text: "", mode: "kp", open: true }); }
+
+  function renderLibOut() {
+    var o = OUT();
+    $("libOut").parentNode.classList.toggle("out-closed", !o.open);
+    $("libOutToggle").setAttribute("aria-expanded", String(!!o.open));
+    $("libOutKp").setAttribute("aria-pressed", String(o.mode !== "pl"));
+    $("libOutPl").setAttribute("aria-pressed", String(o.mode === "pl"));
+    if (document.activeElement !== $("libOutText")) $("libOutText").value = o.text || "";
+    var n = (o.text || "").length;
+    $("libOutInfo").textContent = (o.mode === "pl" ? "PL公開用" : "KP用") + "で追加します・" + n + "字・この卓に保存（規則 " + C.SCENARIO_TEXT_RULES.version + "）";
+  }
+
+  function libOutAdd(pairs) {
+    var o = OUT(), warn = 0;
+    var blocks = pairs.map(function (p) {
+      var kind = p[0], it = p[1];
+      warn += C.lintLibraryEntry(kind, it).length;
+      var rolled = kind === "creature" ? libRolled[it.id] : null;
+      return C.scenarioText(kind, it, o.mode, { stats: rolled || null, rolled: !!rolled });
+    });
+    if (!blocks.length) return;
+    o.text = (o.text && o.text.trim() ? o.text.replace(/\s+$/, "") + "\n\n" : "") + blocks.join("\n\n") + "\n";
+    o.open = true;
+    touch(); renderLibOut();
+    var ta = $("libOutText"); ta.scrollTop = ta.scrollHeight;
+    toast(blocks.length + "件をテキストに追加しました" + (warn ? "（規則の注意 " + warn + "件：詳細で確認）" : "") + "。", warn ? "warn" : "");
+  }
+
+  function rulesDialog2() {
+    var R = C.SCENARIO_TEXT_RULES;
+    openDialog("シナリオ・セッション用テキストの規則（" + R.version + "）", el("div", null, [
+      el("p", { class: "hint", text: "ルールブック・サプリの丸写しをせず、KP・PLが卓でそれだけ見れば回せる量にするための規則です。使いながら改訂します（全文はツールの docs/scenario-text-rules.md）。" }),
+      el("ul", { class: "rules-list" }, R.rules.map(function (r) { return el("li", null, [el("b", { text: r[0] }), r[1]]); }))
+    ]), [{ label: "閉じる", value: "cancel" }]);
+  }
+
+  function bindLibOut() {
+    $("libOutToggle").addEventListener("click", function () { var o = OUT(); o.open = !o.open; touch(); renderLibOut(); });
+    $("libOutKp").addEventListener("click", function () { OUT().mode = "kp"; touch(); renderLibOut(); });
+    $("libOutPl").addEventListener("click", function () { OUT().mode = "pl"; touch(); renderLibOut(); });
+    $("libOutText").addEventListener("input", function () { OUT().text = $("libOutText").value; touch(); renderLibOut(); });
+    $("libOutCopy").addEventListener("click", function () { copyText($("libOutText").value.trim(), "テキストをコピーしました"); });
+    $("libOutRules").addEventListener("click", rulesDialog2);
+    $("libOutClear").addEventListener("click", function () {
+      if (!OUT().text) return;
+      confirmDialog("テキストをクリア", "出力パネルの内容（この卓の分）を消します。", "消す", true).then(function (ok) { if (ok) { OUT().text = ""; touch(); renderLibOut(); } });
+    });
+    $("libOutAddAll").addEventListener("click", function () {
+      var rows = C.searchLibrary(libItems(libKind), { query: $("libQuery").value, edition: $("libEdition").value, tag: $("libTag").value });
+      if (!rows.length) { toast("追加する項目がありません。", "warn"); return; }
+      libOutAdd(rows.map(function (it) { return [libKind, it]; }));
+    });
+  }
+
   function bindLibrary() {
+    bindLibOut();
     $("libQuery").addEventListener("input", renderLibrary);
     $("libEdition").addEventListener("change", renderLibrary);
     $("libTag").addEventListener("change", renderLibrary);
@@ -2332,6 +2398,7 @@
     renderDice();
     renderReport();
     renderLibrary();
+    renderLibOut();
   }
 
   function init() {

@@ -1471,10 +1471,10 @@
     return String(v || "").split(/[,，、\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
   }
 
-  var CREATURE_TEXT = ["name", "edition", "hp", "mp", "db", "build", "mov", "armor", "attacks", "sanLoss", "abilities", "spells", "source", "memo"];
-  var SPELL_TEXT = ["name", "edition", "cost", "castTime", "duration", "range", "effect", "source", "memo"];
+  var CREATURE_TEXT = ["name", "edition", "hp", "mp", "db", "build", "mov", "armor", "attacks", "sanLoss", "abilities", "spells", "public", "source", "memo"];
+  var SPELL_TEXT = ["name", "edition", "cost", "castTime", "duration", "range", "effect", "public", "source", "memo"];
   var WEAPON_TEXT = ["name", "edition", "skill", "damage", "range", "rof", "ammo", "malfunction", "price", "era", "source", "memo"];
-  var ARTIFACT_TEXT = ["name", "edition", "category", "sanLoss", "mythos", "study", "cost", "effect", "spells", "source", "memo"];
+  var ARTIFACT_TEXT = ["name", "edition", "category", "sanLoss", "mythos", "study", "cost", "effect", "spells", "public", "source", "memo"];
   // 種類（タブの順）。key は保存・取り込みで使う
   var LIB_KINDS = [
     { key: "weapon", list: "weapons", label: "武器", fields: WEAPON_TEXT },
@@ -1583,18 +1583,121 @@
     });
   }
 
+  /* ---------- シナリオ・セッション用テキスト（docs/scenario-text-rules.md と合わせる） ---------- */
+
+  var SCENARIO_TEXT_RULES = {
+    version: "v1 / 2026-11-30",
+    rules: [
+      ["R1", "原文をそのまま、またはほぼそのまま写さない。説明は自分の言葉の要約にする。"],
+      ["R2", "背景設定・歴史・フレーバーテキストは書かない（必要なら「原本 p.○ 参照」）。"],
+      ["R3", "表・一覧を丸ごと載せない。そのシナリオで使う項目だけ。"],
+      ["R4", "数値は判定・処理に要るものだけ（武器：技能・ダメージ・射程・回数・装弾数・故障／神話生物：能力値・HP・DB・MOV・装甲・攻撃・SAN／呪文：コスト・時間・持続・範囲・効果要約／アーティファクト：種類・SAN・神話・研究期間・コスト・効果要約・呪文名）。"],
+      ["R5", "要約・描写は1項目120字以内。足りなければ原本参照。"],
+      ["R6", "出典（書名とページ）を必ず書く。"],
+      ["R7", "自作・改変した値は出典の横に「（改変）」「（自作）」。"],
+      ["R8", "1項目は見出し【種類】名前（版）＋本文8行以内。"],
+      ["R9", "本文は「項目：値」を／でつなぎ、空の項目は書かない。"],
+      ["R10", "攻撃は「名前 成功率%（ダメージ、メモ）」を、でつなぐ。+DB はそのまま。"],
+      ["R11", "項目どうしは空行1行で区切る。"],
+      ["R12", "KP用は数値・要約・出典をすべて。"],
+      ["R13", "PL公開用はPLが知ってよいことだけ（神話生物は名前・描写・正気度ロール、アーティファクトは名前・種類・描写、呪文は名前・コスト・時間・持続・範囲・描写、武器はKP用から出典を除いたもの）。"],
+      ["R14", "PL向けの描写が空なら、神話生物・アーティファクトは名前だけ。"]
+    ]
+  };
+  var SUMMARY_LIMIT = 120;
+
+  function joinParts(pairs) {
+    return pairs.filter(function (p) { return p[1] !== undefined && p[1] !== null && String(p[1]).trim() !== ""; })
+      .map(function (p) { return p[0] ? p[0] + "：" + String(p[1]).trim() : String(p[1]).trim(); }).join("／");
+  }
+  function oneLine(s) { return String(s || "").replace(/\s*\r?\n\s*/g, " ").trim(); }
+
+  /*
+   * kind の項目 it を、規則に沿ったテキストにする。mode: "kp" | "pl"。
+   * opts.stats は神話生物の creatureStats（無ければ平均）。
+   */
+  function scenarioText(kind, it, mode, opts) {
+    opts = opts || {};
+    var k = libKindOf(kind);
+    var head = "【" + k.label + "】" + it.name + (it.edition ? "（" + (it.edition === "7e" ? "7版" : "6版") + "）" : "");
+    var lines = [head];
+    function add(s) { if (s && String(s).trim()) lines.push(s); }
+    var pl = mode === "pl";
+    if (k.key === "weapon") {
+      add(joinParts([["技能", it.skill], ["ダメージ", it.damage], ["射程", it.range], ["回数", it.rof], ["装弾数", it.ammo], ["故障", it.malfunction]]));
+      add(joinParts([["価格", it.price], ["年代", it.era]]));
+    } else if (k.key === "creature") {
+      if (pl) {
+        add(oneLine(it.public));
+        if (it.sanLoss) add("正気度ロール（" + it.sanLoss + "）");
+      } else {
+        var st = opts.stats || creatureStats(it, "avg");
+        var ab = LIB_STATS.filter(function (s) { return st.values[s] !== undefined; }).map(function (s) { return s + " " + st.values[s]; }).join(" ");
+        if (ab) add(ab + "（" + (opts.rolled ? "ロール値" : "平均値") + "）");
+        var d = st.derived;
+        add(joinParts([["HP", d.HP], ["MP", d.MP], ["DB", d.DB], [it.edition === "7e" ? "ビルド" : "", it.edition === "7e" ? d.Build : null], ["MOV", it.mov], ["装甲", oneLine(it.armor)]]));
+        var atk = String(it.attacks || "").split(/\r?\n/).map(parseAttackLine).filter(Boolean).map(function (a) {
+          var inner = [a.damage, a.note].filter(Boolean).join("、");
+          return a.name + (typeof a.chance === "number" ? " " + a.chance + "%" : "") + (inner ? "（" + inner + "）" : "");
+        }).join("、");
+        add(atk ? "攻撃：" + atk : "");
+        add(joinParts([["正気度喪失", it.sanLoss]]));
+        add(it.abilities ? "特殊能力：" + oneLine(it.abilities) : "");
+        add(it.spells ? "呪文：" + oneLine(it.spells) : "");
+      }
+    } else if (k.key === "spell") {
+      add(joinParts([["コスト", it.cost], ["詠唱", it.castTime], ["持続", it.duration], ["範囲", it.range]]));
+      var eff = pl ? (it.public || it.effect) : it.effect;
+      add(eff ? "効果：" + oneLine(eff) : "");
+    } else if (k.key === "artifact") {
+      if (pl) {
+        add(joinParts([["種類", it.category]]));
+        add(oneLine(it.public));
+      } else {
+        add(joinParts([["種類", it.category], ["正気度喪失", it.sanLoss], ["クトゥルフ神話", it.mythos], ["研究", it.study], ["コスト", it.cost]]));
+        add(it.effect ? "内容：" + oneLine(it.effect) : "");
+        add(it.spells ? "呪文：" + oneLine(it.spells) : "");
+      }
+    }
+    if (!pl && it.public && k.key !== "weapon") add("PL向け描写：" + oneLine(it.public));
+    if (!pl && it.source) add("出典：" + oneLine(it.source));
+    return lines.join("\n");
+  }
+
+  // 規則に照らした注意（保存は止めない）。[{ rule, text }]
+  function lintLibraryEntry(kind, it) {
+    var k = libKindOf(kind).key, out = [];
+    function long(field, label) {
+      var v = String(it[field] || "").trim();
+      if (v.length > SUMMARY_LIMIT) out.push({ rule: "R5", text: label + "が" + v.length + "字（" + SUMMARY_LIMIT + "字以内に）" });
+    }
+    long("effect", k === "artifact" ? "内容" : "効果");
+    long("abilities", "特殊能力");
+    long("public", "PL向けの描写");
+    var src = String(it.source || "").trim();
+    if (!src) out.push({ rule: "R6", text: "出典が空" });
+    else if (!/p\.|ｐ\.|ページ|頁|\d/i.test(src)) out.push({ rule: "R6", text: "出典にページがない" });
+    if (k === "creature" && !Object.keys(it.stats || {}).length && !String(it.hp || "").trim()) out.push({ rule: "R4", text: "能力値もHPもない" });
+    if (k === "weapon" && !String(it.damage || "").trim()) out.push({ rule: "R4", text: "ダメージが空" });
+    if (k === "spell" && !String(it.cost || "").trim()) out.push({ rule: "R4", text: "コストが空" });
+    var quotes = [it.effect, it.abilities, it.public, it.memo].join("\n").match(/「[^」]{41,}」/g);
+    if (quotes) out.push({ rule: "R1", text: "「」の引用が40字を超えている（" + quotes.length + "か所）" });
+    return out;
+  }
+
   // 架空のサンプル（実在のルールブックのデータではない）
   var LIBRARY_SAMPLE = {
     weapons: [{
       id: "weapon-sample-gonaitan", name: "古びた護身刀（サンプル）", edition: "6e", tags: ["サンプル", "架空", "近接"],
       skill: "ナイフ", damage: "1D4+2+DB", range: "タッチ", rof: "1", ammo: "", malfunction: "", price: "—", era: "1920年代",
-      source: "このツールの入力例（架空）", memo: "登録の書き方の見本です。技能名は探索者の技能と同じ名前にすると、判定コマンドにその人の技能値が入ります。"
+      source: "このツールの入力例（架空） p.1", memo: "登録の書き方の見本です。技能名は探索者の技能と同じ名前にすると、判定コマンドにその人の技能値が入ります。"
     }],
     artifacts: [{
       id: "artifact-sample-shiosai", name: "潮騒の手記（サンプル）", edition: "6e", tags: ["サンプル", "架空", "書物"],
       category: "書物", sanLoss: "1D3", mythos: "+2%", study: "2週間", cost: "",
       effect: "海辺の村の古老が書き残した手記。読み終えると「霧の呼び声（サンプル）」を学べる。", spells: "霧の呼び声（サンプル）",
-      source: "このツールの入力例（架空）", memo: "登録の書き方の見本です。"
+      public: "潮で波打った革表紙のノート。海と霧のことが、震えた字で書き込まれている。",
+      source: "このツールの入力例（架空） p.1", memo: "登録の書き方の見本です。"
     }],
     creatures: [{
       id: "creature-sample-kirihami", name: "霧喰み（サンプル）", aliases: ["きりはみ"], edition: "6e", tags: ["サンプル", "架空"],
@@ -1602,12 +1705,13 @@
       armor: "なし（霧の体。物理ダメージ半減）", mov: "8",
       attacks: "絡みつく霧 45% 1D6+DB\n吸い取る 30% 1D3 POWを1吸う",
       sanLoss: "0/1D6", abilities: "霧の中では見えにくい（目星 −20%）。", spells: "霧の呼び声（サンプル）",
-      source: "このツールの入力例（架空）", memo: "登録の書き方の見本です。消して構いません。"
+      public: "灰色の霧が人の背丈ほどに固まり、湿った音を立てて這い寄ってくる。",
+      source: "このツールの入力例（架空） p.1", memo: "登録の書き方の見本です。消して構いません。"
     }],
     spells: [{
       id: "spell-sample-kirinoyobigoe", name: "霧の呼び声（サンプル）", edition: "6e", tags: ["サンプル", "架空"],
       cost: "MP 3、正気度 1", castTime: "1ラウンド", duration: "10分", range: "半径30m",
-      effect: "周囲に濃い霧を呼ぶ。視界による判定は −20%。", source: "このツールの入力例（架空）", memo: "登録の書き方の見本です。"
+      effect: "周囲に濃い霧を呼ぶ。視界による判定は −20%。", source: "このツールの入力例（架空） p.1", memo: "登録の書き方の見本です。"
     }]
   };
 
@@ -1778,6 +1882,9 @@
 
   var api = {
     LIB_STATS: LIB_STATS,
+    SCENARIO_TEXT_RULES: SCENARIO_TEXT_RULES,
+    scenarioText: scenarioText,
+    lintLibraryEntry: lintLibraryEntry,
     LIB_KINDS: LIB_KINDS,
     libKindOf: libKindOf,
     emptyLibrary: emptyLibrary,

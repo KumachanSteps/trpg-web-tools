@@ -530,3 +530,21 @@ test("LIB-01 呪文・神話生物：ダイス式・副能力値・コマンド�
   const arr = C.parseLibraryImport(JSON.stringify([{ name: "銃", damage: "1D10" }, { name: "本", effect: "x", cost: "" }, { name: "術", castTime: "1R" }, { name: "獣", stats: { STR: "3D6" } }]));
   assert.deepEqual(C.LIB_KINDS.map((k) => arr[k.list].length), [1, 1, 1, 1]);
 });
+
+test("LIB-02 シナリオ用テキスト：KP用・PL公開用・規則チェック", () => {
+  const cr = C.normalizeLibraryEntry("creature", C.LIBRARY_SAMPLE.creatures[0]);
+  const kp = C.scenarioText("creature", cr, "kp");
+  const pl = C.scenarioText("creature", cr, "pl");
+  assert.ok(kp.startsWith("【神話生物】霧喰み（サンプル）（6版）\n"));
+  assert.ok(kp.includes("攻撃：絡みつく霧 45%（1D6+DB）") && kp.includes("出典："));
+  assert.ok(kp.split("\n").length <= 9, "R8 見出し＋8行以内");
+  assert.ok(!pl.includes("STR") && !pl.includes("攻撃") && !pl.includes("出典") && pl.includes("正気度ロール（0/1D6）"), "R13");
+  const art = C.normalizeLibraryEntry("artifact", Object.assign({}, C.LIBRARY_SAMPLE.artifacts[0], { public: "" }));
+  assert.equal(C.scenarioText("artifact", art, "pl"), "【アーティファクト】潮騒の手記（サンプル）（6版）\n種類：書物", "R14");
+  const sp = C.normalizeLibraryEntry("spell", C.LIBRARY_SAMPLE.spells[0]);
+  assert.ok(C.scenarioText("spell", sp, "pl").includes("効果：周囲に濃い霧"));
+  for (const k of C.LIB_KINDS) assert.deepEqual(C.lintLibraryEntry(k.key, C.normalizeLibraryEntry(k.key, C.LIBRARY_SAMPLE[k.list][0])), [], k.key);
+  const bad = C.normalizeLibraryEntry("spell", { name: "x", effect: "あ".repeat(121) + "「" + "い".repeat(41) + "」", source: "基本ルールブック" });
+  assert.deepEqual(C.lintLibraryEntry("spell", bad).map((w) => w.rule), ["R5", "R6", "R4", "R1"]);
+  assert.ok(C.SCENARIO_TEXT_RULES.rules.length >= 14);
+});
