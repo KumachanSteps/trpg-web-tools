@@ -136,7 +136,29 @@ export default {
         shape: Array.from({ length: 5 }, () => 0.55 + r() * 0.6)
       });
     }
-    return { F, tex, parts, img: null, heat: [0, 0, 0] };
+    // 燃えたあと（覆うとき）・燃える紙（現れるとき）の絵：選んだ色に紙のむらを乗せたもの、または画像（画面いっぱいに切り抜く）
+    const base = new Uint8ClampedArray(w * h * 4);
+    let light = false;
+    if (P.image && typeof OffscreenCanvas !== 'undefined') {
+      const c = new OffscreenCanvas(w, h);
+      const x = c.getContext('2d');
+      const iw = P.image.width, ih = P.image.height;
+      const k = Math.max(w / iw, h / ih);
+      x.drawImage(P.image, (w - iw * k) / 2, (h - ih * k) / 2, iw * k, ih * k);
+      base.set(x.getImageData(0, 0, w, h).data);
+      for (let j = 3; j < base.length; j += 4) base[j] = 255;
+    } else {
+      const [cr, cg, cb] = hexToRgb(P.color);
+      light = (0.3 * cr + 0.59 * cg + 0.11 * cb) / 255 > 0.6;
+      for (let i = 0, j = 0; i < tex.length; i++, j += 4) {
+        base[j] = cr * tex[i]; base[j + 1] = cg * tex[i]; base[j + 2] = cb * tex[i]; base[j + 3] = 255;
+      }
+    }
+    // 燃えたすぐあとの灰の色：白っぽい色に燃えるときは明るい灰
+    const ash = light ? [196, 190, 182] : [62, 56, 50];
+    // 燃える線から離れたところは、むらのない選んだ色そのもの（最初と最後のコマが選んだ色ちょうどになる）
+    const pure = P.image ? null : hexToRgb(P.color);
+    return { F, tex, base, ash, pure, parts, img: null, heat: [0, 0, 0] };
   },
 
   cover(ctx, p, P, st, S) {
@@ -147,16 +169,17 @@ export default {
     const q = revealing ? 1 - p : p;
     const qe = 0.45 * q + 0.55 * smooth(q);
     const charW = revealing ? CHAR_IN : CHAR_OUT;
-    const b0 = -(EMBER + SCORCH) - 0.01, b1 = 1 + charW + 0.01;
+    // 始まりと終わりのコマが、むらのない選んだ色ちょうど（または何もなし）になるところまで線を進める
+    const b0 = -(EMBER + SCORCH * 4) - 0.01, b1 = 1 + charW * 4 + 0.01;
     const b = b0 + (b1 - b0) * qe;
 
     if (!st.img || st.img.width !== w || st.img.height !== h) st.img = ctx.createImageData(w, h);
     const data = st.img.data;
     const { F, tex } = st;
-    const [cr, cg, cb] = hexToRgb(P.color);
+    const { base, pure } = st;
     const hc = st.heat;
     const flick = q * 40;
-    const ASH = [62, 56, 50];
+    const ASH = st.ash;
     const BROWN = [78, 40, 14];
 
     for (let i = 0, j = 0; i < F.length; i++, j += 4) {
@@ -165,7 +188,10 @@ export default {
       let R = 0, G = 0, B = 0, A = 0;
       if (d < -charW) {
         // 燃えきったところ
-        if (!revealing) { R = cr * t; G = cg * t; B = cb * t; A = 255; }
+        if (!revealing) {
+          R = base[j]; G = base[j + 1]; B = base[j + 2]; A = 255;
+          if (pure) { const m = clamp((-d - charW) / (charW * 3)); R += (pure[0] - R) * m; G += (pure[1] - G) * m; B += (pure[2] - B) * m; }
+        }
       } else if (d < 0) {
         // 燃えた側のふち：灰 → 赤い炭
         const k = (d + charW) / charW; // 0 奥 → 1 燃える線
@@ -174,11 +200,11 @@ export default {
         if (revealing) {
           A = 255 * Math.pow(k, 0.8);
           const g = smooth(k);
-          R = ASH[0] * 0.5 * (1 - coal) + hc[0] * coal; G = ASH[1] * 0.5 * (1 - coal) + hc[1] * coal; B = ASH[2] * 0.5 * (1 - coal) + hc[2] * coal;
+          R = 31 * (1 - coal) + hc[0] * coal; G = 28 * (1 - coal) + hc[1] * coal; B = 25 * (1 - coal) + hc[2] * coal;
           A *= 0.6 + 0.4 * g;
         } else {
           const a = smooth(k);
-          const br = cr * t * (1 - a) + ASH[0] * t * a, bg = cg * t * (1 - a) + ASH[1] * t * a, bb = cb * t * (1 - a) + ASH[2] * t * a;
+          const br = base[j] * (1 - a) + ASH[0] * t * a, bg = base[j + 1] * (1 - a) + ASH[1] * t * a, bb = base[j + 2] * (1 - a) + ASH[2] * t * a;
           R = br * (1 - coal) + hc[0] * coal; G = bg * (1 - coal) + hc[1] * coal; B = bb * (1 - coal) + hc[2] * coal;
           A = 255;
         }
@@ -196,7 +222,7 @@ export default {
         heatColor(0.5, hc);
         if (revealing) {
           // 紙の上の焦げ
-          const pr = cr * t, pg = cg * t, pb = cb * t;
+          const pr = base[j], pg = base[j + 1], pb = base[j + 2];
           R = pr * (1 - burn) + BROWN[0] * t * burn; G = pg * (1 - burn) + BROWN[1] * t * burn; B = pb * (1 - burn) + BROWN[2] * t * burn;
           R = R * (1 - glow) + hc[0] * glow; G = G * (1 - glow) + hc[1] * glow; B = B * (1 - glow) + hc[2] * glow;
           A = 255;
@@ -209,7 +235,8 @@ export default {
         }
       } else if (revealing) {
         // まだ燃えていない紙
-        R = cr * t; G = cg * t; B = cb * t; A = 255;
+        R = base[j]; G = base[j + 1]; B = base[j + 2]; A = 255;
+        if (pure) { const m = clamp((d - EMBER - SCORCH) / (SCORCH * 3)); R += (pure[0] - R) * m; G += (pure[1] - G) * m; B += (pure[2] - B) * m; }
       }
       data[j] = R; data[j + 1] = G; data[j + 2] = B; data[j + 3] = A;
     }

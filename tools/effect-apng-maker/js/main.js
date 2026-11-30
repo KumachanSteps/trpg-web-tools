@@ -2,9 +2,9 @@
  * 演出APNGメーカー — 画面のつなぎこみ
  *   ライブラリ（左）→ 選んだアセットを プレビュー（中央）に重ね、調整（右）で設定を変えて書き出す。
  */
-import { I18N } from './i18n.js';
+import { I18N } from './i18n.js?v=20261130-2';
 import { loadManifest, EffectInstance, defaultParams, frameTimes } from './engine.js?v=20261130-2';
-import { Stage } from './stage.js';
+import { Stage, dbGet, dbSet } from './stage.js?v=20261130-2';
 
 const C = window.TextApngCodec;
 const STORE_KEY = 'effectApngMaker.settings';
@@ -380,6 +380,10 @@ function renderControls() {
       const sw = (p.swatches || []).map(c => `<button type="button" class="swatch${c.toLowerCase() === String(v).toLowerCase() ? ' is-on' : ''}" data-swatch="${p.key}" data-color="${c}" style="--sw:${c}" aria-label="${c}"></button>`).join('');
       return field(label, `<div class="color-row">${sw}<input type="color" data-param="${p.key}" value="${v}" /></div>`);
     }
+    if (p.type === 'image') {
+      const name = v ? String(v).replace(/#\d+$/, '') : m.imageNone;
+      return field(label, `<div class="point-row image-param"><span class="point-readout" title="${escapeHtml(name)}">${escapeHtml(name)}</span><button type="button" class="ghost-button small" data-img-pick="${p.key}">${escapeHtml(m.imagePick)}</button>${v ? `<button type="button" class="ghost-button small" data-img-clear="${p.key}">${escapeHtml(m.imageClear)}</button>` : ''}<input type="file" accept="image/png,image/jpeg,image/webp" hidden data-img-file="${p.key}" /></div>`);
+    }
     if (p.type === 'point') return field(label, `<div class="point-row"><span class="point-readout">X ${Math.round(v.x * 100)}% · Y ${Math.round(v.y * 100)}%</span><button type="button" class="ghost-button small" data-pick="${p.key}">${escapeHtml(m.pickOnStage)}</button></div>`);
     return '';
   }).join('');
@@ -455,6 +459,14 @@ function onControlClick(e) {
     scheduleRebuild();
     return;
   }
+  if (btn.dataset.imgPick) {
+    btn.parentNode.querySelector(`[data-img-file="${btn.dataset.imgPick}"]`).click();
+    return;
+  }
+  if (btn.dataset.imgClear) {
+    setParamImage(a, btn.dataset.imgClear, null);
+    return;
+  }
   if (btn.dataset.pick) {
     const key = btn.dataset.pick;
     toast(t().pickPoint);
@@ -487,8 +499,52 @@ const LIVE_BUDGET_MS = 18;
 const CACHE_MAX = { w: 640, h: 360 };
 const CACHE_FPS = 15;
 
-function makeInstance(a, s, w, h, fps) {
-  return new EffectInstance(a, s.params, {
+/* ---------- 画像の設定項目（type: "image"） ----------
+ * 設定には「画像の名前#番号」だけを入れ、画像そのものはメモリと IndexedDB（このブラウザの中だけ）に置く。
+ * 演出を作るときに、名前の代わりに ImageBitmap を渡す。 */
+const paramImages = new Map();
+const imageDbKey = (a, key) => `param:${a.id}:${key}`;
+
+async function resolveParams(a, params) {
+  const out = { ...params };
+  for (const p of a.params || []) {
+    if (p.type !== 'image') continue;
+    const token = params[p.key];
+    out[p.key] = null;
+    if (!token) continue;
+    const mapKey = `${a.id}:${p.key}`;
+    let hit = paramImages.get(mapKey);
+    if (!hit || hit.token !== token) {
+      const saved = await dbGet(imageDbKey(a, p.key));
+      if (saved && saved.token === token && saved.blob) {
+        try { hit = { token, bitmap: await createImageBitmap(saved.blob) }; paramImages.set(mapKey, hit); } catch (e) { hit = null; }
+      } else hit = null;
+    }
+    if (hit) out[p.key] = hit.bitmap;
+  }
+  return out;
+}
+
+async function setParamImage(a, key, file) {
+  const s = settings(a);
+  if (!file) {
+    s.params[key] = '';
+    paramImages.delete(`${a.id}:${key}`);
+    await dbSet(imageDbKey(a, key), null);
+  } else {
+    const token = `${file.name}#${Date.now()}`;
+    const bitmap = await createImageBitmap(file);
+    paramImages.set(`${a.id}:${key}`, { token, bitmap });
+    await dbSet(imageDbKey(a, key), { token, blob: file });
+    s.params[key] = token;
+  }
+  persist();
+  renderControls();
+  scheduleRebuild();
+}
+
+async function makeInstance(a, s, w, h, fps) {
+  return new EffectInstance(a, await resolveParams(a, s.params), {
     w, h, duration: s.duration, fps, play: renderPlay(a, s), direction: s.direction, seed: s.seed, opacity: s.opacity
   }, id => app.byId.get(id)).init();
 }
@@ -709,7 +765,7 @@ function lighterStep() {
 
 /** 書き出しの1コマを RGBA で返す関数を作る（背景の焼き込みもここで） */
 async function frameRenderer(a, s, w, h, out = app.output) {
-  const inst = await new EffectInstance(a, s.params, {
+  const inst = await new EffectInstance(a, await resolveParams(a, s.params), {
     w, h, duration: s.duration, fps: out.fps, play: renderPlay(a, s), direction: s.direction, seed: s.seed, opacity: s.opacity
   }, id => app.byId.get(id)).init();
   const canvas = document.createElement('canvas');
@@ -981,7 +1037,10 @@ function bind() {
   // 調整
   document.querySelectorAll('.controls-section, #exportCard').forEach(panel => {
     panel.addEventListener('input', onControlInput);
-    panel.addEventListener('change', e => { if (e.target.dataset.range) refreshEstimate(); else onControlInput(e); });
+    panel.addEventListener('change', e => {
+      if (e.target.dataset.imgFile) { const f = e.target.files && e.target.files[0]; if (f && app.asset) setParamImage(app.asset, e.target.dataset.imgFile, f); return; }
+      if (e.target.dataset.range) refreshEstimate(); else onControlInput(e);
+    });
     panel.addEventListener('click', onControlClick);
   });
   $('#resetParamsBtn').addEventListener('click', () => {

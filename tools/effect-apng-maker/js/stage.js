@@ -17,7 +17,7 @@ function openDb() {
   });
 }
 
-async function dbGet(key) {
+export async function dbGet(key) {
   try {
     const db = await openDb();
     return await new Promise((resolve, reject) => {
@@ -30,7 +30,7 @@ async function dbGet(key) {
   }
 }
 
-async function dbSet(key, value) {
+export async function dbSet(key, value) {
   try {
     const db = await openDb();
     await new Promise((resolve, reject) => {
