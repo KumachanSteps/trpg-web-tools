@@ -584,6 +584,127 @@
     });
   }
 
+  /* ---------- テーマカラー検索 ---------- */
+
+  function parseHex(h) {
+    var s = String(h || "").trim().replace(/^#/, "").toLowerCase();
+    if (/^[0-9a-f]{3}$/.test(s)) s = s.replace(/./g, function (c) { return c + c; });
+    if (!/^[0-9a-f]{6}$/.test(s)) return null;
+    return { r: parseInt(s.slice(0, 2), 16), g: parseInt(s.slice(2, 4), 16), b: parseInt(s.slice(4, 6), 16), hex: "#" + s };
+  }
+
+  function rgbToHsl(c) {
+    var r = c.r / 255, g = c.g / 255, b = c.b / 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, h = 0, s = 0;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return { h: h, s: s, l: l };
+  }
+
+  function rgbToLab(c) {
+    function lin(v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    var r = lin(c.r), g = lin(c.g), b = lin(c.b);
+    var x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047;
+    var y = (r * 0.2126 + g * 0.7152 + b * 0.0722);
+    var z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+    function f(t) { return t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; }
+    var fx = f(x), fy = f(y), fz = f(z);
+    return { L: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
+  }
+
+  // 色の差（CIE76）。目で見た近さの目安
+  function deltaE(a, b) {
+    return Math.sqrt(Math.pow(a.L - b.L, 2) + Math.pow(a.a - b.a, 2) + Math.pow(a.b - b.b, 2));
+  }
+
+  // 相対輝度とコントラスト比（WCAG）
+  function luminance(c) {
+    function ch(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    return 0.2126 * ch(c.r) + 0.7152 * ch(c.g) + 0.0722 * ch(c.b);
+  }
+  function contrastRatio(a, b) {
+    var x = luminance(a), y = luminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+
+  var COLOR_FAMILIES = [
+    { key: "red", label: "赤" }, { key: "orange", label: "橙" }, { key: "brown", label: "茶" }, { key: "yellow", label: "黄" },
+    { key: "yellowgreen", label: "黄緑" }, { key: "green", label: "緑" }, { key: "cyan", label: "青緑" }, { key: "blue", label: "青" },
+    { key: "purple", label: "紫" }, { key: "pink", label: "桃" }, { key: "white", label: "白" }, { key: "gray", label: "灰" }, { key: "black", label: "黒" }
+  ];
+
+  // おおまかな色の系統（検索の絞り込み用の独自分類）
+  function colorFamily(c) {
+    var hsl = rgbToHsl(c);
+    var h = hsl.h, s = hsl.s, l = hsl.l;
+    if (l <= 0.12) return "black";
+    if (s < 0.12 || (l > 0.9 && s < 0.3)) return l >= 0.85 ? "white" : (l <= 0.2 ? "black" : "gray");
+    if ((h < 45 || h >= 345) && l < 0.42 && s < 0.75) return "brown";
+    if (h >= 15 && h < 45 && (l < 0.4 || (l < 0.5 && s < 0.6))) return "brown";
+    if (h >= 290 || h < 15) {
+      if (h >= 290 && h < 320 && l < 0.6) return "purple";
+      if (l >= 0.65 || (h >= 320 && h < 345)) return "pink";
+      return "red";
+    }
+    if (h < 40) return "orange";
+    if (h < 65) return "yellow";
+    if (h < 95) return "yellowgreen";
+    if (h < 160) return "green";
+    if (h < 195) return "cyan";
+    if (h < 255) return "blue";
+    return "purple";
+  }
+
+  function kanaFold(s) {
+    s = String(s || "");
+    if (s.normalize) s = s.normalize("NFKC");
+    return s.toLowerCase().replace(/[ァ-ヶ]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0x60); })
+      .replace(/[\s　\-‐・'’()（）]/g, "");
+  }
+
+  /*
+   * rows: [{ name, sub, hex, lang:'ja'|'en', src }]
+   * opts: { query, lang:'all'|'ja'|'en', family }
+   * 色コード（#abc / #aabbcc / abcdef）を入れると、近い色順に並べる（dist つき）
+   */
+  function searchColors(rows, opts) {
+    opts = opts || {};
+    var q = String(opts.query || "").trim();
+    var target = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(q) ? parseHex(q) : null;
+    var tokens = target ? [] : q.split(/[\s　,，、]+/).map(kanaFold).filter(Boolean);
+    var tLab = target ? rgbToLab(target) : null;
+    var out = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (opts.lang && opts.lang !== "all" && r.lang !== opts.lang) continue;
+      var c = r._rgb || (r._rgb = parseHex(r.hex));
+      if (!c) continue;
+      if (opts.family && (r._fam || (r._fam = colorFamily(c))) !== opts.family) continue;
+      var score = 0;
+      if (tokens.length) {
+        var key = r._key || (r._key = kanaFold(r.name));
+        var hay = r._hay || (r._hay = key + "|" + kanaFold(r.sub));
+        var ok = true;
+        for (var k = 0; k < tokens.length; k++) if (hay.indexOf(tokens[k]) < 0) { ok = false; break; }
+        if (!ok) continue;
+        var t0 = tokens[0];
+        score = key === t0 ? 0 : key.indexOf(t0) === 0 ? 1 : key.indexOf(t0) >= 0 ? 2 : 3;
+      }
+      var item = { row: r, score: score, i: i };
+      if (tLab) item.dist = deltaE(tLab, r._lab || (r._lab = rgbToLab(c)));
+      out.push(item);
+    }
+    if (tLab) out.sort(function (a, b) { return a.dist - b.dist || a.i - b.i; });
+    else if (tokens.length) out.sort(function (a, b) { return a.score - b.score || (a.row.lang === b.row.lang ? 0 : a.row.lang === "ja" ? -1 : 1) || a.row.name.length - b.row.name.length || a.i - b.i; });
+    return out;
+  }
+
   /* ---------- コマ出力 ---------- */
 
   var KOMA_STATUS_KEYS = [
@@ -859,6 +980,15 @@
     logNameKey: logNameKey,
     matchLogNames: matchLogNames,
     diceStats: diceStats,
+    parseHex: parseHex,
+    rgbToHsl: rgbToHsl,
+    rgbToLab: rgbToLab,
+    deltaE: deltaE,
+    contrastRatio: contrastRatio,
+    COLOR_FAMILIES: COLOR_FAMILIES,
+    colorFamily: colorFamily,
+    kanaFold: kanaFold,
+    searchColors: searchColors,
     komaField: komaField,
     parseKoma: parseKoma,
     komaFromStored: komaFromStored,

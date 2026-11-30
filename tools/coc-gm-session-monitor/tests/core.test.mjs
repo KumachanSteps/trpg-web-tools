@@ -347,3 +347,58 @@ test("LOG-04 エスケープされた改行：戻してからダイス側にも�
   assert.equal(res.rolls.length, 5);
   assert.ok(res.rolls.every((r) => r.character === "犬飼 一郎"));
 });
+
+const COLOR_JA = JSON.parse(readFileSync(join(HERE, "../../../shared/color-names/colors-ja.json"), "utf8"));
+const COLOR_EN = JSON.parse(readFileSync(join(HERE, "../../../shared/color-names/colors-en.json"), "utf8"));
+const COLOR_ROWS = COLOR_JA.colors.map((c) => ({ name: c.n, sub: [c.k, c.r, c.e].filter(Boolean).join(" / "), hex: "#" + c.h, lang: "ja", src: c.s }))
+  .concat(COLOR_EN.colors.map((c) => ({ name: c[0], sub: "", hex: "#" + c[1], lang: "en", src: c[2] })));
+
+test("COLOR-01 色データ：形式と件数", () => {
+  assert.ok(COLOR_JA.colors.length >= 900);
+  assert.ok(COLOR_JA.colors.filter((c) => c.s === "wpja").length >= 700);
+  assert.ok(COLOR_EN.colors.length >= 30000);
+  assert.ok(COLOR_JA.colors.every((c) => /^[0-9a-f]{6}$/.test(c.h) && c.n));
+  assert.ok(COLOR_EN.colors.every((c) => /^[0-9a-f]{6}$/.test(c[1]) && c[0] && COLOR_EN.meta.sources[c[2]]));
+  assert.ok(COLOR_JA.meta.sources.every((s) => s.license && s.url));
+});
+
+test("COLOR-02 名前検索：和名・ローマ字・英名、完全一致が先頭", () => {
+  const sakura = C.searchColors(COLOR_ROWS, { query: "桜色" });
+  assert.equal(sakura[0].row.name, "桜色");
+  assert.ok(C.searchColors(COLOR_ROWS, { query: "sakura", lang: "ja" }).some((r) => r.row.name === "桜色"));
+  const red = C.searchColors(COLOR_ROWS, { query: "crimson", lang: "en" });
+  assert.equal(red[0].row.name.toLowerCase(), "crimson");
+  // 読み（ローマ字からの自動変換）でひらがな・カタカナ検索できる
+  assert.ok(COLOR_JA.colors.every((c) => c.k && /^[ぁ-ゖー ]+$/.test(c.k)));
+  assert.equal(COLOR_JA.colors.find((c) => c.n === "紅梅色").k, "こうばいいろ");
+  assert.equal(C.searchColors(COLOR_ROWS, { query: "さくらいろ", lang: "ja" })[0].row.name, "桜色");
+  assert.ok(C.searchColors(COLOR_ROWS, { query: "ヤマブキ", lang: "ja" }).some((r) => r.row.name === "山吹色"));
+  // 日本語版Wikipedia「色名一覧」のカタカナ色名・慣用色名
+  assert.equal(C.searchColors(COLOR_ROWS, { query: "ワインレッド", lang: "ja" })[0].row.name, "ワインレッド");
+  assert.equal(C.searchColors(COLOR_ROWS, { query: "わすれなぐさいろ", lang: "ja" })[0].row.name, "勿忘草色");
+});
+
+test("COLOR-03 色コード検索：近い順、同じ色は距離0", () => {
+  const r = C.searchColors(COLOR_ROWS, { query: "#dc143c" });
+  assert.equal(r[0].dist, 0);
+  for (let i = 1; i < 20; i++) assert.ok(r[i].dist >= r[i - 1].dist);
+  assert.equal(C.parseHex("#abc").hex, "#aabbcc");
+  assert.equal(C.parseHex("zzz"), null);
+});
+
+test("COLOR-04 系統・コントラスト", () => {
+  const fam = (h) => C.colorFamily(C.parseHex(h));
+  assert.equal(fam("#ff0000"), "red");
+  assert.equal(fam("#0000ff"), "blue");
+  assert.equal(fam("#ffffff"), "white");
+  assert.equal(fam("#000000"), "black");
+  assert.equal(fam("#808080"), "gray");
+  assert.equal(fam("#00a000"), "green");
+  assert.equal(fam("#ffff00"), "yellow");
+  assert.equal(fam("#8b4513"), "brown");
+  assert.equal(fam("#ffb6c1"), "pink");
+  assert.equal(fam("#800080"), "purple");
+  assert.equal(Math.round(C.contrastRatio(C.parseHex("#000"), C.parseHex("#fff"))), 21);
+  const famOnly = C.searchColors(COLOR_ROWS, { family: "blue", lang: "ja" });
+  assert.ok(famOnly.length > 5 && famOnly.every((r) => C.colorFamily(r.row._rgb) === "blue"));
+});

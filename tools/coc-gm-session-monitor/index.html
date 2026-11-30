@@ -8,13 +8,13 @@
   <title>CoC GMセッションモニター｜TRPG WEBツール観測所</title>
   <meta name="description" content="CoC 6版・7版の卓で、探索者のMP・SAN管理、能力値・技能の比較、choice、ダイス表、卓報告をまとめて扱うGM補助ツールです。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css?v=20261129-03" />
+  <link rel="stylesheet" href="./css/style.css?v=20261130-01" />
 </head>
 <body>
   <header class="app-header">
     <div class="brand">
       <a class="portal-link" href="../../">← 観測所</a>
-      <h1>CoC GMセッションモニター <span class="version">v0.40 / 2026.11.29</span></h1>
+      <h1>CoC GMセッションモニター <span class="version">v0.50 / 2026.11.30</span></h1>
       <span class="badge-test">限定テスト版</span>
     </div>
     <div class="table-switch">
@@ -42,6 +42,7 @@
     <button type="button" data-jump="cardsPanel">探索者</button>
     <button type="button" data-jump="comparePanel">比較</button>
     <button type="button" data-jump="occPanel">職業</button>
+    <button type="button" data-jump="colorPanel">色</button>
     <button type="button" data-jump="checkPanel" id="navCheck">チェック</button>
     <button type="button" data-jump="choicePanel">choice</button>
     <button type="button" data-jump="dicePanel">ダイス表</button>
@@ -191,6 +192,24 @@
             </details>
           </section>
 
+          <section class="panel" id="colorPanel">
+            <details id="colorDetails">
+              <summary><span class="panel-title">テーマカラー検索</span> <span class="muted" id="colorCount"></span></summary>
+              <div class="skill-controls">
+                <input type="search" id="colorQuery" placeholder="色名・読み・色コード（例：桜、あさぎ、crimson、#7b2d26）" aria-label="色名・読み・色コードで検索" />
+                <select id="colorLang" aria-label="和名・英名">
+                  <option value="all">和名・英名</option>
+                  <option value="ja">和名だけ</option>
+                  <option value="en">英名だけ</option>
+                </select>
+                <select id="colorAction" aria-label="色をクリックしたとき"><option value="copy">クリックで色コードをコピー</option></select>
+              </div>
+              <div class="chips" id="colorFamilies" role="group" aria-label="色の系統"></div>
+              <div id="colorResults" class="color-results"></div>
+              <p class="legend muted" id="colorLegend">色コードを入れると、近い色の順に並べます（数字は色差 ΔE。小さいほど近い）。系統は明るさと色相からの機械的な分け方です。</p>
+            </details>
+          </section>
+
           <section class="panel" id="logPanel">
             <details id="logPanelDetails">
               <summary><span class="panel-title">卓後のログ解析</span> <span class="muted" id="logSummary"></span></summary>
@@ -334,8 +353,8 @@
   <script src="../../shared/coc-palette/schema.js"></script>
   <script src="../../shared/session-log/growth-parser.js?v=20261129-01"></script>
   <script src="../../shared/session-log/dice-parser.js?v=20261129-01"></script>
-  <script src="./js/core.js?v=20261129-03"></script>
-  <script src="./js/store.js?v=20261129-03"></script>
-  <script src="./js/app.js?v=20261129-03"></script>
+  <script src="./js/core.js?v=20261130-01"></script>
+  <script src="./js/store.js?v=20261130-01"></script>
+  <script src="./js/app.js?v=20261130-01"></script>
 </body>
 </html>
