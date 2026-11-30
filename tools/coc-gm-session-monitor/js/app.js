@@ -1026,6 +1026,7 @@
     var locked = [];
     for (var i = 0; i < count; i++) locked.push(palLocks[i] && palCurrent && palCurrent.colors[i] ? palCurrent.colors[i].hex : null);
     var p = C.generatePalette({ theme: $("palTheme").value, count: count, locked: locked });
+    p.mode = $("palTheme").value; // おまかせ（""）かテーマ指定か。戻したときにセレクトも戻す
     if (pushHistory !== false && palCurrent) { palHistory.unshift(palCurrent); palHistory = palHistory.slice(0, 12); }
     palCurrent = p;
     palLocks = p.colors.map(function (c) { return c.locked; });
@@ -1062,6 +1063,7 @@
         palHistory.splice(idx, 1); palHistory.unshift(palCurrent); palCurrent = h;
         palLocks = h.colors.map(function () { return false; });
         $("palCount").value = String(h.colors.length);
+        $("palTheme").value = h.mode || "";
         renderPalette();
       } }, h.colors.map(function (c) { return el("span", { style: "background:" + c.hex }); })));
     });
@@ -1072,6 +1074,7 @@
     palCurrent = palHistory.shift();
     palLocks = palCurrent.colors.map(function () { return false; });
     $("palCount").value = String(palCurrent.colors.length);
+    $("palTheme").value = palCurrent.mode || "";
     renderPalette();
   }
 
