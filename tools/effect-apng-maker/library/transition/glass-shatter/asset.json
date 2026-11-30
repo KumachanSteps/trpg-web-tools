@@ -3,7 +3,7 @@
   "version": 1,
   "status": "test",
   "added": "2026-11-30",
-  "order": 10,
+  "order": 11,
   "category": "transition",
   "kind": "procedural",
   "type": "transition",
@@ -44,7 +44,7 @@
     ]
   },
   "duration": {
-    "default": 1.6,
+    "default": 2,
     "min": 0.8,
     "max": 5
   },

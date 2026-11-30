@@ -100,8 +100,8 @@ export default {
       const d = Math.hypot(mx - cx, my - cy) / far;
       const s = {
         pts, mx, my, d, dir: Math.atan2(my - cy, mx - cx),
-        tsFall: 0.33 + 0.24 * d + r() * 0.08,
-        tsBurst: 0.3 + 0.12 * d + r() * 0.05,
+        tsFall: 0.42 + 0.22 * d + r() * 0.07,
+        tsBurst: 0.4 + 0.12 * d + r() * 0.05,
         spin: (r() - 0.5) * 6,
         drift: (r() - 0.5) * 0.25,
         pop: 0.4 + r() * 0.6,
@@ -134,9 +134,17 @@ export default {
       }
     }
     const tsOf = s => (P.fall === 'burst' ? s.tsBurst : s.tsFall);
-    const firstFall = Math.min(...shards.map(tsOf));
+    const firstFall = P.crackOnly ? Infinity : Math.min(...shards.map(tsOf));
     const edgeList = [...edges.values()];
-    edgeList.forEach(e => { e.loose = Math.min(...e.shards.map(tsOf)); });
+    edgeList.forEach(e => { e.loose = P.crackOnly ? Infinity : Math.min(...e.shards.map(tsOf)); });
+    if (P.crackOnly) {
+      // ひびだけ（ガラスの「ひびが入る」で使う）：割れ落ちないので、外側の輪のひびは間引いて、放射のひびを目立たせる
+      edgeList.forEach(e => {
+        if (e.kind === 'ray') return;
+        const reach = Math.max(...e.pts.map(radial));
+        e.hidden = r() < (e.kind === 'diag' ? 0.35 : 0) + clamp((reach - 0.25) / 0.5) * 0.85;
+      });
+    }
 
     // 細かいガラスの粒
     const dust = Array.from({ length: Math.round(90 * k) }, () => ({
@@ -152,7 +160,13 @@ export default {
       const s = Math.max(w / iw, h / ih);
       x.drawImage(P.image, (w - iw * s) / 2, (h - ih * s) / 2, iw * s, ih * s);
     }
-    return { cx, cy, far, shards, edges: edgeList, dust, firstFall, content };
+    // 当たったところの細かい砕け（小さな三角形）
+    const crush = Array.from({ length: 26 }, () => {
+      const ang = r() * TAU, rad = Math.pow(r(), 1.5) * 22, s = 3 + r() * 7;
+      const x = Math.cos(ang) * rad, y = Math.sin(ang) * rad, b = r() * TAU;
+      return [x + Math.cos(b) * s, y + Math.sin(b) * s, x + Math.cos(b + 2.2) * s, y + Math.sin(b + 2.2) * s, x + Math.cos(b + 4.1) * s * 0.6, y + Math.sin(b + 4.1) * s * 0.6, 0.12 + r() * 0.3];
+    });
+    return { cx, cy, far, shards, edges: edgeList, dust, firstFall, content, crush };
   },
 
   cover(ctx, p, P, st, S) {
@@ -163,7 +177,7 @@ export default {
     const burst = P.fall === 'burst';
     const { cx, cy, far, shards, content, firstFall } = st;
     // 破片に写すもの：現れるときは色か画像、覆うときは画像（なければ穴）
-    const paneFill = revealing ? (content || P.color) : content;
+    const paneFill = P.crackOnly ? null : revealing ? (content || P.color) : content;
     const endFade = 1 - span(q, 0.9, 1);
 
     const fillPane = () => {
@@ -190,7 +204,7 @@ export default {
       const popK = Math.min(1, tau * 12) * s.pop * 16 * u;
       return {
         dx: s.drift * w * tau + Math.cos(s.dir) * popK,
-        dy: h * 14 * tau * tau + Math.sin(s.dir) * popK,
+        dy: h * 20 * tau * tau + Math.sin(s.dir) * popK,
         rot: s.spin * tau, sc: 1, alpha: endFade, tau
       };
     };
@@ -249,7 +263,7 @@ export default {
 
     // 3. ひび（まだはまっている破片のあいだ）。中心に近い端からのびる
     for (const e of st.edges) {
-      if (q >= e.loose + 0.02) continue;
+      if (e.hidden || q >= e.loose + 0.02) continue;
       const g = clamp((q - e.t) / 0.05);
       if (g <= 0) continue;
       const n = Math.max(2, Math.ceil(e.pts.length * g));
@@ -257,12 +271,30 @@ export default {
       ctx.moveTo(e.pts[0][0], e.pts[0][1]);
       for (let i = 1; i < n; i++) ctx.lineTo(e.pts[i][0], e.pts[i][1]);
       const a = clamp((q - e.t) / 0.02);
-      ctx.strokeStyle = `rgba(0,0,0,${0.28 * a})`;
-      ctx.lineWidth = 2.4 * u;
+      const bold = P.crackOnly ? 1.35 : 1; // ひびだけのときは、ひびが主役なので少し太く
+      ctx.strokeStyle = `rgba(0,0,0,${(P.crackOnly ? 0.42 : 0.28) * a})`;
+      ctx.lineWidth = 2.6 * u * bold;
       ctx.stroke();
-      ctx.strokeStyle = `rgba(255,255,255,${e.bright * a * (e.kind === 'ray' ? 1 : 0.8)})`;
-      ctx.lineWidth = (e.kind === 'ray' ? 1.4 : 1.05) * u;
+      ctx.strokeStyle = `rgba(255,255,255,${Math.min(1, e.bright * bold) * a * (e.kind === 'ray' ? 1 : 0.8)})`;
+      ctx.lineWidth = (e.kind === 'ray' ? 1.4 : 1.05) * u * bold;
       ctx.stroke();
+    }
+
+    // 3b. 当たったところの細かく砕けた白い跡
+    if (q > 0.02 && q < firstFall + 0.05) {
+      const a = clamp((q - 0.02) / 0.04) * (1 - span(q, firstFall, firstFall + 0.05));
+      ctx.save();
+      ctx.globalAlpha = a;
+      for (const c of st.crush) {
+        ctx.beginPath();
+        ctx.moveTo(cx + c[0] * u, cy + c[1] * u);
+        ctx.lineTo(cx + c[2] * u, cy + c[3] * u);
+        ctx.lineTo(cx + c[4] * u, cy + c[5] * u);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(255,255,255,${c[6]})`;
+        ctx.fill();
+      }
+      ctx.restore();
     }
 
     // 4. 落ちていく破片のつやとふち（回転で光の当たり方が変わる）
@@ -294,7 +326,7 @@ export default {
     }
 
     // 6. 細かいガラスの粒
-    for (const g of st.dust) {
+    for (const g of (P.crackOnly ? [] : st.dust)) {
       const tau = q - g.ts;
       if (tau <= 0) continue;
       const x = cx + Math.cos(g.a) * (g.d + far * 0.5 * g.v * tau);
