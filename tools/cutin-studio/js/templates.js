@@ -392,64 +392,74 @@ function tate(g, t, o) {
 /* ---------- 型の一覧 ---------- */
 // fields: 型ごとに入力できる文字。main=大きな文字 name=名前 sub=小見出し line=ひとこと en=英字 name2=相手の名前
 /* ===== 8 目ヂカラ ===== */
-// 光の線が走った瞬間に、細い帯がパッと開いて目元が横から滑り込む。短く鋭い一撃
+// 光の線が走った瞬間に横長の帯がパッと開き、目元が横から滑り込む。帯の中は横に走る筋。
+// 左上に白い「!!」が弾むように飛び出す。短く鋭い一撃
 function glare(g, t, o) {
-  const acc = o.color, ang = -4 * Math.PI / 180, cy = 236, out = inCubic(seg(t, 1.95, 2.3)); // 2.3 秒で退場しきり、最後の数コマは何も映らない
+  const acc = o.color, cy = 232, out = inCubic(seg(t, 1.95, 2.3)); // 2.3 秒で退場しきり、最後の数コマは何も映らない
   const [sx, sy] = shake(t, 0.16, 0.2, 8);
   g.save(); g.translate(sx, sy);
-  g.translate(W / 2, cy); g.rotate(ang);
-  const L = 1200, slide = -out * 1400;
+  const slide = -out * 1100;
   // 1：先に走る光の線
   const lk = seg(t, 0, 0.14);
   if (lk > 0 && lk < 1) {
-    const x1 = L / 2 - L * outCubic(lk);
-    g.fillStyle = '#fff'; g.fillRect(x1, -2, L / 2 - x1, 4);
-    g.fillStyle = acc; g.fillRect(x1, 5, (L / 2 - x1) * 0.7, 2);
+    const x1 = W - W * outCubic(lk);
+    g.fillStyle = '#fff'; g.fillRect(x1, cy - 2, W - x1, 4);
+    g.fillStyle = acc; g.fillRect(x1 + 40, cy + 6, (W - x1) * 0.7, 2);
   }
   // 2：帯がパッと開く（少し行き過ぎて戻る）
-  const open = seg(t, 0.1, 0.26), bh = 118 * clamp(outBack(open), 0, 1.25) * (1 - out * 0.4);
+  const open = seg(t, 0.1, 0.26), bh = 140 * clamp(outBack(open), 0, 1.25);
   if (open > 0 && bh > 0.5) {
     g.save(); g.translate(slide, 0);
-    // うしろにずれた色の帯（遅れてついてくる）
+    // 帯の下にずれた色の帯（遅れてついてくる）
     const lag = outExpo(seg(t, 0.16, 0.5));
-    g.fillStyle = acc; g.globalAlpha = 0.85;
-    g.fillRect(-L / 2 + 18, -bh / 2 + 12 * lag + 4, L, bh);
+    g.fillStyle = acc; g.globalAlpha = 0.9;
+    g.fillRect(-40, cy - bh / 2 + 10 * lag + 6, W + 80, bh);
     g.globalAlpha = 1;
     // 本体の帯
-    g.save(); g.beginPath(); g.rect(-L / 2, -bh / 2, L, bh); g.clip();
-    const gr = g.createLinearGradient(0, -bh / 2, 0, bh / 2);
-    gr.addColorStop(0, '#07070c'); gr.addColorStop(1, '#16141f');
-    g.fillStyle = gr; g.fillRect(-L / 2, -bh / 2, L, bh);
-    // ななめの細い縞
-    g.fillStyle = 'rgba(255,255,255,.05)';
-    for (let x = -L / 2 - 200 + ((t * 240) % 28); x < L / 2; x += 28) { g.beginPath(); g.moveTo(x, -bh / 2); g.lineTo(x + 10, -bh / 2); g.lineTo(x + 10 - 60, bh / 2); g.lineTo(x - 60, bh / 2); g.fill(); }
+    g.save(); g.beginPath(); g.rect(-40, cy - bh / 2, W + 80, bh); g.clip();
+    const gr = g.createLinearGradient(0, cy - bh / 2, 0, cy + bh / 2);
+    gr.addColorStop(0, '#07070c'); gr.addColorStop(1, '#17151f');
+    g.fillStyle = gr; g.fillRect(-40, cy - bh / 2, W + 80, bh);
     // 目元：右から勢いよく滑り込み、そのあとゆっくり流れる
-    g.rotate(-ang);
-    const pin = outExpo(seg(t, 0.14, 0.42)), fw = 520 + t * 14, eyeUp = 0.22;
-    portraitWithFlash(g, 60 + (1 - pin) * 520 - t * 26, eyeUp * fw, fw, 0.16, t, { alpha: clamp(pin * 4) });
-    g.rotate(ang);
-    // 横に流れる光の筋
-    speedLines(g, t, 18, L, bh, acc, 31, -1);
+    const pin = outExpo(seg(t, 0.14, 0.42)), fw = 430 + t * 12, eyeUp = 0.21;
+    portraitWithFlash(g, 500 + (1 - pin) * 520 - t * 24, cy + eyeUp * fw, fw, 0.16, t, { alpha: clamp(pin * 4) });
+    // 横に走る筋（右から左へ、止まらずに流れ続ける）
+    g.save(); g.translate(W / 2, cy);
+    speedLines(g, t, 30, W + 400, bh, acc, 31, -1);
+    // 太めの白い筋（はっきり見える流れ）
+    const LL = W + 600;
+    for (let i = 0; i < 9; i++) {
+      const r = hash(i, 71), r2 = hash(i, 73), y = (r - 0.5) * bh * 0.9, len = 160 + r2 * 320, sp = 1700 + r2 * 1100;
+      const x = ((r * 5000 - t * sp) % (LL + len) + (LL + len)) % (LL + len) - LL / 2;
+      const th = 2 + r2 * 3;
+      const lg = g.createLinearGradient(x, 0, x + len, 0);
+      lg.addColorStop(0, 'rgba(255,255,255,.85)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = lg; g.fillRect(x, y - th / 2, len, th);
+    }
+    g.restore();
     g.restore();
     // ふち：上は白、下は色
-    g.fillStyle = '#fff'; g.fillRect(-L / 2, -bh / 2 - 5, L, 5);
-    g.fillStyle = acc; g.fillRect(-L / 2, bh / 2, L, 4);
+    g.fillStyle = '#fff'; g.fillRect(-40, cy - bh / 2 - 5, W + 80, 5);
+    g.fillStyle = acc; g.fillRect(-40, cy + bh / 2, W + 80, 4);
     g.restore();
   }
-  // 3：英字と名前（帯の右下に斜めに添える）
-  const nk = outExpo(seg(t, 0.3, 0.6));
-  if (nk > 0 && out < 1) {
-    g.save(); g.translate(slide * 0.6, 0); g.globalAlpha = nk * (1 - out);
-    if (o.en) {
-      g.save(); g.translate(300 + (1 - nk) * 80, 64); g.transform(1, 0, -0.2, 1, 0, 0);
-      fitFont(g, o.en, 46, o.fontEn, 300); g.textAlign = 'right'; g.textBaseline = 'alphabetic';
-      outlinedText(g, o.en, 0, 30, '#fff', '#000', 9);
-      g.restore();
-    }
-    if (o.name) {
-      fitFont(g, o.name, 24, o.fontName, 360); g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-      outlinedText(g, o.name, -440 - (1 - nk) * 60, -76, '#fff', '#000', 7);
-    }
+  // 3：左上の白い「!!」。帯が開いた直後に弾むように飛び出す
+  const mk = seg(t, 0.22, 0.42);
+  if (mk > 0 && o.main && out < 1) {
+    const sc = clamp(outBack(mk), 0, 1.3) * (1 + 0.03 * Math.sin(t * 9));
+    g.save(); g.translate(150 + slide * 1.2, cy - 70); g.rotate(-0.12); g.scale(sc, sc);
+    g.globalAlpha = clamp(mk * 3) * (1 - out);
+    fitFont(g, o.main, 128, o.fontMain, 240); g.textAlign = 'center'; g.textBaseline = 'middle';
+    outlinedText(g, o.main, 6, 7, '#000', '#000', 22);
+    outlinedText(g, o.main, 0, 0, '#fff', '#000', 12);
+    g.restore();
+  }
+  // 4：名前（帯の右下に小さく）
+  const nk = outExpo(seg(t, 0.32, 0.62));
+  if (nk > 0 && o.name && out < 1) {
+    g.save(); g.translate(slide, 0); g.globalAlpha = nk * (1 - out);
+    fitFont(g, o.name, 26, o.fontName, 420); g.textAlign = 'right'; g.textBaseline = 'alphabetic';
+    outlinedText(g, o.name, W - 40 + (1 - nk) * 60, cy + 66 + 32, '#fff', '#000', 7);
     g.restore();
   }
   g.restore();
@@ -464,7 +474,7 @@ export const TEMPLATES = [
   { id: 'stylish', draw: stylish, fields: ['main', 'en', 'name'], color: '#d7141e', texts: { main: 'クリティカル', en: 'CRITICAL HIT!!', name: 'キャラクター名' }, fonts: { main: 'heavy', name: 'gothic' } },
   { id: 'versus', draw: versus, fields: ['name', 'name2'], color: '#e0662a', color2: '#3b2a6e', texts: { name: 'キャラクター名', name2: '？？？' }, fonts: { name: 'gothic' } },
   { id: 'tate', draw: tate, fields: ['main', 'name'], color: '#ff7a1a', texts: { main: '反論', name: 'キャラクター名' }, fonts: { main: 'heavy', name: 'gothic' } },
-  { id: 'glare', draw: glare, fields: ['en', 'name'], color: '#e8b21e', texts: { en: 'CRITICAL!', name: 'キャラクター名' }, fonts: { name: 'gothic' } }
+  { id: 'glare', draw: glare, fields: ['main', 'name'], color: '#e8b21e', texts: { main: '!!', name: 'キャラクター名' }, fonts: { main: 'heavy', name: 'gothic' } }
 ];
 export const byId = Object.fromEntries(TEMPLATES.map(t => [t.id, t]));
 
