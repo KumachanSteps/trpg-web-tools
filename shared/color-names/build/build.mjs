@@ -66,6 +66,29 @@ for (const src of JA_SOURCES) {
   }
 }
 
+// 日本語版Wikipedia「色名一覧」（wikipedia-ja.tsv：TKのブラウザで表から色コード・名前・別名だけを抜き出したもの）
+const WPJA = { key: "wpja", title: "日本語版Wikipedia「色名一覧」「日本の色の一覧」", license: "CC BY-SA 4.0", url: "https://ja.wikipedia.org/wiki/%E8%89%B2%E5%90%8D%E4%B8%80%E8%A6%A7" };
+JA_SOURCES.push(WPJA);
+const kataToHira = (s) => s.replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+const hasKanji = (s) => /[\u3400-\u9fff々]/.test(s);
+const isKana = (s) => /^[ぁ-ゖァ-ヺー・]+$/.test(s);
+for (const line of readFileSync(join(dirname(fileURLToPath(import.meta.url)), "wikipedia-ja.tsv"), "utf8").split("\n")) {
+  if (!line.trim() || line.startsWith("#")) continue;
+  const [, hex, name, alt = "", jis = ""] = line.split(/\s*¦\s*/).map((x) => x.trim());
+  const h = hex6(hex);
+  if (!okHex(h) || !name) continue;
+  const alts = alt.split(" / ").map((x) => x.trim()).filter((x) => x && x !== "－");
+  const kanji = alts.find((x) => hasKanji(x) && !/[a-z]/i.test(x));
+  let n = name, k = "";
+  if (/^[ぁ-ゖー・]+$/.test(name) && kanji) { n = kanji.split("・")[0]; k = name.split("・")[0]; }
+  else if (isKana(name)) k = kataToHira(name.split("・")[0]);
+  const rest = [name].concat(alts).filter((x) => x !== n && x !== k).join(" / ");
+  const key = n + "|" + h;
+  if (seenJa.has(key)) continue;
+  seenJa.add(key);
+  ja.push({ n, h, k: kataToHira(k).replace(/・/g, ""), r: "", e: rest, s: WPJA.key, ...(jis === "JIS" ? { j: 1 } : {}) });
+}
+
 // 英名：優先順に入れ、同じ名前（大小無視）・同じ色は1つにする
 const EN_SOURCES = [
   { key: "css", list: "html", title: "CSS / HTML named colors", license: "MIT", url: "https://github.com/colorjs/color-namer" },
@@ -99,6 +122,6 @@ const meta = (sources, extra) => Object.assign({
   sources: sources.map(({ key, title, license, url }) => ({ key, title, license, url }))
 }, extra);
 
-writeFileSync(join(OUT, "colors-ja.json"), JSON.stringify({ meta: meta(JA_SOURCES, { fields: "n=和名, h=色コード, k=読み（ローマ字から自動変換）, r=ローマ字, e=英訳, s=出典" }), colors: ja }));
+writeFileSync(join(OUT, "colors-ja.json"), JSON.stringify({ meta: meta(JA_SOURCES, { fields: "n=色名, h=色コード, k=読み（wpjp はローマ字から自動変換）, r=ローマ字, e=英訳・別名, s=出典, j=JIS慣用色名の印" }), colors: ja }));
 writeFileSync(join(OUT, "colors-en.json"), JSON.stringify({ meta: meta(EN_SOURCES, { fields: "[名前, 色コード, 出典の番号（sources の順）]" }), colors: en }));
 console.log("ja", ja.length, "en", en.length);

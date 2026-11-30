@@ -1022,7 +1022,7 @@
       var ja = d[0], en = d[1];
       colorMeta = { ja: ja.meta, en: en.meta };
       colorRows = ja.colors.map(function (c) {
-        return { name: c.n, sub: [c.k, c.r, c.e].filter(Boolean).join(" / "), kana: c.k, hex: "#" + c.h, lang: "ja", src: c.s };
+        return { name: c.n, sub: [c.k, c.r, c.e].filter(Boolean).join(" / "), kana: c.k, hex: "#" + c.h, lang: "ja", src: c.s, jis: !!c.j };
       }).concat(en.colors.map(function (c) { return { name: c[0], sub: "", hex: "#" + c[1], lang: "en", src: c[2] }; }));
       renderColorLegend();
       renderColors();
@@ -1048,7 +1048,7 @@
       box.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.title }));
       box.appendChild(document.createTextNode("（" + s.license + "）"));
     });
-    box.appendChild(document.createTextNode("。和名の読みはローマ字からの自動変換です。"));
+    box.appendChild(document.createTextNode("。英語版Wikipedia由来の和名の読みはローマ字からの自動変換です。"));
   }
 
   function renderColorFamilies() {
@@ -1093,9 +1093,9 @@
       var row = r.row, c = row._rgb;
       var dark = C.contrastRatio(c, { r: 0, g: 0, b: 0 }) >= C.contrastRatio(c, { r: 255, g: 255, b: 255 });
       grid.appendChild(el("div", { class: "color-tile" + (row.lang === "ja" ? " ja" : "") }, [
-        el("button", { type: "button", class: "color-swatch" + (dark ? " on-light" : " on-dark"), style: "background:" + row.hex, title: colorSourceTitle(row), onclick: function () { pickColor(row); } }, [
+        el("button", { type: "button", class: "color-swatch" + (dark ? " on-light" : " on-dark"), style: "background:" + row.hex, title: colorSourceTitle(row) + (row.jis ? "（JIS慣用色名）" : ""), onclick: function () { pickColor(row); } }, [
           el("span", { class: "color-name", text: row.name }),
-          row.kana ? el("span", { class: "color-kana", text: row.kana }) : null,
+          row.kana || row.jis ? el("span", { class: "color-kana", text: (row.kana || "") + (row.jis ? "　JIS" : "") }) : null,
           el("span", { class: "color-hex", text: row.hex + (r.dist != null ? "　ΔE " + r.dist.toFixed(1) : "") })
         ]),
         el("button", { type: "button", class: "btn ghost small color-near", text: "似た色", "aria-label": row.name + " に似た色を探す", onclick: function () {

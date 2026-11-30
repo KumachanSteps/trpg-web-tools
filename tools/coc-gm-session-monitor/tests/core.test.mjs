@@ -354,7 +354,8 @@ const COLOR_ROWS = COLOR_JA.colors.map((c) => ({ name: c.n, sub: [c.k, c.r, c.e]
   .concat(COLOR_EN.colors.map((c) => ({ name: c[0], sub: "", hex: "#" + c[1], lang: "en", src: c[2] })));
 
 test("COLOR-01 色データ：形式と件数", () => {
-  assert.ok(COLOR_JA.colors.length >= 200);
+  assert.ok(COLOR_JA.colors.length >= 900);
+  assert.ok(COLOR_JA.colors.filter((c) => c.s === "wpja").length >= 700);
   assert.ok(COLOR_EN.colors.length >= 30000);
   assert.ok(COLOR_JA.colors.every((c) => /^[0-9a-f]{6}$/.test(c.h) && c.n));
   assert.ok(COLOR_EN.colors.every((c) => /^[0-9a-f]{6}$/.test(c[1]) && c[0] && COLOR_EN.meta.sources[c[2]]));
@@ -372,6 +373,9 @@ test("COLOR-02 名前検索：和名・ローマ字・英名、完全一致が�
   assert.equal(COLOR_JA.colors.find((c) => c.n === "紅梅色").k, "こうばいいろ");
   assert.equal(C.searchColors(COLOR_ROWS, { query: "さくらいろ", lang: "ja" })[0].row.name, "桜色");
   assert.ok(C.searchColors(COLOR_ROWS, { query: "ヤマブキ", lang: "ja" }).some((r) => r.row.name === "山吹色"));
+  // 日本語版Wikipedia「色名一覧」のカタカナ色名・慣用色名
+  assert.equal(C.searchColors(COLOR_ROWS, { query: "ワインレッド", lang: "ja" })[0].row.name, "ワインレッド");
+  assert.equal(C.searchColors(COLOR_ROWS, { query: "わすれなぐさいろ", lang: "ja" })[0].row.name, "勿忘草色");
 });
 
 test("COLOR-03 色コード検索：近い順、同じ色は距離0", () => {
