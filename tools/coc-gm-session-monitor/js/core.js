@@ -768,10 +768,10 @@
     { key: "cosmic", group: "horror", label: "宇宙的恐怖", note: "星の彼方の紫、名状しがたい蛍光", roles: [{ L: 0.16, C: 0.05, h: 295 }, { L: 0.4, C: 0.17, h: 300 }, { L: 0.7, C: 0.15, h: 312 }, { L: 0.84, C: 0.15, h: 165 }, { L: 0.55, C: 0.14, h: 272 }, { L: 0.92, C: 0.04, h: 300 }, { L: 0.3, C: 0.09, h: 250 }], jitter: { L: 0.05, C: 0.025, h: 14 } },
     { key: "artdeco", group: "era", label: "1920年代アールデコ", note: "黒・金・クリームに、エメラルドとバーガンディ", roles: [{ L: 0.17, C: 0.01, dh: 0 }, { L: 0.74, C: 0.12, h: 85 }, { L: 0.94, C: 0.03, h: 90 }, { L: 0.45, C: 0.1, h: 165 }, { L: 0.38, C: 0.12, h: 15 }, { L: 0.6, C: 0.06, h: 60 }, { L: 0.28, C: 0.05, h: 240 }], jitter: { L: 0.04, C: 0.02, h: 10 } },
     { key: "wamodern", group: "wa", label: "和モダン", note: "藍・朱・抹茶・生成りのくすんだ伝統色", roles: [{ L: 0.33, C: 0.08, h: 255 }, { L: 0.62, C: 0.16, h: 35 }, { L: 0.68, C: 0.1, h: 120 }, { L: 0.94, C: 0.02, h: 85 }, { L: 0.25, C: 0.02, h: 50 }, { L: 0.78, C: 0.08, h: 350 }, { L: 0.55, C: 0.07, h: 200 }], jitter: { L: 0.05, C: 0.025, h: 14 } },
-    { key: "sakura", group: "nature", label: "桜と若葉", note: "春の淡い桃色と新緑", hue: [340, 360], harmony: ["complementary", "split"], L: [0.7, 0.95], C: [0.03, 0.11] },
+    { key: "sakura", soft: true, group: "nature", label: "桜と若葉", note: "春の淡い桃色と新緑", hue: [340, 360], harmony: ["complementary", "split"], L: [0.7, 0.95], C: [0.03, 0.11] },
     { key: "autumn", group: "nature", label: "紅葉", note: "朱・山吹・焦茶の秋色", hue: [25, 60], hueClamp: [18, 95], harmony: ["analogous"], L: [0.32, 0.82], C: [0.07, 0.16] },
     { key: "nordic", group: "style", label: "北欧ミニマル", note: "白木と石の無彩色に、くすんだ差し色ひとつ", hue: [30, 90], harmony: ["mono"], L: [0.3, 0.96], C: [0.004, 0.03], accent: { dh: 160, C: 0.07, L: 0.6 } },
-    { key: "pastel", group: "style", label: "パステル", note: "やわらかく明るい色の組み合わせ", hue: [0, 360], harmony: ["triad", "tetrad", "analogous"], L: [0.83, 0.95], C: [0.04, 0.09] },
+    { key: "pastel", soft: true, group: "style", label: "パステル", note: "やわらかく明るい色の組み合わせ", hue: [0, 360], harmony: ["triad", "tetrad", "analogous"], L: [0.83, 0.95], C: [0.04, 0.09] },
     { key: "neon", group: "style", label: "ネオン・サイバー", note: "暗闇に光る蛍光色", hue: [0, 360], harmony: ["triad", "split", "complementary"], L: [0.62, 0.86], C: [0.16, 0.26], base: { L: 0.16, C: 0.04 } },
     { key: "forest", group: "nature", label: "森とハーブ", note: "苔・葉・樹皮の緑と茶", hue: [115, 160], hueClamp: [95, 180], harmony: ["analogous"], L: [0.25, 0.85], C: [0.04, 0.12], accent: { dh: -85, C: 0.08, L: 0.45 } },
     { key: "desert", group: "place", label: "砂漠の遺跡", note: "砂・テラコッタ・黄土に、乾いた空色", hue: [40, 70], hueClamp: [30, 95], harmony: ["analogous"], L: [0.42, 0.9], C: [0.05, 0.12], accent: { dh: 170, C: 0.08, L: 0.72 } },
@@ -795,6 +795,8 @@
    * jitter.h を大きくしたテーマ（デュオトーンなど）は、色相ごと毎回ずらして別の色の組にする。
    */
   var J_STD = { L: 0.04, C: 0.02, h: 10 };
+  // 淡い色だけで組むテーマ（ベース色・明暗差のルールをかけない）
+  var SOFT_THEMES = ["candy", "rococo", "wedding", "belleepoque"];
   [
     // クトゥルフ・ホラー
     ["rlyeh", "horror", "ルルイエ浮上", "沈んだ都の緑青と、海底の闇", ".18 .04 200; .38 .08 180; .58 .11 160; .78 .09 140; .9 .03 120; .3 .06 230"],
@@ -913,7 +915,8 @@
     PALETTE_THEMES.push({
       key: d[0], group: d[1], label: d[2], note: d[3],
       roles: d[4].split(";").map(function (r) { var v = r.trim().split(/\s+/).map(Number); return { L: v[0], C: v[1], h: v[2] }; }),
-      jitter: d[5] || J_STD
+      jitter: d[5] || J_STD,
+      soft: SOFT_THEMES.indexOf(d[0]) >= 0
     });
   });
 
@@ -927,6 +930,61 @@
       t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
+  }
+
+  /*
+   * 配色の組み立てルール（配色ガイドでよく言われる原則を、どのテーマにも後からかける）
+   * 1. 鮮やかな色は3〜4色の配色で1色、5色以上で2色まで（60-30-10：大半は落ち着いた色、強い色は少し）
+   *    ※ 鮮やかな色が3色以上あるテーマ（ポップ・ネオン等）は「鮮やか系」として除外
+   * 2. 暗いか明るい「ベース」を必ず1色入れる（背景・文字に使える無彩色寄りの色）
+   * 3. いちばん暗い色といちばん明るい色の明るさの差を 0.5 以上にする（文字が読める差）
+   * soft: true のテーマ（パステル・桜など）は 2・3 をかけない
+   */
+  function applyDesignRules(specs, theme, rnd) {
+    if (theme.rules === false || specs.length < 3) return;
+    var vivid = specs.filter(function (s) { return s.C >= 0.15; }).length >= 3;
+    var idx = specs.map(function (s, i) { return i; });
+    if (!vivid) {
+      var byC = idx.slice().sort(function (a, b) { return specs[b].C - specs[a].C; });
+      var keep = specs.length >= 5 ? 2 : 1;
+      byC.slice(keep).forEach(function (i) { if (specs[i].C > 0.13) specs[i].C = 0.08 + rnd() * 0.04; });
+    }
+    if (theme.soft) return;
+    var hasAnchor = specs.some(function (s) { return (s.L <= 0.3 || s.L >= 0.9) && (vivid || s.C <= 0.05); });
+    if (!hasAnchor) {
+      // いちばん地味な色をベースにする（アクセント＝いちばん鮮やかな色には触らない）
+      var acc = idx.slice().sort(function (a, b) { return specs[b].C - specs[a].C; })[0];
+      var cand = idx.filter(function (i) { return i !== acc; }).sort(function (a, b) { return specs[a].C - specs[b].C; })[0];
+      var sp = specs[cand];
+      sp.L = sp.L < 0.6 ? 0.17 + rnd() * 0.08 : 0.92 + rnd() * 0.04;
+      if (!vivid) sp.C = Math.min(sp.C, 0.035);
+    }
+    var lo = idx.slice().sort(function (a, b) { return specs[a].L - specs[b].L; });
+    var minI = lo[0], maxI = lo[lo.length - 1];
+    var gap = specs[maxI].L - specs[minI].L;
+    if (gap < 0.5) {
+      var need = 0.5 - gap;
+      var down = Math.min(need / 2 + Math.max(0, specs[maxI].L + need / 2 - 0.97), specs[minI].L - 0.12);
+      specs[minI].L -= down;
+      specs[maxI].L = Math.min(0.97, specs[maxI].L + (need - down));
+    }
+  }
+
+  // 配色の各色の役割（ベース／メイン／サブ／アクセント）。並び順は変えず、表示用のラベルだけ返す
+  function paletteRoles(colors) {
+    var n = colors.length, out = colors.map(function () { return "サブ"; });
+    if (!n) return out;
+    var idx = colors.map(function (c, i) { return i; });
+    var acc = idx.slice().sort(function (a, b) { return colors[b].C - colors[a].C; })[0];
+    if (colors[acc].C >= 0.08) out[acc] = "アクセント"; else acc = -1;
+    var base = idx.filter(function (i) { return i !== acc; }).sort(function (a, b) {
+      function score(c) { return c.C * 4 + Math.min(Math.abs(c.L - 0.15), Math.abs(c.L - 0.95)); }
+      return score(colors[a]) - score(colors[b]);
+    })[0];
+    out[base] = "ベース";
+    var rest = idx.filter(function (i) { return i !== acc && i !== base; }).sort(function (a, b) { return colors[b].C - colors[a].C; });
+    if (rest.length) out[rest[0]] = "メイン";
+    return out;
   }
 
   /*
@@ -978,6 +1036,8 @@
       if (theme.accent && count >= 4) specs[count - 1] = { L: theme.accent.L + (rnd() - 0.5) * 0.1, C: theme.accent.C, h: h0 + theme.accent.dh + (rnd() - 0.5) * 20 };
       if (theme.base) specs[0] = { L: theme.base.L + rnd() * 0.06, C: theme.base.C, h: h0 + 180 };
     }
+
+    applyDesignRules(specs, theme, rnd);
 
     function make(s) {
       var hh = ((s.h % 360) + 360) % 360;
@@ -1318,6 +1378,7 @@
     HARMONIES: HARMONIES,
     PALETTE_THEMES: PALETTE_THEMES,
     PALETTE_GROUPS: PALETTE_GROUPS,
+    paletteRoles: paletteRoles,
     generatePalette: generatePalette,
     nearestColorName: nearestColorName,
     komaField: komaField,

@@ -1082,6 +1082,7 @@
     var p = palCurrent;
     $("palCaption").textContent = p.theme.label + "：" + p.theme.note + (p.harmony ? "（" + C.HARMONIES[p.harmony].label + "）" : "");
     var strip = clear($("palStrip"));
+    var roles = C.paletteRoles(p.colors);
     p.colors.forEach(function (c, i) {
       var fg = palTextColor(c);
       var nm = palName(c);
@@ -1112,6 +1113,7 @@
         ]),
         el("button", { type: "button", class: "pal-hex", title: "クリックで色コードをコピー", text: c.hex.toUpperCase(), onclick: function () { copyText(c.hex, c.hex + " をコピーしました"); } }),
         nm && nm.ja ? el("span", { class: "pal-name", title: "いちばん近い和名（ΔE " + nm.ja.dist.toFixed(1) + "）", text: (nm.ja.dist > 6 ? "≈" : "") + nm.ja.row.name }) : el("span", { class: "pal-name", text: colorRows ? "" : "…" }),
+        el("span", { class: "pal-role", title: "配色での役割の目安（ベース＝背景や文字、メイン・サブ＝面積の大きい色、アクセント＝少しだけ使う強い色）", text: roles[i] }),
         nm && nm.en ? el("span", { class: "pal-en", title: "いちばん近い英名（ΔE " + nm.en.dist.toFixed(1) + "）", text: nm.en.row.name }) : null
       ]));
     });

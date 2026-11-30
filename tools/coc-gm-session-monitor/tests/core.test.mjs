@@ -421,6 +421,21 @@ test("COLOR-05 配色ジェネレーター：テーマ・固定・再現性・�
       }
     }
   }
+  // 配色ルール：明暗差・ベース色・役割ラベル
+  let narrow = 0, total = 0;
+  for (const t of C.PALETTE_THEMES) {
+    if (t.soft) continue;
+    for (let seed = 1; seed <= 20; seed++) {
+      const cs = C.generatePalette({ theme: t.key, seed, count: 5 }).colors;
+      const Ls = cs.map((c) => c.L);
+      total++;
+      if (Math.max(...Ls) - Math.min(...Ls) < 0.45) narrow++;
+      const roles = C.paletteRoles(cs);
+      assert.equal(roles.filter((r) => r === "ベース").length, 1, t.key);
+      assert.ok(roles.filter((r) => r === "アクセント").length <= 1, t.key);
+    }
+  }
+  assert.ok(narrow / total < 0.02, "明暗差が小さい配色 " + narrow + "/" + total);
   // 同じ seed なら同じ配色、違う seed なら違う配色
   assert.deepEqual(C.generatePalette({ seed: 5 }).colors, C.generatePalette({ seed: 5 }).colors);
   assert.notDeepEqual(C.generatePalette({ theme: "pastel", seed: 5 }).colors, C.generatePalette({ theme: "pastel", seed: 6 }).colors);
