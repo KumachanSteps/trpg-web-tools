@@ -2,15 +2,9 @@
  * 演出APNGメーカー — 画面のつなぎこみ
  *   ライブラリ（左）→ 選んだアセットを プレビュー（中央）に重ね、調整（右）で設定を変えて書き出す。
  */
-<<<<<<< HEAD
 import { I18N } from './i18n.js?v=20261130-3';
 import { loadManifest, EffectInstance, defaultParams, frameTimes } from './engine.js?v=20261130-3';
 import { Stage, dbGet, dbSet } from './stage.js?v=20261130-3';
-=======
-import { I18N } from './i18n.js?v=20261130-2';
-import { loadManifest, EffectInstance, defaultParams, frameTimes } from './engine.js?v=20261130-2';
-import { Stage, dbGet, dbSet } from './stage.js?v=20261130-2';
->>>>>>> f22dbbd6c1d9a6d917fb6ea473298257aa0c32a6
 
 const C = window.TextApngCodec;
 const STORE_KEY = 'effectApngMaker.settings';
