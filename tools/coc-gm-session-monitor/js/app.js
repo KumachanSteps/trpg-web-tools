@@ -1038,11 +1038,27 @@
     return C.contrastRatio(c, { r: 0, g: 0, b: 0 }) >= C.contrastRatio(c, { r: 255, g: 255, b: 255 }) ? "#1b1813" : "#fffdf8";
   }
 
+  // 厳選配色（COLOURlovers 上位、CC BY-NC-SA 3.0）は選んだときに読み込む
+  var CURATED_URL = "../../shared/color-palettes/colourlovers-top.json?v=20261130-01";
+  var curatedData = null, curatedLoading = false;
+  function loadCurated(done) {
+    if (curatedLoading) return;
+    curatedLoading = true;
+    $("palCaption").textContent = "厳選配色を読み込み中…";
+    fetch(CURATED_URL, { cache: "force-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) { curatedData = j.palettes || []; curatedLoading = false; done(); })
+      .catch(function (e) { curatedLoading = false; $("palCaption").textContent = "厳選配色を読み込めませんでした（" + e.message + "）"; });
+  }
+
   function generatePal(pushHistory) {
     var count = Number($("palCount").value) || 5;
     var locked = [];
     for (var i = 0; i < count; i++) locked.push(palLocks[i] && palCurrent && palCurrent.colors[i] ? palCurrent.colors[i].hex : null);
-    var p = C.generatePalette({ theme: $("palTheme").value, count: count, locked: locked });
+    var mode = $("palTheme").value;
+    var cm = /^curated(?::(.+))?$/.exec(mode);
+    if (cm && !curatedData) { loadCurated(function () { generatePal(pushHistory); }); return; }
+    var p = cm ? C.generateCuratedPalette({ palettes: curatedData, mood: cm[1] || "", count: count, locked: locked })
+      : C.generatePalette({ theme: mode, count: count, locked: locked });
     p.mode = $("palTheme").value; // おまかせ（""）かテーマ指定か。戻したときにセレクトも戻す
     if (pushHistory !== false && palCurrent) { palHistory.unshift(palCurrent); palHistory = palHistory.slice(0, 12); }
     palCurrent = p;
@@ -1158,6 +1174,7 @@
     updateStickyTop();
     window.addEventListener("resize", updateStickyTop);
     var sel = $("palTheme");
+    sel.appendChild(el("optgroup", { label: "厳選配色（COLOURlovers 上位992）" }, [el("option", { value: "curated", text: "厳選からおまかせ" })].concat(C.CURATED_MOODS.map(function (m) { return el("option", { value: "curated:" + m.key, text: "厳選：" + m.label }); }))));
     C.PALETTE_GROUPS.forEach(function (g) {
       var themes = C.PALETTE_THEMES.filter(function (t) { return t.group === g.key; });
       sel.appendChild(el("optgroup", { label: g.label + "（" + themes.length + "）" }, [el("option", { value: "group:" + g.key, text: g.label + "からおまかせ" })].concat(themes.map(function (t) { return el("option", { value: t.key, text: t.label }); }))));

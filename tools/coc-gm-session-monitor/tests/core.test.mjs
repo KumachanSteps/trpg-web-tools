@@ -436,6 +436,19 @@ test("COLOR-05 配色ジェネレーター：テーマ・固定・再現性・�
     }
   }
   assert.ok(narrow / total < 0.02, "明暗差が小さい配色 " + narrow + "/" + total);
+  // 厳選配色
+  const cur = JSON.parse(readFileSync(new URL("../../../shared/color-palettes/colourlovers-top.json", import.meta.url), "utf8")).palettes;
+  assert.ok(cur.length > 900);
+  for (const mood of ["", ...C.CURATED_MOODS.map((m) => m.key)]) {
+    for (const count of [3, 5, 7]) {
+      const cp = C.generateCuratedPalette({ palettes: cur, mood, count, seed: 7 });
+      assert.equal(cp.colors.length, count);
+      assert.equal(new Set(cp.colors.map((c) => c.hex)).size, count, "厳選 " + mood + " " + count);
+      if (mood) assert.ok(C.curatedMoods(cur[cp.curatedIndex]).includes(mood));
+      if (count === 5) assert.deepEqual(cp.colors.map((c) => c.hex), cur[cp.curatedIndex]);
+    }
+  }
+  assert.equal(C.generateCuratedPalette({ palettes: cur, seed: 7, locked: [null, "#ff0000"] }).colors[1].hex, "#ff0000");
   // 同じ seed なら同じ配色、違う seed なら違う配色
   assert.deepEqual(C.generatePalette({ seed: 5 }).colors, C.generatePalette({ seed: 5 }).colors);
   assert.notDeepEqual(C.generatePalette({ theme: "pastel", seed: 5 }).colors, C.generatePalette({ theme: "pastel", seed: 6 }).colors);

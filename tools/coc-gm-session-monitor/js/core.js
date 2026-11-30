@@ -987,6 +987,101 @@
     return out;
   }
 
+  /* ---------- 厳選配色（COLOURlovers 上位パレット、CC BY-NC-SA 3.0） ---------- */
+
+  var CURATED_MOODS = [
+    { key: "dark", label: "暗い・重い" },
+    { key: "light", label: "明るい・淡い" },
+    { key: "vivid", label: "鮮やか" },
+    { key: "muted", label: "くすみ・落ち着き" },
+    { key: "warm", label: "暖色" },
+    { key: "cool", label: "寒色" }
+  ];
+
+  // 5色の統計からムードを付ける（複数つくこともある）
+  function curatedMoods(hexes) {
+    var cs = hexes.map(function (h) { return rgbToOklch(parseHex(h)); });
+    var meanL = cs.reduce(function (a, c) { return a + c.L; }, 0) / cs.length;
+    var maxC = Math.max.apply(null, cs.map(function (c) { return c.C; }));
+    var strong = cs.filter(function (c) { return c.C > 0.15; }).length;
+    var sumC = 0, warm = 0, cool = 0;
+    cs.forEach(function (c) {
+      if (c.C < 0.03) return;
+      sumC += c.C;
+      if (c.h < 100 || c.h >= 345) warm += c.C; else if (c.h >= 140 && c.h < 310) cool += c.C;
+    });
+    var tags = [];
+    if (meanL < 0.5) tags.push("dark");
+    if (meanL > 0.76) tags.push("light");
+    if (strong >= 2) tags.push("vivid");
+    if (maxC < 0.1) tags.push("muted");
+    if (sumC > 0.12 && warm / sumC > 0.7) tags.push("warm");
+    if (sumC > 0.1 && cool / sumC > 0.6) tags.push("cool");
+    return tags;
+  }
+
+  /*
+   * opts: { palettes: [[hex×5]...], mood: ""|"dark"..., count, locked, seed }
+   * 元の5色はそのまま使う。3〜4色なら似ている色から外し、6〜7色なら明るさの差がいちばん大きい2色の中間色を足す。
+   */
+  function generateCuratedPalette(opts) {
+    var seed = opts.seed != null ? opts.seed >>> 0 : Math.floor(Math.random() * 4294967296);
+    var rnd = mulberry32(seed);
+    var count = Math.max(3, Math.min(7, opts.count || 5));
+    var all = opts.palettes || [];
+    var pool = [];
+    for (var i = 0; i < all.length; i++) if (!opts.mood || curatedMoods(all[i]).indexOf(opts.mood) >= 0) pool.push(i);
+    if (!pool.length) for (var a = 0; a < all.length; a++) pool.push(a);
+    var index = pool[Math.floor(rnd() * pool.length)];
+    var list = all[index].map(function (h) { var c = parseHex(h); var o = rgbToOklch(c); return { hex: c.hex, r: c.r, g: c.g, b: c.b, L: o.L, C: o.C, h: o.h, locked: false }; });
+    function labOf(c) { return c._lab || (c._lab = rgbToLab(c)); }
+    while (list.length > count) {
+      var worst = 0, wd = Infinity;
+      list.forEach(function (c, k) {
+        var md = Infinity;
+        list.forEach(function (d, m) { if (m !== k) md = Math.min(md, deltaE(labOf(c), labOf(d))); });
+        if (md < wd) { wd = md; worst = k; }
+      });
+      list.splice(worst, 1);
+    }
+    while (list.length < count) {
+      // 足す色：明るい色がなければ淡い色、暗い色がなければ濃い色（いちばん鮮やかな色の色相）、両方あれば中間色
+      var vividC = list.slice().sort(function (x, y) { return y.C - x.C; })[0];
+      var hasLight = list.some(function (c) { return c.L > 0.88; }), hasDark = list.some(function (c) { return c.L < 0.25; });
+      if (!hasLight || !hasDark) {
+        var tint = hasLight ? oklchToRgb(0.2, Math.min(0.04, vividC.C), vividC.h) : oklchToRgb(0.94, Math.min(0.03, vividC.C), vividC.h);
+        var to = rgbToOklch(tint);
+        list.push({ hex: tint.hex, r: tint.r, g: tint.g, b: tint.b, L: to.L, C: to.C, h: to.h, locked: false });
+        continue;
+      }
+      var byL = list.slice().sort(function (x, y) { return x.L - y.L; });
+      var gi = 0, gap = -1;
+      for (var g = 0; g < byL.length - 1; g++) if (byL[g + 1].L - byL[g].L > gap) { gap = byL[g + 1].L - byL[g].L; gi = g; }
+      var lo = byL[gi], hi = byL[gi + 1];
+      var dh = ((hi.h - lo.h + 540) % 360) - 180;
+      var mid = oklchToRgb((lo.L + hi.L) / 2, (lo.C + hi.C) / 2, lo.C < 0.02 ? hi.h : hi.C < 0.02 ? lo.h : lo.h + dh / 2);
+      var mo = rgbToOklch(mid);
+      list.push({ hex: mid.hex, r: mid.r, g: mid.g, b: mid.b, L: mo.L, C: mo.C, h: mo.h, locked: false });
+    }
+    var locked = opts.locked || [];
+    var colors = new Array(count), rest = list.slice();
+    for (var q = 0; q < count; q++) {
+      var lc = locked[q] ? parseHex(locked[q]) : null;
+      if (lc) { var lo2 = rgbToOklch(lc); colors[q] = { hex: lc.hex, r: lc.r, g: lc.g, b: lc.b, L: lo2.L, C: lo2.C, h: lo2.h, locked: true }; }
+    }
+    for (var w = 0; w < count; w++) {
+      if (colors[w]) continue;
+      colors[w] = rest.shift();
+    }
+    colors.forEach(function (c) { delete c._lab; });
+    var moodLabel = "";
+    CURATED_MOODS.forEach(function (m) { if (m.key === opts.mood) moodLabel = "・" + m.label; });
+    return {
+      theme: { key: "curated", label: "厳選配色" + moodLabel, note: "COLOURlovers 上位 No." + (index + 1) + "（CC BY-NC-SA 3.0）" },
+      harmony: null, seed: seed, colors: colors, curatedIndex: index
+    };
+  }
+
   /*
    * opts: { theme: key|""（おまかせ）, count: 3〜7, locked: [hex|null...], seed }
    * 戻り値：{ theme, harmony, seed, colors:[{hex,r,g,b,L,C,h,locked}] }（明るさ順ではなく役割順）
@@ -1379,6 +1474,9 @@
     PALETTE_THEMES: PALETTE_THEMES,
     PALETTE_GROUPS: PALETTE_GROUPS,
     paletteRoles: paletteRoles,
+    CURATED_MOODS: CURATED_MOODS,
+    curatedMoods: curatedMoods,
+    generateCuratedPalette: generateCuratedPalette,
     generatePalette: generatePalette,
     nearestColorName: nearestColorName,
     komaField: komaField,
