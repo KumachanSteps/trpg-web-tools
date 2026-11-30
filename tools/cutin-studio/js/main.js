@@ -3,13 +3,8 @@
  *   型（左上）を選び、調整（左下）で文字・色・書体・速さを変え、プレビュー（右）で立ち絵を動かして書き出す。
  *   設定はこのブラウザの localStorage、立ち絵は IndexedDB にだけ保存する。
  */
-<<<<<<< HEAD
 import { TEMPLATES, byId, render, preparePortrait, placeholderPortrait, fontFamily, DURATION, HOLD_END, W, H } from './templates.js?v=20261130-01';
 import { loadImageFile, hasTransparency, looksWhiteBackground, removeWhiteBackground, estimateFace, savePortrait, loadPortrait, deletePortrait, canvasToBlob } from './portrait.js?v=20261130-01';
-=======
-import { TEMPLATES, byId, render, preparePortrait, placeholderPortrait, fontFamily, DURATION, HOLD_END, W, H } from './templates.js?v=20261128-01';
-import { loadImageFile, hasTransparency, looksWhiteBackground, removeWhiteBackground, estimateFace, savePortrait, loadPortrait, deletePortrait, canvasToBlob } from './portrait.js?v=20261128-01';
->>>>>>> ca91b74abd73e342b604e598876a24c0a067b392
 
 const C = window.TextApngCodec;
 const STORE_KEY = 'cutinStudio.settings';
