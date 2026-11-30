@@ -1828,7 +1828,10 @@
     if (!node) return;
     var d = node.querySelector("details");
     if (node.tagName !== "DETAILS" && d) d.open = true;
-    node.scrollIntoView({ behavior: "smooth", block: "start" });
+    // 上に固定されたヘッダーとナビの下にパネルの見出しが隠れないよう、その高さ分ずらす
+    var nav = document.querySelector(".subnav");
+    var offset = nav ? Math.max(0, nav.getBoundingClientRect().bottom) + 8 : 8;
+    window.scrollTo({ top: window.scrollY + node.getBoundingClientRect().top - offset, behavior: "smooth" });
     var focusable = node.querySelector("summary, input, button");
     if (focusable) focusable.focus({ preventScroll: true });
   }
