@@ -1,0 +1,153 @@
+{
+  "id": "transition.glass-shatter",
+  "version": 1,
+  "status": "test",
+  "added": "2026-11-30",
+  "order": 10,
+  "category": "transition",
+  "kind": "procedural",
+  "type": "transition",
+  "priority": "P1",
+  "origin": "TK",
+  "name": {
+    "ja": "ガラスが割れる",
+    "en": "Glass shatter",
+    "ko": "유리가 깨짐",
+    "zh": "玻璃碎裂"
+  },
+  "desc": {
+    "ja": "一点からひびが走り、画面が破片になって崩れ落ちる。覆うときは破片が落ちたあとが選んだ色（または画像）になり、現れるときはその色（または画像）のガラスが割れ落ちて次の場面が見える。",
+    "en": "Cracks shoot out from one point and the screen breaks into shards that fall away. When covering, the chosen colour (or image) shows where the shards fall from; when revealing, a pane of that colour (or image) shatters to show the next scene.",
+    "ko": "한 점에서 금이 퍼지고 화면이 조각나 무너져 내린다. 덮을 때는 조각이 떨어진 자리에 고른 색(또는 이미지)이 보이고, 나타날 때는 그 색(또는 이미지)의 유리가 깨져 떨어지며 다음 장면이 보인다.",
+    "zh": "裂纹从一点迸开，画面碎成碎片落下。覆盖时，碎片落下处露出所选颜色（或图片）；显现时，该颜色（或图片）的玻璃碎落，露出下一个场景。"
+  },
+  "tags": [
+    "ガラス",
+    "割れる",
+    "破片",
+    "ひび",
+    "glass",
+    "shatter",
+    "break",
+    "유리",
+    "깨짐",
+    "玻璃碎裂",
+    "碎片"
+  ],
+  "use": [
+    "transition"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 1.6,
+    "min": 0.8,
+    "max": 5
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "color",
+      "type": "color",
+      "label": {
+        "ja": "色（割れたあと／割れるガラス）",
+        "en": "Colour (behind / shattering pane)",
+        "ko": "색 (깨진 뒤 / 깨지는 유리)",
+        "zh": "颜色（碎后／碎裂的玻璃）"
+      },
+      "default": "#000000",
+      "swatches": [
+        "#000000",
+        "#ffffff",
+        "#0d1b2f",
+        "#5a0010"
+      ]
+    },
+    {
+      "key": "image",
+      "type": "image",
+      "label": {
+        "ja": "ガラスに写す画像",
+        "en": "Image on the glass",
+        "ko": "유리에 비칠 이미지",
+        "zh": "玻璃上的图片"
+      },
+      "default": ""
+    },
+    {
+      "key": "center",
+      "type": "point",
+      "label": {
+        "ja": "割れる中心",
+        "en": "Impact point",
+        "ko": "깨지는 중심",
+        "zh": "碎裂中心"
+      },
+      "default": {
+        "x": 0.5,
+        "y": 0.45
+      }
+    },
+    {
+      "key": "fall",
+      "type": "select",
+      "label": {
+        "ja": "破片の動き",
+        "en": "Shards",
+        "ko": "조각의 움직임",
+        "zh": "碎片的动作"
+      },
+      "default": "fall",
+      "options": [
+        {
+          "value": "fall",
+          "label": {
+            "ja": "下へ崩れ落ちる",
+            "en": "Fall down",
+            "ko": "아래로 무너짐",
+            "zh": "向下坠落"
+          }
+        },
+        {
+          "value": "burst",
+          "label": {
+            "ja": "手前に飛び散る",
+            "en": "Burst toward you",
+            "ko": "앞으로 흩어짐",
+            "zh": "向前飞散"
+          }
+        }
+      ]
+    },
+    {
+      "key": "pieces",
+      "type": "range",
+      "label": {
+        "ja": "破片の細かさ",
+        "en": "Shard count",
+        "ko": "조각의 잘게",
+        "zh": "碎片数量"
+      },
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 20,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
