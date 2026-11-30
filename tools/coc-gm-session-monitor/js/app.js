@@ -1954,6 +1954,13 @@
   }
   function edLabel(ed) { return ed === "7e" ? "7版" : ed === "6e" ? "6版" : "版指定なし"; }
 
+  // 相互リンクから開くときは、検索・版・タグの絞り込みを外して確実に表示する
+  function libOpen(kind, id) {
+    libKind = kind; libSelected[kind] = id;
+    $("libQuery").value = ""; $("libEdition").value = ""; $("libTag").value = "";
+    renderLibrary();
+  }
+
   function renderLibrary() {
     var lib = LIB();
     $("libCount").textContent = "神話生物 " + lib.creatures.length + "・呪文 " + lib.spells.length;
@@ -2091,7 +2098,7 @@
     if (it.spells) {
       box.appendChild(libSection("呪文", [el("div", { class: "lib-links" }, String(it.spells).split(/[,，、\n]+/).map(function (n) { return n.trim(); }).filter(Boolean).map(function (n) {
         var sp = libFindByName("spell", n);
-        return sp ? el("button", { type: "button", class: "chip", title: "呪文の詳細を開く", text: n, onclick: function () { libKind = "spell"; libSelected.spell = sp.id; $("libQuery").value = ""; renderLibrary(); } })
+        return sp ? el("button", { type: "button", class: "chip", title: "呪文の詳細を開く", text: n, onclick: function () { libOpen("spell", sp.id); } })
           : el("span", { class: "chip", title: "呪文に未登録", text: n });
       }))]));
     }
@@ -2108,7 +2115,7 @@
       return String(c.spells || "").split(/[,，、\n]+/).map(function (n) { return n.trim(); }).some(function (n) { return n && (n === it.name || (it.aliases || []).indexOf(n) >= 0); });
     });
     if (users.length) box.appendChild(libSection("この呪文を使う神話生物", [el("div", { class: "lib-links" }, users.map(function (c) {
-      return el("button", { type: "button", class: "chip", text: c.name, onclick: function () { libKind = "creature"; libSelected.creature = c.id; $("libQuery").value = ""; renderLibrary(); } });
+      return el("button", { type: "button", class: "chip", text: c.name, onclick: function () { libOpen("creature", c.id); } });
     }))]));
   }
 
