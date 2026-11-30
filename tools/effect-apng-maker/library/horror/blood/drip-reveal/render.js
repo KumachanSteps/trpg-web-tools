@@ -5,6 +5,10 @@ import { rng, clamp } from '../../../kit.js';
 import { liquidState, drawLiquid } from '../../../blood-liquid.js';
 import { drawStreak } from '../streak.js';
 
+// 色の調子（TK 2026-11-30：両方から選べるように）
+//   deep … 平らな暗い深紅＋細い深い赤の縁（にじみなし。既定）
+//   stain … 血のしずく・手形と同じ、水彩のような濃淡の深紅（明るい縁なし）
+const toneOpt = tone => tone === 'stain' ? { style: 'stain', seed: 11 } : { style: 'rim', rimColor: [150, 14, 22], glow: 0 };
 const TAU = Math.PI * 2;
 const easeIn = (x, p = 1.6) => Math.pow(clamp(x), p);
 const END = 0.68;   // かたまりが画面の下まで落ちきる時刻
@@ -58,6 +62,6 @@ export default {
         drawStreak(g, d.x * u * sx, top, L, d.nw * u / 2, { root: d.root, wob: d.wob, wp: d.wp, H, dir: -1, bulb: false });
       }
       g.restore();
-    }, { res: 0.8, u, edge: 2.4, dome: 8, style: 'rim' });
+    }, { res: 0.8, u, edge: 2.4, dome: 8, ...toneOpt(P.tone) });
   }
 };
