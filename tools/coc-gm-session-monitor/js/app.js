@@ -2075,12 +2075,14 @@
       }))])]));
     }
     if (it.sanLoss) {
-      var lines = C.sanCheckLines(it.name, it.sanLoss, libPcs(), ed);
       var pcCount = libPcs().filter(function (p) { return typeof p.san === "number"; }).length;
       box.appendChild(libSection("正気度喪失", [
         el("p", { class: "lib-text", text: it.sanLoss + "（成功/失敗）" }),
         el("div", { class: "lib-links" }, [
-          copyBtn(pcCount ? "探索者" + pcCount + "人分の正気度ロールをコピー" : "減少ロールをコピー", lines.join("\n"), "正気度ロールをコピーしました"),
+          // 現在SANはコピーした時点の値で作る（カードでSANを変えた後でも古い値を使わない）
+          el("button", { type: "button", class: "btn small ghost", text: pcCount ? "探索者" + pcCount + "人分の正気度ロールをコピー" : "減少ロールをコピー", onclick: function () {
+            copyText(C.sanCheckLines(it.name, it.sanLoss, libPcs(), ed).join("\n"), "正気度ロールをコピーしました");
+          } })
         ]),
         el("small", { class: "muted", text: pcCount ? "この卓の探索者の現在SANで1行ずつ作り、最後に成功・失敗の減少ロールを付けます。" : "この卓に探索者がいないので、減少ロールだけです。" })
       ]));
@@ -2197,6 +2199,7 @@
       data[key].forEach(function (n) {
         var i = arr.findIndex(function (x) { return x.id === n.id; });
         if (i >= 0) { arr[i] = n; updated++; } else { arr.push(n); added++; }
+        delete libRolled[n.id]; // 上書きした神話生物の古いロール結果は捨てる
       });
     });
     libSave(); renderLibrary();
