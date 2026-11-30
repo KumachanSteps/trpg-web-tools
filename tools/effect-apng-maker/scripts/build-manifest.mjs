@@ -29,7 +29,7 @@ const CATEGORIES = [
 ];
 const CAT_IDS = CATEGORIES.map(c => c.id);
 const LANGS = ['ja', 'en', 'ko', 'zh'];
-const PARAM_TYPES = ['range', 'color', 'select', 'toggle', 'point'];
+const PARAM_TYPES = ['range', 'color', 'select', 'toggle', 'point', 'image'];
 const PLAYBACKS = ['loop', 'once'];
 const STATUSES = ['draft', 'test', 'public'];
 const MAX_SIDE = 1920;
@@ -62,6 +62,8 @@ function checkParam(id, p, keys) {
     }
   } else if (p.type === 'toggle') {
     if (typeof p.default !== 'boolean') fail(id, `${where}: default must be true or false`);
+  } else if (p.type === 'image') {
+    if (p.default !== '') fail(id, `${where}: default must be an empty string (the image is chosen by the user)`);
   } else if (p.type === 'point') {
     const d = p.default || {};
     if (!(d.x >= 0 && d.x <= 1 && d.y >= 0 && d.y <= 1)) fail(id, `${where}: default must be { x, y } between 0 and 1`);

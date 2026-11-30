@@ -1,0 +1,178 @@
+{
+  "id": "transition.paper-burn",
+  "version": 2,
+  "status": "test",
+  "added": "2026-11-30",
+  "order": 9,
+  "category": "transition",
+  "kind": "procedural",
+  "type": "transition",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "name": {
+    "ja": "紙が燃える",
+    "en": "Paper burning",
+    "ko": "종이가 타오름",
+    "zh": "纸张燃烧"
+  },
+  "desc": {
+    "ja": "場面が紙のように焼けていく。赤く光る燃えさしの線が広がり、火の粉と灰が舞う。覆うときは燃えたところが選んだ色（黒・白など）か画像になり、現れるときはその色の紙か画像が焼け落ちて次の場面が見える。",
+    "en": "The scene burns like paper: a glowing ember line spreads, with sparks and ash flying. When covering, the burnt area turns the chosen colour (black, white…) or image; when revealing, a sheet of that colour or image burns away to show the next scene.",
+    "ko": "장면이 종이처럼 타들어 간다. 붉게 빛나는 불씨의 선이 번지고 불똥과 재가 날린다. 덮을 때는 탄 곳이 고른 색(검정·흰색 등)이나 이미지가 되고, 나타날 때는 그 색의 종이나 이미지가 타서 떨어지며 다음 장면이 보인다.",
+    "zh": "画面像纸一样燃烧，发光的余烬线蔓延开来，火星与灰烬飞舞。覆盖时，烧过的地方变成所选颜色（黑、白等）或图片；显现时，该颜色的纸或图片烧尽，露出下一个场景。"
+  },
+  "tags": [
+    "紙",
+    "燃える",
+    "焼ける",
+    "炎",
+    "灰",
+    "paper",
+    "burn",
+    "fire",
+    "종이",
+    "불",
+    "纸张燃烧",
+    "燃烧"
+  ],
+  "use": [
+    "transition"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 2,
+    "min": 0.8,
+    "max": 5
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "color",
+      "type": "color",
+      "label": {
+        "ja": "色（焼けたあと／燃える紙）",
+        "en": "Colour (burnt area / burning sheet)",
+        "ko": "색 (탄 뒤 / 타는 종이)",
+        "zh": "颜色（烧后／燃烧的纸）"
+      },
+      "default": "#0b0806",
+      "swatches": [
+        "#0b0806",
+        "#000000",
+        "#ffffff",
+        "#d9c7a1",
+        "#3a0a0a"
+      ]
+    },
+    {
+      "key": "image",
+      "type": "image",
+      "label": {
+        "ja": "色のかわりに使う画像",
+        "en": "Image instead of the colour",
+        "ko": "색 대신 쓸 이미지",
+        "zh": "代替颜色的图片"
+      },
+      "default": ""
+    },
+    {
+      "key": "from",
+      "type": "select",
+      "label": {
+        "ja": "燃える向き",
+        "en": "Burn direction",
+        "ko": "타는 방향",
+        "zh": "燃烧方向"
+      },
+      "default": "bottom",
+      "options": [
+        {
+          "value": "center",
+          "label": {
+            "ja": "中央から外へ",
+            "en": "Centre to edges",
+            "ko": "중앙에서 바깥으로",
+            "zh": "从中央向外"
+          }
+        },
+        {
+          "value": "top",
+          "label": {
+            "ja": "上から下へ",
+            "en": "Top to bottom",
+            "ko": "위에서 아래로",
+            "zh": "从上到下"
+          }
+        },
+        {
+          "value": "bottom",
+          "label": {
+            "ja": "下から上へ",
+            "en": "Bottom to top",
+            "ko": "아래에서 위로",
+            "zh": "从下到上"
+          }
+        },
+        {
+          "value": "left",
+          "label": {
+            "ja": "左から右へ",
+            "en": "Left to right",
+            "ko": "왼쪽에서 오른쪽으로",
+            "zh": "从左到右"
+          }
+        },
+        {
+          "value": "right",
+          "label": {
+            "ja": "右から左へ",
+            "en": "Right to left",
+            "ko": "오른쪽에서 왼쪽으로",
+            "zh": "从右到左"
+          }
+        },
+        {
+          "value": "spots",
+          "label": {
+            "ja": "あちこちから",
+            "en": "From a few spots",
+            "ko": "여러 곳에서",
+            "zh": "从几处"
+          }
+        }
+      ]
+    },
+    {
+      "key": "sparks",
+      "type": "range",
+      "label": {
+        "ja": "火の粉と灰",
+        "en": "Sparks and ash",
+        "ko": "불똥과 재",
+        "zh": "火星与灰烬"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 20,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
