@@ -1009,7 +1009,8 @@
 
   /* ---------- 配色ジェネレーター ---------- */
 
-  var palCurrent = null, palHistory = [], palLocks = [];
+  var palCurrent = null, palHistory = [], palLocks = [], palTarget = -1;
+  var DRAG_COLOR = "application/x-trpg-color", DRAG_SLOT = "application/x-trpg-pal-slot";
 
   function palName(c) {
     if (!colorRows) return null;
@@ -1030,8 +1031,35 @@
     if (pushHistory !== false && palCurrent) { palHistory.unshift(palCurrent); palHistory = palHistory.slice(0, 12); }
     palCurrent = p;
     palLocks = p.colors.map(function (c) { return c.locked; });
+    if (palTarget >= p.colors.length) palTarget = -1;
     renderPalette();
   }
+
+  // 配色の i 番目を指定の色に入れ替えて固定する（辞典からのドラッグ・クリック、枠どうしの入れ替えで使う）
+  function placeColor(i, hex) {
+    if (!palCurrent || i < 0 || i >= palCurrent.colors.length) return;
+    var c = C.parseHex(hex);
+    if (!c) return;
+    var o = C.rgbToOklch(c);
+    palHistory.unshift(palCurrent); palHistory = palHistory.slice(0, 12);
+    var colors = palCurrent.colors.slice();
+    colors[i] = { hex: c.hex, r: c.r, g: c.g, b: c.b, L: o.L, C: o.C, h: o.h, locked: true };
+    palCurrent = { theme: palCurrent.theme, harmony: palCurrent.harmony, seed: palCurrent.seed, mode: palCurrent.mode, colors: colors };
+    palLocks = palLocks.slice(); palLocks[i] = true;
+    renderPalette();
+  }
+
+  function swapSlots(a, b) {
+    if (!palCurrent || a === b) return;
+    palHistory.unshift(palCurrent); palHistory = palHistory.slice(0, 12);
+    var colors = palCurrent.colors.slice(), t = colors[a]; colors[a] = colors[b]; colors[b] = t;
+    var lk = palLocks.slice(), tl = lk[a]; lk[a] = lk[b]; lk[b] = tl;
+    palCurrent = { theme: palCurrent.theme, harmony: palCurrent.harmony, seed: palCurrent.seed, mode: palCurrent.mode, colors: colors };
+    palLocks = lk;
+    renderPalette();
+  }
+
+  function hasDragType(e, type) { return Array.prototype.indexOf.call(e.dataTransfer.types || [], type) >= 0; }
 
   function renderPalette() {
     if (!palCurrent) return;
@@ -1042,7 +1070,23 @@
       var fg = palTextColor(c);
       var nm = palName(c);
       var lockBtn = el("button", { type: "button", class: "pal-icon", "aria-pressed": String(!!palLocks[i]), title: palLocks[i] ? "固定を外す" : "この色を固定", "aria-label": (palLocks[i] ? "固定を外す " : "固定する ") + c.hex, text: palLocks[i] ? "🔒" : "🔓", onclick: function () { palLocks[i] = !palLocks[i]; renderPalette(); } });
-      strip.appendChild(el("div", { class: "pal-swatch" + (palLocks[i] ? " locked" : ""), style: "background:" + c.hex + ";color:" + fg }, [
+      strip.appendChild(el("div", {
+        class: "pal-swatch" + (palLocks[i] ? " locked" : "") + (palTarget === i ? " target" : ""), style: "background:" + c.hex + ";color:" + fg,
+        draggable: "true", "data-slot": String(i), title: "クリックで入れ先に選ぶ／辞典の色や他の枠をドラッグして入れ替え",
+        onclick: function (e) { if (e.target.closest("button")) return; palTarget = palTarget === i ? -1 : i; renderPalette(); },
+        ondragstart: function (e) { e.dataTransfer.setData(DRAG_SLOT, String(i)); e.dataTransfer.setData("text/plain", c.hex); e.dataTransfer.effectAllowed = "move"; },
+        ondragover: function (e) { if (hasDragType(e, DRAG_COLOR) || hasDragType(e, DRAG_SLOT)) { e.preventDefault(); e.dataTransfer.dropEffect = hasDragType(e, DRAG_SLOT) ? "move" : "copy"; } },
+        ondragenter: function (e) { if (hasDragType(e, DRAG_COLOR) || hasDragType(e, DRAG_SLOT)) e.currentTarget.classList.add("drop-over"); },
+        ondragleave: function (e) { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.classList.remove("drop-over"); },
+        ondrop: function (e) {
+          e.preventDefault();
+          e.currentTarget.classList.remove("drop-over");
+          var slot = e.dataTransfer.getData(DRAG_SLOT);
+          if (slot !== "") { swapSlots(Number(slot), i); return; }
+          var hex = e.dataTransfer.getData(DRAG_COLOR);
+          if (hex) { placeColor(i, hex); toast(hex + " を配色の " + (i + 1) + " 番目に入れました（固定）。"); }
+        }
+      }, [
         el("div", { class: "pal-tools" }, [
           lockBtn,
           el("button", { type: "button", class: "pal-icon", title: "辞典で似た色を探す", "aria-label": c.hex + " に似た色を辞典で探す", text: "🔍", onclick: function () {
@@ -1085,7 +1129,16 @@
     });
   }
 
+  function updateStickyTop() {
+    var nav = document.querySelector(".subnav");
+    var top = nav ? Math.max(0, Math.round(nav.getBoundingClientRect().bottom)) : 0;
+    if (nav && getComputedStyle(nav).position !== "sticky") top = 0;
+    document.documentElement.style.setProperty("--sticky-top", (top + 10) + "px");
+  }
+
   function bindPalette() {
+    updateStickyTop();
+    window.addEventListener("resize", updateStickyTop);
     var sel = $("palTheme");
     C.PALETTE_THEMES.forEach(function (t) { sel.appendChild(el("option", { value: t.key, text: t.label })); });
     $("palGenBtn").addEventListener("click", function () { generatePal(); });
@@ -1175,6 +1228,7 @@
     clear(sel);
     sel.appendChild(el("option", { value: "copy", text: "クリックで色コードをコピー" }));
     sel.appendChild(el("option", { value: "copyName", text: "クリックで「色名 色コード」をコピー" }));
+    sel.appendChild(el("option", { value: "palette", text: "クリックで配色の選んだ枠に入れる" }));
     T().participants.forEach(function (p) { sel.appendChild(el("option", { value: "pc:" + p.id, text: "クリックで " + displayName(p, "short") + " の色にする" })); });
     sel.value = Array.prototype.some.call(sel.options, function (o) { return o.value === cur; }) ? cur : "copy";
   }
@@ -1186,6 +1240,12 @@
       if (!p) return;
       p.color = row.hex; touch(); renderAll();
       toast(displayName(p, "short") + " の色を " + row.name + "（" + row.hex + "）にしました。");
+    } else if (act === "palette") {
+      if (!palCurrent) return;
+      var slot = palTarget >= 0 ? palTarget : palLocks.indexOf(false);
+      if (slot < 0) { toast("入れる枠がありません。配色の枠をクリックして選んでください。", "warn"); return; }
+      placeColor(slot, row.hex);
+      toast(row.name + " を配色の " + (slot + 1) + " 番目に入れました（固定）。");
     } else if (act === "copyName") copyText(row.name + " " + row.hex, row.name + " をコピーしました");
     else copyText(row.hex, row.hex + " をコピーしました");
   }
@@ -1203,7 +1263,9 @@
       var row = r.row, c = row._rgb;
       var dark = C.contrastRatio(c, { r: 0, g: 0, b: 0 }) >= C.contrastRatio(c, { r: 255, g: 255, b: 255 });
       grid.appendChild(el("div", { class: "color-tile" + (row.lang === "ja" ? " ja" : "") }, [
-        el("button", { type: "button", class: "color-swatch" + (dark ? " on-light" : " on-dark"), style: "background:" + row.hex, title: colorSourceTitle(row) + (row.jis ? "（JIS慣用色名）" : ""), onclick: function () { pickColor(row); } }, [
+        el("button", { type: "button", class: "color-swatch" + (dark ? " on-light" : " on-dark"), style: "background:" + row.hex, title: colorSourceTitle(row) + (row.jis ? "（JIS慣用色名）" : "") + "／配色の枠へドラッグで入れ替え", draggable: "true",
+          ondragstart: function (e) { e.dataTransfer.setData(DRAG_COLOR, row.hex); e.dataTransfer.setData("text/plain", row.hex); e.dataTransfer.effectAllowed = "copy"; },
+          onclick: function () { pickColor(row); } }, [
           el("span", { class: "color-name", text: row.name }),
           row.kana || row.jis ? el("span", { class: "color-kana", text: (row.kana || "") + (row.jis ? "　JIS" : "") }) : null,
           el("span", { class: "color-hex", text: row.hex + (r.dist != null ? "　ΔE " + r.dist.toFixed(1) : "") })
@@ -1224,6 +1286,7 @@
     renderColorFamilies();
     $("colorDetails").addEventListener("toggle", function () {
       if (!$("colorDetails").open) return;
+      updateStickyTop();
       if (!palCurrent) generatePal(false);
       loadColors();
     });
