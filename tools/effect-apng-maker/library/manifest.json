@@ -4649,7 +4649,7 @@
   },
   {
    "id": "horror.blood-drip",
-   "version": 9,
+   "version": 10,
    "status": "test",
    "added": "2026-11-16",
    "order": 12,
@@ -4719,6 +4719,37 @@
       "zh": "最后覆盖画面"
      },
      "default": true
+    },
+    {
+     "key": "tone",
+     "type": "select",
+     "label": {
+      "ja": "色の調子",
+      "en": "Colour tone",
+      "ko": "색조",
+      "zh": "色调"
+     },
+     "options": [
+      {
+       "value": "deep",
+       "label": {
+        "ja": "深い赤（縁どり）",
+        "en": "Deep red (outlined)",
+        "ko": "짙은 빨강 (테두리)",
+        "zh": "深红（描边）"
+       }
+      },
+      {
+       "value": "stain",
+       "label": {
+        "ja": "水彩の深紅",
+        "en": "Watercolour crimson",
+        "ko": "수채화 진홍",
+        "zh": "水彩深红"
+       }
+      }
+     ],
+     "default": "deep"
     }
    ],
    "budget": {
@@ -4735,11 +4766,11 @@
    },
    "poster": 0.55,
    "path": "horror/blood/drip",
-   "thumb": "thumb.webp?v=9"
+   "thumb": "thumb.webp?v=10"
   },
   {
    "id": "horror.blood-drip-reveal",
-   "version": 1,
+   "version": 2,
    "status": "test",
    "added": "2026-11-18",
    "order": 13,
@@ -4800,6 +4831,37 @@
      "max": 1.6,
      "step": 0.1,
      "default": 1
+    },
+    {
+     "key": "tone",
+     "type": "select",
+     "label": {
+      "ja": "色の調子",
+      "en": "Colour tone",
+      "ko": "색조",
+      "zh": "色调"
+     },
+     "options": [
+      {
+       "value": "deep",
+       "label": {
+        "ja": "深い赤（縁どり）",
+        "en": "Deep red (outlined)",
+        "ko": "짙은 빨강 (테두리)",
+        "zh": "深红（描边）"
+       }
+      },
+      {
+       "value": "stain",
+       "label": {
+        "ja": "水彩の深紅",
+        "en": "Watercolour crimson",
+        "ko": "수채화 진홍",
+        "zh": "水彩深红"
+       }
+      }
+     ],
+     "default": "deep"
     }
    ],
    "budget": {
@@ -4816,7 +4878,7 @@
    },
    "poster": 0.4,
    "path": "horror/blood/drip-reveal",
-   "thumb": "thumb.webp?v=1"
+   "thumb": "thumb.webp?v=2"
   },
   {
    "id": "horror.blood-drop-1",

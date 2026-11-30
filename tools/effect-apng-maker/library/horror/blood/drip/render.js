@@ -5,10 +5,14 @@
 //   ・長さはまちまち（画面の下まで届く長い筋、途中で止まる筋、帯のふちのこぶのような短い筋）
 //   ・壁を伝う血なので、しずくが切れて落ちることはしない（TK 2026-11-18）
 //   ・帯の中に泡のような穴は開けない（TK 2026-11-19）
-// 中は平らな暗い深紅、縁だけ細く明るい赤（blood-liquid.js の style 'rim'）
+// 色は「色の調子」で選ぶ（toneOpt）
 import { rng, clamp, smooth } from '../../../kit.js';
 import { liquidState, drawLiquid } from '../../../blood-liquid.js';
 
+// 色の調子（TK 2026-11-30：両方から選べるように）
+//   deep … 平らな暗い深紅＋細い深い赤の縁（にじみなし。既定）
+//   stain … 血のしずく・手形と同じ、水彩のような濃淡の深紅（明るい縁なし）
+const toneOpt = tone => tone === 'stain' ? { style: 'stain', seed: 11 } : { style: 'rim', rimColor: [150, 14, 22], glow: 0 };
 const TAU = Math.PI * 2;
 const easeIn = (x, p = 1.6) => Math.pow(clamp(x), p);
 
@@ -100,6 +104,6 @@ export default {
         g.beginPath(); g.ellipse(xOf(cy), sheet + cy, bR, bR * 1.1, 0, 0, TAU); g.fill();
       }
       g.restore();
-    }, { res: 0.8, u, edge: 2.4, dome: 8, style: 'rim' });
+    }, { res: 0.8, u, edge: 2.4, dome: 8, ...toneOpt(P.tone) });
   }
 };

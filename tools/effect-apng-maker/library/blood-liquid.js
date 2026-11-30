@@ -59,6 +59,7 @@ export function liquidState() {
  * 形を描いて、液体として ctx に重ねる。
  *   shape: (g, k) => void  … g に白で形を描く。座標は「実寸 × k」で描く（k = res）
  *   opt:   { res=0.5, edge=3（なめらかさ・実寸 px）, dome=9（ふくらみ・実寸 px）, alpha=1, u=H/540,
+ *            rimColor（'rim' の縁の色 [r,g,b]）, glow（'rim' の外のにじみ、既定 0.28）,
  *            style: 'gloss'（つやのある立体）| 'rim'（平らな深紅＋明るい縁どり）| 'stain'（水彩のような濃淡の深紅、縁は少し濃く、縁どりなし）,
  *            seed（stain のまだらの種） }
  */
@@ -96,6 +97,8 @@ export function drawLiquid(ctx, W, H, st, shape, opt = {}) {
   const out = st.img.data;
   const alphaAll = opt.alpha ?? 1;
   const rim = opt.style === 'rim';
+  const RR = opt.rimColor ?? R_RIM;                 // 'rim' の縁の色（tone で変える）
+  const glowA = opt.glow ?? 0.28;                   // 'rim' の外のにじみの濃さ（0 でなし）
   const stain = opt.style === 'stain';
   const N = stain ? stainNoise(st, bw, bh, opt.seed ?? 1) : null;
   // 光の向き（左上から少し手前）
@@ -130,8 +133,8 @@ export function drawLiquid(ctx, W, H, st, shape, opt = {}) {
         // 縁どりの描き方：中は暗い深紅でほぼ平ら、縁だけ細く明るい赤、外にうすい赤のにじみ
         if (e <= 0) {
           const gl = (a - 0.18) / 0.24;
-          if (gl <= 0) { out[i + 3] = 0; continue; }
-          out[i] = R_GLOW[0]; out[i + 1] = R_GLOW[1]; out[i + 2] = R_GLOW[2]; out[i + 3] = 255 * 0.28 * gl * gl * alphaAll;
+          if (gl <= 0 || glowA <= 0) { out[i + 3] = 0; continue; }
+          out[i] = R_GLOW[0]; out[i + 1] = R_GLOW[1]; out[i + 2] = R_GLOW[2]; out[i + 3] = 255 * glowA * gl * gl * alphaAll;
           continue;
         }
         if (e > 1) e = 1;
@@ -140,9 +143,9 @@ export function drawLiquid(ctx, W, H, st, shape, opt = {}) {
         const rimK = 1 - rr * rr * (3 - 2 * rr);          // 縁ほど 1
         const h = D[i + 3] / 255;
         const inner = 0.86 + 0.14 * (1 - h);              // 中はわずかに明暗
-        const r = R_IN[0] * inner + (R_RIM[0] - R_IN[0] * inner) * rimK;
-        const g = R_IN[1] * inner + (R_RIM[1] - R_IN[1] * inner) * rimK;
-        const b = R_IN[2] * inner + (R_RIM[2] - R_IN[2] * inner) * rimK;
+        const r = R_IN[0] * inner + (RR[0] - R_IN[0] * inner) * rimK;
+        const g = R_IN[1] * inner + (RR[1] - R_IN[1] * inner) * rimK;
+        const b = R_IN[2] * inner + (RR[2] - R_IN[2] * inner) * rimK;
         out[i] = r; out[i + 1] = g; out[i + 2] = b;
         out[i + 3] = 255 * Math.max(edgeA, 0.28) * alphaAll;
         continue;
