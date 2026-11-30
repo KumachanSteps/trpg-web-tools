@@ -13,7 +13,7 @@
   function nowIso() { return new Date().toISOString(); }
 
   function emptyState() {
-    return { schemaVersion: SCHEMA_VERSION, revision: 0, savedAt: null, currentTableId: null, characters: {}, tables: [], library: { creatures: [], spells: [] } };
+    return { schemaVersion: SCHEMA_VERSION, revision: 0, savedAt: null, currentTableId: null, characters: {}, tables: [], library: C.emptyLibrary() };
   }
 
   function newTable(name) {
@@ -48,10 +48,10 @@
     state.tables = Array.isArray(state.tables) ? state.tables : [];
     // 呪文・神話生物（全卓共通、利用者が登録したもの）
     var lib = state.library && typeof state.library === "object" ? state.library : {};
-    state.library = {
-      creatures: (Array.isArray(lib.creatures) ? lib.creatures : []).map(function (o) { return C.normalizeLibraryEntry("creature", o); }).filter(Boolean),
-      spells: (Array.isArray(lib.spells) ? lib.spells : []).map(function (o) { return C.normalizeLibraryEntry("spell", o); }).filter(Boolean)
-    };
+    state.library = {};
+    C.LIB_KINDS.forEach(function (k) {
+      state.library[k.list] = (Array.isArray(lib[k.list]) ? lib[k.list] : []).map(function (o) { return C.normalizeLibraryEntry(k.key, o); }).filter(Boolean);
+    });
     state.tables = state.tables.map(function (t) {
       var base = newTable(t.name);
       var out = Object.assign(base, t);
@@ -162,7 +162,7 @@
     delete copy.format; delete copy.exportedAt;
     return {
       state: copy,
-      summary: { tables: copy.tables.length, characters: Object.keys(copy.characters).length, creatures: copy.library.creatures.length, spells: copy.library.spells.length, exportedAt: data.exportedAt || null }
+      summary: { tables: copy.tables.length, characters: Object.keys(copy.characters).length, library: C.LIB_KINDS.reduce(function (n, k) { return n + copy.library[k.list].length; }, 0), exportedAt: data.exportedAt || null }
     };
   }
 

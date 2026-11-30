@@ -1473,12 +1473,51 @@
 
   var CREATURE_TEXT = ["name", "edition", "hp", "mp", "db", "build", "mov", "armor", "attacks", "sanLoss", "abilities", "spells", "source", "memo"];
   var SPELL_TEXT = ["name", "edition", "cost", "castTime", "duration", "range", "effect", "source", "memo"];
+  var WEAPON_TEXT = ["name", "edition", "skill", "damage", "range", "rof", "ammo", "malfunction", "price", "era", "source", "memo"];
+  var ARTIFACT_TEXT = ["name", "edition", "category", "sanLoss", "mythos", "study", "cost", "effect", "spells", "source", "memo"];
+  // 種類（タブの順）。key は保存・取り込みで使う
+  var LIB_KINDS = [
+    { key: "weapon", list: "weapons", label: "武器", fields: WEAPON_TEXT },
+    { key: "artifact", list: "artifacts", label: "アーティファクト", fields: ARTIFACT_TEXT },
+    { key: "creature", list: "creatures", label: "神話生物", fields: CREATURE_TEXT },
+    { key: "spell", list: "spells", label: "呪文", fields: SPELL_TEXT }
+  ];
+  function libKindOf(key) { for (var i = 0; i < LIB_KINDS.length; i++) if (LIB_KINDS[i].key === key) return LIB_KINDS[i]; return LIB_KINDS[2]; }
+  function emptyLibrary() { var o = {}; LIB_KINDS.forEach(function (k) { o[k.list] = []; }); return o; }
+
+  // 武器の技能名で探索者の技能値を探す（完全一致、または「拳銃」→「拳銃（ハンドガン）」のような小項目）
+  function findSkillValue(skills, name) {
+    var t = occSkillKey(name);
+    if (!t) return null;
+    var best = null;
+    (skills || []).forEach(function (sk) {
+      var k = occSkillKey(sk.name);
+      var v = toNum(sk.value);
+      if (!isNum(v)) return;
+      if (k === t || k.indexOf(t + "：") === 0 || t.indexOf(k + "：") === 0) { if (best === null || v > best) best = v; }
+    });
+    return best;
+  }
+
+  // 武器：探索者ごとの命中判定（その人の技能値）とダメージ（その人のDB）
+  function weaponLines(w, pcs) {
+    var lines = [];
+    (pcs || []).forEach(function (p) {
+      var who = p.name ? "／" + p.name : "";
+      var v = w.skill ? findSkillValue(p.skills, w.skill) : null;
+      if (isNum(v)) lines.push(rollCommand(p.edition, v, w.name + "（" + w.skill + "）" + who));
+      var dmg = damageCommand(w.damage, p.db, w.name + " ダメージ" + who);
+      if (dmg) lines.push(dmg);
+    });
+    if (!lines.length && w.damage) lines.push(damageCommand(w.damage, "", w.name + " ダメージ"));
+    return lines;
+  }
 
   // 取り込み・保存の前に形をそろえる（知らない項目は捨てる。名前が無ければ null）
   function normalizeLibraryEntry(kind, o) {
     if (!o || typeof o !== "object") return null;
-    var out = { id: typeof o.id === "string" && o.id ? o.id : uid(kind === "spell" ? "spell" : "creature") };
-    (kind === "spell" ? SPELL_TEXT : CREATURE_TEXT).forEach(function (k) {
+    var out = { id: typeof o.id === "string" && o.id ? o.id : uid(libKindOf(kind).key) };
+    libKindOf(kind).fields.forEach(function (k) {
       if (o[k] !== undefined && o[k] !== null) out[k] = String(o[k]).slice(0, 4000);
     });
     out.name = String(out.name || "").trim();
@@ -1486,7 +1525,7 @@
     out.edition = out.edition === "7e" ? "7e" : out.edition === "6e" ? "6e" : "";
     out.aliases = splitList(o.aliases);
     out.tags = splitList(o.tags);
-    if (kind !== "spell") {
+    if (libKindOf(kind).key === "creature") {
       out.stats = {};
       LIB_STATS.forEach(function (k) { var v = o.stats && o.stats[k]; if (v !== undefined && v !== null && String(v).trim() !== "") out.stats[k] = String(v).trim().slice(0, 60); });
     }
@@ -1497,25 +1536,33 @@
   // JSON（このツールの書き出し形式、または { creatures, spells } / 配列）を読む
   function parseLibraryImport(text) {
     var data = JSON.parse(text);
-    var creatures = [], spells = [];
+    var raw = emptyLibrary();
     if (Array.isArray(data)) {
-      data.forEach(function (o) { if (o && (o.kind === "spell" || o.cost !== undefined || o.effect !== undefined)) spells.push(o); else creatures.push(o); });
+      data.forEach(function (o) {
+        if (!o || typeof o !== "object") return;
+        var k = o.kind && LIB_KINDS.some(function (x) { return x.key === o.kind; }) ? o.kind
+          : o.stats || o.attacks || o.abilities ? "creature" : o.damage !== undefined || o.skill !== undefined ? "weapon" : o.castTime !== undefined || o.duration !== undefined ? "spell" : o.cost !== undefined || o.effect !== undefined ? "artifact" : "creature";
+        raw[libKindOf(k).list].push(o);
+      });
     } else if (data && typeof data === "object") {
-      if (data.format && data.format !== LIBRARY_FORMAT && data.format !== "coc-gm-session-monitor.backup") throw new Error("呪文・神話生物のデータではありません。");
+      if (data.format && data.format !== LIBRARY_FORMAT && data.format !== "coc-gm-session-monitor.backup") throw new Error("武器・アーティファクト・神話生物・呪文のデータではありません。");
       var lib = data.library && typeof data.library === "object" ? data.library : data;
-      creatures = Array.isArray(lib.creatures) ? lib.creatures : [];
-      spells = Array.isArray(lib.spells) ? lib.spells : [];
+      LIB_KINDS.forEach(function (k) { if (Array.isArray(lib[k.list])) raw[k.list] = lib[k.list]; });
     } else throw new Error("形式が違います。");
-    var out = {
-      creatures: creatures.map(function (o) { return normalizeLibraryEntry("creature", o); }).filter(Boolean),
-      spells: spells.map(function (o) { return normalizeLibraryEntry("spell", o); }).filter(Boolean)
-    };
-    out.skipped = creatures.length + spells.length - out.creatures.length - out.spells.length;
+    var out = emptyLibrary(), total = 0, kept = 0;
+    LIB_KINDS.forEach(function (k) {
+      total += raw[k.list].length;
+      out[k.list] = raw[k.list].map(function (o) { return normalizeLibraryEntry(k.key, o); }).filter(Boolean);
+      kept += out[k.list].length;
+    });
+    out.skipped = total - kept;
     return out;
   }
 
   function libraryExport(lib, nowIsoStr) {
-    return JSON.stringify({ format: LIBRARY_FORMAT, exportedAt: nowIsoStr || null, creatures: lib.creatures || [], spells: lib.spells || [] }, null, 2);
+    var o = { format: LIBRARY_FORMAT, exportedAt: nowIsoStr || null };
+    LIB_KINDS.forEach(function (k) { o[k.list] = lib[k.list] || []; });
+    return JSON.stringify(o, null, 2);
   }
 
   // 名前・別名・タグ・本文で検索（スペース区切りはすべて含む）
@@ -1526,7 +1573,7 @@
       if (opts.edition && it.edition && it.edition !== opts.edition) return false;
       if (opts.tag && (it.tags || []).indexOf(opts.tag) < 0) return false;
       if (!toks.length) return true;
-      var hay = normalizeSearch([it.name].concat(it.aliases || [], it.tags || [], [it.abilities, it.spells, it.effect, it.memo, it.source, it.cost, it.attacks].filter(Boolean)).join(" "));
+      var hay = normalizeSearch([it.name].concat(it.aliases || [], it.tags || [], [it.abilities, it.spells, it.effect, it.memo, it.source, it.cost, it.attacks, it.skill, it.damage, it.category, it.era].filter(Boolean)).join(" "));
       return toks.every(function (t) { return hay.indexOf(t) >= 0; });
     }).sort(function (a, b) {
       var q = toks[0] || "";
@@ -1538,6 +1585,17 @@
 
   // 架空のサンプル（実在のルールブックのデータではない）
   var LIBRARY_SAMPLE = {
+    weapons: [{
+      id: "weapon-sample-gonaitan", name: "古びた護身刀（サンプル）", edition: "6e", tags: ["サンプル", "架空", "近接"],
+      skill: "ナイフ", damage: "1D4+2+DB", range: "タッチ", rof: "1", ammo: "", malfunction: "", price: "—", era: "1920年代",
+      source: "このツールの入力例（架空）", memo: "登録の書き方の見本です。技能名は探索者の技能と同じ名前にすると、判定コマンドにその人の技能値が入ります。"
+    }],
+    artifacts: [{
+      id: "artifact-sample-shiosai", name: "潮騒の手記（サンプル）", edition: "6e", tags: ["サンプル", "架空", "書物"],
+      category: "書物", sanLoss: "1D3", mythos: "+2%", study: "2週間", cost: "",
+      effect: "海辺の村の古老が書き残した手記。読み終えると「霧の呼び声（サンプル）」を学べる。", spells: "霧の呼び声（サンプル）",
+      source: "このツールの入力例（架空）", memo: "登録の書き方の見本です。"
+    }],
     creatures: [{
       id: "creature-sample-kirihami", name: "霧喰み（サンプル）", aliases: ["きりはみ"], edition: "6e", tags: ["サンプル", "架空"],
       stats: { STR: "2D6+6", CON: "3D6", SIZ: "4D6", DEX: "3D6+3", INT: "2D6", POW: "3D6" },
@@ -1720,6 +1778,11 @@
 
   var api = {
     LIB_STATS: LIB_STATS,
+    LIB_KINDS: LIB_KINDS,
+    libKindOf: libKindOf,
+    emptyLibrary: emptyLibrary,
+    findSkillValue: findSkillValue,
+    weaponLines: weaponLines,
     LIBRARY_FORMAT: LIBRARY_FORMAT,
     LIBRARY_SAMPLE: LIBRARY_SAMPLE,
     parseDiceFormula: parseDiceFormula,

@@ -513,4 +513,20 @@ test("LIB-01 呪文・神話生物：ダイス式・副能力値・コマンド�
   assert.equal(C.searchLibrary(imp.creatures, { query: "きりはみ" }).length, 1);
   assert.equal(C.searchLibrary(imp.creatures, { edition: "7e" }).length, 0);
   assert.equal(C.searchLibrary(imp.spells, { query: "霧 視界" }).length, 1);
+  // 武器：技能値・DB の置き換え
+  assert.equal(C.findSkillValue([{ name: "拳銃（ハンドガン）", value: 40 }], "拳銃"), 40);
+  assert.equal(C.findSkillValue([{ name: "ナイフ", value: 45 }], "拳銃"), null);
+  assert.equal(C.findSkillValue([{ name: "芸術：写真", value: 30 }, { name: "ナイフ", value: 45 }], "ナイフ"), 45);
+  assert.equal(C.findSkillValue([{ name: "芸術：写真", value: 30 }], "芸術"), 30);
+  const knife = C.normalizeLibraryEntry("weapon", C.LIBRARY_SAMPLE.weapons[0]);
+  assert.deepEqual(C.weaponLines(knife, [{ name: "甲", edition: "7e", skills: [{ name: "ナイフ", value: 45 }], db: "+1D4" }, { name: "乙", edition: "6e", skills: [], db: "-1D4" }]), [
+    "CC<=45 【古びた護身刀（サンプル）（ナイフ）／甲】", "1D4+2+1D4 【古びた護身刀（サンプル） ダメージ／甲】", "1D4+2-1D4 【古びた護身刀（サンプル） ダメージ／乙】"]);
+  assert.deepEqual(C.weaponLines(knife, []), ["1D4+2 【古びた護身刀（サンプル） ダメージ】"]);
+  // 4種類の書き出し・読み込み、配列の自動判別
+  const all = C.emptyLibrary();
+  for (const k of C.LIB_KINDS) all[k.list] = C.LIBRARY_SAMPLE[k.list].map((o) => C.normalizeLibraryEntry(k.key, o));
+  const back = C.parseLibraryImport(C.libraryExport(all));
+  for (const k of C.LIB_KINDS) assert.equal(back[k.list].length, 1, k.key);
+  const arr = C.parseLibraryImport(JSON.stringify([{ name: "銃", damage: "1D10" }, { name: "本", effect: "x", cost: "" }, { name: "術", castTime: "1R" }, { name: "獣", stats: { STR: "3D6" } }]));
+  assert.deepEqual(C.LIB_KINDS.map((k) => arr[k.list].length), [1, 1, 1, 1]);
 });
