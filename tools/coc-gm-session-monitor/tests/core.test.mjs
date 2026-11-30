@@ -402,3 +402,36 @@ test("COLOR-04 系統・コントラスト", () => {
   const famOnly = C.searchColors(COLOR_ROWS, { family: "blue", lang: "ja" });
   assert.ok(famOnly.length > 5 && famOnly.every((r) => C.colorFamily(r.row._rgb) === "blue"));
 });
+
+test("COLOR-05 配色ジェネレーター：テーマ・固定・再現性・範囲", () => {
+  assert.ok(C.PALETTE_THEMES.length >= 12);
+  for (const t of C.PALETTE_THEMES) {
+    for (const seed of [1, 2, 3, 99]) {
+      for (const count of [3, 5, 7]) {
+        const p = C.generatePalette({ theme: t.key, seed, count });
+        assert.equal(p.theme.key, t.key);
+        assert.equal(p.colors.length, count);
+        assert.ok(p.colors.every((c) => /^#[0-9a-f]{6}$/.test(c.hex)), t.key);
+        assert.equal(new Set(p.colors.map((c) => c.hex)).size, count, t.key + " に同じ色が並んだ");
+      }
+    }
+  }
+  // 同じ seed なら同じ配色、違う seed なら違う配色
+  assert.deepEqual(C.generatePalette({ seed: 5 }).colors, C.generatePalette({ seed: 5 }).colors);
+  assert.notDeepEqual(C.generatePalette({ theme: "pastel", seed: 5 }).colors, C.generatePalette({ theme: "pastel", seed: 6 }).colors);
+  // 固定した色はそのまま残る
+  const p = C.generatePalette({ theme: "deepsea", seed: 8, locked: [null, "#ff0000", null, null, null] });
+  assert.equal(p.colors[1].hex, "#ff0000");
+  assert.ok(p.colors[1].locked && !p.colors[0].locked);
+  // パステルは明るく、ネオンは1色目が暗い背景色
+  for (const seed of [1, 2, 3]) {
+    assert.ok(C.generatePalette({ theme: "pastel", seed }).colors.every((c) => c.L > 0.78));
+    assert.ok(C.generatePalette({ theme: "neon", seed }).colors[0].L < 0.3);
+  }
+  // OKLCH の往復
+  const o = C.rgbToOklch(C.parseHex("#7b2d26"));
+  assert.equal(C.oklchToRgb(o.L, o.C, o.h).hex, "#7b2d26");
+  // 近い色名
+  const near = C.nearestColorName(COLOR_ROWS, C.parseHex("#feeeed"), "ja");
+  assert.equal(near.dist, 0);
+});

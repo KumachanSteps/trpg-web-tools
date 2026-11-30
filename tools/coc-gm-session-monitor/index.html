@@ -8,13 +8,13 @@
   <title>CoC GMセッションモニター｜TRPG WEBツール観測所</title>
   <meta name="description" content="CoC 6版・7版の卓で、探索者のMP・SAN管理、能力値・技能の比較、choice、ダイス表、卓報告をまとめて扱うGM補助ツールです。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css?v=20261130-01" />
+  <link rel="stylesheet" href="./css/style.css?v=20261130-02" />
 </head>
 <body>
   <header class="app-header">
     <div class="brand">
       <a class="portal-link" href="../../">← 観測所</a>
-      <h1>CoC GMセッションモニター <span class="version">v0.50 / 2026.11.30</span></h1>
+      <h1>CoC GMセッションモニター <span class="version">v0.60 / 2026.11.30</span></h1>
       <span class="badge-test">限定テスト版</span>
     </div>
     <div class="table-switch">
@@ -42,7 +42,7 @@
     <button type="button" data-jump="cardsPanel">探索者</button>
     <button type="button" data-jump="comparePanel">比較</button>
     <button type="button" data-jump="occPanel">職業</button>
-    <button type="button" data-jump="colorPanel">色</button>
+    <button type="button" data-jump="colorPanel">色・配色</button>
     <button type="button" data-jump="checkPanel" id="navCheck">チェック</button>
     <button type="button" data-jump="choicePanel">choice</button>
     <button type="button" data-jump="dicePanel">ダイス表</button>
@@ -194,7 +194,30 @@
 
           <section class="panel" id="colorPanel">
             <details id="colorDetails">
-              <summary><span class="panel-title">テーマカラー検索</span> <span class="muted" id="colorCount"></span></summary>
+              <summary><span class="panel-title">テーマカラー</span> <span class="muted" id="colorCount"></span></summary>
+              <div class="pal-box" id="palBox">
+                <div class="pal-head">
+                  <h3 class="pal-title">配色ジェネレーター</h3>
+                  <div class="skill-controls">
+                    <select id="palTheme" aria-label="配色のテーマ"><option value="">テーマおまかせ</option></select>
+                    <select id="palCount" aria-label="色の数">
+                      <option value="3">3色</option><option value="4">4色</option><option value="5" selected>5色</option><option value="6">6色</option><option value="7">7色</option>
+                    </select>
+                    <button type="button" class="btn" id="palGenBtn">配色を作る <kbd>Space</kbd></button>
+                    <button type="button" class="btn ghost" id="palBackBtn" disabled>ひとつ前</button>
+                  </div>
+                </div>
+                <p class="pal-caption" id="palCaption"></p>
+                <div class="pal-strip" id="palStrip" aria-live="polite"></div>
+                <div class="row gap wrap pal-actions">
+                  <button type="button" class="btn small" id="palCopyHex">色コードをまとめてコピー</button>
+                  <button type="button" class="btn small" id="palCopyCss">CSS変数でコピー</button>
+                  <button type="button" class="btn small" id="palToPcs">探索者の色に配る</button>
+                </div>
+                <div class="pal-history" id="palHistory" aria-label="最近の配色"></div>
+                <p class="legend muted">テーマごとに明るさ・鮮やかさ・色相の組み方（類似色・補色・トライアドなど）を決めて、その範囲で色をランダムに選びます。🔒で固定した色は残して、ほかの色だけ作り直します。色名は下の辞典でいちばん近い色です。</p>
+              </div>
+              <h3 class="pal-title">色名辞典</h3>
               <div class="skill-controls">
                 <input type="search" id="colorQuery" placeholder="色名・読み・色コード（例：桜、あさぎ、crimson、#7b2d26）" aria-label="色名・読み・色コードで検索" />
                 <select id="colorLang" aria-label="和名・英名">
@@ -353,8 +376,8 @@
   <script src="../../shared/coc-palette/schema.js"></script>
   <script src="../../shared/session-log/growth-parser.js?v=20261129-01"></script>
   <script src="../../shared/session-log/dice-parser.js?v=20261129-01"></script>
-  <script src="./js/core.js?v=20261130-01"></script>
-  <script src="./js/store.js?v=20261130-01"></script>
-  <script src="./js/app.js?v=20261130-01"></script>
+  <script src="./js/core.js?v=20261130-02"></script>
+  <script src="./js/store.js?v=20261130-02"></script>
+  <script src="./js/app.js?v=20261130-02"></script>
 </body>
 </html>

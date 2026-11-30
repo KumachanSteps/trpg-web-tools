@@ -705,6 +705,186 @@
     return out;
   }
 
+  /* ---------- 配色ジェネレーター ---------- */
+
+  // OKLCH（知覚的に均等な色空間）→ sRGB。範囲外は彩度を下げて収める
+  function oklchToRgb(L, C, h) {
+    function conv(c) {
+      var a = c * Math.cos(h * Math.PI / 180), b = c * Math.sin(h * Math.PI / 180);
+      var l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+      var m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+      var s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+      var l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;
+      return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+        -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+        -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+    }
+    function inGamut(v) { return v.every(function (x) { return x >= -0.0005 && x <= 1.0005; }); }
+    var lin = conv(C);
+    if (!inGamut(lin)) {
+      var lo = 0, hi = C;
+      for (var i = 0; i < 20; i++) { var mid = (lo + hi) / 2; if (inGamut(conv(mid))) lo = mid; else hi = mid; }
+      lin = conv(lo);
+    }
+    var out = lin.map(function (x) {
+      x = Math.min(1, Math.max(0, x));
+      return Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055));
+    });
+    var hex = "#" + out.map(function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join("");
+    return { r: out[0], g: out[1], b: out[2], hex: hex };
+  }
+
+  function rgbToOklch(c) {
+    function lin(v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    var r = lin(c.r), g = lin(c.g), b = lin(c.b);
+    var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    var m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    var s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    var L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+    var A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+    var B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+    var h = Math.atan2(B, A) * 180 / Math.PI;
+    return { L: L, C: Math.sqrt(A * A + B * B), h: h < 0 ? h + 360 : h };
+  }
+
+  /*
+   * テーマ：hue は基準色相の範囲、harmony は色相の組み方の候補、L/C は明るさ・鮮やかさの範囲。
+   * roles を書いたテーマは、色ごとの役割（明るさ・鮮やかさ・色相のずらし）を順に使う。
+   */
+  var HARMONIES = {
+    analogous: { label: "類似色", offsets: [0, 25, -25, 50, -50, 12, -12] },
+    mono: { label: "同系色", offsets: [0, 6, -6, 10, -10, 3, -3] },
+    complementary: { label: "補色", offsets: [0, 180, 15, 195, -15, 165, 0] },
+    split: { label: "分裂補色", offsets: [0, 150, 210, 20, 170, 190, -20] },
+    triad: { label: "トライアド", offsets: [0, 120, 240, 15, 135, 255, -15] },
+    tetrad: { label: "テトラード", offsets: [0, 90, 180, 270, 20, 110, 200] }
+  };
+
+  var PALETTE_THEMES = [
+    { key: "deepsea", label: "深海の囁き", note: "インスマスの海。暗い青緑に、ぬめる緑の差し色", hue: [175, 230], harmony: ["analogous", "mono"], L: [0.18, 0.72], C: [0.03, 0.11], accent: { dh: -70, C: 0.13, L: 0.68 } },
+    { key: "library", label: "古書と蝋燭", note: "羊皮紙・革表紙・インクと蝋燭の灯", hue: [40, 75], hueClamp: [25, 100], harmony: ["analogous"], L: [0.24, 0.93], C: [0.025, 0.1], accent: { dh: -35, C: 0.12, L: 0.5 } },
+    { key: "fog", label: "霧の港町", note: "ガス灯と霧、濡れた石畳の灰青", hue: [200, 250], harmony: ["mono", "analogous"], L: [0.3, 0.92], C: [0.008, 0.045], accent: { dh: -150, C: 0.1, L: 0.72 } },
+    { key: "bloodmoon", label: "血と月夜", note: "深い赤と夜の藍、月明かりの白", roles: [{ L: 0.3, C: 0.12, h: 22 }, { L: 0.5, C: 0.19, h: 25 }, { L: 0.22, C: 0.06, h: 265 }, { L: 0.91, C: 0.03, h: 90 }, { L: 0.13, C: 0.02, h: 280 }, { L: 0.66, C: 0.1, h: 35 }, { L: 0.42, C: 0.08, h: 258 }], jitter: { L: 0.04, C: 0.02, h: 8 } },
+    { key: "cosmic", label: "宇宙的恐怖", note: "星の彼方の紫、名状しがたい蛍光", roles: [{ L: 0.16, C: 0.05, h: 295 }, { L: 0.4, C: 0.17, h: 300 }, { L: 0.7, C: 0.15, h: 312 }, { L: 0.84, C: 0.15, h: 165 }, { L: 0.55, C: 0.14, h: 272 }, { L: 0.92, C: 0.04, h: 300 }, { L: 0.3, C: 0.09, h: 250 }], jitter: { L: 0.05, C: 0.025, h: 14 } },
+    { key: "artdeco", label: "1920年代アールデコ", note: "黒・金・クリームに、エメラルドとバーガンディ", roles: [{ L: 0.17, C: 0.01, dh: 0 }, { L: 0.74, C: 0.12, h: 85 }, { L: 0.94, C: 0.03, h: 90 }, { L: 0.45, C: 0.1, h: 165 }, { L: 0.38, C: 0.12, h: 15 }, { L: 0.6, C: 0.06, h: 60 }, { L: 0.28, C: 0.05, h: 240 }], jitter: { L: 0.04, C: 0.02, h: 10 } },
+    { key: "wamodern", label: "和モダン", note: "藍・朱・抹茶・生成りのくすんだ伝統色", roles: [{ L: 0.33, C: 0.08, h: 255 }, { L: 0.62, C: 0.16, h: 35 }, { L: 0.68, C: 0.1, h: 120 }, { L: 0.94, C: 0.02, h: 85 }, { L: 0.25, C: 0.02, h: 50 }, { L: 0.78, C: 0.08, h: 350 }, { L: 0.55, C: 0.07, h: 200 }], jitter: { L: 0.05, C: 0.025, h: 14 } },
+    { key: "sakura", label: "桜と若葉", note: "春の淡い桃色と新緑", hue: [340, 360], harmony: ["complementary", "split"], L: [0.7, 0.95], C: [0.03, 0.11] },
+    { key: "autumn", label: "紅葉", note: "朱・山吹・焦茶の秋色", hue: [25, 60], hueClamp: [18, 95], harmony: ["analogous"], L: [0.32, 0.82], C: [0.07, 0.16] },
+    { key: "nordic", label: "北欧ミニマル", note: "白木と石の無彩色に、くすんだ差し色ひとつ", hue: [30, 90], harmony: ["mono"], L: [0.3, 0.96], C: [0.004, 0.03], accent: { dh: 160, C: 0.07, L: 0.6 } },
+    { key: "pastel", label: "パステル", note: "やわらかく明るい色の組み合わせ", hue: [0, 360], harmony: ["triad", "tetrad", "analogous"], L: [0.83, 0.95], C: [0.04, 0.09] },
+    { key: "neon", label: "ネオン・サイバー", note: "暗闇に光る蛍光色", hue: [0, 360], harmony: ["triad", "split", "complementary"], L: [0.62, 0.86], C: [0.16, 0.26], base: { L: 0.16, C: 0.04 } },
+    { key: "forest", label: "森とハーブ", note: "苔・葉・樹皮の緑と茶", hue: [115, 160], hueClamp: [95, 180], harmony: ["analogous"], L: [0.25, 0.85], C: [0.04, 0.12], accent: { dh: -85, C: 0.08, L: 0.45 } },
+    { key: "desert", label: "砂漠の遺跡", note: "砂・テラコッタ・黄土に、乾いた空色", hue: [40, 70], hueClamp: [30, 95], harmony: ["analogous"], L: [0.42, 0.9], C: [0.05, 0.12], accent: { dh: 170, C: 0.08, L: 0.72 } },
+    { key: "pop", label: "ビビッド・ポップ", note: "鮮やかで元気な補色の組み合わせ", hue: [0, 360], harmony: ["complementary", "triad", "tetrad"], L: [0.55, 0.85], C: [0.14, 0.22] },
+    { key: "mono", label: "モノトーン", note: "ひとつの色相の濃淡", hue: [0, 360], harmony: ["mono"], L: [0.18, 0.95], C: [0.02, 0.12] }
+  ];
+
+  // 0〜1 の乱数を返す関数（テスト用に差し替え可）から、再現できる配色を作る
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  /*
+   * opts: { theme: key|""（おまかせ）, count: 3〜7, locked: [hex|null...], seed }
+   * 戻り値：{ theme, harmony, seed, colors:[{hex,r,g,b,L,C,h,locked}] }（明るさ順ではなく役割順）
+   */
+  function generatePalette(opts) {
+    opts = opts || {};
+    var seed = opts.seed != null ? opts.seed >>> 0 : Math.floor(Math.random() * 4294967296);
+    var rnd = mulberry32(seed);
+    function between(r) { return r[0] + (r[1] - r[0]) * rnd(); }
+    var count = Math.max(3, Math.min(7, opts.count || 5));
+    var theme = null;
+    for (var i = 0; i < PALETTE_THEMES.length; i++) if (PALETTE_THEMES[i].key === opts.theme) theme = PALETTE_THEMES[i];
+    if (!theme) theme = PALETTE_THEMES[Math.floor(rnd() * PALETTE_THEMES.length)];
+    var locked = opts.locked || [];
+    var specs = [], harmony = null;
+
+    if (theme.roles) {
+      // 役割の並びを少し入れ替えて、毎回同じ順にならないようにする
+      var roles = theme.roles.slice(0, Math.max(count, 5));
+      for (var k = roles.length - 1; k > 0; k--) { var j = Math.floor(rnd() * (k + 1)); var tmp = roles[k]; roles[k] = roles[j]; roles[j] = tmp; }
+      var jt = theme.jitter || { L: 0, C: 0, h: 0 };
+      var shift = (rnd() - 0.5) * 2 * jt.h;
+      for (var q = 0; q < count; q++) {
+        var ro = roles[q % roles.length];
+        specs.push({ L: ro.L + (rnd() - 0.5) * 2 * jt.L, C: Math.max(0, ro.C + (rnd() - 0.5) * 2 * jt.C), h: (ro.h != null ? ro.h : 0) + shift });
+      }
+    } else {
+      harmony = theme.harmony[Math.floor(rnd() * theme.harmony.length)];
+      var h0 = between(theme.hue);
+      var offs = HARMONIES[harmony].offsets;
+      // 明るさを範囲内に散らして、暗い〜明るいが揃うようにする
+      var Ls = [];
+      for (var n = 0; n < count; n++) Ls.push(theme.L[0] + (theme.L[1] - theme.L[0]) * ((n + 0.15 + rnd() * 0.7) / count));
+      for (var z = Ls.length - 1; z > 0; z--) { var y = Math.floor(rnd() * (z + 1)); var t2 = Ls[z]; Ls[z] = Ls[y]; Ls[y] = t2; }
+      for (var p = 0; p < count; p++) {
+        var hp = h0 + offs[p % offs.length] + (rnd() - 0.5) * 10;
+        // 色相の幅が決まっているテーマ（紅葉など）は、範囲の外へ出た分を折り返して内側に収める
+        if (theme.hueClamp) { var hc = theme.hueClamp; if (hp < hc[0]) hp = Math.min(hc[1], 2 * hc[0] - hp); if (hp > hc[1]) hp = Math.max(hc[0], 2 * hc[1] - hp); }
+        specs.push({ L: Ls[p], C: between(theme.C), h: hp });
+      }
+      if (theme.accent && count >= 4) specs[count - 1] = { L: theme.accent.L + (rnd() - 0.5) * 0.1, C: theme.accent.C, h: h0 + theme.accent.dh + (rnd() - 0.5) * 20 };
+      if (theme.base) specs[0] = { L: theme.base.L + rnd() * 0.06, C: theme.base.C, h: h0 + 180 };
+    }
+
+    function make(s) {
+      var hh = ((s.h % 360) + 360) % 360;
+      var rgb = oklchToRgb(Math.max(0.05, Math.min(0.98, s.L)), s.C, hh);
+      var ok = rgbToOklch(rgb);
+      return { hex: rgb.hex, r: rgb.r, g: rgb.g, b: rgb.b, L: ok.L, C: ok.C, h: ok.h, locked: false };
+    }
+    var colors = specs.map(function (s, idx) {
+      var lockHex = locked[idx];
+      var c = lockHex ? parseHex(lockHex) : null;
+      if (c) { var o = rgbToOklch(c); return { hex: c.hex, r: c.r, g: c.g, b: c.b, L: o.L, C: o.C, h: o.h, locked: true }; }
+      return null;
+    });
+    // 似すぎた色（色差 ΔE が小さい）が並ばないよう、明るさをずらして作り直す
+    for (var u = 0; u < colors.length; u++) {
+      if (colors[u]) continue;
+      var sp = specs[u], cand = make(sp);
+      for (var tries = 0; tries < 8; tries++) {
+        var lab = rgbToLab(cand), close = false;
+        for (var v = 0; v < colors.length; v++) if (colors[v] && deltaE(lab, rgbToLab(colors[v])) < 14) { close = true; break; }
+        if (!close) break;
+        var lr = theme.L || [0.12, 0.96];
+        var step = (0.06 + rnd() * 0.05) * (tries % 2 ? -1 : 1) * (1 + (tries >> 1));
+        var nl = specs[u].L + step;
+        if (nl < lr[0] || nl > lr[1]) nl = specs[u].L - step;
+        sp = { L: Math.max(lr[0], Math.min(lr[1], nl)), C: sp.C, h: sp.h + (rnd() - 0.5) * 30 };
+        cand = make(sp);
+      }
+      colors[u] = cand;
+    }
+    return { theme: theme, harmony: harmony, seed: seed, colors: colors };
+  }
+
+  // 配色の各色に、色名辞典でいちばん近い名前を付ける（lang で和名・英名を選ぶ）
+  // 配色の名前には出したくない英名（XKCD などに含まれる下品な名前）
+  var UNSAVORY_NAME = /poo|puke|vomit|barf|snot|piss|shit|booger|diarr|bile|pee\b|fart|sick|ugly|gross|dirt|mud|sewage|scum|vomit/i;
+
+  function nearestColorName(rows, c, lang) {
+    var lab = rgbToLab(c), best = null, bd = Infinity;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (lang && r.lang !== lang) continue;
+      if (r.lang === "en" && UNSAVORY_NAME.test(r.name)) continue;
+      var rc = r._rgb || (r._rgb = parseHex(r.hex));
+      if (!rc) continue;
+      var d = deltaE(lab, r._lab || (r._lab = rgbToLab(rc)));
+      if (d < bd) { bd = d; best = r; }
+    }
+    return best ? { row: best, dist: bd } : null;
+  }
+
   /* ---------- コマ出力 ---------- */
 
   var KOMA_STATUS_KEYS = [
@@ -989,6 +1169,12 @@
     colorFamily: colorFamily,
     kanaFold: kanaFold,
     searchColors: searchColors,
+    oklchToRgb: oklchToRgb,
+    rgbToOklch: rgbToOklch,
+    HARMONIES: HARMONIES,
+    PALETTE_THEMES: PALETTE_THEMES,
+    generatePalette: generatePalette,
+    nearestColorName: nearestColorName,
     komaField: komaField,
     parseKoma: parseKoma,
     komaFromStored: komaFromStored,
