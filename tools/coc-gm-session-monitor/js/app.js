@@ -1007,6 +1007,117 @@
     ["occEdition", "occCategory", "occOptions"].forEach(function (id) { $(id).addEventListener("change", function () { occLimit = 30; renderOccupations(); }); });
   }
 
+  /* ---------- テーマカラー検索 ---------- */
+
+  var colorRows = null, colorMeta = null, colorLoading = false, colorLimit = 120, colorFamilyKey = "";
+  var COLOR_URLS = ["../../shared/color-names/colors-ja.json?v=20261130-01", "../../shared/color-names/colors-en.json?v=20261130-01"];
+
+  function loadColors() {
+    if (colorRows || colorLoading) return;
+    colorLoading = true;
+    $("colorResults").textContent = "色データを読み込んでいます…";
+    Promise.all(COLOR_URLS.map(function (u) {
+      return fetch(u, { cache: "force-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    })).then(function (d) {
+      var ja = d[0], en = d[1];
+      colorMeta = { ja: ja.meta, en: en.meta };
+      colorRows = ja.colors.map(function (c) {
+        return { name: c.n, sub: [c.k, c.r, c.e].filter(Boolean).join(" / "), kana: c.k, hex: "#" + c.h, lang: "ja", src: c.s };
+      }).concat(en.colors.map(function (c) { return { name: c[0], sub: "", hex: "#" + c[1], lang: "en", src: c[2] }; }));
+      renderColorLegend();
+      renderColors();
+    }).catch(function (e) {
+      $("colorResults").textContent = "色データを読み込めませんでした（" + e.message + "）。";
+    }).then(function () { colorLoading = false; });
+  }
+
+  function colorSourceTitle(row) {
+    if (!colorMeta) return "";
+    var list = row.lang === "ja" ? colorMeta.ja.sources : colorMeta.en.sources;
+    var s = row.lang === "ja" ? list.filter(function (x) { return x.key === row.src; })[0] : list[row.src];
+    return s ? s.title : "";
+  }
+
+  function renderColorLegend() {
+    var box = clear($("colorLegend"));
+    var n = { ja: 0, en: 0 };
+    colorRows.forEach(function (r) { n[r.lang]++; });
+    box.appendChild(document.createTextNode("和名 " + n.ja + "色・英名 " + n.en.toLocaleString() + "色。色コードを入れると近い色の順に並べます（数字は色差 ΔE、小さいほど近い）。系統は明るさと色相からの機械的な分け方です。出典："));
+    colorMeta.ja.sources.concat(colorMeta.en.sources).forEach(function (s, i) {
+      if (i) box.appendChild(document.createTextNode("、"));
+      box.appendChild(el("a", { href: s.url, target: "_blank", rel: "noopener", text: s.title }));
+      box.appendChild(document.createTextNode("（" + s.license + "）"));
+    });
+    box.appendChild(document.createTextNode("。和名の読みはローマ字からの自動変換です。"));
+  }
+
+  function renderColorFamilies() {
+    var box = clear($("colorFamilies"));
+    [{ key: "", label: "すべて" }].concat(C.COLOR_FAMILIES).forEach(function (f) {
+      box.appendChild(el("button", { type: "button", class: "chip fam-chip", "data-fam": f.key, "aria-pressed": String(colorFamilyKey === f.key), text: f.label, onclick: function () {
+        colorFamilyKey = f.key; colorLimit = 120; renderColorFamilies(); renderColors();
+      } }));
+    });
+  }
+
+  function renderColorActions() {
+    var sel = $("colorAction"), cur = sel.value;
+    clear(sel);
+    sel.appendChild(el("option", { value: "copy", text: "クリックで色コードをコピー" }));
+    sel.appendChild(el("option", { value: "copyName", text: "クリックで「色名 色コード」をコピー" }));
+    T().participants.forEach(function (p) { sel.appendChild(el("option", { value: "pc:" + p.id, text: "クリックで " + displayName(p, "short") + " の色にする" })); });
+    sel.value = Array.prototype.some.call(sel.options, function (o) { return o.value === cur; }) ? cur : "copy";
+  }
+
+  function pickColor(row) {
+    var act = $("colorAction").value;
+    if (act.indexOf("pc:") === 0) {
+      var p = T().participants.filter(function (x) { return "pc:" + x.id === act; })[0];
+      if (!p) return;
+      p.color = row.hex; touch(); renderAll();
+      toast(displayName(p, "short") + " の色を " + row.name + "（" + row.hex + "）にしました。");
+    } else if (act === "copyName") copyText(row.name + " " + row.hex, row.name + " をコピーしました");
+    else copyText(row.hex, row.hex + " をコピーしました");
+  }
+
+  function renderColors() {
+    renderColorActions();
+    if (!colorRows) return;
+    var q = $("colorQuery").value;
+    var res = C.searchColors(colorRows, { query: q, lang: $("colorLang").value, family: colorFamilyKey });
+    $("colorCount").textContent = res.length.toLocaleString() + "色";
+    var box = clear($("colorResults"));
+    if (!res.length) { box.appendChild(el("p", { class: "muted", text: "当てはまる色がありません。" })); return; }
+    var grid = el("div", { class: "color-grid" });
+    res.slice(0, colorLimit).forEach(function (r) {
+      var row = r.row, c = row._rgb;
+      var dark = C.contrastRatio(c, { r: 0, g: 0, b: 0 }) >= C.contrastRatio(c, { r: 255, g: 255, b: 255 });
+      grid.appendChild(el("div", { class: "color-tile" + (row.lang === "ja" ? " ja" : "") }, [
+        el("button", { type: "button", class: "color-swatch" + (dark ? " on-light" : " on-dark"), style: "background:" + row.hex, title: colorSourceTitle(row), onclick: function () { pickColor(row); } }, [
+          el("span", { class: "color-name", text: row.name }),
+          row.kana ? el("span", { class: "color-kana", text: row.kana }) : null,
+          el("span", { class: "color-hex", text: row.hex + (r.dist != null ? "　ΔE " + r.dist.toFixed(1) : "") })
+        ]),
+        el("button", { type: "button", class: "btn ghost small color-near", text: "似た色", "aria-label": row.name + " に似た色を探す", onclick: function () {
+          $("colorQuery").value = row.hex; colorFamilyKey = ""; colorLimit = 120; renderColorFamilies(); renderColors();
+          $("colorQuery").scrollIntoView({ block: "nearest" });
+        } })
+      ]));
+    });
+    box.appendChild(grid);
+    if (res.length > colorLimit) {
+      box.appendChild(el("button", { type: "button", class: "btn ghost small", text: "さらに表示（残り " + (res.length - colorLimit).toLocaleString() + "色）", onclick: function () { colorLimit += 240; renderColors(); } }));
+    }
+  }
+
+  function bindColors() {
+    renderColorFamilies();
+    $("colorDetails").addEventListener("toggle", function () { if ($("colorDetails").open) loadColors(); });
+    var timer = null;
+    $("colorQuery").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { colorLimit = 120; renderColors(); }, 120); });
+    $("colorLang").addEventListener("change", function () { colorLimit = 120; renderColors(); });
+  }
+
   /* ---------- コマ出力 ---------- */
 
   function komaBase(c) {
@@ -1625,6 +1736,7 @@
     renderRollNote();
     renderResistOptions();
     renderOccupations();
+    renderColorActions();
     renderLogResult();
     renderChecklist();
     renderChoice();
@@ -1673,6 +1785,7 @@
     bindSkillControls();
     bindRollTools();
     bindOccupations();
+    bindColors();
     bindChoice();
     bindDice();
     bindReport();
