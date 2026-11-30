@@ -401,8 +401,10 @@ mark.occ-hit { background: var(--gold-soft); color: var(--text); border-radius: 
 .pal-swatch.target { box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 5px rgba(0,0,0,.45); }
 .pal-swatch.drop-over { box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 7px rgba(0,0,0,.55); }
 .pal-tools { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); display: flex; gap: 4px; }
-.pal-icon { background: rgba(0,0,0,.2); border: 0; border-radius: 6px; width: 32px; height: 32px; font-size: 15px; cursor: pointer; }
-.pal-icon[aria-pressed=true] { background: rgba(0,0,0,.42); }
+.pal-icon { display: inline-flex; align-items: center; justify-content: center; background: transparent; color: inherit; border: 0; border-radius: 6px; width: 32px; height: 32px; padding: 0; cursor: pointer; opacity: .55; }
+.pal-icon:hover, .pal-icon:focus-visible { opacity: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
+.pal-icon[aria-pressed=true] { opacity: 1; }
+.pal-icon svg { display: block; }
 .pal-hex { background: none; border: 0; color: inherit; font: 700 17px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: left; padding: 0; cursor: pointer; letter-spacing: .02em; }
 .pal-hex:hover { text-decoration: underline; }
 .pal-name { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }

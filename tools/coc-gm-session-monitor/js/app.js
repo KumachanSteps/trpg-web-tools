@@ -47,6 +47,22 @@
 
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); return node; }
 
+  // 単色の線アイコン（文字色 currentColor を使うので色カードの上でも目立ちすぎない）
+  var ICON_PATHS = {
+    lock: ["M7 11V8a5 5 0 0 1 10 0v3", "M5 11h14v10H5z"],
+    unlock: ["M7 11V8a5 5 0 0 1 9.6-2", "M5 11h14v10H5z"],
+    search: ["M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z", "M15.5 15.5L20 20"]
+  };
+  function svgIcon(name) {
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("width", "18"); svg.setAttribute("height", "18");
+    svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round"); svg.setAttribute("aria-hidden", "true");
+    ICON_PATHS[name].forEach(function (d) { var path = document.createElementNS(NS, "path"); path.setAttribute("d", d); svg.appendChild(path); });
+    return svg;
+  }
+
   function toast(message, kind, action) {
     var t = el("div", { class: "toast " + (kind || ""), role: kind === "error" ? "alert" : "status" }, [el("span", { text: message })]);
     if (action) t.appendChild(el("button", { type: "button", class: "btn small", text: action.label, onclick: function () { action.run(); t.remove(); } }));
@@ -1069,7 +1085,7 @@
     p.colors.forEach(function (c, i) {
       var fg = palTextColor(c);
       var nm = palName(c);
-      var lockBtn = el("button", { type: "button", class: "pal-icon", "aria-pressed": String(!!palLocks[i]), title: palLocks[i] ? "固定を外す" : "この色を固定", "aria-label": (palLocks[i] ? "固定を外す " : "固定する ") + c.hex, text: palLocks[i] ? "🔒" : "🔓", onclick: function () { palLocks[i] = !palLocks[i]; renderPalette(); } });
+      var lockBtn = el("button", { type: "button", class: "pal-icon", "aria-pressed": String(!!palLocks[i]), title: palLocks[i] ? "固定を外す" : "この色を固定", "aria-label": (palLocks[i] ? "固定を外す " : "固定する ") + c.hex, onclick: function () { palLocks[i] = !palLocks[i]; renderPalette(); } }, [svgIcon(palLocks[i] ? "lock" : "unlock")]);
       strip.appendChild(el("div", {
         class: "pal-swatch" + (palLocks[i] ? " locked" : "") + (palTarget === i ? " target" : ""), style: "background:" + c.hex + ";color:" + fg,
         draggable: "true", "data-slot": String(i), title: "クリックで入れ先に選ぶ／辞典の色や他の枠をドラッグして入れ替え",
@@ -1089,10 +1105,10 @@
       }, [
         el("div", { class: "pal-tools" }, [
           lockBtn,
-          el("button", { type: "button", class: "pal-icon", title: "辞典で似た色を探す", "aria-label": c.hex + " に似た色を辞典で探す", text: "🔍", onclick: function () {
+          el("button", { type: "button", class: "pal-icon", title: "辞典で似た色を探す", "aria-label": c.hex + " に似た色を辞典で探す", onclick: function () {
             $("colorQuery").value = c.hex; colorFamilyKey = ""; colorLimit = 120; renderColorFamilies(); renderColors();
             $("colorQuery").scrollIntoView({ behavior: "smooth", block: "center" });
-          } })
+          } }, [svgIcon("search")])
         ]),
         el("button", { type: "button", class: "pal-hex", title: "クリックで色コードをコピー", text: c.hex.toUpperCase(), onclick: function () { copyText(c.hex, c.hex + " をコピーしました"); } }),
         nm && nm.ja ? el("span", { class: "pal-name", title: "いちばん近い和名（ΔE " + nm.ja.dist.toFixed(1) + "）", text: (nm.ja.dist > 6 ? "≈" : "") + nm.ja.row.name }) : el("span", { class: "pal-name", text: colorRows ? "" : "…" }),
