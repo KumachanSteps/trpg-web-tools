@@ -1265,6 +1265,294 @@
     return out;
   }
 
+  /* ---------- 呪文・神話生物（利用者が自分で登録するデータ） ---------- */
+  /*
+   * ルールブックの本文・数値はツールに入れない。GMが手元の資料から自分で登録し、ブラウザ内とJSONバックアップだけに保存する。
+   * 能力値は「3D6×5」「(2D6+6)*5」「80」のような式で持ち、平均とロールを切り替えられる。
+   */
+  var LIB_STATS = ["STR", "CON", "SIZ", "DEX", "INT", "POW", "APP", "EDU"];
+  var LIBRARY_FORMAT = "trpg-web-tools:gm-session-monitor:library:v1";
+
+  // ダイス式を数値の区間・平均・ロールにする。対応：NdM、整数、+ - × * / ÷、括弧。失敗したら null
+  function parseDiceFormula(src) {
+    var s = String(src == null ? "" : src);
+    if (s.normalize) s = s.normalize("NFKC");
+    s = s.replace(/\s+/g, "").replace(/[×xX*]/g, "*").replace(/[÷]/g, "/").replace(/[dＤ]/gi, "D");
+    if (!s || s.length > 60) return null;
+    var pos = 0;
+    function peek() { return s.charAt(pos); }
+    function num() { var m = /^\d+/.exec(s.slice(pos)); if (!m) return null; pos += m[0].length; return Number(m[0]); }
+    function atom() {
+      if (peek() === "(") { pos++; var e = expr(); if (!e || peek() !== ")") return null; pos++; return e; }
+      var n = num();
+      if (peek() === "D") {
+        pos++;
+        var sides = num();
+        var count = n === null ? 1 : n;
+        if (!sides || count < 1 || count > 100 || sides > 1000) return null;
+        return { min: count, max: count * sides, avg: count * (sides + 1) / 2, roll: function (r) { var t = 0; for (var i = 0; i < count; i++) t += 1 + Math.floor(r() * sides); return t; } };
+      }
+      if (n === null) return null;
+      return { min: n, max: n, avg: n, roll: function () { return n; } };
+    }
+    function unary() { if (peek() === "-") { pos++; var a = atom(); if (!a) return null; return { min: -a.max, max: -a.min, avg: -a.avg, roll: function (r) { return -a.roll(r); } }; } return atom(); }
+    function term() {
+      var a = unary(); if (!a) return null;
+      while (peek() === "*" || peek() === "/") {
+        var op = s.charAt(pos++), b = unary(); if (!b) return null;
+        a = (function (x, y, o) {
+          if (o === "*") { var c = [x.min * y.min, x.min * y.max, x.max * y.min, x.max * y.max]; return { min: Math.min.apply(null, c), max: Math.max.apply(null, c), avg: x.avg * y.avg, roll: function (r) { return x.roll(r) * y.roll(r); } }; }
+          if (y.min <= 0) return null;
+          return { min: Math.floor(x.min / y.max), max: Math.floor(x.max / y.min), avg: x.avg / y.avg, roll: function (r) { return Math.floor(x.roll(r) / y.roll(r)); } };
+        })(a, b, op);
+        if (!a) return null;
+      }
+      return a;
+    }
+    function expr() {
+      var a = term(); if (!a) return null;
+      while (peek() === "+" || peek() === "-") {
+        var op = s.charAt(pos++), b = term(); if (!b) return null;
+        a = (function (x, y, o) {
+          if (o === "+") return { min: x.min + y.min, max: x.max + y.max, avg: x.avg + y.avg, roll: function (r) { return x.roll(r) + y.roll(r); } };
+          return { min: x.min - y.max, max: x.max - y.min, avg: x.avg - y.avg, roll: function (r) { return x.roll(r) - y.roll(r); } };
+        })(a, b, op);
+      }
+      return a;
+    }
+    var out = expr();
+    if (!out || pos !== s.length) return null;
+    out.text = s.replace(/\*/g, "×");
+    out.fixed = out.min === out.max;
+    return out;
+  }
+
+  // ダメージボーナス・ビルド（6版は STR+SIZ の3〜18基準、7版は ×5 基準）
+  function damageBonus(str, siz, edition) {
+    if (!isNum(str) || !isNum(siz)) return null;
+    var t = str + siz;
+    if (edition === "7e") {
+      if (t <= 64) return { db: "-2", build: -2 };
+      if (t <= 84) return { db: "-1", build: -1 };
+      if (t <= 124) return { db: "0", build: 0 };
+      if (t <= 164) return { db: "+1D4", build: 1 };
+      if (t <= 204) return { db: "+1D6", build: 2 };
+      var k = Math.floor((t - 205) / 80);
+      return { db: "+" + (k + 2) + "D6", build: k + 3 };
+    }
+    if (t <= 12) return { db: "-1D6", build: null };
+    if (t <= 16) return { db: "-1D4", build: null };
+    if (t <= 24) return { db: "0", build: null };
+    if (t <= 32) return { db: "+1D4", build: null };
+    if (t <= 40) return { db: "+1D6", build: null };
+    return { db: "+" + (Math.floor((t - 41) / 16) + 2) + "D6", build: null };
+  }
+
+  /*
+   * creature の能力値を mode（"avg" 平均 / "roll" ロール）で数値にし、HP・MP・DB・ビルドを出す。
+   * 個別に書いた HP / MP / DB / ビルド があればそちらを使う（式ならその平均・ロール）。
+   */
+  function creatureStats(cr, mode, rnd) {
+    rnd = rnd || Math.random;
+    var ed = cr.edition === "7e" ? "7e" : "6e";
+    var out = { values: {}, ranges: {}, derived: {} };
+    function evalF(f) {
+      var p = parseDiceFormula(f);
+      if (!p) return null;
+      return { value: mode === "roll" ? p.roll(rnd) : Math.round(p.avg), min: p.min, max: p.max, fixed: p.fixed };
+    }
+    LIB_STATS.forEach(function (k) {
+      var raw = cr.stats && cr.stats[k];
+      if (raw === undefined || raw === null || String(raw).trim() === "") return;
+      var e = evalF(raw);
+      if (!e) return;
+      out.values[k] = e.value;
+      out.ranges[k] = e.fixed ? String(e.min) : e.min + "〜" + e.max;
+    });
+    var v = out.values;
+    function given(f) { if (f === undefined || f === null || String(f).trim() === "") return null; var e = evalF(f); return e ? e.value : String(f).trim(); }
+    var hp = given(cr.hp), mp = given(cr.mp);
+    if (hp === null && isNum(v.CON) && isNum(v.SIZ)) hp = ed === "7e" ? Math.floor((v.CON + v.SIZ) / 10) : Math.ceil((v.CON + v.SIZ) / 2);
+    if (mp === null && isNum(v.POW)) mp = ed === "7e" ? Math.floor(v.POW / 5) : v.POW;
+    var dbAuto = damageBonus(v.STR, v.SIZ, ed);
+    out.derived.HP = hp;
+    out.derived.MP = mp;
+    out.derived.DB = cr.db && String(cr.db).trim() ? String(cr.db).trim() : dbAuto ? dbAuto.db : null;
+    out.derived.Build = cr.build && String(cr.build).trim() ? String(cr.build).trim() : dbAuto && dbAuto.build !== null ? dbAuto.build : null;
+    return out;
+  }
+
+  // 「触手 50% 1D6+DB」「噛みつき 40 1D8 つかみ」→ { name, chance, damage, note }
+  function parseAttackLine(line) {
+    var s = String(line || "").trim();
+    if (s.normalize) s = s.normalize("NFKC");
+    if (!s) return null;
+    var m = /^(.+?)\s+(\d{1,3})\s*%?(?:\s+(\S+))?(?:\s+(.+))?$/.exec(s);
+    if (!m) return { name: s, chance: null, damage: "", note: "" };
+    return { name: m[1], chance: Number(m[2]), damage: m[3] || "", note: m[4] || "" };
+  }
+
+  function damageCommand(damage, db, label) {
+    var d = String(damage || "").trim();
+    if (!d) return "";
+    var dbs = String(db || "").trim();
+    if (/DB|ＤＢ/i.test(d)) {
+      if (!dbs || dbs === "0") d = d.replace(/\s*[+＋]\s*(DB|ＤＢ)/ig, "").replace(/(DB|ＤＢ)/ig, "0");
+      else d = d.replace(/\s*[+＋]?\s*(DB|ＤＢ)/ig, (/^[+-]/.test(dbs) ? "" : "+") + dbs);
+    }
+    return d.replace(/×/g, "*") + " 【" + label + "】";
+  }
+
+  // 「1/1D6」「0/1D10」「1D6/1D20」→ { success, failure }
+  function parseSanLoss(s) {
+    var t = String(s || "");
+    if (t.normalize) t = t.normalize("NFKC");
+    var m = /^\s*([^/]+?)\s*\/\s*(.+?)\s*$/.exec(t);
+    return m ? { success: m[1], failure: m[2] } : null;
+  }
+
+  // 探索者ごとの正気度ロールと、成功・失敗時の減少ロール（BCDice の CCB / CC 形式）
+  function sanCheckLines(name, sanLoss, pcs, edition) {
+    var loss = parseSanLoss(sanLoss);
+    var tag = name + (loss ? "（" + loss.success + "/" + loss.failure + "）" : "");
+    var lines = [];
+    (pcs || []).forEach(function (p) {
+      if (!isNum(p.san)) return;
+      lines.push(rollCommand(p.edition || edition, p.san, "正気度ロール：" + tag + (p.name ? "／" + p.name : "")));
+    });
+    if (loss) {
+      if (!/^0+$/.test(String(loss.success).trim())) lines.push(String(loss.success).replace(/×/g, "*") + " 【SAN減少（成功）：" + name + "】");
+      lines.push(String(loss.failure).replace(/×/g, "*") + " 【SAN減少（失敗）：" + name + "】");
+    }
+    return lines;
+  }
+
+  // 神話生物のコマ（ココフォリア形式）。stats は creatureStats の結果
+  function creatureKoma(cr, st) {
+    var ed = cr.edition === "7e" ? "7e" : "6e";
+    var d = st.derived;
+    var status = [];
+    if (isNum(d.HP)) status.push({ label: "HP", value: d.HP, max: d.HP });
+    if (isNum(d.MP)) status.push({ label: "MP", value: d.MP, max: d.MP });
+    var params = [];
+    LIB_STATS.forEach(function (k) { if (isNum(st.values[k])) params.push({ label: k, value: String(st.values[k]) }); });
+    if (d.DB !== null && d.DB !== undefined) params.push({ label: "DB", value: String(d.DB) });
+    if (ed === "7e" && d.Build !== null && d.Build !== undefined) params.push({ label: "ビルド", value: String(d.Build) });
+    if (cr.mov) params.push({ label: "MOV", value: String(cr.mov) });
+    if (cr.armor) params.push({ label: "装甲", value: String(cr.armor) });
+    var lines = [];
+    String(cr.attacks || "").split(/\r?\n/).map(parseAttackLine).filter(Boolean).forEach(function (a) {
+      if (isNum(a.chance)) lines.push(rollCommand(ed, a.chance, a.name));
+      var dmg = damageCommand(a.damage, d.DB, a.name + " ダメージ");
+      if (dmg) lines.push(dmg);
+    });
+    var memo = [];
+    if (cr.sanLoss) memo.push("SAN喪失: " + cr.sanLoss);
+    if (cr.armor) memo.push("装甲: " + cr.armor);
+    if (cr.abilities) memo.push(String(cr.abilities));
+    if (cr.spells) memo.push("呪文: " + cr.spells);
+    return {
+      kind: "character",
+      data: {
+        name: cr.name || "神話生物",
+        initiative: isNum(st.values.DEX) ? st.values.DEX : 0,
+        externalUrl: null,
+        status: status,
+        params: params,
+        commands: lines.join("\n"),
+        memo: memo.join("\n"),
+        secret: true
+      }
+    };
+  }
+
+  function splitList(v) {
+    if (Array.isArray(v)) return v.map(function (x) { return String(x).trim(); }).filter(Boolean);
+    return String(v || "").split(/[,，、\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+
+  var CREATURE_TEXT = ["name", "edition", "hp", "mp", "db", "build", "mov", "armor", "attacks", "sanLoss", "abilities", "spells", "source", "memo"];
+  var SPELL_TEXT = ["name", "edition", "cost", "castTime", "duration", "range", "effect", "source", "memo"];
+
+  // 取り込み・保存の前に形をそろえる（知らない項目は捨てる。名前が無ければ null）
+  function normalizeLibraryEntry(kind, o) {
+    if (!o || typeof o !== "object") return null;
+    var out = { id: typeof o.id === "string" && o.id ? o.id : uid(kind === "spell" ? "spell" : "creature") };
+    (kind === "spell" ? SPELL_TEXT : CREATURE_TEXT).forEach(function (k) {
+      if (o[k] !== undefined && o[k] !== null) out[k] = String(o[k]).slice(0, 4000);
+    });
+    out.name = String(out.name || "").trim();
+    if (!out.name) return null;
+    out.edition = out.edition === "7e" ? "7e" : out.edition === "6e" ? "6e" : "";
+    out.aliases = splitList(o.aliases);
+    out.tags = splitList(o.tags);
+    if (kind !== "spell") {
+      out.stats = {};
+      LIB_STATS.forEach(function (k) { var v = o.stats && o.stats[k]; if (v !== undefined && v !== null && String(v).trim() !== "") out.stats[k] = String(v).trim().slice(0, 60); });
+    }
+    out.updatedAt = typeof o.updatedAt === "string" ? o.updatedAt : null;
+    return out;
+  }
+
+  // JSON（このツールの書き出し形式、または { creatures, spells } / 配列）を読む
+  function parseLibraryImport(text) {
+    var data = JSON.parse(text);
+    var creatures = [], spells = [];
+    if (Array.isArray(data)) {
+      data.forEach(function (o) { if (o && (o.kind === "spell" || o.cost !== undefined || o.effect !== undefined)) spells.push(o); else creatures.push(o); });
+    } else if (data && typeof data === "object") {
+      if (data.format && data.format !== LIBRARY_FORMAT && data.format !== "coc-gm-session-monitor.backup") throw new Error("呪文・神話生物のデータではありません。");
+      var lib = data.library && typeof data.library === "object" ? data.library : data;
+      creatures = Array.isArray(lib.creatures) ? lib.creatures : [];
+      spells = Array.isArray(lib.spells) ? lib.spells : [];
+    } else throw new Error("形式が違います。");
+    var out = {
+      creatures: creatures.map(function (o) { return normalizeLibraryEntry("creature", o); }).filter(Boolean),
+      spells: spells.map(function (o) { return normalizeLibraryEntry("spell", o); }).filter(Boolean)
+    };
+    out.skipped = creatures.length + spells.length - out.creatures.length - out.spells.length;
+    return out;
+  }
+
+  function libraryExport(lib, nowIsoStr) {
+    return JSON.stringify({ format: LIBRARY_FORMAT, exportedAt: nowIsoStr || null, creatures: lib.creatures || [], spells: lib.spells || [] }, null, 2);
+  }
+
+  // 名前・別名・タグ・本文で検索（スペース区切りはすべて含む）
+  function searchLibrary(items, opts) {
+    opts = opts || {};
+    var toks = searchTokens(opts.query);
+    return (items || []).filter(function (it) {
+      if (opts.edition && it.edition && it.edition !== opts.edition) return false;
+      if (opts.tag && (it.tags || []).indexOf(opts.tag) < 0) return false;
+      if (!toks.length) return true;
+      var hay = normalizeSearch([it.name].concat(it.aliases || [], it.tags || [], [it.abilities, it.spells, it.effect, it.memo, it.source, it.cost, it.attacks].filter(Boolean)).join(" "));
+      return toks.every(function (t) { return hay.indexOf(t) >= 0; });
+    }).sort(function (a, b) {
+      var q = toks[0] || "";
+      var an = normalizeSearch(a.name), bn = normalizeSearch(b.name);
+      var ap = q && an.indexOf(q) === 0 ? 0 : 1, bp = q && bn.indexOf(q) === 0 ? 0 : 1;
+      return ap - bp || a.name.localeCompare(b.name, "ja");
+    });
+  }
+
+  // 架空のサンプル（実在のルールブックのデータではない）
+  var LIBRARY_SAMPLE = {
+    creatures: [{
+      id: "creature-sample-kirihami", name: "霧喰み（サンプル）", aliases: ["きりはみ"], edition: "6e", tags: ["サンプル", "架空"],
+      stats: { STR: "2D6+6", CON: "3D6", SIZ: "4D6", DEX: "3D6+3", INT: "2D6", POW: "3D6" },
+      armor: "なし（霧の体。物理ダメージ半減）", mov: "8",
+      attacks: "絡みつく霧 45% 1D6+DB\n吸い取る 30% 1D3 POWを1吸う",
+      sanLoss: "0/1D6", abilities: "霧の中では見えにくい（目星 −20%）。", spells: "霧の呼び声（サンプル）",
+      source: "このツールの入力例（架空）", memo: "登録の書き方の見本です。消して構いません。"
+    }],
+    spells: [{
+      id: "spell-sample-kirinoyobigoe", name: "霧の呼び声（サンプル）", edition: "6e", tags: ["サンプル", "架空"],
+      cost: "MP 3、正気度 1", castTime: "1ラウンド", duration: "10分", range: "半径30m",
+      effect: "周囲に濃い霧を呼ぶ。視界による判定は −20%。", source: "このツールの入力例（架空）", memo: "登録の書き方の見本です。"
+    }]
+  };
+
   /* ---------- choice ---------- */
 
   var CHOICE_FORBIDDEN = /[,，\[\]\r\n]/;
@@ -1431,6 +1719,21 @@
   }
 
   var api = {
+    LIB_STATS: LIB_STATS,
+    LIBRARY_FORMAT: LIBRARY_FORMAT,
+    LIBRARY_SAMPLE: LIBRARY_SAMPLE,
+    parseDiceFormula: parseDiceFormula,
+    damageBonus: damageBonus,
+    creatureStats: creatureStats,
+    parseAttackLine: parseAttackLine,
+    damageCommand: damageCommand,
+    parseSanLoss: parseSanLoss,
+    sanCheckLines: sanCheckLines,
+    creatureKoma: creatureKoma,
+    normalizeLibraryEntry: normalizeLibraryEntry,
+    parseLibraryImport: parseLibraryImport,
+    libraryExport: libraryExport,
+    searchLibrary: searchLibrary,
     ABILITY_KEYS: ABILITY_KEYS,
     RENAMED_6E_TO_7E: RENAMED_6E_TO_7E,
     CATEGORY_LABELS: CATEGORY_LABELS,

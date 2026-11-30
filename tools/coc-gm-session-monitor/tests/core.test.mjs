@@ -468,3 +468,49 @@ test("COLOR-05 配色ジェネレーター：テーマ・固定・再現性・�
   const near = C.nearestColorName(COLOR_ROWS, C.parseHex("#feeeed"), "ja");
   assert.equal(near.dist, 0);
 });
+
+test("LIB-01 呪文・神話生物：ダイス式・副能力値・コマンド・取り込み", () => {
+  const f = C.parseDiceFormula("(3D6+6)×5");
+  assert.deepEqual([f.min, f.max, f.avg], [45, 120, 82.5]);
+  assert.equal(C.parseDiceFormula("2d6 + 6").avg, 13);
+  assert.equal(C.parseDiceFormula("80").fixed, true);
+  for (const bad of ["abc", "3D", "(3D6", "3D6++", ""]) assert.equal(C.parseDiceFormula(bad), null, bad);
+  let r = 0; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 200; i++) { const v = f.roll(rnd); assert.ok(v >= 45 && v <= 120 && v % 5 === 0); }
+  // DB・ビルド
+  assert.deepEqual(C.damageBonus(13, 13, "6e"), { db: "+1D4", build: null });
+  assert.equal(C.damageBonus(25, 25, "6e").db, "+2D6");
+  assert.equal(C.damageBonus(30, 30, "6e").db, "+3D6");
+  assert.deepEqual(C.damageBonus(50, 50, "7e"), { db: "0", build: 0 });
+  assert.deepEqual(C.damageBonus(150, 140, "7e"), { db: "+3D6", build: 4 });
+  // 副能力値（6版・7版）
+  const c6 = C.normalizeLibraryEntry("creature", { name: "A", edition: "6e", stats: { STR: "14", CON: "11", SIZ: "16", POW: "10", DEX: "12" } });
+  const s6 = C.creatureStats(c6, "avg");
+  assert.equal(s6.derived.HP, 14); assert.equal(s6.derived.MP, 10); assert.equal(s6.derived.DB, "+1D4");
+  const c7 = C.normalizeLibraryEntry("creature", { name: "B", edition: "7e", stats: { STR: "70", CON: "55", SIZ: "80", POW: "50" }, hp: "", db: "" });
+  const s7 = C.creatureStats(c7, "avg");
+  assert.equal(s7.derived.HP, 13); assert.equal(s7.derived.MP, 10); assert.equal(s7.derived.DB, "+1D4"); assert.equal(s7.derived.Build, 1);
+  assert.equal(C.creatureStats(Object.assign({}, c7, { hp: "40" }), "avg").derived.HP, 40);
+  // 攻撃・ダメージ
+  assert.deepEqual(C.parseAttackLine("触手 50% 1D6+DB つかみ"), { name: "触手", chance: 50, damage: "1D6+DB", note: "つかみ" });
+  assert.equal(C.damageCommand("1D6+DB", "+1D4", "触手"), "1D6+1D4 【触手】");
+  assert.equal(C.damageCommand("1D6+DB", "0", "触手"), "1D6 【触手】");
+  assert.equal(C.damageCommand("1D6+DB", "-1", "触手"), "1D6-1 【触手】");
+  // 正気度ロール
+  const lines = C.sanCheckLines("X", "1/1D6", [{ name: "甲", san: 50, edition: "6e" }, { name: "乙", san: 40, edition: "7e" }, { name: "丙", san: null }], "6e");
+  assert.deepEqual(lines, ["CCB<=50 【正気度ロール：X（1/1D6）／甲】", "CC<=40 【正気度ロール：X（1/1D6）／乙】", "1 【SAN減少（成功）：X】", "1D6 【SAN減少（失敗）：X】"]);
+  assert.equal(C.sanCheckLines("X", "0/1D10", [], "6e").length, 1);
+  // コマ
+  const sample = C.normalizeLibraryEntry("creature", C.LIBRARY_SAMPLE.creatures[0]);
+  const koma = C.creatureKoma(sample, C.creatureStats(sample, "avg"));
+  assert.equal(koma.kind, "character");
+  assert.ok(koma.data.commands.includes("CCB<=45 【絡みつく霧】"));
+  assert.ok(koma.data.status.some((x) => x.label === "HP"));
+  // 取り込み・検索
+  const imp = C.parseLibraryImport(C.libraryExport({ creatures: [sample, { name: "" }], spells: C.LIBRARY_SAMPLE.spells }, "2026-11-30T00:00:00Z"));
+  assert.equal(imp.creatures.length, 1); assert.equal(imp.spells.length, 1);
+  assert.throws(() => C.parseLibraryImport(JSON.stringify({ format: "other" })));
+  assert.equal(C.searchLibrary(imp.creatures, { query: "きりはみ" }).length, 1);
+  assert.equal(C.searchLibrary(imp.creatures, { edition: "7e" }).length, 0);
+  assert.equal(C.searchLibrary(imp.spells, { query: "霧 視界" }).length, 1);
+});

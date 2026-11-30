@@ -8,13 +8,13 @@
   <title>CoC GMセッションモニター｜TRPG WEBツール観測所</title>
   <meta name="description" content="CoC 6版・7版の卓で、探索者のMP・SAN管理、能力値・技能の比較、choice、ダイス表、卓報告をまとめて扱うGM補助ツールです。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css?v=20261130-07" />
+  <link rel="stylesheet" href="./css/style.css?v=20261130-08" />
 </head>
 <body>
   <header class="app-header">
     <div class="brand">
       <a class="portal-link" href="../../">← 観測所</a>
-      <h1>CoC GMセッションモニター <span class="version">v0.72 / 2026.11.30</span></h1>
+      <h1>CoC GMセッションモニター <span class="version">v0.80 / 2026.11.30</span></h1>
       <span class="badge-test">限定テスト版</span>
     </div>
     <div class="table-switch">
@@ -43,6 +43,7 @@
     <button type="button" data-jump="comparePanel">比較</button>
     <button type="button" data-jump="occPanel">職業</button>
     <button type="button" data-jump="colorPanel">色・配色</button>
+    <button type="button" data-jump="libPanel">呪文・神話</button>
     <button type="button" data-jump="checkPanel" id="navCheck">チェック</button>
     <button type="button" data-jump="choicePanel">choice</button>
     <button type="button" data-jump="dicePanel">ダイス表</button>
@@ -357,6 +358,35 @@
           </div>
         </details>
       </section>
+      <section class="panel" id="libPanel">
+        <details id="libDetails">
+          <summary><span class="panel-title">呪文・神話生物</span> <span class="muted" id="libCount"></span></summary>
+          <div class="lib-toolbar">
+            <div class="seg" role="group" aria-label="種類">
+              <button type="button" class="chip" id="libTabCreature" aria-pressed="true">神話生物</button>
+              <button type="button" class="chip" id="libTabSpell" aria-pressed="false">呪文</button>
+            </div>
+            <input type="search" id="libQuery" placeholder="名前・別名・タグ・本文で検索" aria-label="呪文・神話生物を検索" />
+            <select id="libEdition" aria-label="版">
+              <option value="">6版・7版</option>
+              <option value="6e">6版</option>
+              <option value="7e">7版</option>
+            </select>
+            <select id="libTag" aria-label="タグ"><option value="">すべてのタグ</option></select>
+          </div>
+          <div class="lib-actions">
+            <button type="button" class="btn small" id="libAdd">＋ 登録</button>
+            <button type="button" class="btn small ghost" id="libImport">JSONを読み込む</button>
+            <button type="button" class="btn small ghost" id="libExport">JSONで書き出す</button>
+            <button type="button" class="btn small ghost" id="libSample">入力例を入れる</button>
+          </div>
+          <div class="lib-layout">
+            <div class="lib-list" id="libList" role="list"></div>
+            <div class="lib-detail" id="libDetail" aria-live="polite"></div>
+          </div>
+          <p class="legend muted">ルールブックの本文や数値はこのツールに入っていません。手元のルールブックやシナリオから、必要な分だけ自分で登録して使います（このブラウザとバックアップにだけ保存。全卓共通）。能力値は「3D6×5」「2D6+6」「80」のような式で書けば、平均とロールを切り替えられます。HP・MP・DB・ビルドは空欄なら能力値から計算します（6版：HP＝(CON+SIZ)÷2 切上げ、7版：HP＝(CON+SIZ)÷10 切捨て、MP＝POW÷5）。攻撃は1行に「名前 成功率 ダメージ メモ」（例：触手 50% 1D6+DB）。</p>
+        </details>
+      </section>
     </fieldset>
   </main>
 
@@ -380,8 +410,8 @@
   <script src="../../shared/coc-palette/schema.js"></script>
   <script src="../../shared/session-log/growth-parser.js?v=20261129-01"></script>
   <script src="../../shared/session-log/dice-parser.js?v=20261129-01"></script>
-  <script src="./js/core.js?v=20261130-07"></script>
-  <script src="./js/store.js?v=20261130-07"></script>
-  <script src="./js/app.js?v=20261130-07"></script>
+  <script src="./js/core.js?v=20261130-08"></script>
+  <script src="./js/store.js?v=20261130-08"></script>
+  <script src="./js/app.js?v=20261130-08"></script>
 </body>
 </html>

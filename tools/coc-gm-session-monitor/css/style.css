@@ -420,3 +420,47 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
   .color-layout { grid-template-columns: minmax(0, 1fr); }
   .pal-box { position: static; max-height: none; overflow: visible; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 }
+
+/* ---------- 呪文・神話生物 (v0.80) ---------- */
+.lib-toolbar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 4px 0 8px; }
+.lib-toolbar input[type=search] { flex: 1 1 240px; min-width: 0; }
+.lib-toolbar select { width: auto; }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lib-layout { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.lib-list { display: flex; flex-direction: column; gap: 4px; max-height: 70vh; overflow: auto; }
+.lib-item { display: block; width: 100%; text-align: left; background: var(--surface-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font: inherit; cursor: pointer; }
+.lib-item:hover { border-color: var(--line-strong); }
+.lib-item[aria-current=true] { border-color: var(--gold); background: var(--gold-soft); }
+.lib-item-name { font-weight: 700; }
+.lib-item-sub { display: block; font-size: 12px; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-empty { color: var(--sub); padding: 12px; border: 1px dashed var(--line-strong); border-radius: 8px; }
+.lib-detail { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; min-height: 200px; }
+.lib-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.lib-head h3 { margin: 0; font-size: 20px; }
+.lib-meta { color: var(--sub); font-size: 13px; }
+.lib-sec { margin-top: 12px; }
+.lib-sec h4 { margin: 0 0 6px; font-size: 13px; color: var(--gold); letter-spacing: .04em; }
+.lib-stats { border-collapse: collapse; font-size: 14px; }
+.lib-stats th, .lib-stats td { border: 1px solid var(--line); padding: 4px 8px; text-align: center; }
+.lib-stats th { background: var(--surface-3); font-weight: 700; }
+.lib-stats td.formula { color: var(--sub); font-size: 12px; }
+.lib-stats-wrap { overflow-x: auto; }
+.lib-derived { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+.lib-derived b { color: var(--gold); margin-right: 4px; }
+.lib-attacks { width: 100%; border-collapse: collapse; font-size: 14px; }
+.lib-attacks td { border-bottom: 1px solid var(--line); padding: 5px 6px; vertical-align: middle; }
+.lib-attacks td.btns { white-space: nowrap; text-align: right; }
+.lib-text { white-space: pre-wrap; margin: 0; }
+.lib-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.lib-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.lib-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.lib-form .wide { grid-column: 1 / -1; }
+.lib-form textarea { width: 100%; }
+.lib-form .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.lib-form .stat-grid label { display: flex; flex-direction: column; font-size: 12px; color: var(--sub); }
+@media (max-width: 900px) {
+  .lib-layout { grid-template-columns: 1fr; }
+  .lib-list { max-height: 260px; }
+  .lib-form { grid-template-columns: 1fr; }
+  .lib-form .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

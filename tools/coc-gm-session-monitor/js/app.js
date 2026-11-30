@@ -1846,7 +1846,7 @@
         var parsed;
         try { parsed = Store.parseBackup(text); } catch (e) { toast("復元できません：" + e.message, "error"); return; }
         var s = parsed.summary;
-        confirmDialog("バックアップから復元", "卓 " + s.tables + "件・キャラクター " + s.characters + "件" + (s.exportedAt ? "（" + new Date(s.exportedAt).toLocaleString("ja-JP") + " 保存）" : "") + "。いまのデータはすべて置き換わります。先に現在のバックアップを保存しておくと安全です。", "置き換える", true).then(function (ok) {
+        confirmDialog("バックアップから復元", "卓 " + s.tables + "件・キャラクター " + s.characters + "件" + (s.creatures || s.spells ? "・神話生物 " + s.creatures + "件・呪文 " + s.spells + "件" : "") + (s.exportedAt ? "（" + new Date(s.exportedAt).toLocaleString("ja-JP") + " 保存）" : "") + "。いまのデータはすべて置き換わります。先に現在のバックアップを保存しておくと安全です。", "置き換える", true).then(function (ok) {
           if (!ok) return;
           Store.replaceState(parsed.state); state = Store.get(); renderAll(); toast("復元しました。");
         });
@@ -1938,6 +1938,303 @@
   }
 
   var renderedTableId = null;
+  /* ---------- 呪文・神話生物（全卓共通の自分用データ） ---------- */
+
+  var libKind = "creature";      // "creature" | "spell"
+  var libSelected = { creature: null, spell: null };
+  var libRolled = {};            // creatureId -> creatureStats（ロール結果。ページを閉じると消える）
+
+  function LIB() { return state.library || (state.library = { creatures: [], spells: [] }); }
+  function libItems(kind) { return kind === "spell" ? LIB().spells : LIB().creatures; }
+  function libSave() { Store.save(); }
+  function libFind(kind, id) { return libItems(kind).find(function (x) { return x.id === id; }) || null; }
+  function libFindByName(kind, name) {
+    var k = String(name || "").trim();
+    return libItems(kind).find(function (x) { return x.name === k || (x.aliases || []).indexOf(k) >= 0; }) || null;
+  }
+  function edLabel(ed) { return ed === "7e" ? "7版" : ed === "6e" ? "6版" : "版指定なし"; }
+
+  function renderLibrary() {
+    var lib = LIB();
+    $("libCount").textContent = "神話生物 " + lib.creatures.length + "・呪文 " + lib.spells.length;
+    $("libTabCreature").setAttribute("aria-pressed", String(libKind === "creature"));
+    $("libTabSpell").setAttribute("aria-pressed", String(libKind === "spell"));
+    // タグの候補
+    var tagSel = $("libTag"), cur = tagSel.value, tags = {};
+    libItems(libKind).forEach(function (x) { (x.tags || []).forEach(function (t) { tags[t] = (tags[t] || 0) + 1; }); });
+    clear(tagSel).appendChild(el("option", { value: "", text: "すべてのタグ" }));
+    Object.keys(tags).sort(function (a, b) { return a.localeCompare(b, "ja"); }).forEach(function (t) { tagSel.appendChild(el("option", { value: t, text: t + "（" + tags[t] + "）" })); });
+    tagSel.value = tags[cur] ? cur : "";
+    var rows = C.searchLibrary(libItems(libKind), { query: $("libQuery").value, edition: $("libEdition").value, tag: tagSel.value });
+    var list = clear($("libList"));
+    if (!libItems(libKind).length) {
+      list.appendChild(el("div", { class: "lib-empty" }, [
+        el("p", { text: (libKind === "spell" ? "呪文" : "神話生物") + "はまだ登録されていません。" }),
+        el("p", { text: "「＋ 登録」で手元の資料から追加するか、書き出したJSONを読み込んでください。「入力例を入れる」で架空の見本が入ります。" })
+      ]));
+    } else if (!rows.length) list.appendChild(el("p", { class: "lib-empty", text: "条件に合うものがありません。" }));
+    var sel = libSelected[libKind];
+    if (sel && !rows.some(function (r) { return r.id === sel; })) sel = null;
+    if (!sel && rows.length) sel = rows[0].id;
+    libSelected[libKind] = sel;
+    rows.forEach(function (it) {
+      var sub = libKind === "spell" ? [edLabel(it.edition), it.cost].filter(Boolean).join("・") : [edLabel(it.edition), it.sanLoss ? "SAN " + it.sanLoss : ""].concat(it.tags || []).filter(Boolean).join("・");
+      list.appendChild(el("button", { type: "button", class: "lib-item", role: "listitem", "aria-current": String(it.id === sel), onclick: function () { libSelected[libKind] = it.id; renderLibrary(); } }, [
+        el("span", { class: "lib-item-name", text: it.name }),
+        el("span", { class: "lib-item-sub", text: sub })
+      ]));
+    });
+    renderLibDetail(sel ? libFind(libKind, sel) : null);
+  }
+
+  function libSection(title, children) {
+    return el("div", { class: "lib-sec" }, [el("h4", { text: title })].concat(children));
+  }
+
+  function copyBtn(label, text, done) {
+    return el("button", { type: "button", class: "btn small ghost", text: label, disabled: !text, onclick: function () { copyText(text, done || "コピーしました"); } });
+  }
+
+  function libPcs() {
+    return visibleParticipants().map(function (p) { var c = charOf(p); return { name: displayName(p, "short"), san: p.state.san, edition: c && c.edition }; });
+  }
+
+  function renderLibDetail(it) {
+    var box = clear($("libDetail"));
+    if (!it) { box.appendChild(el("p", { class: "muted", text: "左の一覧から選ぶと、ここに詳細が出ます。" })); return; }
+    var head = el("div", { class: "lib-head" }, [
+      el("h3", { text: it.name }),
+      el("span", { class: "chip ed", text: edLabel(it.edition) }),
+      (it.aliases || []).length ? el("span", { class: "lib-meta", text: "別名：" + it.aliases.join("、") }) : null
+    ]);
+    box.appendChild(head);
+    if ((it.tags || []).length) box.appendChild(el("div", { class: "lib-links", style: "margin-top:6px" }, it.tags.map(function (t) {
+      return el("button", { type: "button", class: "chip", text: t, onclick: function () { $("libTag").value = t; renderLibrary(); } });
+    })));
+    if (libKind === "spell") renderSpellBody(box, it); else renderCreatureBody(box, it);
+    if (it.source) box.appendChild(libSection("出典", [el("p", { class: "lib-text", text: it.source })]));
+    if (it.memo) box.appendChild(libSection("メモ", [el("p", { class: "lib-text", text: it.memo })]));
+    var btns = [
+      el("button", { type: "button", class: "btn small", text: "編集", onclick: function () { libEdit(libKind, it); } }),
+      el("button", { type: "button", class: "btn small ghost", text: "複製", onclick: function () {
+        var copy = C.normalizeLibraryEntry(libKind, Object.assign({}, it, { id: null, name: it.name + "（複製）" }));
+        copy.updatedAt = Store.nowIso();
+        libItems(libKind).push(copy); libSelected[libKind] = copy.id; libSave(); renderLibrary();
+        toast("複製しました。");
+      } }),
+      el("button", { type: "button", class: "btn small danger", text: "削除", onclick: function () {
+        confirmDialog("削除", "「" + it.name + "」を削除します。", "削除", true).then(function (ok) {
+          if (!ok) return;
+          var arr = libItems(libKind), i = arr.indexOf(it);
+          if (i >= 0) arr.splice(i, 1);
+          delete libRolled[it.id];
+          libSelected[libKind] = null; libSave(); renderLibrary();
+        });
+      } })
+    ];
+    box.appendChild(el("div", { class: "lib-btns" }, btns));
+  }
+
+  function renderCreatureBody(box, it) {
+    var rolled = libRolled[it.id];
+    var avg = C.creatureStats(it, "avg");
+    var st = rolled || avg;
+    var keys = C.LIB_STATS.filter(function (k) { return avg.values[k] !== undefined; });
+    if (keys.length) {
+      var table = el("table", { class: "lib-stats" }, [
+        el("thead", null, [el("tr", null, [el("th", { text: "" })].concat(keys.map(function (k) { return el("th", { scope: "col", text: k }); })))]),
+        el("tbody", null, [
+          el("tr", null, [el("th", { scope: "row", text: "式" })].concat(keys.map(function (k) { return el("td", { class: "formula", text: it.stats[k] }); }))),
+          el("tr", null, [el("th", { scope: "row", text: "範囲" })].concat(keys.map(function (k) { return el("td", { class: "formula", text: avg.ranges[k] }); }))),
+          el("tr", null, [el("th", { scope: "row", text: rolled ? "ロール" : "平均" })].concat(keys.map(function (k) { return el("td", { text: String(st.values[k]) }); })))
+        ])
+      ]);
+      box.appendChild(libSection("能力値", [
+        el("div", { class: "lib-stats-wrap" }, [table]),
+        el("div", { class: "lib-btns", style: "border:0;margin-top:6px;padding-top:0" }, [
+          el("button", { type: "button", class: "btn small", text: rolled ? "振り直す" : "能力値をロール", onclick: function () { libRolled[it.id] = C.creatureStats(it, "roll"); renderLibrary(); } }),
+          rolled ? el("button", { type: "button", class: "btn small ghost", text: "平均に戻す", onclick: function () { delete libRolled[it.id]; renderLibrary(); } }) : null
+        ])
+      ]));
+    }
+    var d = st.derived;
+    var derived = [["HP", d.HP], ["MP", d.MP], ["DB", d.DB], [it.edition === "7e" ? "ビルド" : null, d.Build], ["MOV", it.mov], ["装甲", it.armor]].filter(function (x) { return x[0] && x[1] !== null && x[1] !== undefined && x[1] !== ""; });
+    if (derived.length) box.appendChild(libSection("副能力値" + (rolled ? "（ロール値から）" : ""), [el("div", { class: "lib-derived" }, derived.map(function (x) { return el("span", null, [el("b", { text: x[0] }), String(x[1])]); }))]));
+    var ed = it.edition === "7e" ? "7e" : "6e";
+    var attacks = String(it.attacks || "").split(/\r?\n/).map(C.parseAttackLine).filter(Boolean);
+    if (attacks.length) {
+      box.appendChild(libSection("攻撃", [el("table", { class: "lib-attacks" }, [el("tbody", null, attacks.map(function (a) {
+        var roll = typeof a.chance === "number" ? C.rollCommand(ed, a.chance, a.name) : "";
+        var dmg = C.damageCommand(a.damage, d.DB, a.name + " ダメージ");
+        return el("tr", null, [
+          el("td", null, [el("b", { text: a.name }), a.note ? el("span", { class: "muted", text: "　" + a.note }) : null]),
+          el("td", { text: typeof a.chance === "number" ? a.chance + "%" : "" }),
+          el("td", { text: a.damage || "" }),
+          el("td", { class: "btns" }, [copyBtn("判定", roll, roll + " をコピーしました"), " ", copyBtn("ダメージ", dmg, dmg + " をコピーしました")])
+        ]);
+      }))])]));
+    }
+    if (it.sanLoss) {
+      var lines = C.sanCheckLines(it.name, it.sanLoss, libPcs(), ed);
+      var pcCount = libPcs().filter(function (p) { return typeof p.san === "number"; }).length;
+      box.appendChild(libSection("正気度喪失", [
+        el("p", { class: "lib-text", text: it.sanLoss + "（成功/失敗）" }),
+        el("div", { class: "lib-links" }, [
+          copyBtn(pcCount ? "探索者" + pcCount + "人分の正気度ロールをコピー" : "減少ロールをコピー", lines.join("\n"), "正気度ロールをコピーしました"),
+        ]),
+        el("small", { class: "muted", text: pcCount ? "この卓の探索者の現在SANで1行ずつ作り、最後に成功・失敗の減少ロールを付けます。" : "この卓に探索者がいないので、減少ロールだけです。" })
+      ]));
+    }
+    if (it.abilities) box.appendChild(libSection("特殊能力", [el("p", { class: "lib-text", text: it.abilities })]));
+    if (it.spells) {
+      box.appendChild(libSection("呪文", [el("div", { class: "lib-links" }, String(it.spells).split(/[,，、\n]+/).map(function (n) { return n.trim(); }).filter(Boolean).map(function (n) {
+        var sp = libFindByName("spell", n);
+        return sp ? el("button", { type: "button", class: "chip", title: "呪文の詳細を開く", text: n, onclick: function () { libKind = "spell"; libSelected.spell = sp.id; $("libQuery").value = ""; renderLibrary(); } })
+          : el("span", { class: "chip", title: "呪文に未登録", text: n });
+      }))]));
+    }
+    box.appendChild(el("div", { class: "lib-btns", style: "border:0;padding-top:0" }, [
+      el("button", { type: "button", class: "btn small", text: "コマJSON", title: "ココフォリア用のコマ（いま表示中の能力値で）", onclick: function () { libKomaDialog(it, st, !!rolled); } })
+    ]));
+  }
+
+  function renderSpellBody(box, it) {
+    var rows = [["コスト", it.cost], ["詠唱時間", it.castTime], ["持続", it.duration], ["範囲・対象", it.range]].filter(function (x) { return x[1]; });
+    if (rows.length) box.appendChild(libSection("基本", [el("div", { class: "lib-derived" }, rows.map(function (x) { return el("span", null, [el("b", { text: x[0] }), x[1]]); }))]));
+    if (it.effect) box.appendChild(libSection("効果（自分用の要約）", [el("p", { class: "lib-text", text: it.effect }), el("div", { class: "lib-links", style: "margin-top:6px" }, [copyBtn("要約をコピー", it.name + "：" + [it.cost, it.castTime, it.duration, it.range].filter(Boolean).join("／") + "\n" + it.effect)])]));
+    var users = LIB().creatures.filter(function (c) {
+      return String(c.spells || "").split(/[,，、\n]+/).map(function (n) { return n.trim(); }).some(function (n) { return n && (n === it.name || (it.aliases || []).indexOf(n) >= 0); });
+    });
+    if (users.length) box.appendChild(libSection("この呪文を使う神話生物", [el("div", { class: "lib-links" }, users.map(function (c) {
+      return el("button", { type: "button", class: "chip", text: c.name, onclick: function () { libKind = "creature"; libSelected.creature = c.id; $("libQuery").value = ""; renderLibrary(); } });
+    }))]));
+  }
+
+  function libKomaDialog(it, st, rolled) {
+    var out = el("textarea", { rows: "10", readonly: true, class: "koma-out", "aria-label": "コマJSON" });
+    out.value = JSON.stringify(C.creatureKoma(it, st));
+    openDialog(it.name + " のコマ", el("div", null, [
+      el("p", { class: "hint", text: "コピーして、ココフォリアの盤面に貼り付けるとコマができます。能力値は" + (rolled ? "ロールした値" : "平均値") + "、チャットパレットは攻撃の判定とダメージ、メモはSAN喪失・装甲・特殊能力・呪文です。盤面に置くと非公開（secret）になります。" }),
+      out
+    ]), [{ label: "閉じる", value: "cancel" }, { label: "コピー", value: "copy" }], function () { copyText(out.value, "コマJSONをコピーしました"); return null; });
+  }
+
+  // 登録・編集フォーム
+  function libEdit(kind, it) {
+    var isNew = !it;
+    var src = it || { edition: (T().participants[0] && charOf(T().participants[0]) && charOf(T().participants[0]).edition) || "6e", stats: {} };
+    var inputs = {};
+    function text(key, label, attrs, wide, hint) {
+      var v = key === "aliases" || key === "tags" ? (src[key] || []).join("、") : (src[key] || "");
+      var node = attrs && attrs.rows ? el("textarea", Object.assign({ value: v }, attrs)) : el("input", Object.assign({ type: "text", value: v }, attrs || {}));
+      if (attrs && attrs.rows) node.value = v;
+      inputs[key] = node;
+      var f = field(label, node, hint);
+      if (wide) f.classList.add("wide");
+      return f;
+    }
+    var edSel = el("select", null, [el("option", { value: "6e", text: "6版" }), el("option", { value: "7e", text: "7版" }), el("option", { value: "", text: "指定なし" })]);
+    edSel.value = src.edition || "";
+    inputs.edition = edSel;
+    var parts = [
+      text("name", "名前（必須）", { required: true, maxlength: "80" }),
+      field("版", edSel),
+      text("aliases", "別名（、区切り）"),
+      text("tags", "タグ（、区切り。例：奉仕種族、海）")
+    ];
+    if (kind === "spell") {
+      parts.push(text("cost", "コスト", { placeholder: "例：MP 5、正気度 1D4" }), text("castTime", "詠唱時間"), text("duration", "持続"), text("range", "範囲・対象"),
+        text("effect", "効果（自分用の要約）", { rows: "4" }, true, "ルールブックの文章をそのまま写さず、卓で使う分だけ要約するのがおすすめです。"));
+    } else {
+      var grid = el("div", { class: "stat-grid" });
+      inputs.stats = {};
+      C.LIB_STATS.forEach(function (k) {
+        var inp = el("input", { type: "text", value: (src.stats && src.stats[k]) || "", placeholder: k === "APP" || k === "EDU" ? "空欄可" : "例：3D6×5", "aria-label": k });
+        inputs.stats[k] = inp;
+        grid.appendChild(el("label", null, [k, inp]));
+      });
+      var statWrap = el("div", { class: "field wide" }, [el("span", { text: "能力値（式または数値）" }), grid]);
+      parts.push(statWrap,
+        text("hp", "HP（空欄なら計算）"), text("mp", "MP（空欄なら計算）"), text("db", "DB（空欄なら計算）", { placeholder: "例：+1D6" }), text("build", "ビルド（7版、空欄なら計算）"),
+        text("mov", "MOV"), text("armor", "装甲"),
+        text("attacks", "攻撃（1行に1つ：名前 成功率 ダメージ メモ）", { rows: "3", placeholder: "触手 50% 1D6+DB\n噛みつき 35% 1D8 つかみ" }, true),
+        text("sanLoss", "正気度喪失（成功/失敗）", { placeholder: "例：1/1D6" }), text("spells", "呪文（、区切り）"),
+        text("abilities", "特殊能力", { rows: "3" }, true));
+    }
+    parts.push(text("source", "出典（書名・ページ）", null, true), text("memo", "メモ", { rows: "2" }, true));
+    var form = el("div", { class: "lib-form" }, parts);
+    openDialog((isNew ? "登録：" : "編集：") + (kind === "spell" ? "呪文" : "神話生物"), form, [
+      { label: "やめる", value: "cancel" },
+      { label: isNew ? "登録" : "保存", value: "save" }
+    ], function () {
+      var o = { id: it ? it.id : null };
+      Object.keys(inputs).forEach(function (k) {
+        if (k === "stats") { o.stats = {}; Object.keys(inputs.stats).forEach(function (s) { o.stats[s] = inputs.stats[s].value; }); }
+        else o[k] = inputs[k].value;
+      });
+      if (o.stats) {
+        var bad = Object.keys(o.stats).filter(function (s) { return String(o.stats[s]).trim() && !C.parseDiceFormula(o.stats[s]); });
+        if (bad.length) return "能力値の式を読めません：" + bad.join("、") + "（例：3D6×5、2D6+6、80）";
+      }
+      var n = C.normalizeLibraryEntry(kind, o);
+      if (!n) return "名前を入れてください。";
+      n.updatedAt = Store.nowIso();
+      var arr = libItems(kind);
+      var i = it ? arr.indexOf(it) : -1;
+      if (i >= 0) arr[i] = n; else arr.push(n);
+      delete libRolled[n.id];
+      libKind = kind; libSelected[kind] = n.id;
+      libSave(); renderLibrary();
+      toast((isNew ? "登録しました：" : "保存しました：") + n.name);
+      return null;
+    });
+  }
+
+  function libMerge(data) {
+    var added = 0, updated = 0;
+    ["creatures", "spells"].forEach(function (key) {
+      var arr = LIB()[key];
+      data[key].forEach(function (n) {
+        var i = arr.findIndex(function (x) { return x.id === n.id; });
+        if (i >= 0) { arr[i] = n; updated++; } else { arr.push(n); added++; }
+      });
+    });
+    libSave(); renderLibrary();
+    return { added: added, updated: updated };
+  }
+
+  function bindLibrary() {
+    $("libTabCreature").addEventListener("click", function () { libKind = "creature"; renderLibrary(); });
+    $("libTabSpell").addEventListener("click", function () { libKind = "spell"; renderLibrary(); });
+    $("libQuery").addEventListener("input", renderLibrary);
+    $("libEdition").addEventListener("change", renderLibrary);
+    $("libTag").addEventListener("change", renderLibrary);
+    $("libAdd").addEventListener("click", function () { libEdit(libKind, null); });
+    $("libExport").addEventListener("click", function () {
+      var lib = LIB();
+      if (!lib.creatures.length && !lib.spells.length) { toast("書き出すデータがありません。", "warn"); return; }
+      download("gm-monitor-library-" + Store.nowIso().slice(0, 10) + ".json", C.libraryExport(lib, Store.nowIso()));
+    });
+    $("libImport").addEventListener("click", function () {
+      pickJsonFile().then(function (text) {
+        if (!text) return;
+        var data;
+        try { data = C.parseLibraryImport(text); } catch (e) { toast("読み込めませんでした：" + e.message, "error"); return; }
+        if (!data.creatures.length && !data.spells.length) { toast("神話生物・呪文が見つかりませんでした。", "warn"); return; }
+        confirmDialog("呪文・神話生物を読み込む", "神話生物 " + data.creatures.length + "件・呪文 " + data.spells.length + "件" + (data.skipped ? "（名前の無い " + data.skipped + "件は飛ばします）" : "") + "。同じIDのものは上書き、それ以外は追加します。", "読み込む").then(function (ok) {
+          if (!ok) return;
+          var r = libMerge(data);
+          toast("追加 " + r.added + "件・上書き " + r.updated + "件");
+        });
+      });
+    });
+    $("libSample").addEventListener("click", function () {
+      var r = libMerge({ creatures: C.LIBRARY_SAMPLE.creatures.map(function (o) { return C.normalizeLibraryEntry("creature", o); }), spells: C.LIBRARY_SAMPLE.spells.map(function (o) { return C.normalizeLibraryEntry("spell", o); }) });
+      libKind = "creature"; libSelected.creature = C.LIBRARY_SAMPLE.creatures[0].id; renderLibrary();
+      toast("架空の入力例を入れました（" + (r.added ? "追加" : "上書き") + "）。");
+    });
+  }
+
   function renderAll() {
     // 卓を切り替えたら、前の卓で作った取込プレビュー（既存参加者への参照を含む）は捨てる
     if (renderedTableId !== state.currentTableId) {
@@ -1961,6 +2258,7 @@
     renderChoice();
     renderDice();
     renderReport();
+    renderLibrary();
   }
 
   function init() {
@@ -2009,6 +2307,7 @@
     bindChoice();
     bindDice();
     bindReport();
+    bindLibrary();
     renderAll();
     if (!T().participants.length) $("importDetails").open = true;
   }
