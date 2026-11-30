@@ -1287,7 +1287,7 @@
   },
   {
    "id": "transition.paper-burn",
-   "version": 2,
+   "version": 3,
    "status": "test",
    "added": "2026-11-30",
    "order": 9,
@@ -1463,7 +1463,7 @@
     "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
    },
    "path": "transition/paper-burn",
-   "thumb": "thumb.webp?v=2"
+   "thumb": "thumb.webp?v=3"
   },
   {
    "id": "transition.glass-shatter",
