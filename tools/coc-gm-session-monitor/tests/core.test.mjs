@@ -548,3 +548,20 @@ test("LIB-02 シナリオ用テキスト：KP用・PL公開用・規則チェッ
   assert.deepEqual(C.lintLibraryEntry("spell", bad).map((w) => w.rule), ["R5", "R6", "R4", "R1"]);
   assert.ok(C.SCENARIO_TEXT_RULES.rules.length >= 14);
 });
+
+test("LIB-03 神話生物のコマ：DBパラメータ参照・能力値ロール・メモ・複数体の名前", () => {
+  const cr = C.normalizeLibraryEntry("creature", C.LIBRARY_SAMPLE.creatures[0]);
+  const st = C.creatureStats(cr, "avg");
+  const k = C.creatureKoma(cr, st, { name: "霧喰み A", abilityRolls: true, memo: "pl", secret: false, color: "#112233" });
+  assert.equal(k.data.name, "霧喰み A");
+  assert.ok(k.data.commands.includes("1D6{DB} 【絡みつく霧 ダメージ】"));
+  assert.ok(k.data.commands.includes("CCB<={POW}*5 【POW×5】"));
+  assert.equal(k.data.params.find((p) => p.label === "DB").value, "+1D4");
+  assert.equal(k.data.memo, cr.public);
+  assert.equal(k.data.secret, false); assert.equal(k.data.color, "#112233");
+  const k7 = C.creatureKoma(Object.assign({}, cr, { edition: "7e" }), C.creatureStats(Object.assign({}, cr, { edition: "7e" }), "avg"), { abilityRolls: true, attacks: false, memo: "none" });
+  assert.ok(k7.data.commands.startsWith("CC<={STR} 【STR】") && !k7.data.commands.includes("絡みつく"));
+  assert.equal(k7.data.memo, "");
+  assert.deepEqual(C.pieceNames("深きもの", 3), ["深きもの A", "深きもの B", "深きもの C"]);
+  assert.deepEqual(C.pieceNames("深きもの", 1), ["深きもの"]);
+});

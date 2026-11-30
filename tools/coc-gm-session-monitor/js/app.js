@@ -2062,6 +2062,9 @@
   }
 
   function renderCreatureBody(box, it) {
+    box.appendChild(el("div", { class: "lib-links", style: "margin-top:10px" }, [
+      el("button", { type: "button", class: "btn small", text: "コマを作る（ココフォリア）", title: "ココフォリア用のコマJSONを作る（複数体・能力値ロール・チャットパレット）", onclick: function () { libKomaDialog(it); } })
+    ]));
     var rolled = libRolled[it.id];
     var avg = C.creatureStats(it, "avg");
     var st = rolled || avg;
@@ -2116,7 +2119,7 @@
     if (it.abilities) box.appendChild(libSection("特殊能力", [el("p", { class: "lib-text", text: it.abilities })]));
     if (it.spells) box.appendChild(spellLinks(it.spells, "呪文"));
     box.appendChild(el("div", { class: "lib-btns", style: "border:0;padding-top:0" }, [
-      el("button", { type: "button", class: "btn small", text: "コマJSON", title: "ココフォリア用のコマ（いま表示中の能力値で）", onclick: function () { libKomaDialog(it, st, !!rolled); } })
+      el("button", { type: "button", class: "btn small", text: "コマを作る（ココフォリア）", onclick: function () { libKomaDialog(it); } })
     ]));
   }
 
@@ -2179,13 +2182,65 @@
     }))]));
   }
 
-  function libKomaDialog(it, st, rolled) {
-    var out = el("textarea", { rows: "10", readonly: true, class: "koma-out", "aria-label": "コマJSON" });
-    out.value = JSON.stringify(C.creatureKoma(it, st));
-    openDialog(it.name + " のコマ", el("div", null, [
-      el("p", { class: "hint", text: "コピーして、ココフォリアの盤面に貼り付けるとコマができます。能力値は" + (rolled ? "ロールした値" : "平均値") + "、チャットパレットは攻撃の判定とダメージ、メモはSAN喪失・装甲・特殊能力・呪文です。盤面に置くと非公開（secret）になります。" }),
-      out
-    ]), [{ label: "閉じる", value: "cancel" }, { label: "コピー", value: "copy" }], function () { copyText(out.value, "コマJSONをコピーしました"); return null; });
+  // 神話生物のコマ生成（ココフォリア用JSON）。複数体は名前に A, B, C… を付け、能力値はコマごとに決める
+  var komaOpts = { count: 1, stats: "avg", attacks: true, abilityRolls: true, memo: "kp", secret: true, color: "" };
+  function libKomaDialog(it) {
+    var o = komaOpts;
+    var nameIn = el("input", { type: "text", value: it.name, "aria-label": "コマの名前" });
+    var countIn = el("select", { "aria-label": "体数" }, [1, 2, 3, 4, 5, 6, 8, 10].map(function (n) { return el("option", { value: String(n), text: n + "体" }); }));
+    countIn.value = String(o.count);
+    var statsIn = el("select", { "aria-label": "能力値" }, [
+      el("option", { value: "avg", text: "平均値" }), el("option", { value: "roll", text: "ロール（1体ずつ振る）" }), el("option", { value: "shown", text: "詳細に表示中の値" })
+    ]);
+    statsIn.value = o.stats;
+    var memoIn = el("select", { "aria-label": "メモ" }, [
+      el("option", { value: "kp", text: "KP用（SAN喪失・装甲・特殊能力・呪文）" }), el("option", { value: "pl", text: "PL向けの描写" }), el("option", { value: "none", text: "なし" })
+    ]);
+    memoIn.value = o.memo;
+    var atkIn = el("input", { type: "checkbox", checked: o.attacks });
+    var abIn = el("input", { type: "checkbox", checked: o.abilityRolls });
+    var secretIn = el("input", { type: "checkbox", checked: o.secret });
+    var colorOn = el("input", { type: "checkbox", checked: !!o.color });
+    var colorIn = el("input", { type: "color", value: o.color || "#9c6b6b", "aria-label": "名前の色" });
+    var list = el("div", { class: "koma-list" });
+    var pieces = [];
+    function build(reroll) {
+      o.count = Number(countIn.value); o.stats = statsIn.value; o.memo = memoIn.value; o.attacks = atkIn.checked; o.abilityRolls = abIn.checked; o.secret = secretIn.checked; o.color = colorOn.checked ? colorIn.value : "";
+      var names = C.pieceNames(nameIn.value.trim() || it.name, o.count);
+      var shown = libRolled[it.id] || C.creatureStats(it, "avg");
+      pieces = names.map(function (n, i) {
+        var keep = !reroll && pieces[i] && pieces[i].mode === o.stats ? pieces[i].st : null;
+        var st = keep || (o.stats === "roll" ? C.creatureStats(it, "roll") : o.stats === "shown" ? shown : C.creatureStats(it, "avg"));
+        return { name: n, st: st, mode: o.stats };
+      });
+      clear(list);
+      pieces.forEach(function (pc) {
+        var json = JSON.stringify(C.creatureKoma(it, pc.st, { name: pc.name, attacks: o.attacks, abilityRolls: o.abilityRolls, memo: o.memo, secret: o.secret, color: o.color }));
+        var d = pc.st.derived;
+        var summary = C.LIB_STATS.filter(function (k) { return pc.st.values[k] !== undefined; }).map(function (k) { return k + " " + pc.st.values[k]; }).join(" ") + "　HP " + (d.HP == null ? "—" : d.HP) + "　DB " + (d.DB == null ? "—" : d.DB);
+        list.appendChild(el("div", { class: "koma-piece" }, [
+          el("div", { class: "koma-piece-head" }, [el("b", { text: pc.name }), el("button", { type: "button", class: "btn small", text: "コピー", onclick: function () { copyText(json, pc.name + " のコマJSONをコピーしました"); } })]),
+          el("small", { class: "muted", text: summary }),
+          el("textarea", { rows: "3", readonly: true, class: "koma-out", value: json, "aria-label": pc.name + " のコマJSON" })
+        ]));
+      });
+    }
+    [nameIn].forEach(function (n) { n.addEventListener("input", function () { build(false); }); });
+    [countIn, statsIn, memoIn, atkIn, abIn, secretIn, colorOn, colorIn].forEach(function (n) { n.addEventListener("change", function () { build(false); }); });
+    var body = el("div", { class: "koma-gen" }, [
+      el("p", { class: "hint", text: "1体ずつ「コピー」して、ココフォリアの盤面に貼り付けるとコマができます。2体以上は名前に A・B・C… が付きます。ダメージの DB はコマのパラメータ「DB」を参照するので、盤面でDBを書き換えても使えます。" }),
+      el("div", { class: "koma-opts" }, [
+        field("名前", nameIn), field("体数", countIn), field("能力値", statsIn), field("メモ", memoIn),
+        el("label", { class: "check" }, [atkIn, " 攻撃の判定とダメージ"]),
+        el("label", { class: "check" }, [abIn, " 能力値ロール（" + (it.edition === "7e" ? "CC<={STR} など" : "CCB<={STR}*5 など") + "）"]),
+        el("label", { class: "check" }, [secretIn, " 非公開で置く"]),
+        el("label", { class: "check" }, [colorOn, " 名前の色 ", colorIn])
+      ]),
+      el("div", { class: "lib-links", style: "margin:6px 0" }, [el("button", { type: "button", class: "btn small ghost", text: "振り直す（ロール時）", onclick: function () { build(true); } })]),
+      list
+    ]);
+    build(true);
+    openDialog("コマを作る：" + it.name, body, [{ label: "閉じる", value: "cancel" }]);
   }
 
   // 登録・編集フォーム

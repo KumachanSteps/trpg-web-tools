@@ -1428,7 +1428,9 @@
   }
 
   // 神話生物のコマ（ココフォリア形式）。stats は creatureStats の結果
-  function creatureKoma(cr, st) {
+  // opts: { name, attacks(既定 true), abilityRolls(既定 false), memo: "kp"|"pl"|"none"（既定 kp）, secret(既定 true), color }
+  function creatureKoma(cr, st, opts) {
+    opts = opts || {};
     var ed = cr.edition === "7e" ? "7e" : "6e";
     var d = st.derived;
     var status = [];
@@ -1436,34 +1438,57 @@
     if (isNum(d.MP)) status.push({ label: "MP", value: d.MP, max: d.MP });
     var params = [];
     LIB_STATS.forEach(function (k) { if (isNum(st.values[k])) params.push({ label: k, value: String(st.values[k]) }); });
-    if (d.DB !== null && d.DB !== undefined) params.push({ label: "DB", value: String(d.DB) });
+    var hasDbParam = d.DB !== null && d.DB !== undefined && String(d.DB).trim() !== "";
+    if (hasDbParam) { var dbv = String(d.DB).trim(); params.push({ label: "DB", value: /^[+-]/.test(dbv) ? dbv : "+" + dbv }); }
     if (ed === "7e" && d.Build !== null && d.Build !== undefined) params.push({ label: "ビルド", value: String(d.Build) });
     if (cr.mov) params.push({ label: "MOV", value: String(cr.mov) });
     if (cr.armor) params.push({ label: "装甲", value: String(cr.armor) });
     var lines = [];
-    String(cr.attacks || "").split(/\r?\n/).map(parseAttackLine).filter(Boolean).forEach(function (a) {
-      if (isNum(a.chance)) lines.push(rollCommand(ed, a.chance, a.name));
-      var dmg = damageCommand(a.damage, d.DB, a.name + " ダメージ");
-      if (dmg) lines.push(dmg);
-    });
+    if (opts.attacks !== false) {
+      String(cr.attacks || "").split(/\r?\n/).map(parseAttackLine).filter(Boolean).forEach(function (a) {
+        if (isNum(a.chance)) lines.push(rollCommand(ed, a.chance, a.name));
+        // ダメージの DB はパラメータ {DB}（符号つき：+1D4 / -1 / +0）を参照。コマ側で DB を書き換えれば反映される
+        var dmgText = String(a.damage || "").trim();
+        if (!dmgText) return;
+        dmgText = hasDbParam ? dmgText.replace(/\s*[+＋]?\s*(DB|ＤＢ)/ig, "{DB}") : dmgText.replace(/\s*[+＋]\s*(DB|ＤＢ)/ig, "");
+        lines.push(dmgText.replace(/×/g, "*") + " 【" + a.name + " ダメージ】");
+      });
+    }
+    if (opts.abilityRolls) {
+      LIB_STATS.forEach(function (k) {
+        if (!isNum(st.values[k])) return;
+        lines.push(ed === "7e" ? "CC<={" + k + "} 【" + k + "】" : "CCB<={" + k + "}*5 【" + k + "×5】");
+      });
+    }
     var memo = [];
-    if (cr.sanLoss) memo.push("SAN喪失: " + cr.sanLoss);
-    if (cr.armor) memo.push("装甲: " + cr.armor);
-    if (cr.abilities) memo.push(String(cr.abilities));
-    if (cr.spells) memo.push("呪文: " + cr.spells);
-    return {
-      kind: "character",
-      data: {
-        name: cr.name || "神話生物",
-        initiative: isNum(st.values.DEX) ? st.values.DEX : 0,
-        externalUrl: null,
-        status: status,
-        params: params,
-        commands: lines.join("\n"),
-        memo: memo.join("\n"),
-        secret: true
-      }
+    var mode = opts.memo || "kp";
+    if (mode === "kp") {
+      if (cr.sanLoss) memo.push("SAN喪失: " + cr.sanLoss);
+      if (cr.armor) memo.push("装甲: " + cr.armor);
+      if (cr.abilities) memo.push(String(cr.abilities));
+      if (cr.spells) memo.push("呪文: " + cr.spells);
+    } else if (mode === "pl" && cr.public) memo.push(String(cr.public));
+    var data = {
+      name: opts.name || cr.name || "神話生物",
+      initiative: isNum(st.values.DEX) ? st.values.DEX : 0,
+      externalUrl: null,
+      status: status,
+      params: params,
+      commands: lines.join("\n"),
+      memo: memo.join("\n"),
+      secret: opts.secret !== false
     };
+    if (opts.color && /^#[0-9a-f]{6}$/i.test(opts.color)) data.color = opts.color;
+    return { kind: "character", data: data };
+  }
+
+  // 複数体の名前：1体ならそのまま、2体以上は A, B, C…（27体目以降は数字）
+  function pieceNames(base, count) {
+    var n = Math.max(1, Math.min(26, Math.floor(Number(count) || 1)));
+    if (n === 1) return [base];
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(base + " " + String.fromCharCode(65 + i));
+    return out;
   }
 
   function splitList(v) {
@@ -1900,6 +1925,7 @@
     parseSanLoss: parseSanLoss,
     sanCheckLines: sanCheckLines,
     creatureKoma: creatureKoma,
+    pieceNames: pieceNames,
     normalizeLibraryEntry: normalizeLibraryEntry,
     parseLibraryImport: parseLibraryImport,
     libraryExport: libraryExport,
