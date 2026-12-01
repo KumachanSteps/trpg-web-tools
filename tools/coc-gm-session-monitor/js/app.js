@@ -1148,8 +1148,9 @@
     });
     var total = C.SUP_KINDS.reduce(function (n, k) { return n + sup[k.list].length; }, 0);
     $("supCount").textContent = total ? total + "件" : "";
-    $("supRoll").hidden = supKind !== "trait";
     var kind = C.supKindOf(supKind);
+    $("supRoll").hidden = !kind.roll;
+    $("supRoll").textContent = kind.label + "を振る（1D6・1D10）";
     var res = C.searchSupplements(supKind, supItems(supKind), $("supQuery").value);
     var box = clear($("supResults"));
     if (!supItems(supKind).length) {
@@ -1158,15 +1159,13 @@
       box.appendChild(el("p", { class: "muted", text: "条件に合うものがありません。" }));
     }
     res.forEach(function (it) {
-      var sub = it.effect || it.skills || it.requirement || "";
+      var sub = it.effect || it.description || "";
       var card = el("article", { class: "occ-item" + (supSelId === it.id ? " selected" : ""), tabindex: "0", role: "button", "aria-pressed": String(supSelId === it.id), "aria-label": it.name + " の詳細を開く", "data-sup-id": it.id }, [
         el("header", { class: "occ-head" }, [
-          kind.key === "trait" && it.code ? el("span", { class: "chip ed sup-code", text: it.code }) : null,
+          kind.roll && it.code ? el("span", { class: "chip ed sup-code", text: it.code }) : null,
           el("b", { class: "occ-name", text: it.name }),
-          it.category ? el("span", { class: "chip", text: it.category }) : null,
           it.source ? el("span", { class: "muted occ-src", text: it.source }) : null
         ]),
-        it.requirement && kind.key !== "trait" ? el("div", { class: "occ-skills" }, [el("span", { class: "muted", text: "条件：" }), it.requirement]) : null,
         sub ? el("div", { class: "occ-skills sup-sub", text: sub }) : null
       ]);
       card.addEventListener("click", function () { supOpen(it.id); });
@@ -1204,11 +1203,13 @@
     kind.fields.forEach(function (f) {
       if (f[0] === "name" || f[0] === "code" || !it[f[0]]) return;
       rows.push(el("h4", { text: f[1].replace(/（.*）$/, "") }));
-      rows.push(el("p", { class: "occ-desc" + (f[0] === "source" || f[0] === "memo" ? " muted" : ""), text: it[f[0]] }));
+      if (f[0] === "tags") { rows.push(el("div", { class: "chips" }, String(it.tags).split(/[、,，]\s*/).filter(Boolean).map(function (t) { return el("span", { class: "chip", text: t }); }))); return; }
+      if (f[0] === "effects") { rows.push(el("ul", { class: "sup-effects" }, String(it.effects).split(/\r?\n/).filter(Boolean).map(function (l) { return el("li", { text: l.replace(/^[-・]\s*/, "") }); }))); return; }
+      rows.push(el("p", { class: "occ-desc" + (f[0] === "source" || f[0] === "memo" || f[0] === "note" ? " muted" : ""), text: it[f[0]] }));
     });
     var card = el("div", { class: "occ-detail-card" }, [
       el("div", { class: "occ-detail-head" }, [
-        el("h3", { text: (kind.key === "trait" && it.code ? it.code + " " : "") + it.name }),
+        el("h3", { text: (kind.roll && it.code ? it.code + " " : "") + it.name }),
         el("button", { type: "button", class: "icon-btn", title: "閉じる", "aria-label": "詳細を閉じる", text: "×", onclick: supClose })
       ]),
       el("div", { class: "occ-head" }, [el("span", { class: "chip ed", text: kind.edition }), el("span", { class: "chip", text: kind.label })]),
@@ -1246,12 +1247,12 @@
     var isNew = !it || asNew;
     var src = it || {};
     var inputs = {};
-    var long = { effect: 1, skills: 1, sanity: 1, requirement: 1, memo: 1 };
+    var long = { effect: 1, effects: 1, description: 1, note: 1, memo: 1 };
     var parts = k.fields.map(function (f) {
       var key = f[0];
-      var node = long[key] ? el("textarea", { rows: key === "effect" ? "3" : "2" }) : el("input", { type: "text" });
+      var node = long[key] ? el("textarea", { rows: key === "effects" ? "6" : key === "effect" ? "3" : "2" }) : el("input", { type: "text" });
       node.value = src[key] || "";
-      if (key === "code") node.placeholder = "例：3-5（1〜6 の組み合わせ）";
+      if (key === "code") node.placeholder = "例：3-5（1D6 と 1D10）";
       if (key === "source") node.placeholder = "例：クトゥルフ2015 p.12";
       if (key === "effect") node.placeholder = "原文を写さず、自分の言葉で短く";
       inputs[key] = node;
@@ -1265,7 +1266,7 @@
     ], function () {
       var o = { id: isNew ? null : it.id };
       Object.keys(inputs).forEach(function (key) { o[key] = inputs[key].value; });
-      if (k.key === "trait" && String(o.code || "").trim() && !C.supTraitCode(o.code)) return "出目は 1〜6 の2つで書いてください（例：3-5）。";
+      if (k.roll && String(o.code || "").trim() && !C.supCode(o.code)) return "ダイスは 1D6（1〜6）と 1D10（1〜10）の組で書いてください（例：3-5、1-10）。";
       var n = C.normalizeSupEntry(k.key, o);
       if (!n) return "名前を入れてください。";
       n.updatedAt = Store.nowIso();
@@ -1299,9 +1300,10 @@
     $("supQuery").addEventListener("input", renderSupplements);
     $("supAdd").addEventListener("click", function () { supEdit(supKind, null); });
     $("supRoll").addEventListener("click", function () {
-      var a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6), code = a + "-" + b;
-      var hits = supItems("trait").filter(function (x) { return x.code === code; });
-      if (!hits.length) { toast("出目 " + code + "：特徴表に未登録です。", "warn"); return; }
+      var kind = C.supKindOf(supKind);
+      var a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 10), code = a + "-" + b;
+      var hits = supItems(supKind).filter(function (x) { return x.code === code; });
+      if (!hits.length) { toast("出目 " + code + "：" + kind.label + "に未登録です。", "warn"); return; }
       $("supQuery").value = ""; renderSupplements();
       supOpen(hits[0].id);
       toast("出目 " + code + "：" + hits.map(function (h) { return h.name; }).join("／"));

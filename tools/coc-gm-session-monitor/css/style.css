@@ -564,3 +564,4 @@ textarea.occ-copy { width: 100%; font-size: 13px; line-height: 1.6; resize: vert
 #supTabs { margin-bottom: 8px; }
 .sup-code { font-variant-numeric: tabular-nums; }
 .sup-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sup-effects { margin: 0; padding-left: 1.2em; font-size: 14px; line-height: 1.6; }
