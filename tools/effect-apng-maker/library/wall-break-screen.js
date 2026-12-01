@@ -157,14 +157,18 @@ export function drawWallReveal(ctx, sec, st, col = '14,14,16', dustCol = '205,20
   const face = st.only !== 'fx', fx = st.only !== 'face'; // 'face' = 面と破片だけ / 'fx' = けむり・粉じんだけ
   if (face) {
   // まだ飛んでいない破片の分だけ、面が残る
-  ctx.fillStyle = `rgb(${col})`;
-  ctx.fillRect(-30 * u, -30 * u, w + 60 * u, h + 60 * u);
-  ctx.save();
-  ctx.globalCompositeOperation = 'destination-out';
-  for (const p of list) if (sec > p.delay) { path(ctx, p.poly); ctx.fill(); }
-  ctx.restore();
-  // 「壁にひびが入る」のあとに続けるときは、はじめからひびの入った面
-  if (st.cracked) punchCracks(ctx, st, 1.01);
+  // 破片がすべて飛び立ったあとは、面そのものを描かない（境目の消し残しが網目のように残らないように）
+  if (!(sec > (st.lastDelay ??= Math.max(...list.map(p => p.delay))))) {
+    ctx.fillStyle = `rgb(${col})`;
+    ctx.fillRect(-30 * u, -30 * u, w + 60 * u, h + 60 * u);
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineWidth = 1.5 * u; ctx.lineJoin = 'round';
+    for (const p of list) if (sec > p.delay) { path(ctx, p.poly); ctx.fill(); ctx.stroke(); } // 線でも消して、となりとの境目を残さない
+    ctx.restore();
+    // 「壁にひびが入る」のあとに続けるときは、はじめからひびの入った面
+    if (st.cracked) punchCracks(ctx, st, 1.01);
+  }
   ctx.fillStyle = `rgb(${col})`;
   // 飛んでいる破片（小さいもの＝奥から先に）
   const flying = list.filter(p => sec > p.delay && sec - p.delay < p.life).sort((a, b) => a.grow - b.grow);
