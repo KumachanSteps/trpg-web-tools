@@ -139,8 +139,10 @@ export default {
     // 燃えたあと（覆うとき）・燃える紙（現れるとき）の絵：選んだ色に紙のむらを乗せたもの、または画像（画面いっぱいに切り抜く）
     const base = new Uint8ClampedArray(w * h * 4);
     let light = false;
-    if (P.image && typeof OffscreenCanvas !== 'undefined') {
-      const c = new OffscreenCanvas(w, h);
+    if (P.image) {
+      let c;
+      if (typeof OffscreenCanvas !== 'undefined') c = new OffscreenCanvas(w, h);
+      else { c = document.createElement('canvas'); c.width = w; c.height = h; }
       const x = c.getContext('2d');
       const iw = P.image.width, ih = P.image.height;
       const k = Math.max(w / iw, h / ih);

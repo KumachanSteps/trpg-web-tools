@@ -1287,7 +1287,7 @@
   },
   {
    "id": "transition.paper-burn",
-   "version": 2,
+   "version": 3,
    "status": "test",
    "added": "2026-11-30",
    "order": 9,
@@ -1463,7 +1463,479 @@
     "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
    },
    "path": "transition/paper-burn",
-   "thumb": "thumb.webp?v=2"
+   "thumb": "thumb.webp?v=3"
+  },
+  {
+   "id": "transition.glass-break-white",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 10,
+   "category": "transition",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "ガラスが割れる（白）",
+    "en": "Glass breaks (white)",
+    "ko": "유리가 깨짐 (흰색)",
+    "zh": "玻璃碎裂（白）"
+   },
+   "desc": {
+    "ja": "画面の周りから中央へ、バンッと3段階で白いひびが入り、画面が揺れて細かなガラス片がこぼれ落ちる。最後のコマはひびの入った画面のまま残る。",
+    "en": "White cracks slam in from the edges toward the centre in three quick steps, the screen shakes and small glass shards fall. The last frame stays cracked.",
+    "ko": "화면 가장자리에서 가운데로 흰색 금이 쾅 하고 세 단계로 퍼지고, 화면이 흔들리며 작은 유리 조각이 떨어진다. 마지막 장면은 금이 간 화면으로 남는다.",
+    "zh": "白色裂纹从画面四周向中央分三段猛然出现，画面震动，细小的玻璃碎片洒落。最后一帧保持裂开的画面。"
+   },
+   "tags": [
+    "ガラス",
+    "ひび",
+    "割れる",
+    "白",
+    "glass",
+    "crack",
+    "white",
+    "유리",
+    "금",
+    "흰색",
+    "玻璃",
+    "裂纹",
+    "白"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 1,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "shake",
+     "type": "range",
+     "label": {
+      "ja": "揺れの強さ",
+      "en": "Shake",
+      "ko": "흔들림 세기",
+      "zh": "震动强度"
+     },
+     "min": 0,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    },
+    {
+     "key": "shards",
+     "type": "range",
+     "label": {
+      "ja": "破片の量",
+      "en": "Shards",
+      "ko": "조각 양",
+      "zh": "碎片数量"
+     },
+     "min": 0,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 24,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "transition/glass-break-white",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "transition.glass-break-black",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 11,
+   "category": "transition",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "ガラスが割れる（黒）",
+    "en": "Glass breaks (black)",
+    "ko": "유리가 깨짐 (검정)",
+    "zh": "玻璃碎裂（黑）"
+   },
+   "desc": {
+    "ja": "画面の周りから中央へ、バンッと3段階で黒いひびが入り、画面が揺れて細かなガラス片がこぼれ落ちる。最後のコマはひびの入った画面のまま残る。",
+    "en": "Black cracks slam in from the edges toward the centre in three quick steps, the screen shakes and small glass shards fall. The last frame stays cracked.",
+    "ko": "화면 가장자리에서 가운데로 검정 금이 쾅 하고 세 단계로 퍼지고, 화면이 흔들리며 작은 유리 조각이 떨어진다. 마지막 장면은 금이 간 화면으로 남는다.",
+    "zh": "黑色裂纹从画面四周向中央分三段猛然出现，画面震动，细小的玻璃碎片洒落。最后一帧保持裂开的画面。"
+   },
+   "tags": [
+    "ガラス",
+    "ひび",
+    "割れる",
+    "黒",
+    "glass",
+    "crack",
+    "black",
+    "유리",
+    "금",
+    "검정",
+    "玻璃",
+    "裂纹",
+    "黑"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 1,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "shake",
+     "type": "range",
+     "label": {
+      "ja": "揺れの強さ",
+      "en": "Shake",
+      "ko": "흔들림 세기",
+      "zh": "震动强度"
+     },
+     "min": 0,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    },
+    {
+     "key": "shards",
+     "type": "range",
+     "label": {
+      "ja": "破片の量",
+      "en": "Shards",
+      "ko": "조각 양",
+      "zh": "碎片数量"
+     },
+     "min": 0,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 24,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "transition/glass-break-black",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "transition.glass-shatter-white",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 12,
+   "category": "transition",
+   "kind": "procedural",
+   "type": "transition",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "name": {
+    "ja": "ガラスが砕ける（白）",
+    "en": "Glass shatter (white)",
+    "ko": "유리가 산산조각 (흰색)",
+    "zh": "玻璃粉碎（白）"
+   },
+   "desc": {
+    "ja": "白いひびの入ったガラスがバリーンと弾け飛び、中央から順に破片が手前へ飛び散る。砕けたあとは黒・白・透明から選べる。場面の画像を選ぶと、その絵が破片になって飛ぶ。",
+    "en": "Glass with white cracks bursts apart; shards fly toward the viewer from the centre outward. Choose black, white or transparent behind. Pick a scene image to have it break into the shards.",
+    "ko": "흰색 금이 간 유리가 쨍그랑 터지며 가운데부터 조각이 앞으로 흩날린다. 깨진 뒤는 검정·흰색·투명 중에서 고른다. 장면 이미지를 고르면 그 그림이 조각이 되어 날아간다.",
+    "zh": "带白色裂纹的玻璃砰然炸开，碎片从中央开始朝镜头飞散。碎后可选黑、白或透明。选择场景图片后，该图会化作碎片飞散。"
+   },
+   "tags": [
+    "ガラス",
+    "割れる",
+    "砕ける",
+    "破片",
+    "白",
+    "glass",
+    "shatter",
+    "shards",
+    "white",
+    "유리",
+    "조각",
+    "흰색",
+    "玻璃",
+    "碎片",
+    "白"
+   ],
+   "use": [
+    "transition"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 1.3,
+    "min": 1,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "to",
+     "type": "select",
+     "label": {
+      "ja": "砕けたあと",
+      "en": "After shattering",
+      "ko": "깨진 뒤",
+      "zh": "碎裂后"
+     },
+     "default": "black",
+     "options": [
+      {
+       "value": "black",
+       "label": {
+        "ja": "黒",
+        "en": "Black",
+        "ko": "검정",
+        "zh": "黑"
+       }
+      },
+      {
+       "value": "white",
+       "label": {
+        "ja": "白",
+        "en": "White",
+        "ko": "흰색",
+        "zh": "白"
+       }
+      },
+      {
+       "value": "transparent",
+       "label": {
+        "ja": "透明",
+        "en": "Transparent",
+        "ko": "투명",
+        "zh": "透明"
+       }
+      }
+     ]
+    },
+    {
+     "key": "image",
+     "type": "image",
+     "label": {
+      "ja": "破片にする場面の画像",
+      "en": "Scene image for the shards",
+      "ko": "조각이 될 장면 이미지",
+      "zh": "化作碎片的场景图片"
+     },
+     "default": ""
+    },
+    {
+     "key": "pieces",
+     "type": "range",
+     "label": {
+      "ja": "破片の数",
+      "en": "Shard count",
+      "ko": "조각 수",
+      "zh": "碎片数量"
+     },
+     "min": 0.5,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 24,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "transition/glass-shatter-white",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "transition.glass-shatter-black",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 13,
+   "category": "transition",
+   "kind": "procedural",
+   "type": "transition",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "name": {
+    "ja": "ガラスが砕ける（黒）",
+    "en": "Glass shatter (black)",
+    "ko": "유리가 산산조각 (검정)",
+    "zh": "玻璃粉碎（黑）"
+   },
+   "desc": {
+    "ja": "黒いひびの入ったガラスがバリーンと弾け飛び、中央から順に破片が手前へ飛び散る。砕けたあとは黒・白・透明から選べる。場面の画像を選ぶと、その絵が破片になって飛ぶ。",
+    "en": "Glass with black cracks bursts apart; shards fly toward the viewer from the centre outward. Choose black, white or transparent behind. Pick a scene image to have it break into the shards.",
+    "ko": "검정 금이 간 유리가 쨍그랑 터지며 가운데부터 조각이 앞으로 흩날린다. 깨진 뒤는 검정·흰색·투명 중에서 고른다. 장면 이미지를 고르면 그 그림이 조각이 되어 날아간다.",
+    "zh": "带黑色裂纹的玻璃砰然炸开，碎片从中央开始朝镜头飞散。碎后可选黑、白或透明。选择场景图片后，该图会化作碎片飞散。"
+   },
+   "tags": [
+    "ガラス",
+    "割れる",
+    "砕ける",
+    "破片",
+    "黒",
+    "glass",
+    "shatter",
+    "shards",
+    "black",
+    "유리",
+    "조각",
+    "검정",
+    "玻璃",
+    "碎片",
+    "黑"
+   ],
+   "use": [
+    "transition"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 1.3,
+    "min": 1,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "to",
+     "type": "select",
+     "label": {
+      "ja": "砕けたあと",
+      "en": "After shattering",
+      "ko": "깨진 뒤",
+      "zh": "碎裂后"
+     },
+     "default": "black",
+     "options": [
+      {
+       "value": "black",
+       "label": {
+        "ja": "黒",
+        "en": "Black",
+        "ko": "검정",
+        "zh": "黑"
+       }
+      },
+      {
+       "value": "white",
+       "label": {
+        "ja": "白",
+        "en": "White",
+        "ko": "흰색",
+        "zh": "白"
+       }
+      },
+      {
+       "value": "transparent",
+       "label": {
+        "ja": "透明",
+        "en": "Transparent",
+        "ko": "투명",
+        "zh": "透明"
+       }
+      }
+     ]
+    },
+    {
+     "key": "image",
+     "type": "image",
+     "label": {
+      "ja": "破片にする場面の画像",
+      "en": "Scene image for the shards",
+      "ko": "조각이 될 장면 이미지",
+      "zh": "化作碎片的场景图片"
+     },
+     "default": ""
+    },
+    {
+     "key": "pieces",
+     "type": "range",
+     "label": {
+      "ja": "破片の数",
+      "en": "Shard count",
+      "ko": "조각 수",
+      "zh": "碎片数量"
+     },
+     "min": 0.5,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 24,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "transition/glass-shatter-black",
+   "thumb": "thumb.webp?v=1"
   },
   {
    "id": "weather.rain",
