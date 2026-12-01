@@ -8,13 +8,13 @@
   <title>CoC GMセッションモニター｜TRPG WEBツール観測所</title>
   <meta name="description" content="CoC 6版・7版の卓で、探索者のMP・SAN管理、能力値・技能の比較、choice、ダイス表、卓報告をまとめて扱うGM補助ツールです。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css?v=20261201-04" />
+  <link rel="stylesheet" href="./css/style.css?v=20261201-05" />
 </head>
 <body>
   <header class="app-header">
     <div class="brand">
       <a class="portal-link" href="../../">← 観測所</a>
-      <h1>CoC GMセッションモニター <span class="version">v0.87 / 2026.12.01</span></h1>
+      <h1>CoC GMセッションモニター <span class="version">v0.90 / 2026.12.01</span></h1>
       <span class="badge-test">限定テスト版</span>
     </div>
     <div class="table-switch">
@@ -171,28 +171,6 @@
             </details>
           </section>
 
-          <section class="panel" id="occPanel">
-            <details id="occDetails">
-              <summary><span class="panel-title">職業検索</span> <span class="muted" id="occCount"></span></summary>
-              <div class="skill-controls">
-                <input type="search" id="occQuery" placeholder="職業名・技能名（例：医師、刑事、心理学）" aria-label="職業名・技能名で検索" />
-                <select id="occEdition" aria-label="版">
-                  <option value="all">6版・7版</option>
-                  <option value="6e">6版（2015）</option>
-                  <option value="7e">7版（2026・プレイングガイド）</option>
-                </select>
-                <select id="occCategory" aria-label="分類"><option value="">すべての分類</option></select>
-              </div>
-              <div class="skill-controls">
-                <input type="search" id="occSkills" placeholder="持っている技能で絞る（すべて含む職業。例：目星 聞き耳 図書館）" aria-label="職業技能で絞り込み" />
-                <label class="check"><input type="checkbox" id="occOptions" /> 選択式の技能も含める</label>
-              </div>
-              <div class="chips-row" id="occPcRow" hidden><span class="chips-label">探索者の職業：</span><div class="chips" id="occPcChips"></div></div>
-              <div id="occResults" class="occ-results"></div>
-              <p class="legend muted">データは探索者ヘルパー v2.47 由来の170件（クトゥルフ2015・2026・プレイングガイド。パルプは含みません）。ルールブック原本とは照合していません。年代・別名・職業技能ポイントの式はデータに無いので出していません。<mark class="occ-hit">金色</mark>は絞り込んだ技能、<span class="occ-opt-hit">下線</span>は選択式で当たった技能、◆は三大探索技能（目星・聞き耳・図書館）が固定で入っている印です。</p>
-            </details>
-          </section>
-
           <section class="panel" id="logPanel">
             <details id="logPanelDetails">
               <summary><span class="panel-title">卓後のログ解析</span> <span class="muted" id="logSummary"></span></summary>
@@ -314,6 +292,33 @@
         </div>
       </div>
 
+      <section class="panel" id="occPanel">
+        <details id="occDetails">
+          <summary><span class="panel-title">職業検索</span> <span class="muted" id="occCount"></span></summary>
+          <div class="occ-layout" id="occLayout">
+            <div class="occ-main">
+              <div class="skill-controls">
+                <input type="search" id="occQuery" placeholder="職業名・技能名（例：医師、刑事、心理学）" aria-label="職業名・技能名で検索" />
+                <select id="occEdition" aria-label="版">
+                  <option value="all">6版・7版</option>
+                  <option value="6e">6版（2015）</option>
+                  <option value="7e">7版（2026・プレイングガイド）</option>
+                </select>
+                <select id="occCategory" aria-label="分類"><option value="">すべての分類</option></select>
+              </div>
+              <div class="skill-controls">
+                <input type="search" id="occSkills" placeholder="持っている技能で絞る（すべて含む職業。例：目星 聞き耳 図書館）" aria-label="職業技能で絞り込み" />
+                <label class="check"><input type="checkbox" id="occOptions" /> 選択式の技能も含める</label>
+              </div>
+              <div class="chips-row" id="occPcRow" hidden><span class="chips-label">探索者の職業：</span><div class="chips" id="occPcChips"></div></div>
+              <div id="occResults" class="occ-results"></div>
+              <p class="legend muted">データは探索者ヘルパー v2.47 由来の170件（クトゥルフ2015・2026・プレイングガイド。パルプは含みません）。ルールブック原本とは照合していません。説明・特記・7版の職業技能ポイントの式はデータに無いので、詳細の「メモを書く」から自分で書けます（全卓共通で保存）。カードをクリックすると右に詳細が開きます。<mark class="occ-hit">金色</mark>は絞り込んだ技能、<span class="occ-opt-hit">下線</span>は選択式で当たった技能、◆は三大探索技能（目星・聞き耳・図書館）が固定で入っている印です。</p>
+            </div>
+            <aside class="occ-detail" id="occDetail" aria-label="職業の詳細"></aside>
+          </div>
+        </details>
+      </section>
+
       <section class="panel" id="colorPanel">
         <details id="colorDetails">
           <summary><span class="panel-title">テーマカラー</span> <span class="muted" id="colorCount"></span></summary>
@@ -427,8 +432,8 @@
   <script src="../../shared/coc-palette/schema.js"></script>
   <script src="../../shared/session-log/growth-parser.js?v=20261129-01"></script>
   <script src="../../shared/session-log/dice-parser.js?v=20261129-01"></script>
-  <script src="./js/core.js?v=20261201-04"></script>
-  <script src="./js/store.js?v=20261201-04"></script>
-  <script src="./js/app.js?v=20261201-04"></script>
+  <script src="./js/core.js?v=20261201-05"></script>
+  <script src="./js/store.js?v=20261201-05"></script>
+  <script src="./js/app.js?v=20261201-05"></script>
 </body>
 </html>
