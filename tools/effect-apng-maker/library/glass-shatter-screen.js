@@ -1,0 +1,155 @@
+/*
+ * 演出APNGメーカー — ひびの入ったガラスが「バリーン」と弾け飛ぶ（TK 2026-12-01 の依頼）
+ *   ・ひびの入った画面（glass：場面＋ひびの絵）を、中央のハブのまわりは細かく、外は大きめの破片に分ける
+ *   ・中央から順に、破片が外向き・手前に飛び出し、回りながら落ちて消える。うしろは選んだ色（黒／白）、または透明
+ *   ・弾けた瞬間に白い光と揺れ、細かなきらめく粉
+ * prepareShatter() で破片を作り、drawShatter(ctx, sec, st) で sec 秒目を描く。
+ */
+import { rng, TAU } from './kit.js';
+
+/** 凸多角形 poly を、点 a より点 b に近い側を切り落として返す（ボロノイの作り方） */
+function clipHalf(poly, ax, ay, bx, by) {
+  const mx = (ax + bx) / 2, my = (ay + by) / 2, nx = bx - ax, ny = by - ay;
+  const side = ([x, y]) => (x - mx) * nx + (y - my) * ny; // <= 0 なら a 側
+  const out = [];
+  for (let i = 0; i < poly.length; i++) {
+    const p = poly[i], q = poly[(i + 1) % poly.length];
+    const sp = side(p), sq = side(q);
+    if (sp <= 0) out.push(p);
+    if ((sp <= 0) !== (sq <= 0)) {
+      const t = sp / (sp - sq);
+      out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+    }
+  }
+  return out;
+}
+
+export function prepareShatter({ w, h, seed = 1, hub, count = 1 }) {
+  const r = rng(seed * 3571 + 3);
+  const u = h / 360;
+  const hx = hub ? hub.x : w / 2, hy = hub ? hub.y : h / 2;
+  const far = Math.max(...[[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => Math.hypot(x - hx, y - hy)));
+  // 破片の種：ハブのまわりに多く
+  const seeds = [];
+  const nIn = Math.round(70 * count), nOut = Math.round(60 * count);
+  for (let i = 0; i < nIn; i++) {
+    const a = r() * TAU, d = Math.pow(r(), 1.4) * far * 0.45;
+    seeds.push([hx + Math.cos(a) * d * 1.3, hy + Math.sin(a) * d * 0.9]);
+  }
+  for (let i = 0; i < nOut; i++) seeds.push([r() * w, r() * h]);
+  const rect = [[-2, -2], [w + 2, -2], [w + 2, h + 2], [-2, h + 2]];
+  const pieces = [];
+  for (let i = 0; i < seeds.length; i++) {
+    const [ax, ay] = seeds[i];
+    if (ax < -2 || ax > w + 2 || ay < -2 || ay > h + 2) continue;
+    let poly = rect;
+    for (let j = 0; j < seeds.length && poly.length; j++) if (j !== i) poly = clipHalf(poly, ax, ay, seeds[j][0], seeds[j][1]);
+    if (poly.length < 3) continue;
+    let cx = 0, cy = 0;
+    poly.forEach(([x, y]) => { cx += x; cy += y; });
+    cx /= poly.length; cy /= poly.length;
+    const dx = cx - hx, dy = cy - hy, d = Math.hypot(dx, dy) || 1;
+    const k = d / far;
+    pieces.push({
+      poly: poly.map(([x, y]) => [x - cx, y - cy]), cx, cy,
+      dirx: dx / d, diry: dy / d, k,
+      delay: k * 0.2 + r() * 0.04,                       // 中央から順に
+      speed: (260 + 520 * (1 - k) + r() * 160) * u,     // 中央ほど速い
+      grow: 0.9 + r() * 1.8 * (1 - k * 0.5),            // 手前に飛んでくる（大きくなる）
+      spin: (r() - 0.5) * 7, flip: 3 + r() * 9, flip0: r() * TAU,
+      fade0: 0.28 + r() * 0.2
+    });
+  }
+  // 弾けたときの細かい粉
+  const dust = Array.from({ length: Math.round(160 * count) }, () => {
+    const a = r() * TAU, d = Math.pow(r(), 0.7) * far * 0.35;
+    return { x: hx + Math.cos(a) * d * 0.4, y: hy + Math.sin(a) * d * 0.3, vx: Math.cos(a) * (200 + r() * 700) * u, vy: Math.sin(a) * (200 + r() * 700) * u - 80 * u, s: (0.6 + r() * 1.6) * u, life: 0.3 + r() * 0.5, tw: r() * TAU };
+  });
+  return { w, h, u, hx, hy, pieces, dust };
+}
+
+/**
+ * sec 秒目（0 = 弾ける瞬間）を描く。
+ * glass：場面＋ひびの絵（破片に写す）。bg：うしろの色（'#000' / '#fff'）、null なら透明。
+ */
+export function drawShatter(ctx, sec, st, glass, bg = '#000') {
+  const { w, h, u, hx, hy, pieces, dust } = st;
+  ctx.save();
+  // 揺れ（弾けた瞬間に大きく、すぐ収まる）
+  if (sec >= 0) {
+    const e = Math.exp(-sec / 0.1) * 12 * u;
+    ctx.translate(Math.round(Math.cos(sec * 70) * e), Math.round(Math.sin(sec * 53) * e * 0.6));
+  }
+  if (bg) { ctx.fillStyle = bg; ctx.fillRect(-40 * u, -40 * u, w + 80 * u, h + 80 * u); }
+  else ctx.clearRect(-40 * u, -40 * u, w + 80 * u, h + 80 * u);
+  const g = 1400 * u;
+  // まだ飛んでいない破片を先に（奥）、飛んでいる破片をあとに（手前）
+  const list = pieces.map(p => ({ p, tau: sec - p.delay })).sort((a, b) => (a.tau > 0) - (b.tau > 0) || a.tau - b.tau);
+  for (const { p, tau } of list) {
+    let x = p.cx, y = p.cy, s = 1, rot = 0, fy = 1, alpha = 1, shade = 0;
+    if (tau > 0) {
+      x += p.dirx * p.speed * tau;
+      y += p.diry * p.speed * tau + 0.5 * g * tau * tau * 0.35;
+      s = 1 + p.grow * tau * 1.6;
+      rot = p.spin * tau;
+      fy = Math.cos(p.flip0 + p.flip * tau);
+      alpha = Math.max(0, 1 - Math.max(0, tau - p.fade0) / 0.22);
+      shade = Math.min(0.6, tau * 1.2);
+      // 中心へ寄せてから外へ（手前に飛ぶ感じ）
+      x = hx + (x - hx) * (1 + tau * 0.6);
+      y = hy + (y - hy) * (1 + tau * 0.6);
+    } else if (sec >= 0) {
+      // 飛ぶ直前、少しだけ浮く
+      x += p.dirx * 2 * u; y += p.diry * 2 * u;
+    }
+    if (alpha <= 0) continue;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.scale(s, s * (Math.abs(fy) < 0.08 ? 0.08 * Math.sign(fy || 1) : fy));
+    ctx.beginPath();
+    p.poly.forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
+    ctx.closePath();
+    ctx.save();
+    ctx.clip();
+    ctx.drawImage(glass, -p.cx, -p.cy);
+    if (shade > 0) { ctx.fillStyle = `rgba(0,0,0,${shade})`; ctx.fill(); }
+    // 面の照り返し（回るとちらっと光る）
+    const glint = tau > 0 ? Math.max(0, Math.sin(p.flip0 + p.flip * tau * 1.3)) ** 6 * 0.55 : 0;
+    if (glint > 0.01) { ctx.fillStyle = `rgba(255,255,255,${glint})`; ctx.fill(); }
+    ctx.restore();
+    if (tau > 0 || sec >= 0) {
+      // ガラスの断面の光る縁
+      ctx.lineWidth = 1.4 * u / s;
+      ctx.strokeStyle = `rgba(255,255,255,${tau > 0 ? 0.75 : 0.35})`;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // 粉
+  if (sec > 0) {
+    ctx.fillStyle = '#fff';
+    for (const d of dust) {
+      if (sec > d.life) continue;
+      const a = (1 - sec / d.life) * (0.5 + 0.5 * Math.abs(Math.sin(d.tw + sec * 40)));
+      ctx.globalAlpha = a;
+      ctx.beginPath();
+      ctx.arc(d.x + d.vx * sec, d.y + d.vy * sec + 0.5 * g * sec * sec * 0.3, d.s, 0, TAU);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+  // 弾けた瞬間の白い光
+  if (sec >= 0 && sec < 0.12) {
+    ctx.save();
+    ctx.globalAlpha = 0.55 * (1 - sec / 0.12);
+    const gr = ctx.createRadialGradient(hx, hy, 0, hx, hy, Math.max(w, h) * 0.7);
+    gr.addColorStop(0, '#fff');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = gr;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+  }
+}
