@@ -524,3 +524,43 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 dialog:has(.koma-gen) { width: min(1000px, calc(100vw - 32px)); }
 @media (max-width: 760px) { .koma-edit { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .koma-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .koma-piece-head { grid-template-columns: minmax(0, 1fr) 96px; } .koma-piece-head > .btn { grid-column: 1 / -1; } }
+
+/* ---------- 職業検索：全幅＋右から開く詳細（v0.90） ---------- */
+/* 詳細の幅は右列（行動チェックリスト・choice）とそろえる：.columns の右列幅からパネルの余白（16px＋枠1px）を引く */
+.occ-layout { display: grid; grid-template-columns: minmax(0, 1fr) 0px; column-gap: 0; align-items: start; transition: grid-template-columns .28s ease, column-gap .28s ease; }
+.occ-layout.open { grid-template-columns: minmax(0, 1fr) calc((100% + 20px) * 0.38 - 17px); column-gap: 14px; }
+.occ-main { min-width: 0; }
+.occ-detail { min-width: 0; overflow: hidden; position: sticky; top: var(--sticky-top, 120px); }
+.occ-layout:not(.open) .occ-detail { visibility: hidden; }
+.occ-detail-card { background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: var(--radius, 10px); padding: 12px 14px; max-height: calc(100vh - var(--sticky-top, 120px) - 16px); overflow-y: auto; animation: occ-slide .28s ease; }
+@keyframes occ-slide { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .occ-layout { transition: none; } .occ-detail-card { animation: none; } }
+.occ-detail-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.occ-detail-head h3 { margin: 0; font-size: 18px; color: var(--gold); }
+.occ-detail-card h4 { margin: 12px 0 4px; font-size: 13px; color: var(--sub); font-weight: 600; }
+.occ-desc { margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
+.occ-skill.core { border-color: var(--gold); }
+.occ-points { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.occ-pt { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
+.occ-stats { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 6px; }
+.occ-stat { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--sub); }
+.occ-stat input { width: 64px; }
+.occ-pc-fill { margin-top: 6px; align-items: center; }
+.occ-note-edit { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.occ-note-edit summary { cursor: pointer; color: var(--sub); font-size: 13px; }
+.occ-note-edit textarea, .occ-note-edit input { width: 100%; }
+textarea.occ-copy { width: 100%; font-size: 13px; line-height: 1.6; resize: vertical; }
+.occ-results { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
+.occ-item { cursor: pointer; transition: border-color .15s; }
+.occ-item:hover { border-color: var(--line-strong); }
+.occ-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.occ-item.selected { border-color: var(--gold); box-shadow: inset 3px 0 0 var(--gold); }
+.occ-results > .btn { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 1100px) {
+  .occ-layout, .occ-layout.open { grid-template-columns: minmax(0, 1fr); transition: none; }
+  .occ-detail { position: static; order: -1; }
+  .occ-layout:not(.open) .occ-detail { display: none; }
+  .occ-layout.open .occ-detail { margin-bottom: 12px; }
+  .occ-detail-card { max-height: none; }
+}
+@media (max-width: 480px) { .occ-results { grid-template-columns: minmax(0, 1fr); } }

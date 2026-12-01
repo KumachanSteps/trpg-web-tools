@@ -13,7 +13,7 @@
   function nowIso() { return new Date().toISOString(); }
 
   function emptyState() {
-    return { schemaVersion: SCHEMA_VERSION, revision: 0, savedAt: null, currentTableId: null, characters: {}, tables: [], library: C.emptyLibrary() };
+    return { schemaVersion: SCHEMA_VERSION, revision: 0, savedAt: null, currentTableId: null, characters: {}, tables: [], library: C.emptyLibrary(), occNotes: {} };
   }
 
   function newTable(name) {
@@ -53,6 +53,10 @@
     C.LIB_KINDS.forEach(function (k) {
       state.library[k.list] = (Array.isArray(lib[k.list]) ? lib[k.list] : []).map(function (o) { return C.normalizeLibraryEntry(k.key, o); }).filter(Boolean);
     });
+    // 職業ごとの自分用メモ（説明・特記・ポイントの式）。職業データの id をキーにする
+    var notes = state.occNotes && typeof state.occNotes === "object" ? state.occNotes : {};
+    state.occNotes = {};
+    Object.keys(notes).forEach(function (id) { var n = C.normalizeOccNote(notes[id]); if (n) state.occNotes[id] = n; });
     state.tables = state.tables.map(function (t) {
       var base = newTable(t.name);
       var out = Object.assign(base, t);

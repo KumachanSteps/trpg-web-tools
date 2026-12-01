@@ -935,6 +935,9 @@
   /* ---------- 職業検索 ---------- */
 
   var occJobs = null, occLoading = false, occLimit = 30;
+  var occSelId = null;          // 詳細を開いている職業
+  var occCalc = {};             // ポイント計算の能力値（その場限り。保存しない）
+  var occDetailState = null;    // 詳細を描いたときの state（復元・全消去で入れ替わったら描き直す）
   var OCC_URL = "../three-skills-occupation-filter/occupations.json";
 
   function loadOccupations() {
@@ -979,6 +982,8 @@
 
   function renderOccupations() {
     renderOccPcChips();
+    // バックアップの復元・全消去で state が入れ替わったら、古いメモで上書きしないよう詳細を描き直す
+    if (occSelId && occDetailState && occDetailState !== state) renderOccDetail(false);
     if (!occJobs) return;
     var wanted = occSkillList();
     var res = C.searchOccupations(occJobs, {
@@ -1001,7 +1006,7 @@
           return [i ? "、" : "", C.occSkillMatched(x, wanted) ? el("span", { class: "occ-opt-hit", text: x }) : x];
         }).reduce(function (a, b) { return a.concat(b); }, [])));
       });
-      box.appendChild(el("article", { class: "occ-item" }, [
+      var card = el("article", { class: "occ-item" + (occSelId === j.id ? " selected" : ""), tabindex: "0", role: "button", "aria-pressed": occSelId === j.id ? "true" : "false", "aria-label": j.name + " の詳細を開く", "data-occ-id": j.id }, [
         el("header", { class: "occ-head" }, [
           el("b", { class: "occ-name", text: j.name }),
           el("span", { class: "chip ed", text: EDITION_LABELS[j.ruleType] || j.ruleType }),
@@ -1010,14 +1015,159 @@
         ]),
         el("div", { class: "occ-skills" }, [el("span", { class: "muted", text: "職業技能：" })].concat([].concat.apply([], skills))),
         opts.length ? el("ul", { class: "occ-opts" }, opts) : null
-      ]));
+      ]);
+      card.addEventListener("click", function () { occOpen(j.id); });
+      card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); occOpen(j.id); } });
+      box.appendChild(card);
     });
     if (res.length > occLimit) {
       box.appendChild(el("button", { type: "button", class: "btn ghost small", text: "さらに表示（残り " + (res.length - occLimit) + "件）", onclick: function () { occLimit += 50; renderOccupations(); } }));
     }
   }
 
+  /* ---------- 職業の詳細（右から開くパネル） ---------- */
+
+  function occNotes() { return state.occNotes || (state.occNotes = {}); }
+  function occJob(id) { return (occJobs || []).find(function (j) { return j.id === id; }) || null; }
+
+  function occOpen(id) {
+    occSelId = id;
+    occCalc = {};
+    var pcs = occPcsWithAbilities(occJob(id));
+    if (pcs.length === 1) occCalc = Object.assign({}, pcs[0].abilities);
+    Array.prototype.forEach.call($("occResults").querySelectorAll(".occ-item"), function (n) {
+      var on = n.getAttribute("data-occ-id") === id;
+      n.classList.toggle("selected", on); n.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    renderOccDetail(true);
+  }
+  function occClose() {
+    occSelId = null;
+    $("occLayout").classList.remove("open");
+    clear($("occDetail"));
+    Array.prototype.forEach.call($("occResults").querySelectorAll(".occ-item.selected"), function (n) { n.classList.remove("selected"); n.setAttribute("aria-pressed", "false"); });
+  }
+  // 職業と同じ版の探索者だけ（6版と7版で能力値の桁が違うため）
+  function occPcsWithAbilities(job) {
+    return T().participants.map(function (p) { return charOf(p); }).filter(function (c) {
+      return c && c.abilities && (!job || !c.edition || c.edition === job.ruleType) && C.ABILITY_KEYS.some(function (k) { return C.toNum(c.abilities[k]) != null; });
+    }).map(function (c) { return { name: c.name || (c.meta && c.meta.name) || "探索者", abilities: c.abilities }; });
+  }
+
+  function renderOccDetail(scroll) {
+    var job = occSelId && occJob(occSelId);
+    var box = clear($("occDetail"));
+    occDetailState = state;
+    if (!job) { $("occLayout").classList.remove("open"); return; }
+    $("occLayout").classList.add("open");
+    var note = occNotes()[job.id] || {};
+    var def = C.occDefaultFormulas(job);
+    var pointsF = note.formula || def.points;
+    var interestF = def.interest;
+    var copyBox = el("textarea", { rows: "9", class: "occ-copy", spellcheck: "false", "aria-label": "コピー用テキスト（自由に直せます。保存はしません）" });
+    var dirty = false;
+    copyBox.addEventListener("input", function () { dirty = true; });
+    var resultP = el("span", { class: "occ-pt" }), resultI = el("span", { class: "occ-pt" });
+
+    function calc(f) { return f ? C.evalOccFormula(f, occCalc) : null; }
+    function refreshCalc() {
+      var p = calc(pointsF), i = calc(interestF);
+      resultP.textContent = !pointsF ? "" : !p ? "（式を読めません）" : p.value == null ? "＝ ?" : "＝ " + p.value;
+      resultI.textContent = !interestF ? "" : !i ? "" : i.value == null ? "＝ ?" : "＝ " + i.value;
+      if (!dirty) copyBox.value = C.occupationText(job, note, { points: p && p.value != null ? p.value : null, interest: i && i.value != null ? i.value : null });
+    }
+
+    // 計算に使う能力値の欄（式に出てくるものだけ）
+    var used = [];
+    [pointsF, interestF].forEach(function (f) { var r = calc(f); if (r) r.used.forEach(function (k) { if (used.indexOf(k) < 0) used.push(k); }); });
+    var statInputs = {};
+    var statRow = el("div", { class: "occ-stats" }, used.map(function (k) {
+      var n = el("input", { type: "text", inputmode: "numeric", class: "num-sm", "aria-label": k, value: occCalc[k] == null ? "" : String(occCalc[k]) });
+      n.value = occCalc[k] == null ? "" : String(occCalc[k]);
+      n.addEventListener("input", function () { var v = C.toNum(n.value); if (v == null) delete occCalc[k]; else occCalc[k] = v; refreshCalc(); });
+      statInputs[k] = n;
+      return el("label", { class: "occ-stat" }, [el("span", { text: k }), n]);
+    }));
+    var pcs = occPcsWithAbilities(job);
+    var pcChips = pcs.length ? el("div", { class: "chips occ-pc-fill" }, [el("span", { class: "muted", text: "能力値を入れる：" })].concat(pcs.map(function (pc) {
+      return el("button", { type: "button", class: "chip", text: pc.name, onclick: function () {
+        occCalc = Object.assign({}, pc.abilities);
+        Object.keys(statInputs).forEach(function (k) { var v = C.toNum(occCalc[k]); statInputs[k].value = v == null ? "" : String(v); });
+        refreshCalc();
+      } });
+    }))) : null;
+
+    var skills = (job.skills || []).map(function (sk) {
+      var core = (job.coreSkillsFixed || []).indexOf(sk) >= 0;
+      return el("span", { class: "chip occ-skill" + (core ? " core" : "") }, [sk, core ? el("sup", { class: "occ-core", text: "◆" }) : null]);
+    });
+    var optList = (job.skillOptions || []).map(function (o) {
+      var list = (o.options || []).filter(function (x) { return x && x !== "任意の技能"; });
+      return el("li", null, [el("span", { class: "muted", text: o.label + (list.length ? "：" : "") }), list.join("、")]);
+    });
+
+    // 自分用メモ（全卓共通で保存）
+    var fDesc = el("textarea", { rows: "3", placeholder: "職業の説明（自分の言葉で要約）" }); fDesc.value = note.description || "";
+    var fTraits = el("textarea", { rows: "2", placeholder: "特記（信用の範囲、特別な能力・制限など）" }); fTraits.value = note.traits || "";
+    var fFormula = el("input", { type: "text", placeholder: def.points ? "空なら " + def.points : "例：EDU×2＋(STRかDEX)×2" }); fFormula.value = note.formula || "";
+    var noteBox = el("details", { class: "occ-note-edit" }, [
+      el("summary", { text: note.description || note.traits || note.formula ? "メモを直す" : "メモを書く（説明・特記・ポイントの式）" }),
+      field("説明", fDesc), field("特記", fTraits), field("職業技能ポイントの式", fFormula, "（STRかDEX）のように書くと大きい方で計算します"),
+      el("div", { class: "lib-links" }, [
+        el("button", { type: "button", class: "btn small", text: "保存", onclick: function () {
+          var n = C.normalizeOccNote({ description: fDesc.value, traits: fTraits.value, formula: fFormula.value });
+          if (n) occNotes()[job.id] = n; else delete occNotes()[job.id];
+          Store.save(); toast("「" + job.name + "」のメモを保存しました。");
+          renderOccDetail(false);
+        } }),
+        note.description || note.traits || note.formula ? el("button", { type: "button", class: "btn small ghost", text: "メモを消す", onclick: function () {
+          delete occNotes()[job.id]; Store.save(); toast("メモを消しました。"); renderOccDetail(false);
+        } }) : null
+      ])
+    ]);
+
+    var card = el("div", { class: "occ-detail-card" }, [
+      el("div", { class: "occ-detail-head" }, [
+        el("h3", { text: job.name }),
+        el("button", { type: "button", class: "icon-btn", title: "閉じる", "aria-label": "詳細を閉じる", text: "×", onclick: occClose })
+      ]),
+      el("div", { class: "occ-head" }, [
+        el("span", { class: "chip ed", text: EDITION_LABELS[job.ruleType] || job.ruleType }),
+        job.occupationCategory ? el("span", { class: "chip", text: job.occupationCategory }) : null,
+        el("span", { class: "muted occ-src", text: (job.sourceShort || job.source || "") + (job.page ? " " + job.page : "") })
+      ]),
+      el("h4", { text: "説明" }),
+      note.description ? el("p", { class: "occ-desc", text: note.description }) : el("p", { class: "muted occ-desc", text: "説明文はデータにありません。下の「メモを書く」から書けます。" }),
+      el("h4", { text: "職業技能" }),
+      el("div", { class: "chips" }, skills),
+      optList.length ? el("ul", { class: "occ-opts" }, optList) : null,
+      el("h4", { text: "ポイント" }),
+      el("div", { class: "occ-points" }, [
+        el("div", null, [el("span", { class: "muted", text: "職業技能：" }), el("b", { text: pointsF || "式が未登録" }), " ", resultP,
+          !note.formula && def.points ? el("small", { class: "muted", text: "（" + def.note + "）" }) : null]),
+        interestF ? el("div", null, [el("span", { class: "muted", text: (job.ruleType === "7e" ? "個人的な関心" : "趣味技能") + "：" }), el("b", { text: interestF }), " ", resultI]) : null,
+        !pointsF && def.note ? el("small", { class: "muted", text: def.note + "。" }) : null
+      ]),
+      used.length ? statRow : null,
+      used.length ? pcChips : null,
+      el("h4", { text: "特記" }),
+      note.traits ? el("p", { class: "occ-desc", text: note.traits }) : el("p", { class: "muted occ-desc", text: "未登録" }),
+      noteBox,
+      el("h4", { text: "コピー用テキスト" }),
+      copyBox,
+      el("div", { class: "lib-links" }, [
+        el("button", { type: "button", class: "btn small", text: "コピー", onclick: function () { copyText(copyBox.value, "職業テキストをコピーしました"); } }),
+        el("button", { type: "button", class: "btn small ghost", text: "作り直す", onclick: function () { dirty = false; refreshCalc(); } })
+      ]),
+      el("small", { class: "muted", text: "この欄は自由に直せます（保存はしません）。" })
+    ]);
+    box.appendChild(card);
+    refreshCalc();
+    if (scroll && window.matchMedia && window.matchMedia("(max-width: 1100px)").matches) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function bindOccupations() {
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && occSelId && !document.querySelector("dialog[open]")) occClose(); });
     $("occDetails").addEventListener("toggle", function () { if ($("occDetails").open) loadOccupations(); });
     ["occQuery", "occSkills"].forEach(function (id) { $(id).addEventListener("input", function () { occLimit = 30; renderOccupations(); }); });
     ["occEdition", "occCategory", "occOptions"].forEach(function (id) { $(id).addEventListener("change", function () { occLimit = 30; renderOccupations(); }); });
