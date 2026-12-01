@@ -161,6 +161,8 @@ export function drawWallReveal(ctx, sec, st, col = '14,14,16', dustCol = '205,20
   ctx.globalCompositeOperation = 'destination-out';
   for (const p of list) if (sec > p.delay) { path(ctx, p.poly); ctx.fill(); }
   ctx.restore();
+  // 「壁にひびが入る」のあとに続けるときは、はじめからひびの入った面
+  if (st.cracked) punchCracks(ctx, st, 1.01);
   // 飛んでいる破片（小さいもの＝奥から先に）
   const flying = list.filter(p => sec > p.delay && sec - p.delay < p.life).sort((a, b) => a.grow - b.grow);
   for (const p of flying) {
@@ -240,6 +242,7 @@ export function prepareWallCombo({ w, h, seed = 1, center = { x: 0.5, y: 0.5 }, 
   const burst = prepareWallBurst({ w, h, seed: seed + 1, center, pieces });
   reveal.smoke = [];
   burst.smoke = [];
+  reveal.cracked = true;
   const r = rng(seed * 2741 + 13), u = h / 360;
   const low = { w, h, u, smoke: Array.from({ length: Math.round(40 * Math.max(0.6, pieces)) }, () => {
     const x0 = w * (0.05 + r() * 0.9), side = x0 < center.x * w ? -1 : 1;
@@ -259,4 +262,105 @@ export function drawWallCombo(ctx, sec, st, col = '14,14,16', dustCol = '178,172
   const L = st.low;
   drawSmoke(ctx, L.smoke.map(s => s), sec, dustCol, L, endFade);
   drawWallBurst(ctx, sec, st.burst, col, dustCol, end);
+}
+
+/* ---------- 壁にひびが入る（C の前に使う短い演出、TK 2026-12-01） ----------
+ * C で割れる破片の境目と同じ線が、ひびとして中央から外へ入る。ひびは面に細いすきまをあけて、うしろの場面が見える。
+ * 3回ガッ、ガッ、ガッと入り（揺れつき）、最後はひびの入った面のまま止まる。
+ */
+function crackEdges(rv) {
+  if (rv.edges) return rv.edges;
+  const { w, h, u, hx, hy, far, list } = rv, seen = new Set(), edges = [], r = rng(31337);
+  for (const p of list) {
+    for (let i = 0; i < p.poly.length; i++) {
+      const a = p.poly[i], b = p.poly[(i + 1) % p.poly.length];
+      const onBorder = (q, o) => Math.abs(q[0] - o[0]) < 0.5 && (q[0] < 0 || q[0] > w) || Math.abs(q[1] - o[1]) < 0.5 && (q[1] < 0 || q[1] > h);
+      if (onBorder(a, b)) continue;
+      const key = [a, b].map(q => `${Math.round(q[0])},${Math.round(q[1])}`).sort().join('|');
+      if (seen.has(key)) continue;
+      seen.add(key);
+      // ハブに近い端から伸びる
+      const da = Math.hypot(a[0] - hx, a[1] - hy), db = Math.hypot(b[0] - hx, b[1] - hy);
+      const [s, e] = da <= db ? [a, b] : [b, a];
+      // 少しぎざぎざに（両端は動かさない）
+      const n = Math.max(2, Math.round(Math.hypot(e[0] - s[0], e[1] - s[1]) / (14 * u)));
+      const pts = [s];
+      for (let j = 1; j < n; j++) { const t = j / n, nx = -(e[1] - s[1]), ny = e[0] - s[0], L = Math.hypot(nx, ny) || 1, o = (r() - 0.5) * 3 * u; pts.push([s[0] + (e[0] - s[0]) * t + nx / L * o, s[1] + (e[1] - s[1]) * t + ny / L * o]); }
+      pts.push(e);
+      const k0 = Math.min(da, db) / far, k1 = Math.max(da, db) / far;
+      edges.push({ pts, k0, k1, w0: (1.8 - k0 * 1.1) * u, w1: (1.8 - k1 * 1.1) * u });
+    }
+  }
+  return (rv.edges = edges);
+}
+/** ひびを、面にあいたすきまとして描く（destination-out）。reach（0..1）より内側だけ。 */
+function punchCracks(ctx, rv, reach) {
+  const edges = crackEdges(rv);
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const e of edges) {
+    if (e.k0 >= reach) continue;
+    const f = e.k1 <= reach ? 1 : (reach - e.k0) / (e.k1 - e.k0);
+    const n = e.pts.length - 1, upto = f * n;
+    for (let i = 0; i < n && i < upto; i++) {
+      const g = Math.min(1, upto - i), [ax, ay] = e.pts[i], [bx, by] = e.pts[i + 1];
+      ctx.lineWidth = e.w0 + (e.w1 - e.w0) * (i / n);
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(ax + (bx - ax) * g, ay + (by - ay) * g);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+const CRACK_STEPS = [{ t: 0, reach: 0.22, amp: 6 }, { t: 0.14, reach: 0.5, amp: 7 }, { t: 0.3, reach: 1.01, amp: 10 }];
+
+export function prepareWallCrack({ w, h, seed = 1, center = { x: 0.5, y: 0.5 }, pieces = 1 }) {
+  const rv = prepareWallReveal({ w, h, seed, center, pieces });
+  crackEdges(rv);
+  const r = rng(seed * 991 + 3), u = h / 360;
+  // ひびが入るたびに、ひびからこぼれる小さな黒いかけら
+  const bits = [];
+  CRACK_STEPS.forEach((s, si) => {
+    const pool = rv.edges.filter(e => e.k0 < s.reach && e.k0 >= (si ? CRACK_STEPS[si - 1].reach * 0.8 : 0));
+    for (let i = 0; i < 14 && pool.length; i++) {
+      const e = pool[Math.floor(r() * pool.length)], q = e.pts[Math.floor(r() * e.pts.length)];
+      bits.push({ x: q[0], y: q[1], vx: (r() - 0.5) * 60 * u, vy: (-20 + r() * 40) * u, s: (0.8 + r() * 2) * u, t0: s.t + r() * 0.06, spin: r() * 6 });
+    }
+  });
+  return { rv, bits, u, w, h };
+}
+
+/** sec 秒目。最後のステップのあとは、ひびの入った面のまま止まる */
+export function drawWallCrack(ctx, sec, st, col = '14,14,16', shake = 1) {
+  const { rv, bits, u, w, h } = st;
+  let reach = 0, sx = 0, sy = 0;
+  for (const s of CRACK_STEPS) {
+    if (sec < s.t) continue;
+    const t = sec - s.t;
+    reach = Math.max(reach, s.reach * Math.min(1, 0.55 + t / 0.06)); // ガッと一気に、少しだけ伸びる
+    const e = Math.exp(-t / 0.08) * s.amp * u * shake;
+    sx += Math.cos(t * 70 + s.t * 9) * e; sy += Math.sin(t * 55 + s.t * 7) * e * 0.7;
+  }
+  ctx.save();
+  ctx.translate(Math.round(sx), Math.round(sy));
+  ctx.fillStyle = `rgb(${col})`;
+  ctx.fillRect(-30 * u, -30 * u, w + 60 * u, h + 60 * u);
+  if (reach > 0) punchCracks(ctx, rv, reach);
+  // こぼれるかけら（下へ落ちて画面の外へ）
+  for (const b of bits) {
+    const t = sec - b.t0;
+    if (t < 0) continue;
+    const y = b.y + b.vy * t + 0.5 * 900 * u * t * t;
+    if (y > h + 10 * u) continue;
+    ctx.save();
+    ctx.translate(b.x + b.vx * t, y);
+    ctx.rotate(b.spin + t * 8);
+    ctx.fillRect(-b.s, -b.s * 0.7, b.s * 2, b.s * 1.4);
+    ctx.restore();
+  }
+  ctx.restore();
 }
