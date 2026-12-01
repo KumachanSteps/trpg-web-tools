@@ -562,6 +562,11 @@ test("LIB-03 神話生物のコマ：DBパラメータ参照・能力値ロー�
   const k7 = C.creatureKoma(Object.assign({}, cr, { edition: "7e" }), C.creatureStats(Object.assign({}, cr, { edition: "7e" }), "avg"), { abilityRolls: true, attacks: false, memo: "none" });
   assert.ok(k7.data.commands.startsWith("CC<={STR} 【STR】") && !k7.data.commands.includes("絡みつく"));
   assert.equal(k7.data.memo, "");
+  // 判定の形式を切り替え：6版の神話生物を CC<= で、7版を CCB<= で（×5 は版で決まる）
+  const k6cc = C.creatureKoma(cr, st, { abilityRolls: true, dice: "CC" });
+  assert.ok(/^CC<=\d+ 【/.test(k6cc.data.commands) && k6cc.data.commands.includes("CC<={STR}*5 【STR×5】") && !k6cc.data.commands.includes("CCB"));
+  const k7ccb = C.creatureKoma(Object.assign({}, cr, { edition: "7e" }), C.creatureStats(Object.assign({}, cr, { edition: "7e" }), "avg"), { abilityRolls: true, attacks: false, dice: "CCB" });
+  assert.ok(k7ccb.data.commands.startsWith("CCB<={STR} 【STR】"));
   assert.deepEqual(C.pieceNames("深きもの", 3), ["深きもの A", "深きもの B", "深きもの C"]);
   assert.deepEqual(C.pieceNames("深きもの", 1), ["深きもの"]);
 });

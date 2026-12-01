@@ -2197,6 +2197,11 @@
       el("option", { value: "kp", text: "KP用（SAN喪失・装甲・特殊能力・呪文）" }), el("option", { value: "pl", text: "PL向けの描写" }), el("option", { value: "none", text: "なし" })
     ]);
     memoIn.value = o.memo;
+    var diceIn = el("select", { "aria-label": "判定の形式" }, [
+      el("option", { value: "CCB", text: "CCB<=（6版）" }), el("option", { value: "CC", text: "CC<=（7版）" })
+    ]);
+    diceIn.value = o.dice || (it.edition === "7e" ? "CC" : "CCB");
+    diceIn.addEventListener("change", function () { o.dice = diceIn.value; }); // 自分で選んだ形式は次のコマにも使う
     var atkIn = el("input", { type: "checkbox", checked: o.attacks });
     var abIn = el("input", { type: "checkbox", checked: o.abilityRolls });
     var secretIn = el("input", { type: "checkbox", checked: o.secret });
@@ -2215,7 +2220,7 @@
       });
       clear(list);
       pieces.forEach(function (pc) {
-        pc.base = C.creatureKoma(it, pc.st, { name: pc.name, attacks: o.attacks, abilityRolls: o.abilityRolls, memo: o.memo, secret: o.secret, color: o.color });
+        pc.base = C.creatureKoma(it, pc.st, { name: pc.name, attacks: o.attacks, abilityRolls: o.abilityRolls, memo: o.memo, secret: o.secret, color: o.color, dice: diceIn.value });
         pc.edit = C.komaToEditable(pc.base);
         list.appendChild(pieceEditor(pc));
       });
@@ -2225,7 +2230,7 @@
 
     // 1体ぶんの手直し欄。入力するたびに JSON を作り直す
     function pieceEditor(pc) {
-      var json = el("textarea", { rows: "4", readonly: true, class: "koma-out", "aria-label": pc.name + " のコマJSON" });
+      var json = el("textarea", { rows: "7", readonly: true, class: "koma-out", "aria-label": pc.name + " のコマJSON" });
       var err = el("small", { class: "koma-err", role: "alert" });
       var inputs = {};
       pc.redraw = [];
@@ -2296,11 +2301,11 @@
           ]),
           el("div", { class: "koma-edit-col" }, [
             box("commands", "チャットパレット", 9),
-            box("memo", "メモ", 4)
+            box("memo", "メモ", 4),
+            field("いまのJSON（貼り付け用）", json)
           ])
         ]),
-        err,
-        el("details", { class: "koma-json" }, [el("summary", { text: "JSONを見る" }), json])
+        err
       ]);
       // 1体のときは名前欄の変更を元の名前として覚え、設定を変えても消えないようにする
       if (pieces.length === 1) inputs.name.addEventListener("input", function () { baseName = inputs.name.value; });
@@ -2315,14 +2320,14 @@
       pieces.slice(1).forEach(function (pc) { pc.edit.commands = first.commands; pc.edit.memo = first.memo; pc.reload(); });
       toast("チャットパレットとメモをそろえました。");
     } });
-    [countIn, statsIn, memoIn, atkIn, abIn, secretIn, colorOn, colorIn].forEach(function (n) { n.addEventListener("change", function () { build(false); }); });
+    [diceIn, countIn, statsIn, memoIn, atkIn, abIn, secretIn, colorOn, colorIn].forEach(function (n) { n.addEventListener("change", function () { build(false); }); });
     var body = el("div", { class: "koma-gen" }, [
       el("div", { class: "koma-opts" }, [
-        field("体数", countIn), field("能力値", statsIn), field("メモ", memoIn)
+        field("体数", countIn), field("能力値", statsIn), field("判定", diceIn), field("メモ", memoIn)
       ]),
       el("div", { class: "koma-checks" }, [
         el("label", { class: "check" }, [atkIn, " 攻撃の判定とダメージ"]),
-        el("label", { class: "check" }, [abIn, " 能力値ロール（" + (it.edition === "7e" ? "CC<={STR}" : "CCB<={STR}*5") + "）"]),
+        el("label", { class: "check" }, [abIn, " 能力値ロール"]),
         el("label", { class: "check" }, [secretIn, " 非公開"]),
         el("label", { class: "check" }, [colorOn, " 名前の色 ", colorIn]),
         rerollBtn, syncBtn

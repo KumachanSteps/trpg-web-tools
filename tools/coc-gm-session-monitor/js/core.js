@@ -1428,10 +1428,12 @@
   }
 
   // 神話生物のコマ（ココフォリア形式）。stats は creatureStats の結果
-  // opts: { name, attacks(既定 true), abilityRolls(既定 false), memo: "kp"|"pl"|"none"（既定 kp）, secret(既定 true), color }
+  // opts: { name, attacks(既定 true), abilityRolls(既定 false), memo: "kp"|"pl"|"none"（既定 kp）, secret(既定 true), color,
+  //         dice: "CCB"|"CC"（既定は版どおり：6版 CCB／7版 CC。能力値ロールの ×5 は版で決まる） }
   function creatureKoma(cr, st, opts) {
     opts = opts || {};
     var ed = cr.edition === "7e" ? "7e" : "6e";
+    var dice = opts.dice === "CC" || opts.dice === "CCB" ? opts.dice : (ed === "7e" ? "CC" : "CCB");
     var d = st.derived;
     var status = [];
     if (isNum(d.HP)) status.push({ label: "HP", value: d.HP, max: d.HP });
@@ -1451,7 +1453,7 @@
     var lines = [];
     if (opts.attacks !== false) {
       String(cr.attacks || "").split(/\r?\n/).map(parseAttackLine).filter(Boolean).forEach(function (a) {
-        if (isNum(a.chance)) lines.push(rollCommand(ed, a.chance, a.name));
+        if (isNum(a.chance)) lines.push(dice + "<=" + a.chance + " 【" + a.name + "】");
         // ダメージの DB はパラメータ {DB}（符号つき：+1D4 / -1 / +0）を参照。コマ側で DB を書き換えれば反映される
         var dmgText = String(a.damage || "").trim();
         if (!dmgText) return;
@@ -1462,7 +1464,7 @@
     if (opts.abilityRolls) {
       LIB_STATS.forEach(function (k) {
         if (!isNum(st.values[k])) return;
-        lines.push(ed === "7e" ? "CC<={" + k + "} 【" + k + "】" : "CCB<={" + k + "}*5 【" + k + "×5】");
+        lines.push(ed === "7e" ? dice + "<={" + k + "} 【" + k + "】" : dice + "<={" + k + "}*5 【" + k + "×5】");
       });
     }
     var memo = [];
