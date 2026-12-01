@@ -57,22 +57,22 @@ function ramp(T, out) {
  * opts: w, h, seed, x/y（中心、0..1）, size（火球の大きさ、画面の高さに対して）, ground（地面で起きた爆発：下半分が地面）,
  *       debris, sparks, smoke（0..2）, res（火球を計算する解像度の割合）
  */
-export function prepareExplosion({ w, h, seed = 1, x = 0.5, y = 0.55, size = 0.36, ground = false, debris = 1, sparks = 1, smoke = 1, res = 0.5 }) {
+export function prepareExplosion({ w, h, seed = 1, x = 0.5, y = 0.55, size = 0.36, ground = false, debris = 1, sparks = 1, smoke = 1, res = 0.5, flash = 1, delay = 0 }) {
   const r = rng(seed * 977 + 3), u = h / 360;
   const cx = x * w, cy = y * h, R = size * h;
   const noise = makeNoise(seed);
   const chunks = Array.from({ length: Math.round(30 * debris) }, () => {
-    const a = ground ? -Math.PI / 2 + (r() - 0.5) * 2.6 : r() * TAU, sp = (260 + r() * 620) * u;
+    const a = ground ? -Math.PI / 2 + (r() - 0.5) * 2.6 : r() * TAU, sp = (260 + r() * 620) * u * Math.min(1.4, Math.sqrt(size / 0.36));
     const n = 5 + Math.floor(r() * 3), s = (1 + Math.pow(r(), 3) * 5.5) * u;
     return { a, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, s, spin: (r() - 0.5) * 14, rot: r() * TAU,
       poly: Array.from({ length: n }, (_, i) => { const b = i / n * TAU + (r() - 0.5) * 0.8, rr = s * (0.55 + r() * 0.6); return [Math.cos(b) * rr, Math.sin(b) * rr]; }),
       hot: r() < 0.35, d0: 0.02 + r() * 0.06 };
   });
   const sp = Array.from({ length: Math.round(80 * sparks) }, () => {
-    const a = ground ? -Math.PI / 2 + (r() - 0.5) * 2.9 : r() * TAU, v = (300 + Math.pow(r(), 0.7) * 900) * u;
+    const a = ground ? -Math.PI / 2 + (r() - 0.5) * 2.9 : r() * TAU, v = (300 + Math.pow(r(), 0.7) * 900) * u * Math.min(1.4, Math.sqrt(size / 0.36));
     return { a, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.5 + r() * 1.1, wdt: (0.6 + r() * 1.2) * u, d0: r() * 0.08 };
   });
-  return { w, h, u, cx, cy, R, ground, noise, chunks, sp, smoke, res, seed, field: null };
+  return { w, h, u, cx, cy, R, ground, noise, chunks, sp, smoke, res, seed, flash, delay, field: null };
 }
 
 /* 時刻ごとの火球の状態 */
@@ -80,9 +80,10 @@ function ballState(sec, st) {
   const { R } = st;
   const grow = 1 - Math.exp(-sec / 0.16);                       // すぐに大きくなる
   const rad = R * (0.25 + 0.85 * grow + 0.22 * Math.max(0, sec - 0.4)); // その後はゆっくりふくらむ（煙）
-  const heat = Math.exp(-sec / 0.75);                            // 冷めていく
+  const heat = Math.exp(-sec / (st.smoke > 0 ? 0.75 : 0.42));                            // 冷めていく
   const rise = Math.max(0, sec - 0.15) * R * 0.1;                // ほとんど上らない（TK：漂わせず、その場で消える）
-  const fade = clamp(1 - (sec - 0.9) / 1.0);                     // 煙は1秒ほどで薄れて消える（TK 2026-12-01）
+  const fade = st.smoke > 0 ? clamp(1 - (sec - 0.9) / 1.0)        // 煙は1秒ほどで薄れて消える（TK 2026-12-01）
+    : clamp(1 - (sec - 0.3) / 0.45);                               // 煙なし：火が燃えつきて消える
   return { rad, heat, rise, fade };
 }
 
@@ -124,7 +125,7 @@ function renderBall(sec, st) {
     const k = (1 - smokeK) * (0.85 + 0.3 * lit) + smokeK * lit;
     // 煙の内側が火に照らされる（下からの橙の照り返し）
     const glow = smokeK * clamp(heat * 1.4) * clamp(1 - d) * 0.3;
-    const a = dens * fade * (smokeK > 0.5 ? clamp(0.6 + 0.4 * smoke) : 1);
+    const a = dens * fade * (smoke > 0 ? (smokeK > 0.5 ? clamp(0.6 + 0.4 * smoke) : 1) : Math.pow(1 - smokeK, 1.5)); // 煙なしは煤を描かない
     col[0] = col[0] * k + 200 * glow; col[1] = col[1] * k + 70 * glow; col[2] = col[2] * k + 20 * glow;
     const i = (py * W + px) * 4;
     D[i] = col[0]; D[i + 1] = col[1]; D[i + 2] = col[2]; D[i + 3] = a * 255;
@@ -134,19 +135,21 @@ function renderBall(sec, st) {
 }
 
 export function drawExplosion(ctx, sec, st) {
+  sec -= st.delay || 0;
   const { w, h, u, cx, cy, R, ground, chunks, sp } = st;
   if (sec < 0) return;
   // 1) 閃光：画面全体が白く焼ける
   const flash = Math.exp(-sec / 0.07) * clamp(sec / 0.015);
   if (flash > 0.01) {
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h));
-    g.addColorStop(0, `rgba(255,252,240,${0.98 * flash})`);
-    g.addColorStop(0.35, `rgba(255,226,170,${0.8 * flash})`);
-    g.addColorStop(1, `rgba(255,190,120,${0.45 * flash})`);
+    const fr = st.flash >= 1 ? Math.max(w, h) : R * 2 + Math.max(w, h) * st.flash, fk = Math.min(1, st.flash * 1.6); // 小さな爆発は閃光もその周りだけ
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, fr);
+    g.addColorStop(0, `rgba(255,252,240,${0.98 * flash * fk})`);
+    g.addColorStop(0.35, `rgba(255,226,170,${0.8 * flash * fk})`);
+    g.addColorStop(1, `rgba(255,190,120,${(st.flash >= 1 ? 0.45 : 0) * flash})`);
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   }
   // 2) 衝撃波：砂ぼこりの輪が広がって薄れる
-  const sw = sec * 1500 * u, swa = clamp(1 - sec / 0.45) * 0.5;
+  const sk = Math.min(1.6, R / (0.36 * h)), sw = sec * 1500 * u * sk, swa = clamp(1 - sec / 0.45) * 0.5 * Math.min(1, sk * 1.5); // 衝撃波は爆発の大きさに合わせる
   if (swa > 0.01) {
     ctx.save();
     ctx.translate(cx, cy); ctx.scale(1, ground ? 0.28 : 1);
@@ -205,3 +208,15 @@ export function drawExplosion(ctx, sec, st) {
     }
   }
 }
+
+/* いくつも続けて起きる小さな火球（煙なし）。count 個を、少しずつ時間をずらして画面のあちこちに */
+export function prepareFireballs({ w, h, seed = 1, count = 3, size = 0.2, spread = 1, span = 0.9, res = 0.6 }) {
+  const r = rng(seed * 433 + 21), list = [];
+  for (let i = 0; i < count; i++) {
+    const x = 0.5 + (r() - 0.5) * 0.7 * spread * (count > 1 ? 1 : 0), y = 0.5 + (r() - 0.5) * 0.5 * spread * (count > 1 ? 1 : 0);
+    const delay = count > 1 ? (i / (count - 1)) * span * (0.7 + r() * 0.3) : 0;
+    list.push(prepareExplosion({ w, h, seed: seed * 17 + i, x, y, size: size * (0.75 + r() * 0.5), smoke: 0, debris: 0.35, sparks: 0.5, res, flash: 0.12, delay }));
+  }
+  return { list };
+}
+export function drawFireballs(ctx, sec, st) { for (const e of st.list) drawExplosion(ctx, sec, e); }
