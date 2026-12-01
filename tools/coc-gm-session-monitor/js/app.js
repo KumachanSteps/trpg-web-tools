@@ -949,7 +949,7 @@
   var occJobs = null, occLoading = false, occLimit = 30;
   var occSelId = null;          // 詳細を開いている職業
   var occDetailState = null;    // 詳細を描いたときの state（復元・全消去で入れ替わったら描き直す）
-  var OCC_URL = "../three-skills-occupation-filter/occupations.json";
+  var OCC_URL = "../three-skills-occupation-filter/occupations.json?v=20261201-12"; // データを更新したら上げる（force-cache のため）
 
   function loadOccupations() {
     if (occJobs || occLoading) return;
@@ -1119,6 +1119,8 @@
           !note.formula && def.points ? el("small", { class: "muted", text: "（" + def.note + "）" }) : null]),
         !pointsF && def.note ? el("small", { class: "muted", text: def.note + "。" }) : null
       ]),
+      el("h4", { text: "信用" }),
+      el("p", { class: job.credit ? "occ-desc" : "muted occ-desc", text: job.credit || "未登録" }),
       el("h4", { text: "特記" }),
       note.traits ? el("p", { class: "occ-desc", text: note.traits }) : el("p", { class: "muted occ-desc", text: "未登録" }),
       noteBox,

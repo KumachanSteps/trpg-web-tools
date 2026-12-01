@@ -609,6 +609,12 @@ test("OCC-05 職業の詳細：ポイントの式の既定値・コピー用テ�
   assert.match(t, /^職業：医師（6版・クトゥルフ2015 p\.1）/);
   assert.ok(t.includes("職業技能ポイント：EDU×20") && !t.includes("INT") && t.includes("特記：信用 30-80"));
   assert.ok(C.occupationText(Object.assign({}, job, { ruleType: "7e" }), { formula: "EDU×2＋DEX×2" }).includes("職業技能ポイント：EDU×2＋DEX×2"));
+  // 職業データに式・信用があればそれを使う（自分のメモが優先）
+  const j7 = Object.assign({}, job, { ruleType: "7e", pointsFormula: "EDU×4 または EDU×2＋DEX×2", credit: "20〜50%" });
+  assert.equal(C.occDefaultFormulas(j7).points, "EDU×4 または EDU×2＋DEX×2");
+  const t7 = C.occupationText(j7, {});
+  assert.ok(t7.includes("職業技能ポイント：EDU×4 または EDU×2＋DEX×2") && t7.includes("信用：20〜50%"));
+  assert.ok(C.occupationText(j7, { formula: "EDU×4" }).includes("職業技能ポイント：EDU×4\n"));
 });
 
 test("SUP-01 サプリ情報：出目の正規化・検索・コピー用テキスト・書き出しと読み込み", () => {
