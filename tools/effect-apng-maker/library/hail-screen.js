@@ -1,0 +1,198 @@
+/*
+ * 演出APNGメーカー — ひょう・みぞれ（TK 2026-12-01：イラストっぽくせず、実写のように）
+ *   ・粒はカメラのシャッターで写ったように、進む向きに流れた（モーションブラー）光る筋
+ *   ・奥の粒は小さく淡く、ピントの合う中ほどはくっきり、手前は大きくぼける（被写界深度）
+ *   ・空気中に白っぽいもや、下のほうでは地面に当たって跳ねる粒としぶき
+ *   kind 'hail'（ひょう）/ 'sleet'（みぞれ：雨の筋＋とけかけた氷の粒）
+ * prepareHail(opts) → st、drawHail(ctx, sec, st)
+ */
+import { rng } from './kit.js';
+
+function makeCanvas(w, h) {
+  if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(Math.max(1, Math.ceil(w)), Math.max(1, Math.ceil(h)));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h));
+  return c;
+}
+
+/* 1つの粒の写り方（横向き：左が尾、右が頭）。R=粒の半径、L=流れの長さ、B=ぼけ */
+function streakSprite({ R, L, B, core = '240,245,250', edge = '200,212,224', alpha = 1, hi = 0.9, slush = 0 }) {
+  const pad = Math.ceil(R + B * 2 + 2);
+  const W = L + pad * 2, H = pad * 2;
+  const c = makeCanvas(W, H), x = c.getContext('2d');
+  const x0 = pad, x1 = pad + L, y = pad;
+  if (B > 0.3) x.filter = `blur(${B.toFixed(2)}px)`;
+  // 本体：シャッターが開いている間、同じ明るさで流れた光（両端はまるく、ぼけで溶ける）
+  const g = x.createLinearGradient(0, y - R, 0, y + R);
+  g.addColorStop(0, `rgba(${edge},${0.55 * alpha})`);
+  g.addColorStop(0.45, `rgba(${core},${0.92 * alpha})`);
+  g.addColorStop(1, `rgba(${edge},${0.5 * alpha})`);
+  x.strokeStyle = g;
+  x.lineCap = 'round';
+  x.lineWidth = R * 2 * (slush ? 1.15 : 1);
+  x.beginPath(); x.moveTo(x0, y); x.lineTo(x1, y); x.stroke();
+  // 氷の芯のつや：光を受けた細い筋（やや上寄り）
+  if (hi > 0 && R > 0.7) {
+    x.strokeStyle = `rgba(255,255,255,${0.7 * hi * alpha})`;
+    x.lineWidth = Math.max(0.5, R * 0.5);
+    x.beginPath(); x.moveTo(x0, y - R * 0.2); x.lineTo(x1, y - R * 0.2); x.stroke();
+  }
+  // とけかけ（みぞれ）は、ふちが透けて中がにごる
+  if (slush) {
+    x.globalCompositeOperation = 'destination-out';
+    x.strokeStyle = `rgba(0,0,0,${0.35 * slush})`;
+    x.lineWidth = R * 0.9;
+    x.beginPath(); x.moveTo(x0 + L * 0.1, y + R * 0.2); x.lineTo(x1 - R * 0.3, y + R * 0.2); x.stroke();
+  }
+  return { c, ox: pad + L, oy: pad }; // ox,oy = 頭の位置
+}
+
+/* 雨の筋（細く長く、ほとんど透明） */
+function rainSprite({ L, wdt, alpha, B }) {
+  const pad = Math.ceil(wdt + B * 2 + 2);
+  const c = makeCanvas(L + pad * 2, pad * 2), x = c.getContext('2d');
+  if (B > 0.3) x.filter = `blur(${B.toFixed(2)}px)`;
+  const g = x.createLinearGradient(pad, 0, pad + L, 0);
+  g.addColorStop(0, 'rgba(215,225,235,0)');
+  g.addColorStop(0.5, `rgba(215,225,235,${alpha * 0.6})`);
+  g.addColorStop(1, `rgba(235,240,248,${alpha})`);
+  x.strokeStyle = g; x.lineCap = 'round'; x.lineWidth = wdt;
+  x.beginPath(); x.moveTo(pad, pad); x.lineTo(pad + L, pad); x.stroke();
+  return { c, ox: pad + L, oy: pad };
+}
+
+/* しぶき・もやの丸いぼかし */
+function puffSprite(r, col, a) {
+  const c = makeCanvas(r * 2, r * 2), x = c.getContext('2d');
+  const g = x.createRadialGradient(r, r, 0, r, r, r);
+  g.addColorStop(0, `rgba(${col},${a})`);
+  g.addColorStop(0.5, `rgba(${col},${a * 0.4})`);
+  g.addColorStop(1, `rgba(${col},0)`);
+  x.fillStyle = g; x.fillRect(0, 0, r * 2, r * 2);
+  return c;
+}
+
+const DEPTH_BUCKETS = 10;
+
+/**
+ * opts: w, h, seed, kind 'hail'|'sleet', amount (0.3..2), angle（垂直からの傾き・ラジアン、＋で右へ流れる）,
+ *       size (0.6..1.6) 粒の大きさ, ground (true) 下で跳ねる, haze (0..2) もや
+ */
+export function prepareHail({ w, h, seed = 1, kind = 'hail', amount = 1, angle = 0.22, size = 1, ground = true, haze = 1 }) {
+  const r = rng(seed * 6151 + (kind === 'sleet' ? 77 : 11));
+  const u = h / 360;
+  const sleet = kind === 'sleet';
+  // 深さごとの写り方（z=0 奥 … 1 手前）
+  const buckets = [];
+  for (let b = 0; b < DEPTH_BUCKETS; b++) {
+    const z = (b + 0.5) / DEPTH_BUCKETS;
+    const R = (0.45 + Math.pow(z, 2.2) * 2.8) * u * size * (sleet ? 0.85 : 1);
+    const speed = (sleet ? 520 : 760) * u * (0.55 + z * 1.1);           // 手前ほど画面上で速い
+    const L = speed * (sleet ? 0.03 : 0.022);                           // シャッター中に流れる長さ
+    const focus = Math.abs(z - 0.55);                                    // 中ほどにピント
+    const B = (z < 0.55 ? focus * 2.2 : focus * 12) * u;                  // 手前は大きくぼける
+    const alpha = z < 0.2 ? 0.35 + z * 1.5 : z > 0.8 ? 0.38 : 0.85; // 手前のぼけた粒は淡く
+    const variants = [];
+    for (let v = 0; v < 3; v++) {
+      const k = 0.8 + v * 0.2;
+      variants.push(streakSprite({ R: R * k, L: L * (0.85 + v * 0.15), B, alpha, hi: sleet ? 0.4 : 0.9, slush: sleet ? 0.8 : 0,
+        core: sleet ? '226,232,238' : '242,246,250', edge: sleet ? '180,192,204' : '205,216,228' }));
+    }
+    buckets.push({ z, R, speed, L, B, variants });
+  }
+  // 粒（奥ほど多い）
+  const N = Math.round((sleet ? 300 : 700) * amount);
+  const parts = [];
+  for (let i = 0; i < N; i++) {
+    const z = Math.pow(r(), 2.1);
+    const b = Math.min(DEPTH_BUCKETS - 1, Math.floor(z * DEPTH_BUCKETS));
+    parts.push({ b, x: r(), y: r(), v: Math.floor(r() * 3), jit: 0.85 + r() * 0.3, wob: r() * 6.28, a: 0.35 + Math.pow(r(), 0.6) * 0.65 }); // 明るさはまちまち（光の当たり方・向き）
+  }
+  parts.sort((a, c) => a.b - c.b);
+  // みぞれの雨の筋
+  const rain = [];
+  if (sleet) {
+    const rs = [];
+    for (let k = 0; k < 6; k++) { const z = (k + 0.5) / 6; rs.push({ z, speed: 1300 * u * (0.6 + z * 0.9), s: rainSprite({ L: (40 + z * 90) * u, wdt: (0.5 + z * 1.2) * u, alpha: 0.10 + z * 0.22, B: (z > 0.8 ? 1.4 : 0.2) * u }) }); }
+    const NR = Math.round(520 * amount);
+    for (let i = 0; i < NR; i++) { const z = Math.pow(r(), 1.4); const k = Math.min(5, Math.floor(z * 6)); rain.push({ k, x: r(), y: r(), jit: 0.85 + r() * 0.3, a: 0.4 + r() * 0.6 }); }
+    rain.sort((a, c) => a.k - c.k);
+    rain.sprites = rs;
+  }
+  // 地面での跳ね返り（画面の下の帯で、つぎつぎに起きる）
+  const hits = [];
+  if (ground) {
+    const NH = Math.round((sleet ? 70 : 110) * amount);
+    for (let i = 0; i < NH; i++) {
+      const gy = h * (0.84 + Math.pow(r(), 0.7) * 0.17);               // 手前ほど下
+      const near = (gy - h * 0.84) / (h * 0.17);
+      const frags = [];
+      const nf = sleet ? 3 + Math.floor(r() * 3) : 1 + Math.floor(r() * 3);
+      for (let f = 0; f < nf; f++) frags.push({ vx: (r() - 0.5) * (sleet ? 90 : 140) * u, vy: -(sleet ? 40 + r() * 70 : 70 + r() * 170) * u * (0.6 + near * 0.6), s: (sleet ? 0.5 + r() * 0.8 : 0.7 + r() * 1.3) * u * (0.6 + near * 0.8) * size });
+      hits.push({ x: r() * w, gy, near, t0: r(), frags });
+    }
+  }
+  const puff = puffSprite(Math.ceil(14 * u), '232,238,244', 0.5);
+  const dot = streakSprite({ R: 1.1 * u, L: 2.5 * u, B: 0.15 * u, alpha: 1, hi: 0.8 });
+  const drop = streakSprite({ R: 0.7 * u, L: 2 * u, B: 0.2 * u, alpha: 0.7, hi: 0.5, core: '225,232,240', edge: '190,200,212' });
+  return { w, h, u, kind, sleet, angle, buckets, parts, rain, hits, puff, dot, drop, haze, period: 1 };
+}
+
+const BOUNCE_LIFE = 0.32;
+
+export function drawHail(ctx, sec, st) {
+  const { w, h, u, sleet, angle, buckets, parts, rain, hits, haze } = st;
+  const ca = Math.cos(angle), sa = Math.sin(angle);
+  const dir = Math.PI / 2 - angle; // 進む向き（真下から angle だけ傾ける）
+  // 空気中のもや：上（遠く）ほど濃い、冷たい白
+  if (haze > 0) {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, `rgba(214,222,230,${0.16 * haze})`);
+    g.addColorStop(0.6, `rgba(214,222,230,${0.08 * haze})`);
+    g.addColorStop(1, `rgba(226,232,238,${0.12 * haze})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  }
+  const span = h * 1.25, spanX = w + span * Math.tan(angle) + 80 * u;
+  const place = (p, speed, jit) => {
+    const d = speed * jit * sec;
+    const yy = ((p.y * span + d * ca) % span + span) % span - span * 0.12;
+    const xx = (((p.x * spanX + d * sa) % spanX) + spanX) % spanX - (angle > 0 ? span * Math.tan(angle) : 0) - 40 * u;
+    return [xx, yy];
+  };
+  const stamp = (s, x, y, scale = 1) => {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(dir); ctx.scale(scale, scale);
+    ctx.drawImage(s.c, -s.ox, -s.oy); ctx.restore();
+  };
+  // 雨の筋（みぞれ）：奥 → 手前
+  if (sleet) for (const p of rain) { const R = rain.sprites[p.k]; const [x, y] = place(p, R.speed, p.jit); ctx.globalAlpha = p.a; stamp(R.s, x, y); }
+  ctx.globalAlpha = 1;
+  // 氷の粒：奥 → 手前
+  for (const p of parts) {
+    const B = buckets[p.b];
+    let [x, y] = place(p, B.speed, p.jit);
+    if (sleet) x += Math.sin(sec * 5 + p.wob) * 2 * u * B.z; // とけかけは少しゆれる
+    ctx.globalAlpha = p.a;
+    stamp(B.variants[p.v], x, y);
+  }
+  ctx.globalAlpha = 1;
+  // 地面で跳ねる粒としぶき
+  for (const H of hits) {
+    const t = ((sec / BOUNCE_LIFE + H.t0) % 1) * BOUNCE_LIFE;
+    const k = t / BOUNCE_LIFE;
+    // 当たった瞬間の白いしぶき
+    const pa = (1 - k) * (sleet ? 0.55 : 0.35) * (0.5 + H.near * 0.5);
+    const pr = (4 + k * 10) * u * (0.6 + H.near * 0.8);
+    ctx.globalAlpha = pa;
+    ctx.drawImage(st.puff, H.x - pr, H.gy - pr * 0.55, pr * 2, pr * 1.1);
+    ctx.globalAlpha = 1;
+    for (const f of H.frags) {
+      const fx = H.x + f.vx * t, fy = H.gy + f.vy * t + 0.5 * 2200 * u * t * t;
+      if (fy > H.gy + 2 * u) continue;
+      ctx.globalAlpha = Math.min(1, (1 - k) * 1.6);
+      const s = sleet ? st.drop : st.dot;
+      ctx.save(); ctx.translate(fx, fy); ctx.rotate(Math.atan2(f.vy + 2200 * u * t, f.vx)); ctx.scale(f.s / u, f.s / u);
+      ctx.drawImage(s.c, -s.ox, -s.oy); ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+}
