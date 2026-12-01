@@ -1123,6 +1123,217 @@
     if (scroll && window.matchMedia && window.matchMedia("(max-width: 1100px)").matches) card.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  /* ---------- サプリ情報（特徴表・経験パッケージ・異才のエントリー） ---------- */
+
+  var supKind = "trait";
+  var supSelId = null;
+  var supDetailState = null;
+
+  function SUP() {
+    var o = state.supplements || (state.supplements = C.emptySupplements());
+    C.SUP_KINDS.forEach(function (k) { if (!Array.isArray(o[k.list])) o[k.list] = []; });
+    return o;
+  }
+  function supItems(kind) { return SUP()[C.supKindOf(kind).list]; }
+  function supFind(id) { return supItems(supKind).find(function (x) { return x.id === id; }) || null; }
+
+  function renderSupplements() {
+    var sup = SUP();
+    var tabs = clear($("supTabs"));
+    C.SUP_KINDS.forEach(function (k) {
+      tabs.appendChild(el("button", { type: "button", class: "chip", "aria-pressed": String(supKind === k.key), text: k.label + "（" + k.edition + "）" + (sup[k.list].length ? " " + sup[k.list].length : ""), onclick: function () {
+        if (supKind === k.key) return;
+        supKind = k.key; supClose(); renderSupplements();
+      } }));
+    });
+    var total = C.SUP_KINDS.reduce(function (n, k) { return n + sup[k.list].length; }, 0);
+    $("supCount").textContent = total ? total + "件" : "";
+    var kind = C.supKindOf(supKind);
+    $("supRoll").hidden = !kind.roll;
+    $("supRoll").textContent = kind.label + "を振る（1D6・1D10）";
+    var res = C.searchSupplements(supKind, supItems(supKind), $("supQuery").value);
+    var box = clear($("supResults"));
+    if (!supItems(supKind).length) {
+      box.appendChild(el("p", { class: "muted", text: kind.label + "はまだ登録されていません。「＋ 登録」か「JSONを読み込む」で追加してください。" }));
+    } else if (!res.length) {
+      box.appendChild(el("p", { class: "muted", text: "条件に合うものがありません。" }));
+    }
+    res.forEach(function (it) {
+      var sub = it.effect || it.description || "";
+      var card = el("article", { class: "occ-item" + (supSelId === it.id ? " selected" : ""), tabindex: "0", role: "button", "aria-pressed": String(supSelId === it.id), "aria-label": it.name + " の詳細を開く", "data-sup-id": it.id }, [
+        el("header", { class: "occ-head" }, [
+          kind.roll && it.code ? el("span", { class: "chip ed sup-code", text: it.code }) : null,
+          el("b", { class: "occ-name", text: it.name }),
+          it.source ? el("span", { class: "muted occ-src", text: it.source }) : null
+        ]),
+        sub ? el("div", { class: "occ-skills sup-sub", text: sub }) : null
+      ]);
+      card.addEventListener("click", function () { supOpen(it.id); });
+      card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); supOpen(it.id); } });
+      box.appendChild(card);
+    });
+    if (supSelId && (!supFind(supSelId) || supDetailState !== state)) renderSupDetail(false);
+  }
+
+  function supOpen(id) {
+    supSelId = id;
+    Array.prototype.forEach.call($("supResults").querySelectorAll(".occ-item"), function (n) {
+      var on = n.getAttribute("data-sup-id") === id;
+      n.classList.toggle("selected", on); n.setAttribute("aria-pressed", String(on));
+    });
+    renderSupDetail(true);
+  }
+  function supClose() {
+    supSelId = null;
+    $("supLayout").classList.remove("open");
+    clear($("supDetail"));
+    Array.prototype.forEach.call($("supResults").querySelectorAll(".occ-item.selected"), function (n) { n.classList.remove("selected"); n.setAttribute("aria-pressed", "false"); });
+  }
+
+  function renderSupDetail(scroll) {
+    var it = supSelId && supFind(supSelId);
+    var box = clear($("supDetail"));
+    supDetailState = state;
+    if (!it) { supSelId = null; $("supLayout").classList.remove("open"); return; }
+    $("supLayout").classList.add("open");
+    var kind = C.supKindOf(supKind);
+    var copyBox = el("textarea", { rows: "6", class: "occ-copy", spellcheck: "false", "aria-label": "コピー用テキスト（自由に直せます。保存はしません）" });
+    copyBox.value = C.supText(supKind, it);
+    var rows = [];
+    kind.fields.forEach(function (f) {
+      if (f[0] === "name" || f[0] === "code" || !it[f[0]]) return;
+      rows.push(el("h4", { text: f[1].replace(/（.*）$/, "") }));
+      if (f[0] === "tags") { rows.push(el("div", { class: "chips" }, String(it.tags).split(/[、,，]\s*/).filter(Boolean).map(function (t) { return el("span", { class: "chip", text: t }); }))); return; }
+      if (f[0] === "effects") { rows.push(el("ul", { class: "sup-effects" }, String(it.effects).split(/\r?\n/).filter(Boolean).map(function (l) { return el("li", { text: l.replace(/^[-・]\s*/, "") }); }))); return; }
+      rows.push(el("p", { class: "occ-desc" + (f[0] === "source" || f[0] === "memo" || f[0] === "note" ? " muted" : ""), text: it[f[0]] }));
+    });
+    var card = el("div", { class: "occ-detail-card" }, [
+      el("div", { class: "occ-detail-head" }, [
+        el("h3", { text: (kind.roll && it.code ? it.code + " " : "") + it.name }),
+        el("button", { type: "button", class: "icon-btn", title: "閉じる", "aria-label": "詳細を閉じる", text: "×", onclick: supClose })
+      ]),
+      el("div", { class: "occ-head" }, [el("span", { class: "chip ed", text: kind.edition }), el("span", { class: "chip", text: kind.label })]),
+    ].concat(rows).concat([
+      el("div", { class: "lib-links", style: "margin-top:10px" }, [
+        el("button", { type: "button", class: "btn small ghost", text: "編集", onclick: function () { supEdit(supKind, it); } }),
+        el("button", { type: "button", class: "btn small ghost", text: "複製", onclick: function () {
+          var c = Object.assign({}, it, { id: null, name: it.name + "（コピー）" });
+          supEdit(supKind, c, true);
+        } }),
+        el("button", { type: "button", class: "btn small ghost danger", text: "削除", onclick: function () {
+          confirmDialog("削除", "「" + it.name + "」を削除します。", "削除", true).then(function (ok) {
+            if (!ok) return;
+            var arr = supItems(supKind), i = arr.findIndex(function (x) { return x.id === it.id; });
+            if (i >= 0) arr.splice(i, 1);
+            Store.save(); supClose(); renderSupplements(); toast("削除しました：" + it.name);
+          });
+        } })
+      ]),
+      el("h4", { text: "コピー用テキスト" }),
+      copyBox,
+      el("div", { class: "lib-links" }, [
+        el("button", { type: "button", class: "btn small", text: "コピー", onclick: function () { copyText(copyBox.value, "「" + it.name + "」をコピーしました"); } }),
+        el("button", { type: "button", class: "btn small ghost", text: "作り直す", onclick: function () { copyBox.value = C.supText(supKind, it); } })
+      ]),
+      el("small", { class: "muted", text: "この欄は自由に直せます（保存はしません）。" })
+    ]));
+    box.appendChild(card);
+    if (scroll && window.matchMedia && window.matchMedia("(max-width: 1100px)").matches) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // 登録・編集フォーム。asNew は複製（新しい ID で登録）
+  function supEdit(kind, it, asNew) {
+    var k = C.supKindOf(kind);
+    var isNew = !it || asNew;
+    var src = it || {};
+    var inputs = {};
+    var long = { effect: 1, effects: 1, description: 1, note: 1, memo: 1 };
+    var parts = k.fields.map(function (f) {
+      var key = f[0];
+      var node = long[key] ? el("textarea", { rows: key === "effects" ? "6" : key === "effect" ? "3" : "2" }) : el("input", { type: "text" });
+      node.value = src[key] || "";
+      if (key === "code") node.placeholder = "例：3-5（1D6 と 1D10）";
+      if (key === "source") node.placeholder = "例：クトゥルフ2015 p.12";
+      if (key === "effect") node.placeholder = "原文を写さず、自分の言葉で短く";
+      inputs[key] = node;
+      var fl = field(f[1], node);
+      if (long[key] || key === "source") fl.classList.add("wide");
+      return fl;
+    });
+    openDialog((isNew ? "登録：" : "編集：") + k.label, el("div", { class: "lib-form" }, parts), [
+      { label: "やめる", value: "cancel" },
+      { label: isNew ? "登録" : "保存", value: "save" }
+    ], function () {
+      var o = { id: isNew ? null : it.id };
+      Object.keys(inputs).forEach(function (key) { o[key] = inputs[key].value; });
+      if (k.roll && String(o.code || "").trim() && !C.supCode(o.code)) return "ダイスは 1D6（1〜6）と 1D10（1〜10）の組で書いてください（例：3-5、1-10）。";
+      var n = C.normalizeSupEntry(k.key, o);
+      if (!n) return "名前を入れてください。";
+      n.updatedAt = Store.nowIso();
+      var arr = supItems(k.key);
+      var i = isNew ? -1 : arr.findIndex(function (x) { return x.id === it.id; });   // 読み込みで差し替わっていても ID で探す
+      if (i >= 0) arr[i] = n; else arr.push(n);
+      Store.save();
+      supKind = k.key; supSelId = n.id;
+      renderSupplements(); renderSupDetail(false);
+      toast((isNew ? "登録しました：" : "保存しました：") + n.name);
+      return null;
+    });
+  }
+
+  function supMerge(data) {
+    var added = 0, updated = 0;
+    C.SUP_KINDS.forEach(function (k) {
+      var arr = supItems(k.key);
+      (data[k.list] || []).forEach(function (n) {
+        var i = arr.findIndex(function (x) { return x.id === n.id; });
+        if (i >= 0) { arr[i] = n; updated++; } else { arr.push(n); added++; }
+      });
+    });
+    Store.save();
+    renderSupplements();
+    if (supSelId) renderSupDetail(false);   // 開いている項目が上書きされたら、新しい内容で描き直す
+    return { added: added, updated: updated };
+  }
+
+  function bindSupplements() {
+    $("supQuery").addEventListener("input", renderSupplements);
+    $("supAdd").addEventListener("click", function () { supEdit(supKind, null); });
+    $("supRoll").addEventListener("click", function () {
+      var kind = C.supKindOf(supKind);
+      var a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 10), code = a + "-" + b;
+      var hits = supItems(supKind).filter(function (x) { return x.code === code; });
+      if (!hits.length) { toast("出目 " + code + "：" + kind.label + "に未登録です。", "warn"); return; }
+      $("supQuery").value = ""; renderSupplements();
+      supOpen(hits[0].id);
+      toast("出目 " + code + "：" + hits.map(function (h) { return h.name; }).join("／"));
+    });
+    $("supExport").addEventListener("click", function () {
+      var sup = SUP();
+      if (!C.SUP_KINDS.some(function (k) { return sup[k.list].length; })) { toast("書き出すデータがありません。", "warn"); return; }
+      download("gm-monitor-supplements-" + Store.nowIso().slice(0, 10) + ".json", C.supExport(sup, Store.nowIso()));
+    });
+    $("supImport").addEventListener("click", function () {
+      pickJsonFile().then(function (text) {
+        if (!text) return;
+        var data;
+        try { data = C.parseSupImport(text); } catch (e) { toast("読み込めませんでした：" + e.message, "error"); return; }
+        confirmDialog("サプリ情報を読み込む", C.SUP_KINDS.map(function (k) { return k.label + " " + data[k.list].length + "件"; }).join("・") + (data.skipped ? "（名前の無い " + data.skipped + "件は飛ばします）" : "") + "。同じIDのものは上書き、それ以外は追加します。", "読み込む").then(function (ok) {
+          if (!ok) return;
+          var r = supMerge(data);
+          toast("追加 " + r.added + "件・上書き " + r.updated + "件");
+        });
+      });
+    });
+    $("supSample").addEventListener("click", function () {
+      var sample = {};
+      C.SUP_KINDS.forEach(function (k) { sample[k.list] = (C.SUP_SAMPLE[k.list] || []).map(function (o) { return C.normalizeSupEntry(k.key, o); }); });
+      var r = supMerge(sample);
+      toast("架空の入力例を入れました（" + (r.added ? "追加" : "上書き") + "）。");
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && supSelId && !document.querySelector("dialog[open]")) supClose(); });
+  }
+
   function bindOccupations() {
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && occSelId && !document.querySelector("dialog[open]")) occClose(); });
     $("occDetails").addEventListener("toggle", function () { if ($("occDetails").open) loadOccupations(); });
@@ -2648,6 +2859,7 @@
     renderRollNote();
     renderResistOptions();
     renderOccupations();
+    renderSupplements();
     renderColorActions();
     if (palCurrent) $("palToPcs").disabled = !visibleParticipants().length;
     renderLogResult();
@@ -2700,6 +2912,7 @@
     bindSkillControls();
     bindRollTools();
     bindOccupations();
+    bindSupplements();
     bindPalette();
     bindColors();
     bindChoice();

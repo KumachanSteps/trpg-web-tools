@@ -13,7 +13,7 @@
   function nowIso() { return new Date().toISOString(); }
 
   function emptyState() {
-    return { schemaVersion: SCHEMA_VERSION, revision: 0, savedAt: null, currentTableId: null, characters: {}, tables: [], library: C.emptyLibrary(), occNotes: {} };
+    return { schemaVersion: SCHEMA_VERSION, revision: 0, savedAt: null, currentTableId: null, characters: {}, tables: [], library: C.emptyLibrary(), occNotes: {}, supplements: C.emptySupplements() };
   }
 
   function newTable(name) {
@@ -52,6 +52,12 @@
     state.library = {};
     C.LIB_KINDS.forEach(function (k) {
       state.library[k.list] = (Array.isArray(lib[k.list]) ? lib[k.list] : []).map(function (o) { return C.normalizeLibraryEntry(k.key, o); }).filter(Boolean);
+    });
+    // サプリ情報（特徴表・経験パッケージ・異才のエントリー。全卓共通、利用者が登録したもの）
+    var sup = state.supplements && typeof state.supplements === "object" ? state.supplements : {};
+    state.supplements = {};
+    C.SUP_KINDS.forEach(function (k) {
+      state.supplements[k.list] = (Array.isArray(sup[k.list]) ? sup[k.list] : []).map(function (o) { return C.normalizeSupEntry(k.key, o); }).filter(Boolean);
     });
     // 職業ごとの自分用メモ（説明・特記・ポイントの式）。職業データの id をキーにする
     var notes = state.occNotes && typeof state.occNotes === "object" ? state.occNotes : {};
