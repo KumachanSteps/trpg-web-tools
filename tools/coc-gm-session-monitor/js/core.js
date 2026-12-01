@@ -1482,6 +1482,52 @@
     return { kind: "character", data: data };
   }
 
+  /*
+   * コマを編集しやすい文字の形にする／戻す（生成ダイアログで、貼り付ける前に手直しするため）
+   * ステータスは1行「ラベル 値/最大」（最大を省くと値と同じ）、パラメータは1行「ラベル 値」。
+   */
+  function komaToEditable(k) {
+    var d = (k && k.data) || {};
+    return {
+      name: d.name || "",
+      initiative: d.initiative == null ? "" : String(d.initiative),
+      status: (d.status || []).map(function (x) { return x.label + " " + x.value + (x.max != null && x.max !== x.value ? "/" + x.max : ""); }).join("\n"),
+      params: (d.params || []).map(function (x) { return x.label + " " + x.value; }).join("\n"),
+      commands: d.commands || "",
+      memo: d.memo || ""
+    };
+  }
+
+  function komaFromEditable(e, base) {
+    var out = JSON.parse(JSON.stringify(base || { kind: "character", data: {} }));
+    var d = out.data = out.data || {};
+    var errors = [];
+    d.name = String(e.name || "").trim() || d.name || "";
+    var ini = toNum(e.initiative);
+    d.initiative = isNum(ini) ? ini : 0;
+    d.status = [];
+    String(e.status || "").split(/\r?\n/).forEach(function (line, i) {
+      var t = line.trim();
+      if (!t) return;
+      if (t.normalize) t = t.normalize("NFKC");
+      var m = /^(.+?)\s+(-?\d+)\s*(?:\/\s*(-?\d+))?$/.exec(t);
+      if (!m) { errors.push("ステータス " + (i + 1) + "行目：「ラベル 値/最大」の形で（例：HP 12/12）"); return; }
+      var v = Number(m[2]);
+      d.status.push({ label: m[1], value: v, max: m[3] != null ? Number(m[3]) : v });
+    });
+    d.params = [];
+    String(e.params || "").split(/\r?\n/).forEach(function (line, i) {
+      var t = line.trim();
+      if (!t) return;
+      var m = /^(\S+)\s+(.+)$/.exec(t);
+      if (!m) { errors.push("パラメータ " + (i + 1) + "行目：「ラベル 値」の形で（例：STR 13）"); return; }
+      d.params.push({ label: m[1], value: m[2].trim() });
+    });
+    d.commands = String(e.commands || "").replace(/\r\n/g, "\n").replace(/\s+$/, "");
+    d.memo = String(e.memo || "").replace(/\r\n/g, "\n").replace(/\s+$/, "");
+    return { koma: out, errors: errors };
+  }
+
   // 複数体の名前：1体ならそのまま、2体以上は A, B, C…（27体目以降は数字）
   function pieceNames(base, count) {
     var n = Math.max(1, Math.min(26, Math.floor(Number(count) || 1)));
@@ -1926,6 +1972,8 @@
     sanCheckLines: sanCheckLines,
     creatureKoma: creatureKoma,
     pieceNames: pieceNames,
+    komaToEditable: komaToEditable,
+    komaFromEditable: komaFromEditable,
     normalizeLibraryEntry: normalizeLibraryEntry,
     parseLibraryImport: parseLibraryImport,
     libraryExport: libraryExport,

@@ -2215,20 +2215,71 @@
       });
       clear(list);
       pieces.forEach(function (pc) {
-        var json = JSON.stringify(C.creatureKoma(it, pc.st, { name: pc.name, attacks: o.attacks, abilityRolls: o.abilityRolls, memo: o.memo, secret: o.secret, color: o.color }));
-        var d = pc.st.derived;
-        var summary = C.LIB_STATS.filter(function (k) { return pc.st.values[k] !== undefined; }).map(function (k) { return k + " " + pc.st.values[k]; }).join(" ") + "　HP " + (d.HP == null ? "—" : d.HP) + "　DB " + (d.DB == null ? "—" : d.DB);
-        list.appendChild(el("div", { class: "koma-piece" }, [
-          el("div", { class: "koma-piece-head" }, [el("b", { text: pc.name }), el("button", { type: "button", class: "btn small", text: "コピー", onclick: function () { copyText(json, pc.name + " のコマJSONをコピーしました"); } })]),
-          el("small", { class: "muted", text: summary }),
-          el("textarea", { rows: "3", readonly: true, class: "koma-out", value: json, "aria-label": pc.name + " のコマJSON" })
-        ]));
+        pc.base = C.creatureKoma(it, pc.st, { name: pc.name, attacks: o.attacks, abilityRolls: o.abilityRolls, memo: o.memo, secret: o.secret, color: o.color });
+        pc.edit = C.komaToEditable(pc.base);
+        list.appendChild(pieceEditor(pc));
       });
+      syncBtn.hidden = pieces.length < 2;
     }
+
+    // 1体ぶんの手直し欄。入力するたびに JSON を作り直す
+    function pieceEditor(pc) {
+      var json = el("textarea", { rows: "4", readonly: true, class: "koma-out", "aria-label": pc.name + " のコマJSON" });
+      var err = el("small", { class: "koma-err", role: "alert" });
+      var inputs = {};
+      function refresh() {
+        Object.keys(inputs).forEach(function (k) { pc.edit[k] = inputs[k].value; });
+        var r = C.komaFromEditable(pc.edit, pc.base);
+        pc.errors = r.errors;
+        json.value = JSON.stringify(r.koma);
+        err.textContent = r.errors.join("　");
+      }
+      function box(key, label, rows, hint) {
+        var node = rows ? el("textarea", { rows: String(rows), spellcheck: "false" }) : el("input", { type: "text" });
+        node.value = pc.edit[key];
+        node.addEventListener("input", refresh);
+        inputs[key] = node;
+        return field(label, node, hint);
+      }
+      pc.reload = function () { Object.keys(inputs).forEach(function (k) { inputs[k].value = pc.edit[k]; }); refresh(); };
+      var wrap = el("div", { class: "koma-piece" }, [
+        el("div", { class: "koma-piece-head" }, [
+          el("b", { text: pc.name }),
+          el("button", { type: "button", class: "btn small", text: "JSONをコピー", onclick: function () {
+            refresh();
+            if (pc.errors.length) { toast("直してからコピーしてください：" + pc.errors[0], "error"); return; }
+            copyText(json.value, pc.edit.name + " のコマJSONをコピーしました");
+          } })
+        ]),
+        el("div", { class: "koma-edit" }, [
+          el("div", { class: "koma-edit-col" }, [
+            box("name", "名前"),
+            box("initiative", "イニシアティブ"),
+            box("status", "ステータス（1行に「ラベル 値/最大」）", 3),
+            box("params", "パラメータ（1行に「ラベル 値」）", 6)
+          ]),
+          el("div", { class: "koma-edit-col" }, [
+            box("commands", "チャットパレット", 9),
+            box("memo", "メモ", 4)
+          ])
+        ]),
+        err,
+        el("details", { class: "koma-json" }, [el("summary", { text: "JSONを見る" }), json])
+      ]);
+      refresh();
+      return wrap;
+    }
+
+    var syncBtn = el("button", { type: "button", class: "btn small ghost", text: "1体目のチャットパレット・メモを全員にそろえる", onclick: function () {
+      if (!pieces.length) return;
+      var first = pieces[0].edit;
+      pieces.slice(1).forEach(function (pc) { pc.edit.commands = first.commands; pc.edit.memo = first.memo; pc.reload(); });
+      toast("チャットパレットとメモをそろえました。");
+    } });
     [nameIn].forEach(function (n) { n.addEventListener("input", function () { build(false); }); });
     [countIn, statsIn, memoIn, atkIn, abIn, secretIn, colorOn, colorIn].forEach(function (n) { n.addEventListener("change", function () { build(false); }); });
     var body = el("div", { class: "koma-gen" }, [
-      el("p", { class: "hint", text: "1体ずつ「コピー」して、ココフォリアの盤面に貼り付けるとコマができます。2体以上は名前に A・B・C… が付きます。ダメージの DB はコマのパラメータ「DB」を参照するので、盤面でDBを書き換えても使えます。" }),
+      el("p", { class: "hint", text: "1体ずつ「JSONをコピー」して、ココフォリアの盤面に貼り付けるとコマができます。2体以上は名前に A・B・C… が付きます。ダメージの DB はコマのパラメータ「DB」を参照するので、盤面でDBを書き換えても使えます。" }),
       el("div", { class: "koma-opts" }, [
         field("名前", nameIn), field("体数", countIn), field("能力値", statsIn), field("メモ", memoIn),
         el("label", { class: "check" }, [atkIn, " 攻撃の判定とダメージ"]),
@@ -2236,7 +2287,8 @@
         el("label", { class: "check" }, [secretIn, " 非公開で置く"]),
         el("label", { class: "check" }, [colorOn, " 名前の色 ", colorIn])
       ]),
-      el("div", { class: "lib-links", style: "margin:6px 0" }, [el("button", { type: "button", class: "btn small ghost", text: "振り直す（ロール時）", onclick: function () { build(true); } })]),
+      el("div", { class: "lib-links", style: "margin:6px 0" }, [el("button", { type: "button", class: "btn small ghost", text: "振り直す（ロール時）", onclick: function () { build(true); } }), syncBtn]),
+      el("small", { class: "muted", text: "下の欄はコピー前に自由に直せます（上の設定を変えたり振り直したりすると、手直しは作り直されます）。" }),
       list
     ]);
     build(true);

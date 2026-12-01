@@ -565,3 +565,23 @@ test("LIB-03 神話生物のコマ：DBパラメータ参照・能力値ロー�
   assert.deepEqual(C.pieceNames("深きもの", 3), ["深きもの A", "深きもの B", "深きもの C"]);
   assert.deepEqual(C.pieceNames("深きもの", 1), ["深きもの"]);
 });
+
+test("LIB-04 コマの手直し：文字の形と JSON の往復", () => {
+  const cr = C.normalizeLibraryEntry("creature", C.LIBRARY_SAMPLE.creatures[0]);
+  const k = C.creatureKoma(cr, C.creatureStats(cr, "avg"), { color: "#112233" });
+  const e = C.komaToEditable(k);
+  assert.ok(e.status.startsWith("HP 13\nMP 11"));
+  assert.ok(e.params.includes("DB +1D4"));
+  const back = C.komaFromEditable(e, k);
+  assert.deepEqual(back.errors, []);
+  assert.deepEqual(back.koma, k);
+  const ed = Object.assign({}, e, { name: "霧喰み・弱", status: "HP 8/13\nSAN 0", params: "STR 9\n装甲 なし（霧の体）", commands: "CCB<=60 【絡みつく霧】\n", memo: "弱っている\n" , initiative: "9" });
+  const r = C.komaFromEditable(ed, k);
+  assert.deepEqual(r.koma.data.status, [{ label: "HP", value: 8, max: 13 }, { label: "SAN", value: 0, max: 0 }]);
+  assert.deepEqual(r.koma.data.params, [{ label: "STR", value: "9" }, { label: "装甲", value: "なし（霧の体）" }]);
+  assert.equal(r.koma.data.commands, "CCB<=60 【絡みつく霧】");
+  assert.equal(r.koma.data.memo, "弱っている");
+  assert.equal(r.koma.data.initiative, 9);
+  assert.equal(r.koma.data.color, "#112233");
+  assert.equal(C.komaFromEditable(Object.assign({}, e, { status: "HPだけ" }), k).errors.length, 1);
+});

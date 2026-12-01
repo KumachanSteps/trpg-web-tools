@@ -496,10 +496,17 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 }
 
 /* 神話生物のコマ生成 (v0.83) */
-.koma-gen { min-width: min(640px, 100%); }
 .koma-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; align-items: end; }
-.koma-list { display: flex; flex-direction: column; gap: 10px; max-height: 50vh; overflow: auto; }
+.koma-list { display: flex; flex-direction: column; gap: 10px; max-height: 58vh; overflow: auto; }
 .koma-piece { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--surface-2); }
 .koma-piece-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .koma-piece textarea.koma-out { margin-top: 4px; font-size: 11px; }
+.koma-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 12px; margin-top: 6px; }
+.koma-edit-col { display: flex; flex-direction: column; gap: 6px; }
+.koma-edit textarea { width: 100%; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; }
+.koma-err { color: var(--danger); display: block; min-height: 0; }
+.koma-json summary { cursor: pointer; color: var(--sub); font-size: 12px; margin-top: 4px; }
+.koma-gen { min-width: 0; }
+dialog:has(.koma-gen) { width: min(1000px, calc(100vw - 32px)); }
+@media (max-width: 760px) { .koma-edit { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .koma-opts { grid-template-columns: 1fr; } }
