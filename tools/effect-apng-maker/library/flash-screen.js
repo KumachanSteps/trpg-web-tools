@@ -3,7 +3,8 @@
  *   style 'plain'  … 真っ白 → しばらく白いまま → なめらかに消える
  *   style 'glare'  … 外側から先に戻り、中央の白い焼けつきが最後まで残る
  *   style 'ring'   … 消えていく途中で、耳鳴りのように白さが2回ふわっと戻る
- * どれも 0 秒目から真っ白（入りの立ち上がりは 1 コマ以内）。
+ *   style 'stay'   … 白くなったまま戻らない（TK 2026-12-01 D）
+ * 入り（attack 秒）：透明から一気に白へ。中央から白い光がはじけて画面を埋める「バンッ」（TK 2026-12-01）。
  */
 import { clamp } from './kit.js';
 
@@ -11,7 +12,7 @@ const ease = t => { t = clamp(t); return t * t * (3 - 2 * t); }; // 白はしば
 
 /** sec 秒目の白さ（0..1）。hold = 白いままの秒数、fade = 戻るまでの秒数 */
 function whiteAt(sec, style, hold, fade) {
-  if (sec < hold) return 1;
+  if (sec < hold || style === 'stay') return 1;
   const k = 1 - ease((sec - hold) / fade);
   if (style === 'ring') {
     const t = (sec - hold) / fade;
@@ -21,7 +22,19 @@ function whiteAt(sec, style, hold, fade) {
   return k;
 }
 
-export function drawFlash(ctx, sec, { w, h, style = 'plain', hold = 0.3, fade = 1.4, tint = '255,255,255', cx = 0.5, cy = 0.5 }) {
+export function drawFlash(ctx, sec, { w, h, style = 'plain', hold = 0.3, fade = 1.4, tint = '255,255,255', cx = 0.5, cy = 0.5, attack = 0.1 }) {
+  // 入り：中央からはじける白（半径と濃さが一気に広がる）
+  if (attack > 0 && sec < attack) {
+    const k = clamp(sec / attack), x = cx * w, y = cy * h, R = Math.hypot(w, h) * 0.6;
+    const r = R * (0.08 + 1.4 * Math.pow(k, 0.7));
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${tint},1)`);
+    g.addColorStop(0.35 + 0.5 * k, `rgba(${tint},${0.6 + 0.4 * k})`);
+    g.addColorStop(1, `rgba(${tint},${Math.pow(k, 1.5)})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    return;
+  }
+  sec -= attack;
   const a = whiteAt(sec, style, hold, fade);
   if (a <= 0.003) return;
   if (style === 'glare') {
@@ -42,9 +55,9 @@ export function drawFlash(ctx, sec, { w, h, style = 'plain', hold = 0.3, fade = 
 
 /* ツールに登録する「閃光」 */
 export const flashEffect = {
-  setup(P, S) { return { w: S.w, h: S.h, style: P.style || 'plain', hold: P.hold ?? 0.3, tint: P.tint || '255,255,255' }; },
+  setup(P, S) { return { w: S.w, h: S.h, style: P.style || 'ring', hold: P.hold ?? 0.3, tint: P.tint || '255,255,255', attack: 0.1 }; },
   draw(ctx, t, P, st, S) {
     const sec = t * S.duration;
-    drawFlash(ctx, sec, { ...st, fade: Math.max(0.3, S.duration - st.hold - 0.05) });
+    drawFlash(ctx, sec, { ...st, fade: Math.max(0.3, S.duration - st.attack - st.hold - 0.05) });
   }
 };
