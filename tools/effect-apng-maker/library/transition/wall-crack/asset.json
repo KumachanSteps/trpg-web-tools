@@ -1,0 +1,146 @@
+{
+  "id": "transition.wall-crack",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-01",
+  "order": 14,
+  "category": "transition",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "name": {
+    "ja": "壁にひびが入る",
+    "en": "Wall cracks",
+    "ko": "벽에 금이 감",
+    "zh": "墙面开裂"
+  },
+  "desc": {
+    "ja": "画面をおおう黒（または白）の面に、ひびが入る。「一撃」はガッ！と一度で全面に走り、白い光がひびを駆け抜け、画面が揺れて小さなかけらが落ちる。「じわっと」は中央から外へひびが伸びていく。最後はひびの入った面のまま止まる。同じ模様の「壁が壊れる」と同じひびになる。",
+    "en": "A black (or white) wall covering the screen cracks. BANG: one hit sends cracks across the whole screen with a white flash running along them, a shake and small falling chips. Gradual: cracks spread from the centre outward. Ends on the cracked wall, with the same cracks as Wall breaks on the same pattern.",
+    "ko": "화면을 덮은 검정(또는 흰색) 면에 금이 간다. '한 방'은 쾅! 한 번에 전체로 금이 퍼지며 흰 빛이 금을 따라 달리고, 화면이 흔들리며 작은 조각이 떨어진다. '서서히'는 가운데에서 바깥으로 금이 뻗어 간다. 마지막은 금이 간 면으로 멈춘다. 같은 무늬의 '벽이 무너짐'과 같은 금이 된다.",
+    "zh": "覆盖画面的黑色（或白色）墙面出现裂纹。“一击”：一下子裂满全屏，白光沿裂纹疾走，画面震动并落下小碎块。“缓慢”：裂纹从中央向外延伸。最后停在开裂的墙面上。与同一图案的“墙面崩塌”裂纹相同。"
+  },
+  "tags": [
+    "壁",
+    "ひび",
+    "割れる",
+    "衝撃",
+    "黒",
+    "白",
+    "wall",
+    "crack",
+    "impact",
+    "벽",
+    "금",
+    "충격",
+    "墙",
+    "裂纹",
+    "冲击"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 1,
+    "min": 0.6,
+    "max": 3
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "hit",
+      "type": "select",
+      "label": {
+        "ja": "ひびの入り方",
+        "en": "Crack style",
+        "ko": "금이 가는 방식",
+        "zh": "开裂方式"
+      },
+      "default": "bang",
+      "options": [
+        {
+          "value": "bang",
+          "label": {
+            "ja": "一撃（BANG）",
+            "en": "BANG (single hit)",
+            "ko": "한 방 (BANG)",
+            "zh": "一击（BANG）"
+          }
+        },
+        {
+          "value": "run",
+          "label": {
+            "ja": "じわっと",
+            "en": "Gradual",
+            "ko": "서서히",
+            "zh": "缓慢"
+          }
+        }
+      ]
+    },
+    {
+      "key": "color",
+      "type": "select",
+      "label": {
+        "ja": "面の色",
+        "en": "Wall colour",
+        "ko": "벽 색",
+        "zh": "墙面颜色"
+      },
+      "default": "black",
+      "options": [
+        {
+          "value": "black",
+          "label": {
+            "ja": "黒",
+            "en": "Black",
+            "ko": "검정",
+            "zh": "黑"
+          }
+        },
+        {
+          "value": "white",
+          "label": {
+            "ja": "白",
+            "en": "White",
+            "ko": "흰색",
+            "zh": "白"
+          }
+        }
+      ]
+    },
+    {
+      "key": "shake",
+      "type": "range",
+      "label": {
+        "ja": "揺れの強さ",
+        "en": "Shake",
+        "ko": "흔들림 세기",
+        "zh": "震动强度"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    }
+  ],
+  "budget": {
+    "size": [
+      640,
+      360
+    ],
+    "fps": 24,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
