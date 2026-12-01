@@ -58,6 +58,7 @@ export const flashEffect = {
   setup(P, S) { return { w: S.w, h: S.h, style: P.style || 'ring', hold: P.hold ?? 0.3, tint: P.tint || '255,255,255', attack: 0.1 }; },
   draw(ctx, t, P, st, S) {
     const sec = t * S.duration;
-    drawFlash(ctx, sec, { ...st, fade: Math.max(0.3, S.duration - st.attack - st.hold - 0.05) });
+    const hold = Math.max(0, Math.min(Number(st.hold), S.duration - st.attack - 0.4)); // 戻る時間を必ず残し、最後のコマで透明に戻る
+    drawFlash(ctx, sec, { ...st, hold, fade: S.duration - st.attack - hold - 0.05 });
   }
 };
