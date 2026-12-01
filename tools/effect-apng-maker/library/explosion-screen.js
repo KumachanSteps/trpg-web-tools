@@ -5,6 +5,7 @@
  * prepareExplosion(opts) → st、drawExplosion(ctx, sec, st)
  */
 import { rng, clamp, TAU } from './kit.js';
+import { drawFlash } from './flash-screen.js';
 
 function makeCanvas(w, h) {
   if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(Math.max(1, Math.ceil(w)), Math.max(1, Math.ceil(h)));
@@ -232,9 +233,18 @@ export const explosionEffect = {
     const Z = EXP_SIZES[P.size] || EXP_SIZES.normal;
     const st = prepareExplosion({ w: S.w, h: S.h, seed: S.seed || 1, x: P.x ?? 0.5, y: P.y ?? 0.55, size: Z.size, debris: Z.debris * (P.debris ?? 1), sparks: Z.sparks * (P.debris ?? 1), res: 0.55 });
     st.end = S.duration;
+    st.fb = P.flashbang || 'none'; // 爆発のあとの閃光（TK 2026-12-01）：none / fade（白→2回ぶり返して戻る）/ stay（白いまま）
+    st.fbAt = 0.3;                  // 火球が見えてから、バンッと白くなる
     return st;
   },
-  draw(ctx, t, P, st, S) { drawExplosion(ctx, t * S.duration, st); }
+  draw(ctx, t, P, st, S) {
+    const sec = t * S.duration;
+    drawExplosion(ctx, sec, st);
+    if (st.fb === 'none' || sec < st.fbAt) return;
+    const hold = 0.25, attack = 0.1;
+    drawFlash(ctx, sec - st.fbAt, { w: st.w, h: st.h, cx: st.cx / st.w, cy: st.cy / st.h, attack, hold,
+      style: st.fb === 'stay' ? 'stay' : 'ring', fade: Math.max(0.3, S.duration - st.fbAt - attack - hold - 0.05) });
+  }
 };
 export const fireballsEffect = {
   setup(P, S) {

@@ -96,6 +96,46 @@
       ]
     },
     {
+      "key": "flashbang",
+      "type": "select",
+      "label": {
+        "ja": "爆発のあとの閃光",
+        "en": "Flash after the blast",
+        "ko": "폭발 후 섬광",
+        "zh": "爆炸后的闪光"
+      },
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": {
+            "ja": "なし",
+            "en": "None",
+            "ko": "없음",
+            "zh": "无"
+          }
+        },
+        {
+          "value": "fade",
+          "label": {
+            "ja": "白くなって戻る",
+            "en": "White, then fades back",
+            "ko": "하얗게 됐다가 돌아옴",
+            "zh": "变白后恢复"
+          }
+        },
+        {
+          "value": "stay",
+          "label": {
+            "ja": "白いまま",
+            "en": "Stays white",
+            "ko": "하얀 채로",
+            "zh": "保持白色"
+          }
+        }
+      ]
+    },
+    {
       "key": "x",
       "type": "range",
       "label": {
