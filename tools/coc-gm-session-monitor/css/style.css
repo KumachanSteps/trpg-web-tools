@@ -496,16 +496,22 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 }
 
 /* 神話生物のコマ生成 (v0.83) */
-.koma-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; align-items: end; }
-.koma-list { display: flex; flex-direction: column; gap: 10px; max-height: 58vh; overflow: auto; }
+.koma-opts { display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1.3fr); gap: 6px 12px; align-items: end; }
+.koma-checks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 8px 0 10px; }
+.koma-checks .btn { margin-left: auto; }
+.koma-checks .btn + .btn { margin-left: 0; }
+.koma-checks input[type=color] { width: 34px; height: 24px; padding: 0 2px; vertical-align: middle; }
+.koma-foot { display: block; margin-top: 8px; }
+.koma-list { display: flex; flex-direction: column; gap: 10px; }
 .koma-piece { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--surface-2); }
-.koma-piece-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.koma-piece-head { display: grid; grid-template-columns: minmax(0, 1fr) 120px auto; align-items: end; gap: 8px 12px; }
+.koma-piece-head > .btn { margin-bottom: 2px; }
 .koma-piece textarea.koma-out { margin-top: 4px; font-size: 11px; }
 .koma-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 12px; margin-top: 6px; }
 .koma-edit-col { display: flex; flex-direction: column; gap: 6px; }
 .koma-edit textarea { width: 100%; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; }
 .koma-err { color: var(--danger); display: block; min-height: 0; }
-.koma-rows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 30px; gap: 4px 6px; align-items: center; margin-top: 2px; }
+.koma-rows { display: grid; grid-template-columns: minmax(0, 1.2fr) 150px 30px; gap: 4px 6px; align-items: center; margin-top: 2px; }
 .koma-rows.with-max { grid-template-columns: minmax(0, 1.2fr) 72px 72px 30px; }
 .koma-rows-h { font-size: 11px; color: var(--sub); }
 .koma-rows input { width: 100%; min-width: 0; padding: 4px 8px; }
@@ -517,4 +523,4 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .koma-gen { min-width: 0; }
 dialog:has(.koma-gen) { width: min(1000px, calc(100vw - 32px)); }
 @media (max-width: 760px) { .koma-edit { grid-template-columns: 1fr; } }
-@media (max-width: 640px) { .koma-opts { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .koma-opts { grid-template-columns: 1fr; } .koma-piece-head { grid-template-columns: minmax(0, 1fr) 96px; } .koma-piece-head > .btn { grid-column: 1 / -1; } }
