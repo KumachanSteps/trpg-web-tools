@@ -49,7 +49,7 @@ function streakSprite({ R, L, B, core = '240,245,250', edge = '200,212,224', alp
 
 /* ひょうの粒：白くにごった氷の玉（少しいびつ）。上から光が当たり、芯は白く、ふちは青白く透ける。
    L だけ進む向きに短く流れる（速いシャッターで玉の形が見えるくらい）。r は形のための乱数 */
-function ballSprite({ R, L, B, alpha = 1, r }) {
+function ballSprite({ R, L, B, alpha = 1, r, slush = false }) {
   const pad = Math.ceil(R * 1.3 + B * 2 + 2);
   const bw = Math.ceil(R * 2.6 + 4), ball = makeCanvas(bw, bw), b = ball.getContext('2d');
   const c0 = bw / 2, n = 11, pts = [];
@@ -59,10 +59,17 @@ function ballSprite({ R, L, B, alpha = 1, r }) {
   b.quadraticCurveTo(pts[0][0], pts[0][1], (pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2);
   b.closePath();
   const g = b.createRadialGradient(c0 - R * 0.3, c0 - R * 0.35, R * 0.05, c0, c0, R * 1.15);
-  g.addColorStop(0, 'rgba(255,255,255,1)');
-  g.addColorStop(0.45, 'rgba(236,242,248,0.97)');
-  g.addColorStop(0.8, 'rgba(196,212,228,0.9)');
-  g.addColorStop(1, 'rgba(150,170,192,0.75)');
+  if (slush) { // とけかけの氷：灰色がかって半分透け、ぬれて光る
+    g.addColorStop(0, 'rgba(250,252,255,0.95)');
+    g.addColorStop(0.35, 'rgba(222,229,236,0.88)');
+    g.addColorStop(0.75, 'rgba(180,192,206,0.65)');
+    g.addColorStop(1, 'rgba(140,155,172,0.3)');
+  } else {
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.45, 'rgba(236,242,248,0.97)');
+    g.addColorStop(0.8, 'rgba(196,212,228,0.9)');
+    g.addColorStop(1, 'rgba(150,170,192,0.75)');
+  }
   b.fillStyle = g; b.fill();
   // 下側の影（立体感）
   b.save(); b.clip();
@@ -124,23 +131,23 @@ export function prepareHail({ w, h, seed = 1, kind = 'hail', amount = 1, angle =
   const buckets = [];
   for (let b = 0; b < DEPTH_BUCKETS; b++) {
     const z = (b + 0.5) / DEPTH_BUCKETS;
-    const R = (sleet ? (0.45 + Math.pow(z, 2.2) * 2.8) * 0.85 : 0.7 + Math.pow(z, 1.5) * 3.6) * u * size;
+    const R = (sleet ? 0.9 + Math.pow(z, 1.3) * 3.2 : 0.7 + Math.pow(z, 1.5) * 3.6) * u * size;
     const speed = (sleet ? 520 : 760) * u * (0.55 + z * 1.1);           // 手前ほど画面上で速い
-    const L = speed * (sleet ? 0.03 : 0.009);                           // シャッター中に流れる長さ（ひょうは玉の形が見える短さ）
+    const L = speed * (sleet ? 0.014 : 0.009);                           // シャッター中に流れる長さ（ひょうは玉の形が見える短さ）
     const focus = Math.abs(z - 0.55);                                    // 中ほどにピント
     const B = (z < 0.55 ? focus * 2.2 : focus * 12) * u;                  // 手前は大きくぼける
     const alpha = z < 0.2 ? 0.35 + z * 1.5 : z > 0.8 ? 0.38 : 0.85; // 手前のぼけた粒は淡く
     const variants = [];
     for (let v = 0; v < 3; v++) {
       const k = 0.8 + v * 0.2;
-      if (!sleet) { variants.push(ballSprite({ R: R * k, L: L * (0.85 + v * 0.15), B, alpha, r })); continue; }
+      variants.push(ballSprite({ R: R * k, L: L * (0.85 + v * 0.15), B, alpha, r, slush: sleet })); continue;
       variants.push(streakSprite({ R: R * k, L: L * (0.85 + v * 0.15), B, alpha, hi: sleet ? 0.4 : 0.9, slush: sleet ? 0.8 : 0,
         core: sleet ? '226,232,238' : '242,246,250', edge: sleet ? '180,192,204' : '205,216,228' }));
     }
     buckets.push({ z, R, speed, L, B, variants });
   }
   // 粒（奥ほど多い）
-  const N = Math.round((sleet ? 300 : 380) * amount);
+  const N = Math.round((sleet ? 330 : 380) * amount);
   const parts = [];
   for (let i = 0; i < N; i++) {
     const z = Math.pow(r(), 2.1);
@@ -168,7 +175,7 @@ export function prepareHail({ w, h, seed = 1, kind = 'hail', amount = 1, angle =
       const frags = [];
       const nf = sleet ? 3 + Math.floor(r() * 3) : 1 + Math.floor(r() * 3);
       for (let f = 0; f < nf; f++) frags.push({ vx: (r() - 0.5) * (sleet ? 90 : 140) * u, vy: -(sleet ? 40 + r() * 70 : 70 + r() * 170) * u * (0.6 + near * 0.6), s: (sleet ? 0.5 + r() * 0.8 : 0.7 + r() * 1.3) * u * (0.6 + near * 0.8) * size });
-      hits.push({ x: r() * w, gy, near, t0: r(), frags, life: sleet ? BOUNCE_LIFE : 0.55 + r() * 0.35,
+      hits.push({ x: r() * w, gy, near, t0: r(), frags, life: sleet ? 0.45 + r() * 0.3 : 0.55 + r() * 0.35, splat: sleet && r() < 0.6 ? (2 + r() * 3) * u * (0.6 + near * 0.8) * size : 0,
         ball: sleet ? null : { vx: (r() - 0.5) * 120 * u, vy: -(140 + r() * 260) * u * (0.6 + near * 0.6), R: (1.2 + r() * 2.2) * u * (0.6 + near * 0.7) * size } });
     }
   }
@@ -243,6 +250,13 @@ export function drawHail(ctx, sec, st) {
       const s = st.bounceBalls[0], sc = b.R / (3 * u);
       ctx.globalAlpha = Math.min(1, (1 - k) * 2.2);
       ctx.drawImage(s.c, bx - s.ox * sc, by - s.oy * sc, s.c.width * sc, s.c.height * sc);
+      ctx.globalAlpha = 1;
+    }
+    // みぞれ：つぶれたシャーベットが地面にしばらく残る
+    if (H.splat) {
+      ctx.globalAlpha = Math.max(0, 1 - k * 1.1) * 0.55;
+      ctx.fillStyle = 'rgba(222,230,238,1)';
+      ctx.beginPath(); ctx.ellipse(H.x, H.gy, H.splat * (1 + k * 0.4), H.splat * 0.32, 0, 0, Math.PI * 2); ctx.fill();
       ctx.globalAlpha = 1;
     }
     // 当たった瞬間の白いしぶき
