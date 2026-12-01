@@ -137,6 +137,8 @@ function renderBall(sec, st) {
 export function drawExplosion(ctx, sec, st) {
   sec -= st.delay || 0;
   const { w, h, u, cx, cy, R, ground, chunks, sp } = st;
+  // 動画の終わり（st.end 秒）には、火の粉も破片も残さない
+  const ef = st.end ? clamp((st.end - sec) / 0.25) : 1;
   if (sec < 0) return;
   // 1) 閃光：画面全体が白く焼ける
   const flash = Math.exp(-sec / 0.07) * clamp(sec / 0.015);
@@ -184,7 +186,7 @@ export function drawExplosion(ctx, sec, st) {
     const k = 1 - t / s.life, drag = (1 - Math.exp(-t * 2.2)) / 2.2, drag2 = (1 - Math.exp(-(t - 0.03) * 2.2)) / 2.2;
     const x = cx + s.vx * drag, y = cy + s.vy * drag + 160 * u * t * t;
     const x2 = cx + s.vx * Math.max(0, drag2), y2 = cy + s.vy * Math.max(0, drag2) + 160 * u * Math.max(0, t - 0.03) ** 2;
-    ctx.strokeStyle = `rgba(255,${Math.round(150 + 90 * k)},${Math.round(60 + 80 * k)},${Math.min(1, k * 1.4)})`;
+    ctx.strokeStyle = `rgba(255,${Math.round(150 + 90 * k)},${Math.round(60 + 80 * k)},${Math.min(1, k * 1.4) * ef})`;
     ctx.lineWidth = s.wdt * (0.5 + k * 0.5); ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x, y); ctx.stroke();
   }
   ctx.restore();
@@ -194,7 +196,7 @@ export function drawExplosion(ctx, sec, st) {
     const drag = (1 - Math.exp(-t * 1.4)) / 1.4;
     const x = cx + c.vx * drag, y = cy + c.vy * drag + 0.5 * 700 * u * t * t;
     if (y > h + 30 * u || x < -30 * u || x > w + 30 * u) continue;
-    const a = clamp(1 - (sec - 1.2) / 0.5);
+    const a = clamp(1 - (sec - 1.2) / 0.5) * ef;
     if (a <= 0) continue;
     for (let i = 2; i >= 0; i--) { // 残像
       const tt = Math.max(0, t - i * 0.02), dr = (1 - Math.exp(-tt * 1.4)) / 1.4;
@@ -210,12 +212,14 @@ export function drawExplosion(ctx, sec, st) {
 }
 
 /* いくつも続けて起きる小さな火球（煙なし）。count 個を、少しずつ時間をずらして画面のあちこちに */
-export function prepareFireballs({ w, h, seed = 1, count = 3, size = 0.2, spread = 1, span = 0.9, res = 0.6 }) {
+export function prepareFireballs({ w, h, seed = 1, count = 3, size = 0.2, spread = 1, span = 0.9, res = 0.6, total = 0 }) {
   const r = rng(seed * 433 + 21), list = [];
   for (let i = 0; i < count; i++) {
     const x = 0.5 + (r() - 0.5) * 0.7 * spread * (count > 1 ? 1 : 0), y = 0.5 + (r() - 0.5) * 0.5 * spread * (count > 1 ? 1 : 0);
     const delay = count > 1 ? (i / (count - 1)) * span * (0.7 + r() * 0.3) : 0;
-    list.push(prepareExplosion({ w, h, seed: seed * 17 + i, x, y, size: size * (0.75 + r() * 0.5), smoke: 0, debris: 0.35, sparks: 0.5, res, flash: 0.12, delay }));
+    const e = prepareExplosion({ w, h, seed: seed * 17 + i, x, y, size: size * (0.75 + r() * 0.5), smoke: 0, debris: 0.35, sparks: 0.5, res, flash: 0.12, delay });
+    if (total) e.end = total - delay; // 最後の爆発の火の粉も、動画の終わりまでに消える
+    list.push(e);
   }
   return { list };
 }
@@ -226,13 +230,15 @@ const EXP_SIZES = { normal: { size: 0.36, debris: 1, sparks: 1 }, big: { size: 0
 export const explosionEffect = {
   setup(P, S) {
     const Z = EXP_SIZES[P.size] || EXP_SIZES.normal;
-    return prepareExplosion({ w: S.w, h: S.h, seed: S.seed || 1, x: P.x ?? 0.5, y: P.y ?? 0.55, size: Z.size, debris: Z.debris * (P.debris ?? 1), sparks: Z.sparks * (P.debris ?? 1), res: 0.55 });
+    const st = prepareExplosion({ w: S.w, h: S.h, seed: S.seed || 1, x: P.x ?? 0.5, y: P.y ?? 0.55, size: Z.size, debris: Z.debris * (P.debris ?? 1), sparks: Z.sparks * (P.debris ?? 1), res: 0.55 });
+    st.end = S.duration;
+    return st;
   },
   draw(ctx, t, P, st, S) { drawExplosion(ctx, t * S.duration, st); }
 };
 export const fireballsEffect = {
   setup(P, S) {
-    return prepareFireballs({ w: S.w, h: S.h, seed: S.seed || 1, count: Math.round(P.count ?? 3), size: 0.2 * (P.size ?? 1), spread: P.spread ?? 1, span: Math.max(0, S.duration - 0.85), res: 0.6 });
+    return prepareFireballs({ w: S.w, h: S.h, seed: S.seed || 1, count: Math.round(P.count ?? 3), size: 0.2 * (P.size ?? 1), spread: P.spread ?? 1, span: Math.max(0, S.duration - 0.85), res: 0.6, total: S.duration });
   },
   draw(ctx, t, P, st, S) { drawFireballs(ctx, t * S.duration, st); }
 };
