@@ -937,6 +937,7 @@
   var occJobs = null, occLoading = false, occLimit = 30;
   var occSelId = null;          // 詳細を開いている職業
   var occCalc = {};             // ポイント計算の能力値（その場限り。保存しない）
+  var occDetailState = null;    // 詳細を描いたときの state（復元・全消去で入れ替わったら描き直す）
   var OCC_URL = "../three-skills-occupation-filter/occupations.json";
 
   function loadOccupations() {
@@ -981,6 +982,8 @@
 
   function renderOccupations() {
     renderOccPcChips();
+    // バックアップの復元・全消去で state が入れ替わったら、古いメモで上書きしないよう詳細を描き直す
+    if (occSelId && occDetailState && occDetailState !== state) renderOccDetail(false);
     if (!occJobs) return;
     var wanted = occSkillList();
     var res = C.searchOccupations(occJobs, {
@@ -1054,6 +1057,7 @@
   function renderOccDetail(scroll) {
     var job = occSelId && occJob(occSelId);
     var box = clear($("occDetail"));
+    occDetailState = state;
     if (!job) { $("occLayout").classList.remove("open"); return; }
     $("occLayout").classList.add("open");
     var note = occNotes()[job.id] || {};
