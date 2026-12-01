@@ -24,87 +24,85 @@ function noise2(seed) {
   return (x, y, oct = 4) => { let s = 0, a = 0.5, f = 1, m = 0; for (let i = 0; i < oct; i++) { s += a * n(x * f + i * 31, y * f + i * 17); m += a; a *= 0.5; f *= 2.1; } return s / m; };
 }
 
-/* 石の色（tone）：concrete 灰色、stone 茶色がかった石、brick れんが */
+/* 石の色（tone）：TK 2026-12-01「ほぼ影絵のように暗く、細部は描かない」。どれも黒に近い色味だけの違い */
 const TONES = {
-  concrete: [[118, 116, 112], [150, 147, 141]],
-  stone: [[112, 100, 86], [146, 132, 112]],
-  brick: [[128, 70, 52], [160, 98, 74]],
-  dark: [[70, 66, 62], [98, 94, 88]]
+  concrete: [30, 30, 31],
+  stone: [34, 29, 24],
+  brick: [40, 22, 18],
+  dark: [17, 16, 16]
 };
+export const toneRGB = t => TONES[t] || TONES.concrete;
 
-/** 石の塊のスプライト。size は外接の幅（px）。角ばった輪郭、面ごとの明暗、ざらつき、欠けた縁。 */
-export function rockSprite(seed, size, tone = 'concrete') {
-  const r = rng(seed), N = noise2(seed * 7 + 3);
-  const S = Math.ceil(size * 1.25) + 6, c = canvas(S, S), x = c.getContext('2d');
-  const cx = S / 2, cy = S / 2, R = size / 2;
-  // 角ばった輪郭：頂点 6〜10、半径にむら、ところどころ大きく欠ける
-  const n = 6 + Math.floor(r() * 5), pts = [];
-  const elong = 0.7 + r() * 0.5, rot = r() * Math.PI;
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 + (r() - 0.5) * 0.5;
-    let rr = R * (0.72 + r() * 0.3);
-    if (r() < 0.2) rr *= 0.75;
-    const px = Math.cos(a) * rr, py = Math.sin(a) * rr * elong;
-    pts.push([cx + px * Math.cos(rot) - py * Math.sin(rot), cy + px * Math.sin(rot) + py * Math.cos(rot)]);
+/* 凸包（石らしい外形のため。くぼみを作らない＝パズルのピースに見えない） */
+function hull(P) {
+  P = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const p of P) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+
+/**
+ * 石・がれきの外形（中心 0,0、外接半径 ≒ 1）。kind: 'rock' ごろっとした塊 / 'slab' 板状の破片 / 'shard' とがった欠片。
+ * 辺はまっすぐで、ところどころ小さく折れる（欠けた角）。大きなくぼみは作らない。
+ */
+export function debrisShape(r, kind = 'rock') {
+  let P = [];
+  if (kind === 'slab') {
+    const ar = 1.8 + r() * 1.6, hw = 1, hh = 1 / ar;
+    P = [[-hw, -hh], [hw * (0.7 + r() * 0.3), -hh * (0.8 + r() * 0.4)], [hw, hh * (0.6 + r() * 0.5)], [-hw * (0.8 + r() * 0.2), hh]];
+    // 折れた端（片側）はぎざぎざ
+    const n = 2 + Math.floor(r() * 3);
+    for (let i = 1; i <= n; i++) P.splice(1, 0, [hw * (0.75 + r() * 0.3), -hh + 2 * hh * i / (n + 1)]);
+  } else if (kind === 'shard') {
+    const L = 1, W = 0.5 + r() * 0.25;
+    P = [[-L, (r() - 0.5) * 0.2], [L * (0.2 + r() * 0.4), -W], [L, (r() - 0.5) * W], [L * (r() * 0.4), W * (0.7 + r() * 0.3)]];
+  } else {
+    const n = 7 + Math.floor(r() * 6), el = 0.62 + r() * 0.38;
+    for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, rr = 0.75 + r() * 0.25; P.push([Math.cos(a) * rr, Math.sin(a) * rr * el]); }
+    P = hull(P);
+    // 角を少し落とす（欠けた角）：一部の頂点を2点に割る
+    const Q = [];
+    for (let i = 0; i < P.length; i++) {
+      const p = P[i];
+      if (r() < 0.35) { const a = P[(i + P.length - 1) % P.length], b = P[(i + 1) % P.length], t = 0.12 + r() * 0.12;
+        Q.push([p[0] + (a[0] - p[0]) * t, p[1] + (a[1] - p[1]) * t], [p[0] + (b[0] - p[0]) * t, p[1] + (b[1] - p[1]) * t]); }
+      else Q.push(p);
+    }
+    P = Q;
   }
-  // 面（facet）：輪郭の各辺と、中心より少しずれた頂点とで三角形に分け、面ごとに向きを変える
-  const apex = [cx + (r() - 0.5) * R * 0.5, cy + (r() - 0.5) * R * 0.4];
-  const L = [-0.55, -0.7, 0.45]; // 左上からの光
-  const tc = TONES[tone] || TONES.concrete;
-  const bt = r(), base = tc[0].map((v, i) => v + (tc[1][i] - v) * bt);
-  const img = x.createImageData(S, S), D = img.data;
-  // 輪郭の内側判定と、各面の法線
-  const inside = (px, py) => { let s = false; for (let i = 0, j = n - 1; i < n; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > py) !== (yj > py) && px < (xj - xi) * (py - yi) / (yj - yi) + xi) s = !s; } return s; };
-  // 面（facet）：内側にばらまいた点のボロノイで、割れた平らな面に分ける。面ごとに外向き＋ばらつきの向き
-  const m = 5 + Math.floor(r() * 6), seeds = [];
-  while (seeds.length < m) { const sx = cx + (r() - 0.5) * R * 1.8, sy = cy + (r() - 0.5) * R * 1.8; if (inside(sx, sy)) seeds.push([sx, sy]); }
-  const faces = seeds.map(([sx, sy]) => {
-    const ox = (sx - cx) / R, oy = (sy - cy) / R;
-    let nx = ox * 1.1 + (r() - 0.5) * 0.9, ny = oy * 1.1 + (r() - 0.5) * 0.9, nz = 0.9 + r() * 0.5;
-    const k = Math.hypot(nx, ny, nz); return [nx / k, ny / k, nz / k];
-  });
-  const Lk = Math.hypot(...L), Ln = L.map(v => v / Lk);
-  for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
-    if (!inside(px + 0.5, py + 0.5)) continue;
-    let b1 = 0, d1 = 1e9, d2 = 1e9;
-    for (let i = 0; i < m; i++) { const d = (px - seeds[i][0]) ** 2 + (py - seeds[i][1]) ** 2; if (d < d1) { d2 = d1; d1 = d; b1 = i; } else if (d < d2) d2 = d; }
-    let [nx, ny, nz] = faces[b1];
-    const sc = 0.18 * (40 / size) ** 0.3, e = 0.9;
-    const h0 = N(px * sc, py * sc), hx = N((px + e) * sc, py * sc) - h0, hy = N(px * sc, (py + e) * sc) - h0;
-    nx -= hx * 1.4; ny -= hy * 1.4;
-    const k = Math.hypot(nx, ny, nz); nx /= k; ny /= k; nz /= k;
-    const dif = Math.max(0, nx * Ln[0] + ny * Ln[1] + nz * Ln[2]);
-    const ridge = clamp((Math.sqrt(d2) - Math.sqrt(d1)) / 1.6); // 面と面の境目は少し暗い
-    const grain = 0.92 + 0.16 * N(px * 0.8, py * 0.8, 2);
-    const spot = 0.85 + 0.15 * clamp((N(px * 0.06 + 9, py * 0.06, 3) - 0.4) * 4);
-    const lum = (0.22 + 0.62 * dif) * grain * spot * (0.8 + 0.2 * ridge); // 部屋の明るさに合うよう、全体は少し暗め
-    const o = (py * S + px) * 4;
-    D[o] = clamp(base[0] * lum / 255) * 255; D[o + 1] = clamp(base[1] * lum / 255) * 255; D[o + 2] = clamp(base[2] * lum / 255) * 255; D[o + 3] = 255;
+  const rot = r() * Math.PI * 2, c = Math.cos(rot), s = Math.sin(rot);
+  P = P.map(([x, y]) => [x * c - y * s, x * s + y * c]);
+  const m = Math.max(...P.map(([x, y]) => Math.hypot(x, y)));
+  return P.map(([x, y]) => [x / m, y / m]);
+}
+
+/** 外形を塗る（影絵：ほぼ黒一色、左上の縁だけごく薄く明るい。細部は描かない） */
+export function fillDebris(x, P, cx, cy, R, rgb, rim = 0.16) {
+  x.beginPath(); P.forEach(([px, py], i) => (i ? x.lineTo : x.moveTo).call(x, cx + px * R, cy + py * R)); x.closePath();
+  const g = x.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+  g.addColorStop(0, `rgb(${rgb.map(v => Math.round(v * 1.45 + 6)).join(',')})`); g.addColorStop(0.55, `rgb(${rgb.join(',')})`); g.addColorStop(1, `rgb(${rgb.map(v => Math.round(v * 0.7)).join(',')})`);
+  x.fillStyle = g; x.fill();
+  if (rim > 0) { // 左上を向いた辺だけに細い光
+    x.lineWidth = Math.max(0.8, R * 0.045); x.lineCap = 'round';
+    for (let i = 0; i < P.length; i++) {
+      const a = P[i], b = P[(i + 1) % P.length], nx = b[1] - a[1], ny = -(b[0] - a[0]), k = Math.hypot(nx, ny) || 1;
+      const lit = -(nx / k) * 0.6 - (ny / k) * 0.8; // 外向き法線が左上ほど明るい
+      if (lit < 0.25) continue;
+      x.strokeStyle = `rgba(150,145,138,${(rim * (lit - 0.25) / 0.75).toFixed(3)})`;
+      x.beginPath(); x.moveTo(cx + a[0] * R, cy + a[1] * R); x.lineTo(cx + b[0] * R, cy + b[1] * R); x.stroke();
+    }
   }
-  x.putImageData(img, 0, 0);
-  // 縁の欠け：細かい点で輪郭を削る＋暗い割れ線
-  x.globalCompositeOperation = 'destination-out';
-  for (let i = 0; i < Math.max(1, size * 0.05); i++) {
-    const j = Math.floor(r() * n), p = pts[j], q = pts[(j + 1) % n], t = 0.2 + r() * 0.6;
-    const ex = q[0] - p[0], ey = q[1] - p[1], el = Math.hypot(ex, ey), w = Math.min(el * 0.35, size * (0.06 + r() * 0.08));
-    const mx = p[0] + ex * t, my = p[1] + ey * t, ix = (cx - mx) / R, iy = (cy - my) / R;
-    x.beginPath(); x.moveTo(mx - ex / el * w, my - ey / el * w); x.lineTo(mx + ex / el * w, my + ey / el * w); x.lineTo(mx + ix * w * 0.9 + (r() - 0.5) * w, my + iy * w * 0.9); x.fill();
-  }
-  x.globalCompositeOperation = 'source-atop';
-  x.strokeStyle = 'rgba(20,18,16,0.3)'; x.lineWidth = Math.max(0.6, size * 0.012);
-  for (let i = 0; i < (size > 40 ? 2 : 0); i++) {
-    let px = apex[0] + (r() - 0.5) * R * 0.6, py = apex[1] + (r() - 0.5) * R * 0.6, a = r() * Math.PI * 2;
-    x.beginPath(); x.moveTo(px, py);
-    for (let k = 0; k < 5; k++) { a += (r() - 0.5) * 0.9; px += Math.cos(a) * R * 0.18; py += Math.sin(a) * R * 0.18; x.lineTo(px, py); }
-    x.stroke();
-  }
-  // 粉をかぶった明るい縁（上側）
-  x.globalCompositeOperation = 'source-atop';
-  const g = x.createLinearGradient(cx - R, cy - R, cx + R * 0.3, cy + R * 0.3);
-  g.addColorStop(0, 'rgba(225,218,205,0.22)'); g.addColorStop(0.5, 'rgba(225,218,205,0)');
-  x.fillStyle = g; x.fillRect(0, 0, S, S);
-  x.globalCompositeOperation = 'source-over';
-  return { c, S };
+}
+
+/** 石・がれきのスプライト。size は外接の幅（px）。 */
+export function rockSprite(seed, size, tone = 'concrete', kind = null) {
+  const r = rng(seed);
+  kind = kind || (r() < 0.6 ? 'rock' : r() < 0.7 ? 'slab' : 'shard');
+  const S = Math.ceil(size * 1.1) + 6, c = canvas(S, S), x = c.getContext('2d');
+  fillDebris(x, debrisShape(r, kind), S / 2, S / 2, size / 2, toneRGB(tone));
+  return { c, S, kind };
 }
 
 /** 砂ぼこりの雲（白っぽい茶色、ノイズでもくもく） */
@@ -150,8 +148,8 @@ const LEVELS = {
 };
 
 /** 揺れの強さ（0..1）：すぐ立ち上がり、しばらく続き、終わりの前に収まる */
-function envAt(sec, D) {
-  const up = clamp(sec / 0.25), down = clamp((D - 0.35 - sec) / (D * 0.35));
+function envAt(sec, D, hold = false) {
+  const up = clamp(sec / 0.25), down = hold ? 1 : clamp((D - 0.35 - sec) / (D * 0.35));
   return up * Math.min(1, down);
 }
 
@@ -185,12 +183,100 @@ export function prepareQuake({ w, h, seed = 1, level = 'strong', duration = 3, t
     const D = h + k.size * 0.6, t = (-k.vy + Math.sqrt(k.vy * k.vy + 2 * G * D)) / G;
     puffs.push({ t0: k.t0 + t, x: k.x + k.vx * t, R: k.size * 2.2, spr: Math.floor(r() * 4) });
   }
-  return { w, h, u, L, G, rocks, streams, grit, clouds, puffs, dust: [1, 2, 3, 4].map(i => dustSprite(seed * 10 + i)), duration, seed };
+  const pile = level === 'collapse' ? preparePile({ w, h, u, G, D: duration, r, tones }) : null;
+  return { w, h, u, L, G, rocks, streams, grit, clouds, puffs, pile, dust: [1, 2, 3, 4].map(i => dustSprite(seed * 10 + i)), darkDust: pile ? [1, 2, 3, 4].map(i => dustSprite(seed * 20 + i, 160, [58, 54, 50])) : null, duration, seed };
+}
+
+
+/**
+ * 天井が崩れる：数秒後に大きな黒い瓦礫が落ちてきて、下から積み重なり、最後は画面全体をふさぐ（TK 2026-12-01）。
+ * 柱ごとの高さ（積もった面）に合わせて、落ちる場所と止まる高さを前もって決める。
+ */
+/** 外形の上側の線（左→右、ローカル座標 px） */
+function upperOutline(P, R) {
+  const bins = new Map();
+  for (let j = 0; j < 160; j++) {
+    const q = j / 160 * P.length, a = P[Math.floor(q)], b = P[(Math.floor(q) + 1) % P.length], t = q - Math.floor(q);
+    const x = (a[0] + (b[0] - a[0]) * t) * R, y = (a[1] + (b[1] - a[1]) * t) * R, k = Math.round(x / 2);
+    if (!bins.has(k) || bins.get(k)[1] > y) bins.set(k, [x, y]);
+  }
+  return [...bins.values()].sort((a, b) => a[0] - b[0]);
+}
+
+function preparePile({ w, h, u, G, D, r, tones }) {
+  const tStart = clamp(D * 0.4, 1, 2), tFull = D - 0.22;
+  const cw = 4, nc = Math.ceil(w / cw) + 1, H = new Float32Array(nc).fill(h + 4 * u);
+  const rgb = toneRGB(tones[0] === 'concrete' && tones.length > 1 ? 'concrete' : tones[0]);
+  const chunks = [];
+  while (chunks.length < 260) {
+    let lowest = -1e9; for (let i = 0; i < nc; i++) lowest = Math.max(lowest, H[i]);
+    if (lowest < -0.02 * h) break;
+    const kind = r() < 0.72 ? 'rock' : 'slab', P = debrisShape(r, kind);
+    const R = (0.08 + Math.pow(r(), 1.5) * 0.14) * h * (chunks.length < 8 ? 1.3 : 1);
+    // 外形の柱ごとの上下（相対、x は中心から）
+    const rel = new Map();
+    for (let j = 0; j < 200; j++) { // 輪郭の線をなぞって上下を拾う
+      const q = j / 200 * P.length, a = P[Math.floor(q)], b = P[(Math.floor(q) + 1) % P.length], t = q - Math.floor(q);
+      const px = (a[0] + (b[0] - a[0]) * t) * R, py = (a[1] + (b[1] - a[1]) * t) * R, i = Math.round(px / cw);
+      const o = rel.get(i) || [1e9, -1e9]; o[0] = Math.min(o[0], py); o[1] = Math.max(o[1], py); rel.set(i, o);
+    }
+    const landAt = ci => { let y = 1e9; for (const [i, [, bot]] of rel) { const k = ci + i; if (k >= 0 && k < nc) y = Math.min(y, H[k] - bot); } return y; };
+    // いちばん深く沈める（すいている）場所へ：候補を8つ見る
+    let ci = 0, y = -1e9;
+    for (let k = 0; k < 8; k++) { const c = Math.round((-0.04 + r() * 1.08) * w / cw), yy = landAt(c); if (yy !== 1e9 && yy > y) { y = yy; ci = c; } }
+    if (y === -1e9) continue;
+    const x = ci * cw, prof = new Map([...rel].map(([i, v]) => [ci + i, v]));
+    y += R * 0.22; // 少しめり込ませて、すき間なく積もる
+    for (const [i, [top]] of prof) if (i >= 0 && i < nc) H[i] = Math.min(H[i], y + top);
+    { // すそ（下へ広がる山の斜面）も高さに入れる
+      const ks = [...prof.keys()], kL = Math.min(...ks), kR = Math.max(...ks), yL = y + prof.get(kL)[0], yR = y + prof.get(kR)[0];
+      for (let k = Math.max(0, kL - 80); k < kL; k++) H[k] = Math.min(H[k], yL + (kL - k) * cw / 1.2);
+      for (let k = kR + 1; k < Math.min(nc, kR + 80); k++) H[k] = Math.min(H[k], yR + (k - kR) * cw / 1.2);
+    }
+    chunks.push({ P, R, x, y, rgb, upper: upperOutline(P, R), spin: (r() - 0.5) * 1.6, prof: [...prof.entries()].filter(([i]) => i >= -2 && i <= nc + 2).sort((a, b) => a[0] - b[0]) });
+  }
+  // 着地の時刻：順番どおり、だんだん間隔が詰まる（最後はどさどさと）
+  const n = chunks.length;
+  chunks.forEach((c, i) => {
+    const q = i / Math.max(1, n - 1);
+    c.tl = tStart + 0.55 + (tFull - tStart - 0.6) * (1 - (1 - q) ** 1.25);
+    c.tf = Math.sqrt(2 * Math.max(0, c.y + c.R * 1.1) / G);
+  });
+  chunks.sort((a, b) => a.tl - b.tl);
+  return { chunks, tFull, cw, dustSeed: Math.floor(r() * 1e6) };
+}
+
+function drawPile(ctx, sec, st) {
+  const P = st.pile, { w, h, u, G } = st;
+  for (const c of P.chunks) {
+    const t0 = c.tl - c.tf; if (sec < t0) continue;
+    const t = sec - t0, landed = sec >= c.tl;
+    let y = landed ? c.y : c.y - (c.tf * c.tf - t * t) * G / 2;
+    if (landed) { const k = sec - c.tl; if (k < 0.12) y += Math.sin(k / 0.12 * Math.PI) * c.R * 0.04; } // どすっと沈む
+    const ang = landed ? 0 : c.spin * (c.tl - sec);
+    ctx.save(); ctx.translate(c.x, y); ctx.rotate(ang);
+    if (landed) { // 下は山の中身：外形の上側から画面の下まで、同じ暗い色で埋める
+      const U = c.upper, bot = h + 60 * u - y;
+      ctx.fillStyle = `rgb(${c.rgb.map(v => Math.round(v * 0.7)).join(',')})`;
+      ctx.beginPath(); U.forEach(([px, py], i) => (i ? ctx.lineTo : ctx.moveTo).call(ctx, px, py + 1));
+      ctx.lineTo(U[U.length - 1][0] + bot * 1.2, bot); ctx.lineTo(U[0][0] - bot * 1.2, bot); ctx.closePath(); ctx.fill();
+    }
+    fillDebris(ctx, c.P, 0, 0, c.R, c.rgb, 0.2);
+    ctx.restore();
+  }
+  // 着地したところで舞う、暗い砂ぼこり
+  for (const c of P.chunks) {
+    const t = sec - c.tl; if (t <= 0 || t > 0.9) continue;
+    const a = clamp(t / 0.08) * clamp(1 - t / 0.9) * 0.55, R = c.R * (1 + 1.2 * Math.sqrt(t));
+    ctx.globalAlpha = a; ctx.drawImage(st.darkDust[(c.x | 0) % 4], c.x - R, c.y - R * 0.9 - t * 30 * u, R * 2, R * 1.4);
+  }
+  ctx.globalAlpha = 1;
 }
 
 /** 揺れのずれ（px） */
 export function shakeAt(sec, st, k = 1) {
-  const e = envAt(sec, st.duration) * st.L.amp * st.u * k, T = 6.283;
+  let e = envAt(sec, st.duration, !!st.pile) * st.L.amp * st.u * k; const T = 6.283;
+  if (st.pile) for (const c of st.pile.chunks) { const t = sec - c.tl; if (t > 0 && t < 0.4) e += c.R / st.h * 40 * st.u * k * (1 - t / 0.4) ** 2; }
   const nx = Math.sin(T * 7.3 * sec + 1.1) * 0.55 + Math.sin(T * 12.7 * sec + 0.4) * 0.3 + Math.sin(T * 3.1 * sec) * 0.15;
   const ny = Math.sin(T * 9.1 * sec + 2.3) * 0.5 + Math.sin(T * 14.3 * sec + 0.9) * 0.3 + Math.sin(T * 2.3 * sec + 0.3) * 0.2;
   return [e * nx, e * ny * 0.7];
@@ -232,7 +318,7 @@ export function drawQuake(ctx, sec, st, image = null) {
   for (const k of st.rocks) {
     const t = sec - k.t0; if (t <= 0) continue;
     const y = -k.size * 0.7 + k.vy * t + G * t * t / 2; if (y - k.size > h) continue;
-    const x = k.x + k.vx * t, v = k.vy + G * t, sc = k.size / (k.spr.S / 1.25);
+    const x = k.x + k.vx * t, v = k.vy + G * t, sc = k.size / (k.spr.S / 1.1);
     const { c, S } = k.spr;
     ctx.save(); ctx.translate(x, y);
     const blur = Math.min(k.size * 0.6, v / 24 * 0.7);
@@ -252,7 +338,12 @@ export function drawQuake(ctx, sec, st, image = null) {
     ctx.globalAlpha = a; ctx.drawImage(st.dust[p.spr], p.x - R, h - R * 0.75 - t * 10 * u, R * 2, R * 2);
   }
   ctx.globalAlpha = 1;
+  if (st.pile) drawPile(ctx, sec, st);
   ctx.restore();
+  if (st.pile) { // 最後は画面全体を黒でふさぐ（揺れで端がのぞかないように）
+    const a = clamp((sec - st.pile.tFull + 0.12) / 0.12);
+    if (a > 0) { const c = st.pile.chunks[0].rgb; ctx.fillStyle = `rgba(${c.map(v => Math.round(v * 0.7)).join(',')},${a})`; ctx.fillRect(0, 0, w, h); }
+  }
 }
 
 export const quakeEffect = {
