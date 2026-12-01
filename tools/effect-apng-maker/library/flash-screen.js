@@ -15,9 +15,8 @@ function whiteAt(sec, style, hold, fade) {
   if (sec < hold || style === 'stay') return 1;
   const k = 1 - ease((sec - hold) / fade);
   if (style === 'ring') {
-    const t = (sec - hold) / fade;
-    const pulse = 0.22 * Math.max(0, Math.sin(t * Math.PI * 4)) * (1 - t); // 2回、白さがぶり返す
-    return clamp(k + pulse * k * 1.6);
+    const t = (sec - hold) / fade, bump = (c, w) => Math.exp(-(((t - c) / w) ** 2));
+    return clamp(k + 0.3 * bump(0.34, 0.07) + 0.3 * bump(0.6, 0.065)); // 2回、白さがはっきりぶり返す（0.89→1.0、0.53→0.66）
   }
   return k;
 }
