@@ -534,6 +534,7 @@
    * 職業技能ポイントの式は 6版の基本ルール「EDU×20」を既定にし、それ以外は利用者のメモ（occNotes）から出す。
    */
   function occDefaultFormulas(job) {
+    if (job && job.pointsFormula) return { points: String(job.pointsFormula), note: "職業データの登録値" };
     if (job && job.ruleType === "6e") return { points: "EDU×20", note: "6版の基本ルール" };
     if (job && job.ruleType === "7e") return { points: "", note: "7版は職業ごとに式が違うので、メモに書いてください" };
     return { points: "", note: "" };
@@ -560,6 +561,7 @@
     });
     var formula = note.formula || def.points;
     if (formula) lines.push("職業技能ポイント：" + formula);
+    if (job.credit) lines.push("信用：" + job.credit);
     if (note.traits) lines.push("特記：" + note.traits);
     return lines.join("\n");
   }
