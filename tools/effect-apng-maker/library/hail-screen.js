@@ -47,6 +47,44 @@ function streakSprite({ R, L, B, core = '240,245,250', edge = '200,212,224', alp
   return { c, ox: pad + L, oy: pad }; // ox,oy = 頭の位置
 }
 
+/* ひょうの粒：白くにごった氷の玉（少しいびつ）。上から光が当たり、芯は白く、ふちは青白く透ける。
+   L だけ進む向きに短く流れる（速いシャッターで玉の形が見えるくらい）。r は形のための乱数 */
+function ballSprite({ R, L, B, alpha = 1, r }) {
+  const pad = Math.ceil(R * 1.3 + B * 2 + 2);
+  const bw = Math.ceil(R * 2.6 + 4), ball = makeCanvas(bw, bw), b = ball.getContext('2d');
+  const c0 = bw / 2, n = 11, pts = [];
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, rr = R * (0.82 + r() * 0.3); pts.push([c0 + Math.cos(a) * rr, c0 + Math.sin(a) * rr * (0.88 + r() * 0.12)]); }
+  b.beginPath();
+  pts.forEach((q, i) => { const nx = pts[(i + 1) % n], mx = (q[0] + nx[0]) / 2, my = (q[1] + nx[1]) / 2; i ? b.quadraticCurveTo(q[0], q[1], mx, my) : b.moveTo(mx, my); });
+  b.quadraticCurveTo(pts[0][0], pts[0][1], (pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2);
+  b.closePath();
+  const g = b.createRadialGradient(c0 - R * 0.3, c0 - R * 0.35, R * 0.05, c0, c0, R * 1.15);
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(0.45, 'rgba(236,242,248,0.97)');
+  g.addColorStop(0.8, 'rgba(196,212,228,0.9)');
+  g.addColorStop(1, 'rgba(150,170,192,0.75)');
+  b.fillStyle = g; b.fill();
+  // 下側の影（立体感）
+  b.save(); b.clip();
+  const g2 = b.createLinearGradient(0, c0 - R, 0, c0 + R);
+  g2.addColorStop(0.55, 'rgba(90,105,125,0)'); g2.addColorStop(1, 'rgba(90,105,125,0.35)');
+  b.fillStyle = g2; b.fillRect(0, 0, bw, bw);
+  b.restore();
+  // つや
+  if (R > 1.4) { b.fillStyle = 'rgba(255,255,255,0.9)'; b.beginPath(); b.arc(c0 - R * 0.35, c0 - R * 0.4, R * 0.22, 0, Math.PI * 2); b.fill(); }
+  // 進む向き（右）へ短く流す：尾ほど淡い残像
+  const W = L + pad * 2 + bw, H = pad * 2;
+  const c = makeCanvas(W, H), x = c.getContext('2d');
+  if (B > 0.3) x.filter = `blur(${B.toFixed(2)}px)`;
+  const steps = Math.max(1, Math.ceil(L / Math.max(0.6, R * 0.35)));
+  for (let i = 0; i <= steps; i++) {
+    const f = i / steps;
+    x.globalAlpha = alpha * (i === steps ? 1 : 0.18 + 0.3 * f);
+    x.drawImage(ball, pad + L * f - c0 + bw / 2 - bw / 2, pad - c0);
+  }
+  return { c, ox: pad + L, oy: pad };
+}
+
 /* 雨の筋（細く長く、ほとんど透明） */
 function rainSprite({ L, wdt, alpha, B }) {
   const pad = Math.ceil(wdt + B * 2 + 2);
@@ -86,22 +124,23 @@ export function prepareHail({ w, h, seed = 1, kind = 'hail', amount = 1, angle =
   const buckets = [];
   for (let b = 0; b < DEPTH_BUCKETS; b++) {
     const z = (b + 0.5) / DEPTH_BUCKETS;
-    const R = (0.45 + Math.pow(z, 2.2) * 2.8) * u * size * (sleet ? 0.85 : 1);
+    const R = (sleet ? (0.45 + Math.pow(z, 2.2) * 2.8) * 0.85 : 0.7 + Math.pow(z, 1.5) * 3.6) * u * size;
     const speed = (sleet ? 520 : 760) * u * (0.55 + z * 1.1);           // 手前ほど画面上で速い
-    const L = speed * (sleet ? 0.03 : 0.022);                           // シャッター中に流れる長さ
+    const L = speed * (sleet ? 0.03 : 0.009);                           // シャッター中に流れる長さ（ひょうは玉の形が見える短さ）
     const focus = Math.abs(z - 0.55);                                    // 中ほどにピント
     const B = (z < 0.55 ? focus * 2.2 : focus * 12) * u;                  // 手前は大きくぼける
     const alpha = z < 0.2 ? 0.35 + z * 1.5 : z > 0.8 ? 0.38 : 0.85; // 手前のぼけた粒は淡く
     const variants = [];
     for (let v = 0; v < 3; v++) {
       const k = 0.8 + v * 0.2;
+      if (!sleet) { variants.push(ballSprite({ R: R * k, L: L * (0.85 + v * 0.15), B, alpha, r })); continue; }
       variants.push(streakSprite({ R: R * k, L: L * (0.85 + v * 0.15), B, alpha, hi: sleet ? 0.4 : 0.9, slush: sleet ? 0.8 : 0,
         core: sleet ? '226,232,238' : '242,246,250', edge: sleet ? '180,192,204' : '205,216,228' }));
     }
     buckets.push({ z, R, speed, L, B, variants });
   }
   // 粒（奥ほど多い）
-  const N = Math.round((sleet ? 300 : 700) * amount);
+  const N = Math.round((sleet ? 300 : 380) * amount);
   const parts = [];
   for (let i = 0; i < N; i++) {
     const z = Math.pow(r(), 2.1);
@@ -129,13 +168,19 @@ export function prepareHail({ w, h, seed = 1, kind = 'hail', amount = 1, angle =
       const frags = [];
       const nf = sleet ? 3 + Math.floor(r() * 3) : 1 + Math.floor(r() * 3);
       for (let f = 0; f < nf; f++) frags.push({ vx: (r() - 0.5) * (sleet ? 90 : 140) * u, vy: -(sleet ? 40 + r() * 70 : 70 + r() * 170) * u * (0.6 + near * 0.6), s: (sleet ? 0.5 + r() * 0.8 : 0.7 + r() * 1.3) * u * (0.6 + near * 0.8) * size });
-      hits.push({ x: r() * w, gy, near, t0: r(), frags });
+      hits.push({ x: r() * w, gy, near, t0: r(), frags, life: sleet ? BOUNCE_LIFE : 0.55 + r() * 0.35,
+        ball: sleet ? null : { vx: (r() - 0.5) * 120 * u, vy: -(140 + r() * 260) * u * (0.6 + near * 0.6), R: (1.2 + r() * 2.2) * u * (0.6 + near * 0.7) * size } });
     }
   }
+  // 地面に落ちて転がっている粒（ひょう）
+  const rest = [];
+  if (ground && !sleet) for (let i = 0; i < Math.round(60 * amount); i++) { const gy = h * (0.86 + Math.pow(r(), 0.7) * 0.15), near = (gy - h * 0.86) / (h * 0.15); rest.push({ x: r() * w, y: gy, R: (0.9 + r() * 1.8) * u * (0.6 + near * 0.7) * size, a: 0.5 + r() * 0.4, v: Math.floor(r() * 3) }); }
+  const restBalls = sleet ? [] : [0, 1, 2].map(() => ballSprite({ R: 3 * u, L: 0.01, B: 0, alpha: 1, r }));
+  const bounceBalls = restBalls;
   const puff = puffSprite(Math.ceil(14 * u), '232,238,244', 0.5);
   const dot = streakSprite({ R: 1.1 * u, L: 2.5 * u, B: 0.15 * u, alpha: 1, hi: 0.8 });
   const drop = streakSprite({ R: 0.7 * u, L: 2 * u, B: 0.2 * u, alpha: 0.7, hi: 0.5, core: '225,232,240', edge: '190,200,212' });
-  return { w, h, u, kind, sleet, angle, buckets, parts, rain, hits, puff, dot, drop, haze, period: 1 };
+  return { w, h, u, kind, sleet, angle, buckets, parts, rain, hits, rest, restBalls, bounceBalls, puff, dot, drop, haze, period: 1 };
 }
 
 const BOUNCE_LIFE = 0.32;
@@ -175,10 +220,26 @@ export function drawHail(ctx, sec, st) {
     stamp(B.variants[p.v], x, y);
   }
   ctx.globalAlpha = 1;
+  // 地面に転がっている粒
+  for (const q of st.rest || []) { const s = st.restBalls[q.v]; ctx.globalAlpha = q.a; const k = q.R / (3 * u); ctx.drawImage(s.c, q.x - s.ox * k, q.y - s.oy * k, s.c.width * k, s.c.height * k); }
+  ctx.globalAlpha = 1;
   // 地面で跳ねる粒としぶき
+  const G = 2200 * u;
   for (const H of hits) {
-    const t = ((sec / BOUNCE_LIFE + H.t0) % 1) * BOUNCE_LIFE;
-    const k = t / BOUNCE_LIFE;
+    const life = H.life || BOUNCE_LIFE;
+    const t = ((sec / life + H.t0) % 1) * life;
+    const k = t / life;
+    if (H.ball) {
+      // ひょうそのものが2回はずむ（2回目は低く）
+      const b = H.ball, t1 = -2 * b.vy / G;
+      let bx = H.x + b.vx * t, by;
+      if (t < t1) by = H.gy + b.vy * t + 0.5 * G * t * t;
+      else { const tt = t - t1, vy2 = b.vy * 0.35; by = H.gy + vy2 * tt + 0.5 * G * tt * tt; if (by > H.gy) by = H.gy; }
+      const s = st.bounceBalls[0], sc = b.R / (3 * u);
+      ctx.globalAlpha = Math.min(1, (1 - k) * 2.2);
+      ctx.drawImage(s.c, bx - s.ox * sc, by - s.oy * sc, s.c.width * sc, s.c.height * sc);
+      ctx.globalAlpha = 1;
+    }
     // 当たった瞬間の白いしぶき
     const pa = (1 - k) * (sleet ? 0.55 : 0.35) * (0.5 + H.near * 0.5);
     const pr = (4 + k * 10) * u * (0.6 + H.near * 0.8);
