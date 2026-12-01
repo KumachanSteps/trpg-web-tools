@@ -2364,6 +2364,9 @@
         paint();
         window.addEventListener("wheel", onWheel, { passive: false });
         window.addEventListener("scroll", onScroll, { passive: true });
+        // キー・スクロールバー・ナビのボタン・タッチなど、ホイール以外で動かすときは止めるのをやめる
+        function release() { lock = null; lastWheel = 0; animUntil = 0; }
+        ["keydown", "pointerdown", "touchstart"].forEach(function (t) { window.addEventListener(t, release, { capture: true, passive: true }); });
       },
       toggle: function () {
         enabled = !enabled;
