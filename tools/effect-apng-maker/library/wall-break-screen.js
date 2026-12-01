@@ -63,7 +63,7 @@ function drawSmoke(ctx, smoke, sec, col, st, endFade = 1) {
     const al = s.a * Math.min(1, t / 0.08) * Math.pow(1 - q, 1.6);
     x.save();
     x.globalAlpha = al;
-    x.translate(s.x + s.vx * drag, s.y + s.vy * drag - 25 * st.u * t);
+    x.translate(s.x + s.vx * drag, s.y + s.vy * drag - (s.rise ?? 25) * st.u * t);
     x.rotate(s.rot + s.vr * t);
     x.drawImage(sp[s.k], -R, -R, R * 2, R * 2);
     x.restore();
@@ -230,4 +230,33 @@ export function drawWallBurst(ctx, sec, st, col = '14,14,16', dustCol = '205,200
     }
   }
   ctx.globalAlpha = 1;
+}
+
+/* ---------- C：面が砕けて場面が現れ、同時に破片が手前へ飛び散る（TK 2026-12-01） ----------
+ * けむりは画面の真ん中に浮かべず、下半分にしばらく低くたまってから消える。
+ */
+export function prepareWallCombo({ w, h, seed = 1, center = { x: 0.5, y: 0.5 }, pieces = 1 }) {
+  const reveal = prepareWallReveal({ w, h, seed, center, pieces });
+  const burst = prepareWallBurst({ w, h, seed: seed + 1, center, pieces });
+  reveal.smoke = [];
+  burst.smoke = [];
+  const r = rng(seed * 2741 + 13), u = h / 360;
+  const low = { w, h, u, smoke: Array.from({ length: Math.round(40 * Math.max(0.6, pieces)) }, () => {
+    const x0 = w * (0.05 + r() * 0.9), side = x0 < center.x * w ? -1 : 1;
+    return {
+      x: x0, y: h * (0.68 + r() * 0.3), vx: side * (20 + r() * 140) * u, vy: -(5 + r() * 25) * u,
+      r0: (40 + r() * 40) * u, r1: (150 + r() * 130) * u, rot: r() * TAU, vr: (r() - 0.5) * 0.4,
+      a: 0.22 + r() * 0.22, life: 1.2 + r() * 0.5, t0: REVEAL_HIT + 0.1 + r() * 0.35, k: Math.floor(r() * 4), rise: 6
+    };
+  }) };
+  return { reveal, burst, low };
+}
+
+export function drawWallCombo(ctx, sec, st, col = '14,14,16', dustCol = '178,172,165', shake = 1, end = 2) {
+  drawWallReveal(ctx, sec, st.reveal, col, dustCol, shake, end);
+  const endFade = Math.max(0, Math.min(1, (end - sec) / 0.3));
+  // 低くたまるけむり（上へはほとんど上がらない）
+  const L = st.low;
+  drawSmoke(ctx, L.smoke.map(s => s), sec, dustCol, L, endFade);
+  drawWallBurst(ctx, sec, st.burst, col, dustCol, end);
 }
