@@ -220,3 +220,19 @@ export function prepareFireballs({ w, h, seed = 1, count = 3, size = 0.2, spread
   return { list };
 }
 export function drawFireballs(ctx, sec, st) { for (const e of st.list) drawExplosion(ctx, sec, e); }
+
+/* ツールに登録する2つ（TK 2026-12-01） */
+const EXP_SIZES = { normal: { size: 0.36, debris: 1, sparks: 1 }, big: { size: 0.62, debris: 1.6, sparks: 1.8 }, huge: { size: 0.9, debris: 2.2, sparks: 2.5 } };
+export const explosionEffect = {
+  setup(P, S) {
+    const Z = EXP_SIZES[P.size] || EXP_SIZES.normal;
+    return prepareExplosion({ w: S.w, h: S.h, seed: S.seed || 1, x: P.x ?? 0.5, y: P.y ?? 0.55, size: Z.size, debris: Z.debris * (P.debris ?? 1), sparks: Z.sparks * (P.debris ?? 1), res: 0.55 });
+  },
+  draw(ctx, t, P, st, S) { drawExplosion(ctx, t * S.duration, st); }
+};
+export const fireballsEffect = {
+  setup(P, S) {
+    return prepareFireballs({ w: S.w, h: S.h, seed: S.seed || 1, count: Math.round(P.count ?? 3), size: 0.2 * (P.size ?? 1), spread: P.spread ?? 1, span: Math.max(0, S.duration - 0.85), res: 0.6 });
+  },
+  draw(ctx, t, P, st, S) { drawFireballs(ctx, t * S.duration, st); }
+};

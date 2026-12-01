@@ -1,0 +1,112 @@
+{
+  "id": "element.fireballs",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-01",
+  "order": 17,
+  "category": "element",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.3,
+  "name": {
+    "ja": "小さな火球の爆発",
+    "en": "Small fireball blasts",
+    "ko": "작은 화구 폭발",
+    "zh": "小火球爆炸"
+  },
+  "desc": {
+    "ja": "小さな火球がポンッと爆ぜて、黄→橙→赤に燃えつきる。煙は出ない。数を増やすと、画面のあちこちで少しずつ時間をずらして続けて起きる。",
+    "en": "Small fireballs pop and burn out from yellow to orange to deep red, with no smoke. With a higher count they go off one after another around the screen.",
+    "ko": "작은 화구가 펑 하고 터져 노랑→주황→빨강으로 타 버린다. 연기는 나지 않는다. 수를 늘리면 화면 여기저기서 조금씩 시간을 두고 이어서 터진다.",
+    "zh": "小火球砰地炸开，由黄到橙再到深红燃尽，不产生烟。增加数量后，会在画面各处依次接连爆炸。"
+  },
+  "tags": [
+    "爆発",
+    "火球",
+    "連続",
+    "炎",
+    "explosion",
+    "fireball",
+    "blast",
+    "fire",
+    "폭발",
+    "화구",
+    "爆炸",
+    "火球"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once",
+      "loop"
+    ]
+  },
+  "duration": {
+    "default": 1.8,
+    "min": 1,
+    "max": 4
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "count",
+      "type": "range",
+      "label": {
+        "ja": "数",
+        "en": "Count",
+        "ko": "개수",
+        "zh": "数量"
+      },
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "key": "size",
+      "type": "range",
+      "label": {
+        "ja": "大きさ",
+        "en": "Size",
+        "ko": "크기",
+        "zh": "大小"
+      },
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "key": "spread",
+      "type": "range",
+      "label": {
+        "ja": "広がり",
+        "en": "Spread",
+        "ko": "퍼짐",
+        "zh": "分布范围"
+      },
+      "min": 0.2,
+      "max": 1.4,
+      "step": 0.1,
+      "default": 1
+    }
+  ],
+  "budget": {
+    "size": [
+      640,
+      360
+    ],
+    "fps": 20,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

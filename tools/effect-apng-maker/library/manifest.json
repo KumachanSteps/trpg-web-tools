@@ -5057,6 +5057,275 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "element.explosion",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 16,
+   "category": "element",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.12,
+   "name": {
+    "ja": "爆発",
+    "en": "Explosion",
+    "ko": "폭발",
+    "zh": "爆炸"
+   },
+   "desc": {
+    "ja": "空中で爆発する。閃光で画面が白く焼け、火球がふくらみ、火の粉と破片が飛び、衝撃波の輪が広がる。火は煤に変わり、煙はその場で薄れて消える（2秒）。大きさは 標準・大きい・巨大。",
+    "en": "A mid-air explosion: a white flash, a swelling fireball, sparks and debris, and a shockwave ring. The fire turns to soot and the smoke dissolves in place (2s). Size: normal, big or huge.",
+    "ko": "공중에서 폭발한다. 섬광에 화면이 하얗게 타고, 화구가 부풀며 불똥과 파편이 날고 충격파의 고리가 퍼진다. 불은 그을음이 되고 연기는 그 자리에서 옅어져 사라진다(2초). 크기는 보통·크게·거대.",
+    "zh": "空中爆炸：闪光让画面一片白，火球膨胀，火星与碎片飞溅，冲击波环扩散。火焰化为烟炱，烟雾在原地消散（2秒）。大小可选：普通、大、巨大。"
+   },
+   "tags": [
+    "爆発",
+    "爆炎",
+    "火球",
+    "衝撃波",
+    "炎",
+    "explosion",
+    "blast",
+    "fireball",
+    "fire",
+    "폭발",
+    "화염",
+    "爆炸",
+    "火球"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once",
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 2,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "size",
+     "type": "select",
+     "label": {
+      "ja": "大きさ",
+      "en": "Size",
+      "ko": "크기",
+      "zh": "大小"
+     },
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": {
+        "ja": "標準",
+        "en": "Normal",
+        "ko": "보통",
+        "zh": "普通"
+       }
+      },
+      {
+       "value": "big",
+       "label": {
+        "ja": "大きい",
+        "en": "Big",
+        "ko": "크게",
+        "zh": "大"
+       }
+      },
+      {
+       "value": "huge",
+       "label": {
+        "ja": "巨大（画面いっぱい）",
+        "en": "Huge (fills the screen)",
+        "ko": "거대 (화면 가득)",
+        "zh": "巨大（充满画面）"
+       }
+      }
+     ]
+    },
+    {
+     "key": "x",
+     "type": "range",
+     "label": {
+      "ja": "横の位置",
+      "en": "Horizontal position",
+      "ko": "가로 위치",
+      "zh": "水平位置"
+     },
+     "min": 0.1,
+     "max": 0.9,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "key": "y",
+     "type": "range",
+     "label": {
+      "ja": "縦の位置",
+      "en": "Vertical position",
+      "ko": "세로 위치",
+      "zh": "垂直位置"
+     },
+     "min": 0.2,
+     "max": 0.85,
+     "step": 0.05,
+     "default": 0.55
+    },
+    {
+     "key": "debris",
+     "type": "range",
+     "label": {
+      "ja": "破片・火の粉の量",
+      "en": "Debris and sparks",
+      "ko": "파편·불똥 양",
+      "zh": "碎片与火星数量"
+     },
+     "min": 0,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "element/explosion",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "element.fireballs",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 17,
+   "category": "element",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.3,
+   "name": {
+    "ja": "小さな火球の爆発",
+    "en": "Small fireball blasts",
+    "ko": "작은 화구 폭발",
+    "zh": "小火球爆炸"
+   },
+   "desc": {
+    "ja": "小さな火球がポンッと爆ぜて、黄→橙→赤に燃えつきる。煙は出ない。数を増やすと、画面のあちこちで少しずつ時間をずらして続けて起きる。",
+    "en": "Small fireballs pop and burn out from yellow to orange to deep red, with no smoke. With a higher count they go off one after another around the screen.",
+    "ko": "작은 화구가 펑 하고 터져 노랑→주황→빨강으로 타 버린다. 연기는 나지 않는다. 수를 늘리면 화면 여기저기서 조금씩 시간을 두고 이어서 터진다.",
+    "zh": "小火球砰地炸开，由黄到橙再到深红燃尽，不产生烟。增加数量后，会在画面各处依次接连爆炸。"
+   },
+   "tags": [
+    "爆発",
+    "火球",
+    "連続",
+    "炎",
+    "explosion",
+    "fireball",
+    "blast",
+    "fire",
+    "폭발",
+    "화구",
+    "爆炸",
+    "火球"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once",
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 1.8,
+    "min": 1,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "count",
+     "type": "range",
+     "label": {
+      "ja": "数",
+      "en": "Count",
+      "ko": "개수",
+      "zh": "数量"
+     },
+     "min": 1,
+     "max": 8,
+     "step": 1,
+     "default": 3
+    },
+    {
+     "key": "size",
+     "type": "range",
+     "label": {
+      "ja": "大きさ",
+      "en": "Size",
+      "ko": "크기",
+      "zh": "大小"
+     },
+     "min": 0.5,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    },
+    {
+     "key": "spread",
+     "type": "range",
+     "label": {
+      "ja": "広がり",
+      "en": "Spread",
+      "ko": "퍼짐",
+      "zh": "分布范围"
+     },
+     "min": 0.2,
+     "max": 1.4,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "element/fireballs",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "horror.heartbeat",
    "version": 1,
    "status": "test",
