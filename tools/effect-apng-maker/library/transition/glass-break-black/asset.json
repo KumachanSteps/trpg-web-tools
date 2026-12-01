@@ -1,0 +1,96 @@
+{
+  "id": "transition.glass-break-black",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-01",
+  "order": 11,
+  "category": "transition",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "name": {
+    "ja": "ガラスが割れる（黒）",
+    "en": "Glass breaks (black)",
+    "ko": "유리가 깨짐 (검정)",
+    "zh": "玻璃碎裂（黑）"
+  },
+  "desc": {
+    "ja": "画面の周りから中央へ、バンッと3段階で黒いひびが入り、画面が揺れて細かなガラス片がこぼれ落ちる。最後のコマはひびの入った画面のまま残る。",
+    "en": "Black cracks slam in from the edges toward the centre in three quick steps, the screen shakes and small glass shards fall. The last frame stays cracked.",
+    "ko": "화면 가장자리에서 가운데로 검정 금이 쾅 하고 세 단계로 퍼지고, 화면이 흔들리며 작은 유리 조각이 떨어진다. 마지막 장면은 금이 간 화면으로 남는다.",
+    "zh": "黑色裂纹从画面四周向中央分三段猛然出现，画面震动，细小的玻璃碎片洒落。最后一帧保持裂开的画面。"
+  },
+  "tags": [
+    "ガラス",
+    "ひび",
+    "割れる",
+    "黒",
+    "glass",
+    "crack",
+    "black",
+    "유리",
+    "금",
+    "검정",
+    "玻璃",
+    "裂纹",
+    "黑"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 2,
+    "min": 1,
+    "max": 4
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "shake",
+      "type": "range",
+      "label": {
+        "ja": "揺れの強さ",
+        "en": "Shake",
+        "ko": "흔들림 세기",
+        "zh": "震动强度"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "key": "shards",
+      "type": "range",
+      "label": {
+        "ja": "破片の量",
+        "en": "Shards",
+        "ko": "조각 양",
+        "zh": "碎片数量"
+      },
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    }
+  ],
+  "budget": {
+    "size": [
+      640,
+      360
+    ],
+    "fps": 24,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

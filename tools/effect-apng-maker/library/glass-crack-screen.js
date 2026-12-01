@@ -587,3 +587,95 @@ export function drawScreenCracks(ctx, data, upto = 1, tone = 'white', layers = {
   ctx.restore();
   ctx.drawImage(A, 0, 0);
 }
+
+/*
+ * 「ガラスが割れる（白／黒）」の動き（TK 2026-12-01 で OK のもの）
+ *   ・バンッ：画面の周りのひび → 中ほど → 中央のひび、の3段階で一気に出る（0 / 1/12 / 1/6 秒）
+ *   ・段階ごとに画面が揺れて、すぐ収まる（中央のときがいちばん大きい）
+ *   ・段階ごとに、ひびの出た場所から細かいガラス片がキラッと光りながらこぼれ落ちる（あとから追加では落ちない）
+ * ひびの絵は3枚だけなので、はじめに描いておき、あとは揺れの分ずらして重ねる。
+ */
+const BREAK_STEPS = [{ t: 0, k: 0.55, amp: 9 }, { t: 1 / 12, k: 0.3, amp: 7 }, { t: 1 / 6, k: -1, amp: 14 }];
+
+export function prepareGlassBreak({ w, h, seed = 2, tone = 'white', shake = 1, shards = 1 }) {
+  const d = buildScreenCracks({ w, h, seed, detail: 0, organic: 1 });
+  const u = d.u, hub = d.hubs[0];
+  const pos = p => {
+    if (p.pts) return p.kind === 'line' ? p.pts[0] : p.pts[Math.floor(p.pts.length / 2)];
+    if (p.beads) return p.beads[Math.floor(p.beads.length / 2)];
+    if (p.x0 !== undefined) return [(p.x0 + (p.x1 ?? p.x0)) / 2, (p.y0 + (p.y1 ?? p.y0)) / 2];
+    return [p.x, p.y];
+  };
+  const far = Math.max(...[[0, 0], [w, 0], [0, h], [w, h]].map(([x, y]) => Math.hypot(x - hub.x, y - hub.y)));
+  const r = rng(4242);
+  const keyed = d.parts.map(p => { const [x, y] = pos(p); return { p, x, y, k: Math.hypot(x - hub.x, y - hub.y) / far + (r() - 0.5) * 0.08 }; });
+  // 3段階のひびの絵（揺れではみ出す分の余白をつける）
+  const pad = Math.ceil(30 * u * Math.max(1, shake));
+  const layers = {};
+  const frames = BREAK_STEPS.map(s => {
+    const c = makeCanvas(w + pad * 2, h + pad * 2);
+    const x = c.getContext('2d');
+    x.translate(pad, pad);
+    drawScreenCracks(x, { ...d, parts: keyed.filter(o => o.k >= s.k).map(o => o.p) }, 1, tone, layers);
+    return c;
+  });
+  // 揺れ
+  const sr = rng(99);
+  const imp = BREAK_STEPS.map(s => ({ ...s, ax: sr() < 0.5 ? -1 : 1, ay: (sr() - 0.5) * 1.6, ph: sr() * 6 }));
+  // 破片（24fps で作った動きを秒になおす）
+  const fr = rng(777), frags = [];
+  const srcs = keyed.filter(o => ['chip', 'streak', 'band', 'spike', 'beads'].includes(o.p.kind));
+  const spawn = (f, kMin, kMax, n) => {
+    const pool = srcs.filter(o => o.k >= kMin && o.k < kMax);
+    for (let i = 0; i < n && pool.length; i++) {
+      const o = pool[Math.floor(fr() * pool.length)];
+      const s = (1.2 + Math.pow(fr(), 2) * 4.5) * u, nv = 3 + Math.floor(fr() * 2);
+      const shape = Array.from({ length: nv }, (_, j) => { const a = (j / nv) * TAU + (fr() - 0.5) * 0.9, rr = s * (0.5 + fr() * 0.7); return [Math.cos(a) * rr, Math.sin(a) * rr * (0.4 + fr() * 0.6)]; });
+      frags.push({ f0: f + Math.floor(fr() * 3), x: o.x + (fr() - 0.5) * 30 * u, y: o.y + (fr() - 0.5) * 20 * u, vx: (fr() - 0.5) * 1.6 * u, vy: (-0.6 + fr() * 1.4) * u, rot: fr() * 6, vr: (fr() - 0.5) * 0.5, shape, a: 0.65 + fr() * 0.35 });
+    }
+  };
+  spawn(0, 0.55, 9, Math.round(34 * shards)); spawn(2, 0.3, 0.55, Math.round(26 * shards)); spawn(4, -1, 0.3, Math.round(40 * shards));
+  return { w, h, u, pad, frames, imp, frags, shake, col: tone === 'black' ? '0,0,0' : '255,255,255' };
+}
+
+/** sec 秒目の絵を描く */
+export function drawGlassBreak(ctx, sec, st) {
+  const { u, pad, frames, imp, frags, shake, col, h } = st;
+  let idx = -1;
+  BREAK_STEPS.forEach((s, i) => { if (sec >= s.t - 1e-6) idx = i; });
+  if (idx < 0) return;
+  const f = sec * 24; // 24fps のコマ数で数える
+  let sx = 0, sy = 0;
+  for (const s of imp) {
+    const t = f - s.t * 24;
+    if (t < 0) continue;
+    const e = Math.exp(-t / 2.6) * s.amp * u * shake;
+    sx += s.ax * Math.cos(t * 2.1 + s.ph) * e;
+    sy += s.ay * Math.sin(t * 2.6 + s.ph) * e;
+  }
+  // 揺れは整数ピクセルにまるめる（収まったあとのコマが同じ絵になり、APNG が軽くなる）
+  ctx.save();
+  ctx.translate(Math.round(sx), Math.round(sy));
+  ctx.drawImage(frames[idx], -pad, -pad);
+  const g = 0.42 * u;
+  ctx.fillStyle = `rgb(${col})`;
+  ctx.shadowColor = `rgba(${col},0.8)`;
+  ctx.shadowBlur = 3 * u;
+  for (const p of frags) {
+    const tt = f - p.f0;
+    if (tt < 0) continue;
+    const x = p.x + p.vx * tt, y = p.y + p.vy * tt + 0.5 * g * tt * tt;
+    if (y > h + 20 * u) continue;
+    const rot = p.rot + p.vr * tt, glint = 0.55 + 0.45 * Math.abs(Math.cos(rot * 1.7));
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.globalAlpha = p.a * glint * Math.min(1, (tt + 1) / 2);
+    ctx.beginPath();
+    p.shape.forEach(([a, b], j) => (j ? ctx.lineTo(a, b) : ctx.moveTo(a, b)));
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
