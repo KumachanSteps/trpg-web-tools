@@ -600,19 +600,13 @@ test("LIB-04 コマ：既定のステータス（HP・MP・装甲）と手直し
   assert.equal(C.komaFromEditable(Object.assign({}, e, { status: [{ label: "HP", value: "たくさん", max: "" }] }), k).errors.length, 1);
 });
 
-test("OCC-02 職業の詳細：ポイントの式・既定値・コピー用テキスト", () => {
-  const ab = { STR: 60, DEX: 70, EDU: 65, INT: 70 };
-  assert.equal(C.evalOccFormula("EDU×4", ab).value, 260);
-  assert.equal(C.evalOccFormula("EDU×2＋（STRかDEX）×2", ab).value, 270);   // 大きい方
-  assert.equal(C.evalOccFormula("EDU x 2 + DEX x 2", ab).value, 270);       // DEX の X は掛け算にしない
-  assert.equal(C.evalOccFormula("教育×20", { EDU: 13 }).value, 260);
-  assert.equal(C.evalOccFormula("EDU×2＋POW×2", ab).value, null);           // 能力値が足りない
-  assert.equal(C.evalOccFormula("よくわからない", ab), null);
+test("OCC-05 職業の詳細：ポイントの式の既定値・コピー用テキスト", () => {
   assert.equal(C.occDefaultFormulas({ ruleType: "6e" }).points, "EDU×20");
   assert.equal(C.occDefaultFormulas({ ruleType: "7e" }).points, "");
   assert.equal(C.normalizeOccNote({ description: "  ", formula: "" }), null);
   const job = { name: "医師", ruleType: "6e", sourceShort: "クトゥルフ2015", page: "p.1", skills: ["医学", "応急手当"], skillOptions: [{ label: "1つ", options: ["ラテン語", "心理学"] }] };
-  const t = C.occupationText(job, { traits: "信用 30-80" }, { points: 260, interest: 130 });
+  const t = C.occupationText(job, { traits: "信用 30-80" });
   assert.match(t, /^職業：医師（6版・クトゥルフ2015 p\.1）/);
-  assert.ok(t.includes("職業技能ポイント：EDU×20 = 260") && t.includes("趣味技能ポイント：INT×10 = 130") && t.includes("特記：信用 30-80"));
+  assert.ok(t.includes("職業技能ポイント：EDU×20") && !t.includes("INT") && t.includes("特記：信用 30-80"));
+  assert.ok(C.occupationText(Object.assign({}, job, { ruleType: "7e" }), { formula: "EDU×2＋DEX×2" }).includes("職業技能ポイント：EDU×2＋DEX×2"));
 });
