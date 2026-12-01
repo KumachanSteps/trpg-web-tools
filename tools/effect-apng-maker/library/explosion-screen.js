@@ -97,7 +97,7 @@ function renderBall(sec, st) {
   const bx = cx * res, by = (cy - rise) * res, br = rad * res;
   const x0 = Math.max(0, Math.floor(bx - br * 1.9)), x1 = Math.min(W, Math.ceil(bx + br * 1.9));
   const y0 = Math.max(0, Math.floor(by - br * 2.0)), y1 = Math.min(H, Math.ceil(by + br * (ground ? 1.1 : 1.8)));
-  const sc = 1.5 / br, tz = sec * 0.9;
+  const sc = 1.5 / Math.min(br, 0.42 * h * res), tz = sec * 0.9; // 大きな爆発ほど、もくもくの数が増える（形がぼやけて大味にならない）
   for (let py = y0; py < y1; py++) for (let px = x0; px < x1; px++) {
     let dx = (px - bx) / br, dy = (py - by) / br;
     if (ground && dy > 0) dy *= 1.9;                 // 地面の爆発は下がつぶれる（半球）
@@ -107,7 +107,7 @@ function renderBall(sec, st) {
     const qx = px * sc, qy = py * sc - sec * 0.9;
     const wx = noise.fbm(qx * 0.55, qy * 0.55, tz, 3), wy = noise.fbm(qx * 0.55 + 5.2, qy * 0.55 + 1.3, tz, 3);
     const ux = qx + wx * 1.1, uy = qy + wy * 1.1;
-    const bl = noise.billow(ux, uy, tz, 5);                    // もくもくの盛り上がり（0..1）
+    const bl = noise.billow(ux, uy, tz, st.oct || 5);                    // もくもくの盛り上がり（0..1）
     const n = noise.fbm(ux * 0.8 + 9, uy * 0.8, tz, 4);        // 熱のむら
     const shape = 1 - d + (bl - 0.33) * 1.1 + (n - 0.5) * 0.3;
     const dens = clamp((shape - (1 - fade) * 0.55) / 0.26); // 消えるときは薄い所から穴があくように
