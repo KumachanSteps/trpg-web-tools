@@ -420,3 +420,107 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
   .color-layout { grid-template-columns: minmax(0, 1fr); }
   .pal-box { position: static; max-height: none; overflow: visible; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 }
+
+/* ---------- 呪文・神話生物 (v0.80) ---------- */
+.lib-toolbar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 4px 0 8px; }
+.lib-toolbar input[type=search] { flex: 1 1 240px; min-width: 0; }
+.lib-toolbar select { width: auto; }
+.lib-tabs { flex-wrap: wrap; }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.lib-layout { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr) minmax(280px, 340px); gap: 14px; align-items: start; }
+.lib-layout.out-closed { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr) 40px; }
+.lib-out { position: sticky; top: var(--sticky-top, 120px); display: flex; gap: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); min-height: 200px; max-height: calc(100vh - var(--sticky-top, 120px) - 16px); }
+.lib-out-tab { flex: none; width: 38px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; background: var(--surface-3); color: var(--sub); border: 0; border-right: 1px solid var(--line); border-radius: var(--radius) 0 0 var(--radius); cursor: pointer; font: inherit; font-size: 13px; }
+.lib-out-tab:hover { color: var(--text); }
+.lib-out-tab-label { display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
+.lib-layout.out-closed .lib-out-tab { border-right: 0; border-radius: var(--radius); }
+.lib-layout.out-closed .lib-out-arrow { transform: rotate(180deg); }
+.lib-layout.out-closed .lib-out-body { display: none; }
+.lib-out-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; overflow: auto; }
+.lib-out-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; }
+.lib-out-head h3 { margin: 0; font-size: 14px; color: var(--gold); }
+#libOutText { width: 100%; flex: 1; min-height: 260px; resize: vertical; font-size: 13px; line-height: 1.6; }
+.lib-out-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.lib-lint { margin: 10px 0 0; padding: 8px 10px; border: 1px solid #6b5426; border-radius: 8px; background: rgba(232,185,96,.08); font-size: 13px; }
+.lib-lint b { color: var(--warn); }
+.lib-lint ul { margin: 4px 0 0; padding-left: 18px; }
+.rules-list { margin: 0; padding-left: 0; list-style: none; font-size: 14px; }
+.rules-list li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.rules-list b { color: var(--gold); margin-right: 6px; }
+@media (max-width: 1200px) {
+  .lib-layout, .lib-layout.out-closed { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); }
+  .lib-out { grid-column: 1 / -1; position: static; max-height: none; }
+  .lib-out-tab { flex-direction: row; width: auto; }
+  .lib-out { flex-direction: column; }
+  .lib-out-tab { border-right: 0; border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; padding: 8px 12px; justify-content: flex-start; }
+  .lib-out-tab-label { flex-direction: row; }
+  .lib-out-arrow { transform: rotate(90deg); }
+  .lib-layout.out-closed .lib-out-arrow { transform: rotate(-90deg); }
+}
+.lib-list { display: flex; flex-direction: column; gap: 4px; max-height: 70vh; overflow: auto; }
+.lib-item { display: block; width: 100%; text-align: left; background: var(--surface-2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; font: inherit; cursor: pointer; }
+.lib-item:hover { border-color: var(--line-strong); }
+.lib-item[aria-current=true] { border-color: var(--gold); background: var(--gold-soft); }
+.lib-item-name { font-weight: 700; }
+.lib-item-sub { display: block; font-size: 12px; color: var(--sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-empty { color: var(--sub); padding: 12px; border: 1px dashed var(--line-strong); border-radius: 8px; }
+.lib-detail { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; min-height: 200px; }
+.lib-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.lib-head h3 { margin: 0; font-size: 20px; }
+.lib-meta { color: var(--sub); font-size: 13px; }
+.lib-sec { margin-top: 12px; }
+.lib-sec h4 { margin: 0 0 6px; font-size: 13px; color: var(--gold); letter-spacing: .04em; }
+.lib-stats { border-collapse: collapse; font-size: 14px; }
+.lib-stats th, .lib-stats td { border: 1px solid var(--line); padding: 4px 8px; text-align: center; }
+.lib-stats th { background: var(--surface-3); font-weight: 700; }
+.lib-stats td.formula { color: var(--sub); font-size: 12px; }
+.lib-stats-wrap { overflow-x: auto; }
+.lib-derived { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+.lib-derived b { color: var(--gold); margin-right: 4px; }
+.lib-attacks { width: 100%; border-collapse: collapse; font-size: 14px; }
+.lib-attacks td { border-bottom: 1px solid var(--line); padding: 5px 6px; vertical-align: middle; }
+.lib-attacks td.btns { white-space: nowrap; text-align: right; }
+.lib-text { white-space: pre-wrap; margin: 0; }
+.lib-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.lib-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.lib-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.lib-form .wide { grid-column: 1 / -1; }
+.lib-form textarea { width: 100%; }
+.lib-form .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.lib-form .stat-grid label { display: flex; flex-direction: column; font-size: 12px; color: var(--sub); }
+@media (max-width: 900px) {
+  .lib-layout, .lib-layout.out-closed { grid-template-columns: minmax(0, 1fr); }
+  .lib-list { max-height: 260px; }
+  .lib-form { grid-template-columns: 1fr; }
+  .lib-form .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 神話生物のコマ生成 (v0.83) */
+.koma-opts { display: grid; grid-template-columns: 100px minmax(0, 1fr) 150px minmax(0, 1.3fr); gap: 6px 12px; align-items: end; }
+.koma-checks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 8px 0 10px; }
+.koma-checks .btn { margin-left: auto; }
+.koma-checks .btn + .btn { margin-left: 0; }
+.koma-checks input[type=color] { width: 34px; height: 24px; padding: 0 2px; vertical-align: middle; }
+.koma-foot { display: block; margin-top: 8px; }
+.koma-list { display: flex; flex-direction: column; gap: 10px; }
+.koma-piece { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--surface-2); }
+.koma-piece-head { display: grid; grid-template-columns: minmax(0, 1fr) 120px auto; align-items: end; gap: 8px 12px; }
+.koma-piece-head > .btn { margin-bottom: 2px; }
+.koma-piece textarea.koma-out { margin-top: 4px; font-size: 11px; }
+.koma-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 12px; margin-top: 6px; }
+.koma-edit-col { display: flex; flex-direction: column; gap: 6px; }
+.koma-edit textarea { width: 100%; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; }
+.koma-err { color: var(--danger); display: block; min-height: 0; }
+.koma-rows { display: grid; grid-template-columns: minmax(0, 1.2fr) 150px 30px; gap: 4px 6px; align-items: center; margin-top: 2px; }
+.koma-rows.with-max { grid-template-columns: minmax(0, 1.2fr) 72px 72px 30px; }
+.koma-rows-h { font-size: 11px; color: var(--sub); }
+.koma-rows input { width: 100%; min-width: 0; padding: 4px 8px; }
+.koma-rows input.koma-num { text-align: right; font-variant-numeric: tabular-nums; }
+.koma-del { width: 28px; height: 28px; padding: 0; }
+.koma-add { align-self: flex-start; margin-top: 4px; }
+.koma-rows-wrap { display: flex; flex-direction: column; }
+.koma-json summary { cursor: pointer; color: var(--sub); font-size: 12px; margin-top: 4px; }
+.koma-gen { min-width: 0; }
+dialog:has(.koma-gen) { width: min(1000px, calc(100vw - 32px)); }
+@media (max-width: 760px) { .koma-edit { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .koma-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .koma-piece-head { grid-template-columns: minmax(0, 1fr) 96px; } .koma-piece-head > .btn { grid-column: 1 / -1; } }

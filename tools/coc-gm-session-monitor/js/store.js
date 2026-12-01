@@ -13,7 +13,7 @@
   function nowIso() { return new Date().toISOString(); }
 
   function emptyState() {
-    return { schemaVersion: SCHEMA_VERSION, revision: 0, savedAt: null, currentTableId: null, characters: {}, tables: [] };
+    return { schemaVersion: SCHEMA_VERSION, revision: 0, savedAt: null, currentTableId: null, characters: {}, tables: [], library: C.emptyLibrary() };
   }
 
   function newTable(name) {
@@ -35,6 +35,7 @@
       choice: { selected: [], count: 1, secret: false, comment: "", nameMode: "name" },
       dice: { tables: [], current: null },
       report: { scenario: "", kp: "", edition: "auto", date: "" },
+      libOut: { text: "", mode: "kp", open: true },
       ui: { pinned: [], skill: { query: "", filter: "all", sort: "category", fill: true, rare: false, starFilled: true, threshold: 70, category: "", tag: "" } }
     };
   }
@@ -46,6 +47,12 @@
     if (state.schemaVersion > SCHEMA_VERSION) throw new Error("このツールより新しい版のデータです（schemaVersion " + state.schemaVersion + "）。");
     state.characters = state.characters && typeof state.characters === "object" ? state.characters : {};
     state.tables = Array.isArray(state.tables) ? state.tables : [];
+    // 呪文・神話生物（全卓共通、利用者が登録したもの）
+    var lib = state.library && typeof state.library === "object" ? state.library : {};
+    state.library = {};
+    C.LIB_KINDS.forEach(function (k) {
+      state.library[k.list] = (Array.isArray(lib[k.list]) ? lib[k.list] : []).map(function (o) { return C.normalizeLibraryEntry(k.key, o); }).filter(Boolean);
+    });
     state.tables = state.tables.map(function (t) {
       var base = newTable(t.name);
       var out = Object.assign(base, t);
@@ -55,6 +62,7 @@
       out.choice = Object.assign({ selected: [], count: 1, secret: false, comment: "", nameMode: "name" }, t.choice || {});
       out.dice = Object.assign({ tables: [], current: null }, t.dice || {});
       out.report = Object.assign({ scenario: "", kp: "", edition: "auto", date: "" }, t.report || {});
+      out.libOut = Object.assign({ text: "", mode: "kp", open: true }, t.libOut || {});
       out.ui = Object.assign({ pinned: [] }, t.ui || {});
       out.ui.skill = Object.assign({}, newTable().ui.skill, (t.ui && t.ui.skill) || {});
       out.participants = (Array.isArray(t.participants) ? t.participants : []).filter(function (p) {
@@ -156,7 +164,7 @@
     delete copy.format; delete copy.exportedAt;
     return {
       state: copy,
-      summary: { tables: copy.tables.length, characters: Object.keys(copy.characters).length, exportedAt: data.exportedAt || null }
+      summary: { tables: copy.tables.length, characters: Object.keys(copy.characters).length, library: C.LIB_KINDS.reduce(function (n, k) { return n + copy.library[k.list].length; }, 0), exportedAt: data.exportedAt || null }
     };
   }
 
