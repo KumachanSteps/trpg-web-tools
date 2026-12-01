@@ -28,6 +28,52 @@ function path(ctx, poly) {
   ctx.closePath();
 }
 
+/** けむりの元になる、ふわっとした不規則なかたまり（白、あとで色をつける） */
+function smokeSprite(seed) {
+  const S = 160, c = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(S, S) : Object.assign(document.createElement('canvas'), { width: S, height: S });
+  const x = c.getContext('2d'), r = rng(seed);
+  for (let i = 0; i < 60; i++) {
+    const a = r() * TAU, d = Math.pow(r(), 0.8) * S * 0.28, px = S / 2 + Math.cos(a) * d, py = S / 2 + Math.sin(a) * d, rr = S * (0.08 + r() * 0.16);
+    const g = x.createRadialGradient(px, py, 0, px, py, rr);
+    g.addColorStop(0, `rgba(255,255,255,${0.12 + r() * 0.12})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(px, py, rr, 0, TAU); x.fill();
+  }
+  return c;
+}
+const SPRITES = {};
+function sprites() { return SPRITES.list || (SPRITES.list = [1, 2, 3, 4].map(smokeSprite)); }
+/** けむり：中心から広がりながら大きくなり、ゆっくり薄れる */
+function makeSmoke(r, n, x0, y0, u, t0, spread = 1) {
+  return Array.from({ length: n }, () => {
+    const a = r() * TAU, sp = (40 + Math.pow(r(), 1.3) * 300 * spread) * u;
+    return { x: x0 + (r() - 0.5) * 40 * u, y: y0 + (r() - 0.5) * 30 * u, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.65, r0: (25 + r() * 35) * u, r1: (90 + r() * 140) * u, rot: r() * TAU, vr: (r() - 0.5) * 0.8, a: 0.35 + r() * 0.4, life: 0.9 + r() * 0.5, t0: t0 + r() * 0.1, k: Math.floor(r() * 4) };
+  });
+}
+function smokeLayer(w, h, st) { return st.smokeC || (st.smokeC = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h })); }
+function drawSmoke(ctx, smoke, sec, col, st, endFade = 1) {
+  const L = smokeLayer(st.w, st.h, st), x = L.getContext('2d'), sp = sprites();
+  x.clearRect(0, 0, st.w, st.h);
+  let any = false;
+  for (const s of smoke) {
+    const t = sec - s.t0;
+    if (t < 0 || t > s.life) continue;
+    any = true;
+    const q = t / s.life, drag = (1 - Math.exp(-t * 2.5)) / 2.5;
+    const R = s.r0 + (s.r1 - s.r0) * (1 - Math.pow(1 - q, 2));
+    const al = s.a * Math.min(1, t / 0.08) * Math.pow(1 - q, 1.6);
+    x.save();
+    x.globalAlpha = al;
+    x.translate(s.x + s.vx * drag, s.y + s.vy * drag - 25 * st.u * t);
+    x.rotate(s.rot + s.vr * t);
+    x.drawImage(sp[s.k], -R, -R, R * 2, R * 2);
+    x.restore();
+  }
+  if (!any) return;
+  // 白いけむりに色をつけて重ねる
+  x.save(); x.globalCompositeOperation = 'source-in'; x.fillStyle = `rgb(${col})`; x.fillRect(0, 0, st.w, st.h); x.restore();
+  ctx.save(); ctx.globalAlpha = endFade; ctx.drawImage(L, 0, 0); ctx.restore();
+}
+
 /** 粉じん：薄いもや＋細かな粒（色は col） */
 function makeDust(r, n, x0, y0, spread, u, t0) {
   return Array.from({ length: n }, () => {
@@ -94,13 +140,15 @@ export function prepareWallReveal({ w, h, seed = 1, center = { x: 0.5, y: 0.5 },
       life: 0.55 + r() * 0.25
     });
   });
-  const dust = makeDust(r, Math.round(900 * pieces), hx, hy, 260 * u, u, REVEAL_HIT);
-  return { w, h, u, hx, hy, far, list, dust };
+  const dust = makeDust(r, Math.round(120 * pieces), hx, hy, 260 * u, u, REVEAL_HIT);
+  const smoke = makeSmoke(r, 34, hx, hy, u, REVEAL_HIT, 1.2);
+  return { w, h, u, hx, hy, far, list, dust, smoke };
 }
 
 /** sec 秒目。col は面の色（'r,g,b'）、dustCol は粉じんの色 */
-export function drawWallReveal(ctx, sec, st, col = '14,14,16', dustCol = '205,200,194', shake = 1) {
-  const { w, h, u, hx, hy, far, list, dust } = st;
+export function drawWallReveal(ctx, sec, st, col = '14,14,16', dustCol = '205,200,194', shake = 1, end = 1.5) {
+  const { w, h, u, hx, hy, far, list, dust, smoke } = st;
+  const endFade = Math.max(0, Math.min(1, (end - sec) / 0.3)); // 最後には何も残さない
   ctx.save();
   if (sec >= REVEAL_HIT) {
     const t = sec - REVEAL_HIT, e = Math.exp(-t / 0.12) * 10 * u * shake;
@@ -127,7 +175,7 @@ export function drawWallReveal(ctx, sec, st, col = '14,14,16', dustCol = '205,20
       const tt = Math.max(0, t - i * 0.016);
       const [x, y, s, rot] = at(tt);
       ctx.save();
-      ctx.globalAlpha = (i ? 0.12 : 1) * fade;
+      ctx.globalAlpha = (i ? 0.12 : 1) * fade * endFade;
       ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
       path(ctx, p.local);
       ctx.fill();
@@ -136,9 +184,8 @@ export function drawWallReveal(ctx, sec, st, col = '14,14,16', dustCol = '205,20
   }
   ctx.globalAlpha = 1;
   // 粉じん
-  const ht = sec - REVEAL_HIT;
-  if (ht > 0) drawHaze(ctx, hx, hy, (120 + ht * 420) * u, 0.32 * Math.exp(-ht / 0.45), dustCol);
-  drawDust(ctx, dust, sec, dustCol);
+  drawSmoke(ctx, smoke, sec, dustCol, st, endFade);
+  drawDust(ctx, dust, sec, dustCol, 0.5 * endFade);
   ctx.restore();
 }
 
@@ -155,15 +202,16 @@ export function prepareWallBurst({ w, h, seed = 1, center = { x: 0.5, y: 0.5 }, 
     const poly = Array.from({ length: n }, (_, i) => { const b = (i / n) * TAU + (r() - 0.5) * 0.7, rr = R * (0.6 + r() * 0.55); return [Math.cos(b) * rr, Math.sin(b) * rr * (0.6 + r() * 0.5)]; });
     return { poly, a, dirx: Math.cos(a), diry: Math.sin(a) * 0.75, speed: (200 + r() * 560) * u, grow: 0.3 + r() * 1.6, spin: (r() - 0.5) * 9, fall: (300 + r() * 500) * u, delay: BURST_HIT + r() * 0.12, x0: hx + (r() - 0.5) * 30 * u, y0: hy + (r() - 0.5) * 20 * u };
   });
-  const dust = makeDust(r, Math.round(1100 * pieces), hx, hy, 120 * u, u, BURST_HIT);
-  return { w, h, u, hx, hy, chunks, dust };
+  const dust = makeDust(r, Math.round(140 * pieces), hx, hy, 120 * u, u, BURST_HIT);
+  const smoke = makeSmoke(r, 30, hx, hy, u, BURST_HIT, 1);
+  return { w, h, u, hx, hy, chunks, dust, smoke };
 }
 
-export function drawWallBurst(ctx, sec, st, col = '14,14,16', dustCol = '205,200,194') {
-  const { u, hx, hy, chunks, dust } = st;
-  const ht = sec - BURST_HIT;
-  if (ht > 0) drawHaze(ctx, hx, hy, (60 + ht * 520) * u, 0.38 * Math.exp(-ht / 0.5), dustCol);
-  drawDust(ctx, dust, sec, dustCol);
+export function drawWallBurst(ctx, sec, st, col = '14,14,16', dustCol = '205,200,194', end = 1.5) {
+  const { u, hx, hy, chunks, dust, smoke } = st;
+  const endFade = Math.max(0, Math.min(1, (end - sec) / 0.3)); // 最後には何も残さない
+  drawSmoke(ctx, smoke, sec, dustCol, st, endFade);
+  drawDust(ctx, dust, sec, dustCol, 0.5 * endFade);
   ctx.fillStyle = `rgb(${col})`;
   const order = chunks.filter(c => sec > c.delay).sort((a, b) => a.grow - b.grow);
   for (const c of order) {
@@ -174,7 +222,7 @@ export function drawWallBurst(ctx, sec, st, col = '14,14,16', dustCol = '205,200
       const x = hx + (c.x0 - hx + c.dirx * c.speed * tt) * (1 + tt * 1.1);
       const y = hy + (c.y0 - hy + c.diry * c.speed * tt) * (1 + tt * 1.1) + 0.5 * c.fall * tt * tt;
       ctx.save();
-      ctx.globalAlpha = i ? 0.12 : 1;
+      ctx.globalAlpha = (i ? 0.12 : 1) * endFade * Math.max(0, Math.min(1, 1 - (t - 0.6) / 0.3));
       ctx.translate(x, y); ctx.rotate(c.spin * tt); ctx.scale(s, s);
       path(ctx, c.poly);
       ctx.fill();
