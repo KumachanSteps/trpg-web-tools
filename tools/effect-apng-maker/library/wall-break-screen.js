@@ -154,6 +154,8 @@ export function drawWallReveal(ctx, sec, st, col = '14,14,16', dustCol = '205,20
     const t = sec - REVEAL_HIT, e = Math.exp(-t / 0.12) * 10 * u * shake;
     ctx.translate(Math.round(Math.cos(t * 60) * e), Math.round(Math.sin(t * 47) * e * 0.7));
   }
+  const face = st.only !== 'fx', fx = st.only !== 'face'; // 'face' = 面と破片だけ / 'fx' = けむり・粉じんだけ
+  if (face) {
   // まだ飛んでいない破片の分だけ、面が残る
   ctx.fillStyle = `rgb(${col})`;
   ctx.fillRect(-30 * u, -30 * u, w + 60 * u, h + 60 * u);
@@ -163,6 +165,7 @@ export function drawWallReveal(ctx, sec, st, col = '14,14,16', dustCol = '205,20
   ctx.restore();
   // 「壁にひびが入る」のあとに続けるときは、はじめからひびの入った面
   if (st.cracked) punchCracks(ctx, st, 1.01);
+  ctx.fillStyle = `rgb(${col})`;
   // 飛んでいる破片（小さいもの＝奥から先に）
   const flying = list.filter(p => sec > p.delay && sec - p.delay < p.life).sort((a, b) => a.grow - b.grow);
   for (const p of flying) {
@@ -185,9 +188,12 @@ export function drawWallReveal(ctx, sec, st, col = '14,14,16', dustCol = '205,20
     }
   }
   ctx.globalAlpha = 1;
+  }
   // 粉じん
-  drawSmoke(ctx, smoke, sec, dustCol, st, endFade);
-  drawDust(ctx, dust, sec, dustCol, 0.5 * endFade);
+  if (fx) {
+    drawSmoke(ctx, smoke, sec, dustCol, st, endFade);
+    drawDust(ctx, dust, sec, dustCol, 0.5 * endFade);
+  }
   ctx.restore();
 }
 
@@ -256,7 +262,9 @@ export function prepareWallCombo({ w, h, seed = 1, center = { x: 0.5, y: 0.5 }, 
 }
 
 export function drawWallCombo(ctx, sec, st, col = '14,14,16', dustCol = '178,172,165', shake = 1, end = 2) {
+  st.reveal.only = st.only;
   drawWallReveal(ctx, sec, st.reveal, col, dustCol, shake, end);
+  if (st.only === 'face') return;
   const endFade = Math.max(0, Math.min(1, (end - sec) / 0.3));
   // 低くたまるけむり（上へはほとんど上がらない）
   const L = st.low;
@@ -348,11 +356,12 @@ function flashCracks(ctx, rv, sec, reach) {
 
 const CRACK_STEPS = [{ t: 0, reach: 0.22, amp: 6 }, { t: 0.14, reach: 0.5, amp: 7 }, { t: 0.3, reach: 1.01, amp: 10 }];
 const RUN_TIME = 0.9; // mode 'run': 中心から外へ走り切るまでの秒数
-const runReach = sec => { const x = Math.min(1, Math.max(0, sec / RUN_TIME)); return 1.01 * (1 - Math.pow(1 - x, 1.6)); };
+const runReachAt = (sec, T) => { const x = Math.min(1, Math.max(0, sec / T)); return 1.01 * (1 - Math.pow(1 - x, 1.6)); };
+const runReach = sec => runReachAt(sec, RUN_TIME);
 const BIT_COL = '30,29,32', BIT_EDGE = 'rgba(88,86,92,0.55)'; // ほぼ黒のかけら（ふちだけ、ほんのり見える）
 
 /** mode: 'run'（中心からじわっと外へ走る） | 'bang'（一撃で一気に走る＋揺れ＋かけら） | 'steps'（3段） */
-export function prepareWallCrack({ w, h, seed = 1, center = { x: 0.5, y: 0.5 }, pieces = 1, mode = 'bang' }) {
+export function prepareWallCrack({ w, h, seed = 1, center = { x: 0.5, y: 0.5 }, pieces = 1, mode = 'bang', runTime = RUN_TIME }) {
   const rv = prepareWallReveal({ w, h, seed, center, pieces });
   crackEdges(rv);
   const r = rng(seed * 991 + 3), u = h / 360;
@@ -372,8 +381,8 @@ export function prepareWallCrack({ w, h, seed = 1, center = { x: 0.5, y: 0.5 }, 
     // ひびの先端が通りかかったところから、ぱらぱらこぼれる
     for (let i = 0; i < 40; i++) {
       const e = rv.edges[Math.floor(r() * rv.edges.length)];
-      let lo = 0, hi = RUN_TIME; // runReach(t0) = e.k0 となる t0
-      for (let k = 0; k < 20; k++) { const m = (lo + hi) / 2; if (runReach(m) < e.k0) lo = m; else hi = m; }
+      let lo = 0, hi = runTime; // runReach(t0) = e.k0 となる t0
+      for (let k = 0; k < 20; k++) { const m = (lo + hi) / 2; if (runReachAt(m, runTime) < e.k0) lo = m; else hi = m; }
       bit(e, hi + r() * 0.1, 0.8);
     }
   } else {
@@ -382,16 +391,18 @@ export function prepareWallCrack({ w, h, seed = 1, center = { x: 0.5, y: 0.5 }, 
       for (let i = 0; i < 14 && pool.length; i++) bit(pool[Math.floor(r() * pool.length)], s.t + r() * 0.06, 1);
     });
   }
-  return { rv, bits, u, w, h, mode };
+  return { rv, bits, u, w, h, mode, runTime };
 }
 
 /** sec 秒目。走り切ったあとは、ひびの入った面のまま止まる */
 export function drawWallCrack(ctx, sec, st, col = '14,14,16', shake = 1) {
   const { rv, bits, u, w, h, mode = 'steps' } = st;
+  const face = st.only !== 'fx', fx = st.only !== 'face';
+  const runReach = s2 => runReachAt(s2, st.runTime || RUN_TIME);
   let reach = 0, sx = 0, sy = 0;
   if (mode === 'run') {
     reach = runReach(sec);
-    const e = sec < RUN_TIME ? 1.2 * u * shake : 0; // 走っている間だけ、ごく小さく震える
+    const e = sec < (st.runTime || RUN_TIME) ? 1.2 * u * shake : 0; // 走っている間だけ、ごく小さく震える
     sx = Math.cos(sec * 90) * e; sy = Math.sin(sec * 73) * e * 0.7;
   } else if (mode === 'bang') {
     reach = 1.01 * Math.min(1, 0.35 + sec / 0.07); // ガッ！で一気に全面へ
@@ -408,13 +419,16 @@ export function drawWallCrack(ctx, sec, st, col = '14,14,16', shake = 1) {
   }
   ctx.save();
   ctx.translate(Math.round(sx), Math.round(sy));
-  ctx.fillStyle = `rgb(${col})`;
-  ctx.fillRect(-30 * u, -30 * u, w + 60 * u, h + 60 * u);
-  if (reach > 0) punchCracks(ctx, rv, reach);
+  if (face) {
+    ctx.fillStyle = `rgb(${col})`;
+    ctx.fillRect(-30 * u, -30 * u, w + 60 * u, h + 60 * u);
+    if (reach > 0) punchCracks(ctx, rv, reach);
+  }
+  if (!fx) { ctx.restore(); return; }
   if (mode === 'bang' && reach > 0) flashCracks(ctx, rv, sec, reach);
   // こぼれるかけら（下へ落ちて画面の外へ）
-  ctx.fillStyle = `rgb(${BIT_COL})`;
-  ctx.strokeStyle = BIT_EDGE;
+  ctx.fillStyle = `rgb(${st.bitCol || BIT_COL})`;
+  ctx.strokeStyle = st.bitEdge || BIT_EDGE;
   ctx.lineWidth = 0.8 * u;
   for (const b of bits) {
     const t = sec - b.t0;
@@ -429,3 +443,77 @@ export function drawWallCrack(ctx, sec, st, col = '14,14,16', shake = 1) {
   }
   ctx.restore();
 }
+
+/* ---------- ツールに登録する2つ（TK 2026-12-01） ----------
+ *   壁にひびが入る（演出）: ひびの入り方 = 一撃（BANG）/ じわっと
+ *   壁が壊れる（場面転換）: 先に入るひび = なし / 一撃 / じわっと → C で砕ける
+ * 面の色は黒か白。模様（S.seed）が同じなら、2つのひびの線は同じになる。
+ */
+export const WALL_COLORS = {
+  black: { col: '14,14,16', dust: '178,172,165', bit: '30,29,32', edge: 'rgba(88,86,92,0.55)' },
+  white: { col: '238,236,232', dust: '150,146,140', bit: '214,211,206', edge: 'rgba(120,116,110,0.6)' }
+};
+const CRACK_LEAD = { none: 0, bang: 0.5, run: 1 }; // 場面転換で、砕ける前のひびにかける秒数
+const COMBO_LEN = 2; // C の長さ（秒）
+
+function makeCanvas(w, h) {
+  if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, h);
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  return c;
+}
+
+export const wallCrackEffect = {
+  setup(P, S) {
+    const C = WALL_COLORS[P.color] || WALL_COLORS.black;
+    const mode = P.hit === 'run' ? 'run' : 'bang';
+    const st = prepareWallCrack({ w: S.w, h: S.h, seed: S.seed || 1, mode, runTime: Math.min(RUN_TIME, S.duration * 0.9) });
+    st.bitCol = C.bit; st.bitEdge = C.edge;
+    return { st, C, shake: P.shake ?? 1 };
+  },
+  draw(ctx, t, P, o, S) {
+    drawWallCrack(ctx, t * S.duration, o.st, o.C.col, o.shake);
+  }
+};
+
+export const wallBreakTransition = {
+  setup(P, S) {
+    const { w, h } = S;
+    const C = WALL_COLORS[P.color] || WALL_COLORS.black;
+    const lead = P.crack in CRACK_LEAD ? P.crack : 'bang';
+    const seed = S.seed || 1, pieces = P.pieces ?? 1;
+    const combo = prepareWallCombo({ w, h, seed, pieces });
+    combo.reveal.cracked = lead !== 'none';
+    const crack = lead === 'none' ? null : prepareWallCrack({ w, h, seed, pieces, mode: lead });
+    if (crack) { crack.bitCol = C.bit; crack.bitEdge = C.edge; }
+    return { combo, crack, lead: CRACK_LEAD[lead], C, shake: P.shake ?? 1, mask: makeCanvas(w, h) };
+  },
+  cover(ctx, p, P, st, S) {
+    const revealing = !!S.revealing;
+    const q = revealing ? 1 - p : p;
+    const D = S.duration * (S.direction === 'inout' ? 0.5 : 1); // 行って戻るときは、半分ずつ
+    const sec = q * D;
+    const { combo, crack, C, shake } = st;
+    const lead = Math.min(st.lead, D * 0.4);
+    const paint = (c, only) => {
+      combo.only = only; if (crack) crack.only = only;
+      if (crack && sec < lead) drawWallCrack(c, sec, crack, only === 'face' ? '255,255,255' : C.col, shake);
+      else {
+        drawWallCombo(c, (sec - lead) * COMBO_LEN / Math.max(0.3, D - lead), combo, only === 'face' ? '255,255,255' : C.col, C.dust, shake, COMBO_LEN);
+        if (crack && only !== 'face') { crack.only = 'fx'; drawWallCrack(c, sec, crack, C.col, 0); } // ひびのかけらは途切れずに落ち切る
+      }
+    };
+    if (revealing) { paint(ctx, undefined); return; }
+    // おおうとき：場面のほうがひび割れて砕け、そのあとに面の色が現れる（場面が残っている所＝マスク）
+    const m = st.mask.getContext('2d');
+    m.clearRect(0, 0, S.w, S.h);
+    paint(m, 'face');
+    ctx.save();
+    ctx.fillStyle = `rgb(${C.col})`;
+    ctx.fillRect(0, 0, S.w, S.h);
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.drawImage(st.mask, 0, 0);
+    ctx.restore();
+    paint(ctx, 'fx');
+  }
+};

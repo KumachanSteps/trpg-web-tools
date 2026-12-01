@@ -1938,6 +1938,328 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "transition.wall-crack",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 14,
+   "category": "transition",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "壁にひびが入る",
+    "en": "Wall cracks",
+    "ko": "벽에 금이 감",
+    "zh": "墙面开裂"
+   },
+   "desc": {
+    "ja": "画面をおおう黒（または白）の面に、ひびが入る。「一撃」はガッ！と一度で全面に走り、白い光がひびを駆け抜け、画面が揺れて小さなかけらが落ちる。「じわっと」は中央から外へひびが伸びていく。最後はひびの入った面のまま止まる。同じ模様の「壁が壊れる」と同じひびになる。",
+    "en": "A black (or white) wall covering the screen cracks. BANG: one hit sends cracks across the whole screen with a white flash running along them, a shake and small falling chips. Gradual: cracks spread from the centre outward. Ends on the cracked wall, with the same cracks as Wall breaks on the same pattern.",
+    "ko": "화면을 덮은 검정(또는 흰색) 면에 금이 간다. '한 방'은 쾅! 한 번에 전체로 금이 퍼지며 흰 빛이 금을 따라 달리고, 화면이 흔들리며 작은 조각이 떨어진다. '서서히'는 가운데에서 바깥으로 금이 뻗어 간다. 마지막은 금이 간 면으로 멈춘다. 같은 무늬의 '벽이 무너짐'과 같은 금이 된다.",
+    "zh": "覆盖画面的黑色（或白色）墙面出现裂纹。“一击”：一下子裂满全屏，白光沿裂纹疾走，画面震动并落下小碎块。“缓慢”：裂纹从中央向外延伸。最后停在开裂的墙面上。与同一图案的“墙面崩塌”裂纹相同。"
+   },
+   "tags": [
+    "壁",
+    "ひび",
+    "割れる",
+    "衝撃",
+    "黒",
+    "白",
+    "wall",
+    "crack",
+    "impact",
+    "벽",
+    "금",
+    "충격",
+    "墙",
+    "裂纹",
+    "冲击"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 1,
+    "min": 0.6,
+    "max": 3
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "hit",
+     "type": "select",
+     "label": {
+      "ja": "ひびの入り方",
+      "en": "Crack style",
+      "ko": "금이 가는 방식",
+      "zh": "开裂方式"
+     },
+     "default": "bang",
+     "options": [
+      {
+       "value": "bang",
+       "label": {
+        "ja": "一撃（BANG）",
+        "en": "BANG (single hit)",
+        "ko": "한 방 (BANG)",
+        "zh": "一击（BANG）"
+       }
+      },
+      {
+       "value": "run",
+       "label": {
+        "ja": "じわっと",
+        "en": "Gradual",
+        "ko": "서서히",
+        "zh": "缓慢"
+       }
+      }
+     ]
+    },
+    {
+     "key": "color",
+     "type": "select",
+     "label": {
+      "ja": "面の色",
+      "en": "Wall colour",
+      "ko": "벽 색",
+      "zh": "墙面颜色"
+     },
+     "default": "black",
+     "options": [
+      {
+       "value": "black",
+       "label": {
+        "ja": "黒",
+        "en": "Black",
+        "ko": "검정",
+        "zh": "黑"
+       }
+      },
+      {
+       "value": "white",
+       "label": {
+        "ja": "白",
+        "en": "White",
+        "ko": "흰색",
+        "zh": "白"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shake",
+     "type": "range",
+     "label": {
+      "ja": "揺れの強さ",
+      "en": "Shake",
+      "ko": "흔들림 세기",
+      "zh": "震动强度"
+     },
+     "min": 0,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 24,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "transition/wall-crack",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "transition.wall-break",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 15,
+   "category": "transition",
+   "kind": "procedural",
+   "type": "transition",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "name": {
+    "ja": "壁が壊れる",
+    "en": "Wall breaks",
+    "ko": "벽이 무너짐",
+    "zh": "墙面崩塌"
+   },
+   "desc": {
+    "ja": "画面をおおう黒（または白）の面が、壁のように中央から砕けて場面が現れる。破片は手前へ飛び散り、けむりは画面の下のほうにしばらくたまって消える。砕ける前のひびは、なし・一撃（BANG）・じわっと から選べる。",
+    "en": "A black (or white) wall covering the screen breaks apart from the centre to reveal the scene. Debris flies toward the viewer and smoke lingers low on the screen before fading. Choose the crack before the break: none, BANG or gradual.",
+    "ko": "화면을 덮은 검정(또는 흰색) 면이 벽처럼 가운데부터 부서지며 장면이 나타난다. 파편은 앞으로 흩날리고, 연기는 화면 아래쪽에 잠시 머물다 사라진다. 부서지기 전의 금은 없음·한 방(BANG)·서서히 중에서 고른다.",
+    "zh": "覆盖画面的黑色（或白色）墙面像墙一样从中央碎裂，露出场景。碎块朝镜头飞散，烟尘在画面下方停留片刻后消散。碎裂前的裂纹可选：无、一击（BANG）、缓慢。"
+   },
+   "tags": [
+    "壁",
+    "壊れる",
+    "砕ける",
+    "破片",
+    "けむり",
+    "黒",
+    "白",
+    "wall",
+    "break",
+    "debris",
+    "smoke",
+    "벽",
+    "파편",
+    "연기",
+    "墙",
+    "碎块",
+    "烟尘"
+   ],
+   "use": [
+    "transition"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2.5,
+    "min": 1.2,
+    "max": 5
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "crack",
+     "type": "select",
+     "label": {
+      "ja": "先に入るひび",
+      "en": "Crack first",
+      "ko": "먼저 가는 금",
+      "zh": "先出现的裂纹"
+     },
+     "default": "bang",
+     "options": [
+      {
+       "value": "none",
+       "label": {
+        "ja": "なし",
+        "en": "None",
+        "ko": "없음",
+        "zh": "无"
+       }
+      },
+      {
+       "value": "bang",
+       "label": {
+        "ja": "一撃（BANG）",
+        "en": "BANG (single hit)",
+        "ko": "한 방 (BANG)",
+        "zh": "一击（BANG）"
+       }
+      },
+      {
+       "value": "run",
+       "label": {
+        "ja": "じわっと",
+        "en": "Gradual",
+        "ko": "서서히",
+        "zh": "缓慢"
+       }
+      }
+     ]
+    },
+    {
+     "key": "color",
+     "type": "select",
+     "label": {
+      "ja": "面の色",
+      "en": "Wall colour",
+      "ko": "벽 색",
+      "zh": "墙面颜色"
+     },
+     "default": "black",
+     "options": [
+      {
+       "value": "black",
+       "label": {
+        "ja": "黒",
+        "en": "Black",
+        "ko": "검정",
+        "zh": "黑"
+       }
+      },
+      {
+       "value": "white",
+       "label": {
+        "ja": "白",
+        "en": "White",
+        "ko": "흰색",
+        "zh": "白"
+       }
+      }
+     ]
+    },
+    {
+     "key": "shake",
+     "type": "range",
+     "label": {
+      "ja": "揺れの強さ",
+      "en": "Shake",
+      "ko": "흔들림 세기",
+      "zh": "震动强度"
+     },
+     "min": 0,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    },
+    {
+     "key": "pieces",
+     "type": "range",
+     "label": {
+      "ja": "破片の数",
+      "en": "Piece count",
+      "ko": "파편 수",
+      "zh": "碎块数量"
+     },
+     "min": 0.6,
+     "max": 1.6,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 24,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "transition/wall-break",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "weather.rain",
    "version": 2,
    "status": "test",
