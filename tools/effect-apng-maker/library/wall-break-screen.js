@@ -316,10 +316,40 @@ function punchCracks(ctx, rv, reach) {
   ctx.restore();
 }
 
+/** 一撃の瞬間、ひびに沿って白い光が中心から外へ走る（sec は衝撃からの秒数） */
+const FLASH_RUN = 0.22, FLASH_FADE = 0.12;
+function flashCracks(ctx, rv, sec, reach) {
+  if (sec > FLASH_RUN + FLASH_FADE * 4) return;
+  const edges = crackEdges(rv), front = 1.05 * Math.min(1, sec / FLASH_RUN);
+  const tail = Math.max(0, sec - FLASH_RUN); // 走り切ったあと全体が消えていく
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const pass of [0, 1]) {
+    for (const e of edges) {
+      if (e.k0 >= reach || e.k0 >= front) continue;
+      // 1本のひびは1本のパスで描く（つなぎ目に光の粒が出ないように）
+      const n = e.pts.length - 1, lim = Math.min(front, reach);
+      const f = e.k1 <= lim ? 1 : (lim - e.k0) / (e.k1 - e.k0), upto = f * n;
+      const kMid = e.k0 + (Math.min(e.k1, lim) - e.k0) * 0.5;
+      const a = (0.35 + 0.65 * Math.exp(-(front - kMid) / 0.18)) * Math.exp(-tail / FLASH_FADE);
+      if (a < 0.02) continue;
+      const lw = (e.w0 + e.w1) / 2;
+      ctx.strokeStyle = pass ? `rgba(255,255,255,${a})` : `rgba(235,240,255,${a * 0.28})`;
+      ctx.lineWidth = pass ? lw * 1.1 : lw * 5;
+      ctx.beginPath(); ctx.moveTo(e.pts[0][0], e.pts[0][1]);
+      for (let i = 0; i < n && i < upto; i++) { const g = Math.min(1, upto - i), [ax, ay] = e.pts[i], [bx, by] = e.pts[i + 1]; ctx.lineTo(ax + (bx - ax) * g, ay + (by - ay) * g); }
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
 const CRACK_STEPS = [{ t: 0, reach: 0.22, amp: 6 }, { t: 0.14, reach: 0.5, amp: 7 }, { t: 0.3, reach: 1.01, amp: 10 }];
 const RUN_TIME = 0.9; // mode 'run': 中心から外へ走り切るまでの秒数
 const runReach = sec => { const x = Math.min(1, Math.max(0, sec / RUN_TIME)); return 1.01 * (1 - Math.pow(1 - x, 1.6)); };
-const BIT_COL = '92,90,94'; // 黒い面の上でも見える、暗いグレーのかけら
+const BIT_COL = '30,29,32', BIT_EDGE = 'rgba(88,86,92,0.55)'; // ほぼ黒のかけら（ふちだけ、ほんのり見える）
 
 /** mode: 'run'（中心からじわっと外へ走る） | 'bang'（一撃で一気に走る＋揺れ＋かけら） | 'steps'（3段） */
 export function prepareWallCrack({ w, h, seed = 1, center = { x: 0.5, y: 0.5 }, pieces = 1, mode = 'bang' }) {
@@ -381,8 +411,11 @@ export function drawWallCrack(ctx, sec, st, col = '14,14,16', shake = 1) {
   ctx.fillStyle = `rgb(${col})`;
   ctx.fillRect(-30 * u, -30 * u, w + 60 * u, h + 60 * u);
   if (reach > 0) punchCracks(ctx, rv, reach);
+  if (mode === 'bang' && reach > 0) flashCracks(ctx, rv, sec, reach);
   // こぼれるかけら（下へ落ちて画面の外へ）
   ctx.fillStyle = `rgb(${BIT_COL})`;
+  ctx.strokeStyle = BIT_EDGE;
+  ctx.lineWidth = 0.8 * u;
   for (const b of bits) {
     const t = sec - b.t0;
     if (t < 0) continue;
@@ -391,7 +424,7 @@ export function drawWallCrack(ctx, sec, st, col = '14,14,16', shake = 1) {
     ctx.save();
     ctx.translate(b.x + b.vx * t, y);
     ctx.rotate(b.spin + t * 8);
-    ctx.beginPath(); ctx.moveTo(-b.s, -b.s * 0.6); ctx.lineTo(b.s * 0.9, -b.s * 0.8); ctx.lineTo(b.s * 0.6, b.s * 0.7); ctx.lineTo(-b.s * 0.8, b.s * 0.5); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-b.s, -b.s * 0.6); ctx.lineTo(b.s * 0.9, -b.s * 0.8); ctx.lineTo(b.s * 0.6, b.s * 0.7); ctx.lineTo(-b.s * 0.8, b.s * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
   ctx.restore();
