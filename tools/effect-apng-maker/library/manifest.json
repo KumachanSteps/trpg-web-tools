@@ -5058,7 +5058,7 @@
   },
   {
    "id": "element.explosion",
-   "version": 1,
+   "version": 2,
    "status": "test",
    "added": "2026-12-01",
    "order": 16,
@@ -5076,10 +5076,10 @@
     "zh": "爆炸"
    },
    "desc": {
-    "ja": "空中で爆発する。閃光で画面が白く焼け、火球がふくらみ、火の粉と破片が飛び、衝撃波の輪が広がる。火は煤に変わり、煙はその場で薄れて消える（2秒）。大きさは 標準・大きい・巨大。",
-    "en": "A mid-air explosion: a white flash, a swelling fireball, sparks and debris, and a shockwave ring. The fire turns to soot and the smoke dissolves in place (2s). Size: normal, big or huge.",
-    "ko": "공중에서 폭발한다. 섬광에 화면이 하얗게 타고, 화구가 부풀며 불똥과 파편이 날고 충격파의 고리가 퍼진다. 불은 그을음이 되고 연기는 그 자리에서 옅어져 사라진다(2초). 크기는 보통·크게·거대.",
-    "zh": "空中爆炸：闪光让画面一片白，火球膨胀，火星与碎片飞溅，冲击波环扩散。火焰化为烟炱，烟雾在原地消散（2秒）。大小可选：普通、大、巨大。"
+    "ja": "空中で爆発する。閃光で画面が白く焼け、火球がふくらみ、火の粉と破片が飛び、衝撃波の輪が広がる。火は煤に変わり、煙はその場で薄れて消える（2秒）。大きさは 標準・大きい・巨大。「閃光」をオンにすると、爆発のあと画面が白く飛んだまま終わる。",
+    "en": "A mid-air explosion: a white flash, a swelling fireball, sparks and debris, and a shockwave ring. The fire turns to soot and the smoke dissolves in place (2s). Size: normal, big or huge. Turn on the flash option and the screen blows out to white after the blast and stays white.",
+    "ko": "공중에서 폭발한다. 섬광에 화면이 하얗게 타고, 화구가 부풀며 불똥과 파편이 날고 충격파의 고리가 퍼진다. 불은 그을음이 되고 연기는 그 자리에서 옅어져 사라진다(2초). 크기는 보통·크게·거대. 섬광을 켜면 폭발 후 화면이 하얗게 날아간 채로 끝난다.",
+    "zh": "空中爆炸：闪光让画面一片白，火球膨胀，火星与碎片飞溅，冲击波环扩散。火焰化为烟炱，烟雾在原地消散（2秒）。大小可选：普通、大、巨大。开启闪光后，爆炸后画面变白并保持白色。"
    },
    "tags": [
     "爆発",
@@ -5154,6 +5154,17 @@
      ]
     },
     {
+     "key": "flashbang",
+     "type": "toggle",
+     "label": {
+      "ja": "爆発のあと、閃光で画面が白くなる（白いまま）",
+      "en": "Flash to white after the blast (stays white)",
+      "ko": "폭발 후 섬광으로 화면이 하얘짐(하얀 채로)",
+      "zh": "爆炸后闪光使画面变白（保持白色）"
+     },
+     "default": false
+    },
+    {
      "key": "x",
      "type": "range",
      "label": {
@@ -5209,7 +5220,7 @@
     "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
    },
    "path": "element/explosion",
-   "thumb": "thumb.webp?v=1"
+   "thumb": "thumb.webp?v=2"
   },
   {
    "id": "element.fireballs",
@@ -9708,6 +9719,121 @@
    },
    "poster": 0.2,
    "path": "combat/slash-crescent",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "combat.flashbang",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 11,
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.6,
+   "name": {
+    "ja": "閃光",
+    "en": "Flash bang",
+    "ko": "섬광",
+    "zh": "闪光弹"
+   },
+   "desc": {
+    "ja": "閃光弾のように、一瞬で画面が真っ白になる。中央から白い光がはじけて画面を埋め、しばらく白いまま、耳鳴りのように白さが2回ぶり返しながら戻る。「白いまま」にすると戻らない。",
+    "en": "Like a flash bang, the screen goes white in an instant: white light bursts from the centre and fills the screen, holds, then fades back with two ringing flickers. Choose Stays white and it never fades back.",
+    "ko": "섬광탄처럼 순식간에 화면이 새하얘진다. 중앙에서 흰 빛이 터져 화면을 채우고, 잠시 하얀 채로 있다가 이명처럼 두 번 하얘지며 돌아온다. '하얀 채로'를 고르면 돌아오지 않는다.",
+    "zh": "如闪光弹般画面瞬间变白：白光从中央爆开填满画面，保持片刻，再像耳鸣般两次泛白后恢复。选择“保持白色”则不会恢复。"
+   },
+   "tags": [
+    "閃光",
+    "閃光弾",
+    "フラッシュ",
+    "白",
+    "flash",
+    "flash bang",
+    "white",
+    "섬광",
+    "섬광탄",
+    "闪光",
+    "闪光弹"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once",
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 1,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "style",
+     "type": "select",
+     "label": {
+      "ja": "白くなったあと",
+      "en": "After the white",
+      "ko": "하얘진 뒤",
+      "zh": "变白之后"
+     },
+     "default": "ring",
+     "options": [
+      {
+       "value": "ring",
+       "label": {
+        "ja": "2回ぶり返して戻る",
+        "en": "Fades back with two flickers",
+        "ko": "두 번 되살아나며 돌아옴",
+        "zh": "两次泛白后恢复"
+       }
+      },
+      {
+       "value": "stay",
+       "label": {
+        "ja": "白いまま",
+        "en": "Stays white",
+        "ko": "하얀 채로",
+        "zh": "保持白色"
+       }
+      }
+     ]
+    },
+    {
+     "key": "hold",
+     "type": "range",
+     "label": {
+      "ja": "白いままの時間（秒）",
+      "en": "White hold (seconds)",
+      "ko": "하얀 시간(초)",
+      "zh": "保持白色的时间（秒）"
+     },
+     "min": 0,
+     "max": 1.5,
+     "step": 0.05,
+     "default": 0.3
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 20,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "combat/flashbang",
    "thumb": "thumb.webp?v=1"
   },
   {
