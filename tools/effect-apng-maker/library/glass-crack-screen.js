@@ -33,7 +33,7 @@ function crackPath(r, x, y, ang, len, u, w, h, kink = 0.18) {
   return pts;
 }
 
-export function buildScreenCracks({ w, h, seed = 1, density = 1, hubs: hubCount, detail = 0 }) {
+export function buildScreenCracks({ w, h, seed = 1, density = 1, hubs: hubCount, detail = 0, organic = 0 }) {
   const r = rng(seed * 7919 + 17);
   const u = h / 360;
   const diag = Math.hypot(w, h);
@@ -214,7 +214,87 @@ export function buildScreenCracks({ w, h, seed = 1, density = 1, hubs: hubCount,
   }
   // ここから下は「細かさ」detail（0..1）で足す部分。別の乱数を使うので、上で作った形はそのまま残る
   if (detail > 0) addDetail(parts, segs, hubs, rng(seed * 104729 + 7), w, h, u, diag, detail);
+  // 見本に寄せる部分 organic（0..1）。これも別の乱数なので、上の形はそのまま
+  if (organic > 0) addOrganic(parts, segs, hubs, rng(seed * 15485863 + 11), w, h, u, diag, organic);
   return { w, h, u, parts, hubs };
+}
+
+/**
+ * 見本 APNG に寄せる部分。ここで足す部品は goo（1: 不透明、2: 半透明の曇り）を持ち、
+ * 別のレイヤーに描いてから「ぼかし → しきい値」で溶けたような丸い縁にする（見本の、にじんで泡の穴がある白い形）。
+ *   ・ハブの中心：白く飛び散った星形の割れ（太いトゲ＋まわりの粒）
+ *   ・ひびに沿った、ふくらんだりくびれたりする太り
+ *   ・長いひびに沿った幅広の光る帯（中に丸い穴）
+ *   ・曇ったまだらの面（半透明、穴だらけ）
+ *   ・ひびのわきに飛んだ小さなしずく・かけら
+ */
+function addOrganic(parts, segs, hubs, r, w, h, u, diag, k) {
+  const pickSeg = minLen => {
+    for (let i = 0; i < 40; i++) { const sg = segs[Math.floor(r() * segs.length)]; if (sg && sg.len >= minLen) return sg; }
+    return segs[Math.floor(r() * segs.length)];
+  };
+  if (!segs.length) return;
+  // 1. ハブの星形の割れ
+  for (const hb of hubs) {
+    const s = hb.main ? 1 : 0.55 + r() * 0.35;
+    const t0 = hb.t, t1 = hb.t + 0.08;
+    parts.push({ kind: 'blob', goo: 1, x: hb.x, y: hb.y, r: (4 + r() * 4) * u * s, alpha: 1, t0, t1 });
+    const nT = Math.round((7 + r() * 7) * s * k);
+    for (let i = 0; i < nT; i++) {
+      const a = r() * TAU, L = (10 + Math.pow(r(), 1.6) * 45) * u * s;
+      parts.push({ kind: 'spike', goo: 1, x: hb.x, y: hb.y, ang: a, len: L, width: (1.6 + r() * 2.6) * u * s, alpha: 1, t0, t1: t1 + 0.04 });
+    }
+    const nB = Math.round((30 + r() * 30) * s * k);
+    for (let i = 0; i < nB; i++) {
+      const a = r() * TAU, d = (6 + Math.pow(r(), 0.8) * 34) * u * s;
+      parts.push({ kind: 'blob', goo: 1, x: hb.x + Math.cos(a) * d, y: hb.y + Math.sin(a) * d, r: (0.6 + Math.pow(r(), 2) * 3) * u, alpha: 1, t0: t0 + 0.02, t1: t1 + 0.05 });
+    }
+  }
+  // 2. ひびに沿った太り（ふくらみ・くびれ）
+  const nSw = Math.round((55 + r() * 25) * k);
+  for (let i = 0; i < nSw; i++) {
+    const sg = pickSeg(25 * u);
+    const f0 = r() * 0.7, f1 = Math.min(1, f0 + 0.15 + r() * 0.5);
+    const beads = [];
+    const L = sg.len * (f1 - f0), n = Math.max(2, Math.round(L / (1.4 * u)));
+    const base = (1.0 + r() * 1.6) * u;
+    let wob = r() * TAU;
+    for (let j = 0; j <= n; j++) {
+      const f = f0 + (f1 - f0) * (j / n);
+      wob += 0.15 + r() * 0.3;
+      const rr = base * (0.55 + 0.6 * Math.max(0, Math.sin(wob))) * (r() < 0.04 ? 1.7 : 1);
+      beads.push([sg.ax + (sg.bx - sg.ax) * f, sg.ay + (sg.by - sg.ay) * f, rr]);
+    }
+    parts.push({ kind: 'beads', goo: 1, beads, alpha: 1, t0: sg.t0 + 0.02, t1: sg.t0 + 0.1 });
+  }
+  // 3. 幅広の光る帯（中に丸い穴）
+  const nBand = Math.round((4 + r() * 3) * k);
+  for (let i = 0; i < nBand; i++) {
+    const sg = pickSeg(60 * u);
+    const ang = Math.atan2(sg.by - sg.ay, sg.bx - sg.ax);
+    const f = r() * 0.4, Lb = (80 + r() * 150) * u;
+    const x0 = sg.ax + (sg.bx - sg.ax) * f, y0 = sg.ay + (sg.by - sg.ay) * f;
+    const side = r() < 0.5 ? -1 : 1;
+    parts.push({ kind: 'band', goo: 1, x0, y0, ang, len: Lb, width: (5 + r() * 9) * u, side, holes: Math.round(Lb / u * (0.04 + r() * 0.07)), seed: Math.floor(r() * 1e6), alpha: 0.92, t0: sg.t0 + 0.03, t1: sg.t0 + 0.14 });
+  }
+  // 4. 曇ったまだらの面（半透明、穴だらけ）
+  const nMot = Math.round((9 + r() * 5) * k);
+  for (let i = 0; i < nMot; i++) {
+    const sg = pickSeg(30 * u);
+    const f = r();
+    const cx = sg.ax + (sg.bx - sg.ax) * f, cy = sg.ay + (sg.by - sg.ay) * f;
+    const R = (12 + r() * 26) * u, ang = Math.atan2(sg.by - sg.ay, sg.bx - sg.ax);
+    parts.push({ kind: 'mottle', goo: 2, x: cx, y: cy, R, ang, n: Math.round(R / u * 1.6), holes: Math.round(R / u * 2.2), seed: Math.floor(r() * 1e6), alpha: 1, t0: sg.t0 + 0.04, t1: sg.t0 + 0.14 });
+  }
+  // 5. ひびのわきのしずく・かけら（ひびの向きに少しのびる）
+  const nDrop = Math.round((160 + r() * 80) * k);
+  for (let i = 0; i < nDrop; i++) {
+    const sg = pickSeg(10 * u);
+    const f = r(), ang = Math.atan2(sg.by - sg.ay, sg.bx - sg.ax);
+    const off = (r() - 0.5) * 2 * (2 + Math.pow(r(), 2) * 14) * u;
+    const x = sg.ax + (sg.bx - sg.ax) * f - Math.sin(ang) * off, y = sg.ay + (sg.by - sg.ay) * f + Math.cos(ang) * off;
+    parts.push({ kind: 'drop', goo: 1, x, y, ang: ang + (r() - 0.5) * 0.6, rx: (1.0 + Math.pow(r(), 2) * 4) * u, ry: (0.75 + r() * 0.9) * u, alpha: 1, t0: sg.t0 + 0.03, t1: sg.t0 + 0.12 });
+  }
 }
 
 /** 形を変えずに、ひびの追加・細いヘアライン・ガラス面の陰影・縁の照り返し・細かい粉を足す */
@@ -361,11 +441,109 @@ function drawPart(ctx, p, g, u) {
     ctx.lineTo(p.x0 + (p.x1 - p.x0) * g, p.y0 + (p.y1 - p.y0) * g);
     ctx.stroke();
     ctx.restore();
+  } else if (p.kind === 'blob') {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r * Math.min(1, 0.4 + g), 0, TAU);
+    ctx.fill();
+  } else if (p.kind === 'beads') {
+    const n = Math.max(1, Math.ceil(p.beads.length * g));
+    for (let i = 0; i < n; i++) { const [x, y, rr] = p.beads[i]; ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.fill(); }
+  } else if (p.kind === 'drop') {
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y, p.rx, p.ry, p.ang, 0, TAU);
+    ctx.fill();
+  } else if (p.kind === 'band') {
+    const L = p.len * g, c = Math.cos(p.ang), s = Math.sin(p.ang);
+    const nx = -s * p.width * p.side, ny = c * p.width * p.side;
+    const r = rng(p.seed);
+    ctx.beginPath();
+    ctx.moveTo(p.x0, p.y0);
+    ctx.lineTo(p.x0 + c * L, p.y0 + s * L);
+    // 反対側の縁はなみうつ
+    const m = 8;
+    for (let i = m; i >= 0; i--) {
+      const f = i / m, wv = Math.sin(f * Math.PI) * (0.55 + r() * 0.45) + 0.15;
+      ctx.lineTo(p.x0 + c * L * f + nx * wv, p.y0 + s * L * f + ny * wv);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < p.holes; i++) {
+      const f = r(), q = 0.2 + r() * 0.6;
+      ctx.beginPath();
+      ctx.arc(p.x0 + c * L * f + nx * q * Math.sin(f * Math.PI), p.y0 + s * L * f + ny * q * Math.sin(f * Math.PI), (0.6 + r() * 1.8) * u, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  } else if (p.kind === 'mottle') {
+    // ひびに沿った、とがった面（半透明）に細かい穴
+    const r = rng(p.seed), c = Math.cos(p.ang), s = Math.sin(p.ang), sc = Math.min(1, 0.3 + g);
+    const nv = 5 + Math.floor(r() * 3);
+    ctx.beginPath();
+    for (let i = 0; i < nv; i++) {
+      const a = (i / nv) * TAU + (r() - 0.5) * 0.7, rr = (0.45 + r() * 0.65) * p.R * sc;
+      const ex = Math.cos(a) * rr, ey = Math.sin(a) * rr * 0.45;
+      const x = p.x + ex * c - ey * s, y = p.y + ex * s + ey * c;
+      if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.save();
+    ctx.clip();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < p.holes; i++) {
+      const a = r() * TAU, d = Math.pow(r(), 0.5) * p.R * sc;
+      const ex = Math.cos(a) * d, ey = Math.sin(a) * d * 0.45;
+      ctx.beginPath();
+      ctx.arc(p.x + ex * c - ey * s, p.y + ex * s + ey * c, (0.7 + Math.pow(r(), 2) * 2.2) * u, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
   } else if (p.kind === 'dot') {
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r, 0, TAU);
     ctx.fill();
   }
+}
+
+/** goo 部品をレイヤーに描き、ぼかしてからしきい値で切って、溶けたような丸い縁にする */
+function drawGoo(out, data, upto, kind, opacity, layers) {
+  const { w, h, u } = data;
+  const G = layers['g' + kind] || (layers['g' + kind] = makeCanvas(w, h));
+  const B = layers.gb || (layers.gb = makeCanvas(w, h));
+  const g = G.getContext('2d'), b = B.getContext('2d', { willReadFrequently: true });
+  g.clearRect(0, 0, w, h);
+  g.save();
+  g.fillStyle = '#fff';
+  g.strokeStyle = '#fff';
+  let any = false;
+  for (const p of data.parts) {
+    if (p.goo !== kind) continue;
+    const t = clamp((upto - p.t0) / Math.max(0.0001, p.t1 - p.t0));
+    if (t <= 0) continue;
+    any = true;
+    drawPart(g, p, t, u);
+  }
+  g.restore();
+  if (!any) return;
+  b.clearRect(0, 0, w, h);
+  b.save();
+  b.filter = `blur(${0.8 * u}px)`;
+  b.drawImage(G, 0, 0);
+  b.restore();
+  const img = b.getImageData(0, 0, w, h), d = img.data;
+  // しきい値（0.42〜0.58 をなめらかに）
+  for (let i = 3; i < d.length; i += 4) {
+    const v = d[i] / 255;
+    const x = Math.min(1, Math.max(0, (v - 0.42) / 0.16));
+    d[i] = Math.round(x * x * (3 - 2 * x) * 255 * opacity);
+    d[i - 1] = d[i - 2] = d[i - 3] = 255;
+  }
+  b.putImageData(img, 0, 0);
+  out.drawImage(B, 0, 0);
 }
 
 /** upto（0..1）までに現れたひびを描く。tone: 'white' | 'black'。glow でうっすら光をにじませる */
@@ -379,12 +557,18 @@ export function drawScreenCracks(ctx, data, upto = 1, tone = 'white', layers = {
   a.lineJoin = 'round';
   a.strokeStyle = '#fff';
   a.fillStyle = '#fff';
+  let hasGoo = false;
   for (const p of data.parts) {
+    if (p.goo) { hasGoo = true; continue; }
     const g = clamp((upto - p.t0) / Math.max(0.0001, p.t1 - p.t0));
     if (g <= 0) continue;
     drawPart(a, p, g, u);
   }
   a.restore();
+  if (hasGoo) {
+    drawGoo(a, data, upto, 1, 1, layers);
+    drawGoo(a, data, upto, 2, 0.6, layers);
+  }
   if (tone === 'black') {
     a.save();
     a.globalCompositeOperation = 'source-in';
