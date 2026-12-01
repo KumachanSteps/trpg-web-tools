@@ -317,33 +317,64 @@ function punchCracks(ctx, rv, reach) {
 }
 
 const CRACK_STEPS = [{ t: 0, reach: 0.22, amp: 6 }, { t: 0.14, reach: 0.5, amp: 7 }, { t: 0.3, reach: 1.01, amp: 10 }];
+const RUN_TIME = 0.9; // mode 'run': 中心から外へ走り切るまでの秒数
+const runReach = sec => { const x = Math.min(1, Math.max(0, sec / RUN_TIME)); return 1.01 * (1 - Math.pow(1 - x, 1.6)); };
+const BIT_COL = '92,90,94'; // 黒い面の上でも見える、暗いグレーのかけら
 
-export function prepareWallCrack({ w, h, seed = 1, center = { x: 0.5, y: 0.5 }, pieces = 1 }) {
+/** mode: 'run'（中心からじわっと外へ走る） | 'bang'（一撃で一気に走る＋揺れ＋かけら） | 'steps'（3段） */
+export function prepareWallCrack({ w, h, seed = 1, center = { x: 0.5, y: 0.5 }, pieces = 1, mode = 'bang' }) {
   const rv = prepareWallReveal({ w, h, seed, center, pieces });
   crackEdges(rv);
   const r = rng(seed * 991 + 3), u = h / 360;
-  // ひびが入るたびに、ひびからこぼれる小さな黒いかけら
   const bits = [];
-  CRACK_STEPS.forEach((s, si) => {
-    const pool = rv.edges.filter(e => e.k0 < s.reach && e.k0 >= (si ? CRACK_STEPS[si - 1].reach * 0.8 : 0));
-    for (let i = 0; i < 14 && pool.length; i++) {
-      const e = pool[Math.floor(r() * pool.length)], q = e.pts[Math.floor(r() * e.pts.length)];
-      bits.push({ x: q[0], y: q[1], vx: (r() - 0.5) * 60 * u, vy: (-20 + r() * 40) * u, s: (0.8 + r() * 2) * u, t0: s.t + r() * 0.06, spin: r() * 6 });
+  const bit = (e, t0, kick) => {
+    const q = e.pts[Math.floor(r() * e.pts.length)];
+    bits.push({ x: q[0], y: q[1], vx: (r() - 0.5) * 60 * u * kick, vy: (-30 * kick + r() * 40) * u, s: ((kick > 1 ? 1 : 0.7) + r() * (kick > 1 ? 3.4 : 1.6)) * u, t0, spin: r() * 6 });
+  };
+  if (mode === 'bang') {
+    // 一撃: 中心寄りから多め、外側からも少しこぼれる
+    for (let i = 0; i < 60; i++) {
+      const pool = rv.edges.filter(e => e.k0 < (i < 40 ? 0.45 : 1.01));
+      const e = pool[Math.floor(r() * pool.length)];
+      bit(e, 0.02 + e.k0 * 0.08 + r() * 0.12, 1.6);
     }
-  });
-  return { rv, bits, u, w, h };
+  } else if (mode === 'run') {
+    // ひびの先端が通りかかったところから、ぱらぱらこぼれる
+    for (let i = 0; i < 40; i++) {
+      const e = rv.edges[Math.floor(r() * rv.edges.length)];
+      let lo = 0, hi = RUN_TIME; // runReach(t0) = e.k0 となる t0
+      for (let k = 0; k < 20; k++) { const m = (lo + hi) / 2; if (runReach(m) < e.k0) lo = m; else hi = m; }
+      bit(e, hi + r() * 0.1, 0.8);
+    }
+  } else {
+    CRACK_STEPS.forEach((s, si) => {
+      const pool = rv.edges.filter(e => e.k0 < s.reach && e.k0 >= (si ? CRACK_STEPS[si - 1].reach * 0.8 : 0));
+      for (let i = 0; i < 14 && pool.length; i++) bit(pool[Math.floor(r() * pool.length)], s.t + r() * 0.06, 1);
+    });
+  }
+  return { rv, bits, u, w, h, mode };
 }
 
-/** sec 秒目。最後のステップのあとは、ひびの入った面のまま止まる */
+/** sec 秒目。走り切ったあとは、ひびの入った面のまま止まる */
 export function drawWallCrack(ctx, sec, st, col = '14,14,16', shake = 1) {
-  const { rv, bits, u, w, h } = st;
+  const { rv, bits, u, w, h, mode = 'steps' } = st;
   let reach = 0, sx = 0, sy = 0;
-  for (const s of CRACK_STEPS) {
-    if (sec < s.t) continue;
-    const t = sec - s.t;
-    reach = Math.max(reach, s.reach * Math.min(1, 0.55 + t / 0.06)); // ガッと一気に、少しだけ伸びる
-    const e = Math.exp(-t / 0.08) * s.amp * u * shake;
-    sx += Math.cos(t * 70 + s.t * 9) * e; sy += Math.sin(t * 55 + s.t * 7) * e * 0.7;
+  if (mode === 'run') {
+    reach = runReach(sec);
+    const e = sec < RUN_TIME ? 1.2 * u * shake : 0; // 走っている間だけ、ごく小さく震える
+    sx = Math.cos(sec * 90) * e; sy = Math.sin(sec * 73) * e * 0.7;
+  } else if (mode === 'bang') {
+    reach = 1.01 * Math.min(1, 0.35 + sec / 0.07); // ガッ！で一気に全面へ
+    const e = Math.exp(-sec / 0.12) * 14 * u * shake;
+    sx = Math.cos(sec * 70) * e; sy = Math.sin(sec * 55 + 1) * e * 0.7;
+  } else {
+    for (const s of CRACK_STEPS) {
+      if (sec < s.t) continue;
+      const t = sec - s.t;
+      reach = Math.max(reach, s.reach * Math.min(1, 0.55 + t / 0.06));
+      const e = Math.exp(-t / 0.08) * s.amp * u * shake;
+      sx += Math.cos(t * 70 + s.t * 9) * e; sy += Math.sin(t * 55 + s.t * 7) * e * 0.7;
+    }
   }
   ctx.save();
   ctx.translate(Math.round(sx), Math.round(sy));
@@ -351,6 +382,7 @@ export function drawWallCrack(ctx, sec, st, col = '14,14,16', shake = 1) {
   ctx.fillRect(-30 * u, -30 * u, w + 60 * u, h + 60 * u);
   if (reach > 0) punchCracks(ctx, rv, reach);
   // こぼれるかけら（下へ落ちて画面の外へ）
+  ctx.fillStyle = `rgb(${BIT_COL})`;
   for (const b of bits) {
     const t = sec - b.t0;
     if (t < 0) continue;
@@ -359,7 +391,7 @@ export function drawWallCrack(ctx, sec, st, col = '14,14,16', shake = 1) {
     ctx.save();
     ctx.translate(b.x + b.vx * t, y);
     ctx.rotate(b.spin + t * 8);
-    ctx.fillRect(-b.s, -b.s * 0.7, b.s * 2, b.s * 1.4);
+    ctx.beginPath(); ctx.moveTo(-b.s, -b.s * 0.6); ctx.lineTo(b.s * 0.9, -b.s * 0.8); ctx.lineTo(b.s * 0.6, b.s * 0.7); ctx.lineTo(-b.s * 0.8, b.s * 0.5); ctx.fill();
     ctx.restore();
   }
   ctx.restore();
