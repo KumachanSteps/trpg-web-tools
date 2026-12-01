@@ -81,8 +81,8 @@ function ballState(sec, st) {
   const grow = 1 - Math.exp(-sec / 0.16);                       // すぐに大きくなる
   const rad = R * (0.25 + 0.85 * grow + 0.22 * Math.max(0, sec - 0.4)); // その後はゆっくりふくらむ（煙）
   const heat = Math.exp(-sec / 0.75);                            // 冷めていく
-  const rise = Math.pow(Math.max(0, sec - 0.15), 1.4) * R * 0.35; // 熱い煙は上へ
-  const fade = clamp(1 - (sec - 1.9) / 0.9);                     // 最後は煙ごと消える
+  const rise = Math.max(0, sec - 0.15) * R * 0.1;                // ほとんど上らない（TK：漂わせず、その場で消える）
+  const fade = clamp(1 - (sec - 0.9) / 1.0);                     // 煙は1秒ほどで薄れて消える（TK 2026-12-01）
   return { rad, heat, rise, fade };
 }
 
@@ -110,7 +110,7 @@ function renderBall(sec, st) {
     const bl = noise.billow(ux, uy, tz, 5);                    // もくもくの盛り上がり（0..1）
     const n = noise.fbm(ux * 0.8 + 9, uy * 0.8, tz, 4);        // 熱のむら
     const shape = 1 - d + (bl - 0.33) * 1.1 + (n - 0.5) * 0.3;
-    const dens = clamp(shape / 0.26);
+    const dens = clamp((shape - (1 - fade) * 0.55) / 0.26); // 消えるときは薄い所から穴があくように
     if (dens <= 0.002) continue;
     // 上から光が当たった凹凸：光の方向にずらした所との差で陰影
     const bl2 = noise.billow(ux - 0.06, uy - 0.09, tz, 4);
@@ -191,7 +191,7 @@ export function drawExplosion(ctx, sec, st) {
     const drag = (1 - Math.exp(-t * 1.4)) / 1.4;
     const x = cx + c.vx * drag, y = cy + c.vy * drag + 0.5 * 700 * u * t * t;
     if (y > h + 30 * u || x < -30 * u || x > w + 30 * u) continue;
-    const a = clamp(1 - (sec - 1.6) / 0.6);
+    const a = clamp(1 - (sec - 1.2) / 0.5);
     if (a <= 0) continue;
     for (let i = 2; i >= 0; i--) { // 残像
       const tt = Math.max(0, t - i * 0.02), dr = (1 - Math.exp(-tt * 1.4)) / 1.4;
