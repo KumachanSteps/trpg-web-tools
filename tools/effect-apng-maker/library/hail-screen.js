@@ -287,3 +287,14 @@ export const hailEffect = {
   },
   draw(ctx, t, P, st, S) { drawHail(ctx, t * S.duration, st); }
 };
+
+/* ツールに登録する「みぞれ」（TK 2026-12-01：雨の筋＋とけかけた氷のかたまり、地面にシャーベットが一瞬残る） */
+const SLEET_LEVELS = { light: { amount: 0.8, angle: 0.12, haze: 0.8 }, heavy: { amount: 1.6, angle: 0.35, haze: 1.5 } };
+export const sleetEffect = {
+  setup(P, S) {
+    const L = SLEET_LEVELS[P.level] || SLEET_LEVELS.light;
+    const sgn = P.dir === 'left' ? -1 : 1;
+    return prepareHail({ w: S.w, h: S.h, seed: S.seed || 1, kind: 'sleet', amount: L.amount * (P.amount ?? 1), angle: L.angle * sgn, haze: L.haze, size: P.size ?? 1, ground: P.ground ?? true, loop: S.play === 'loop' ? S.duration : 0 });
+  },
+  draw(ctx, t, P, st, S) { drawHail(ctx, t * S.duration, st); }
+};

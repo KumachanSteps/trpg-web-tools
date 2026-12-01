@@ -3593,6 +3593,180 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "weather.sleet",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 13,
+   "category": "weather",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "みぞれ",
+    "en": "Sleet",
+    "ko": "진눈깨비",
+    "zh": "雨夹雪"
+   },
+   "desc": {
+    "ja": "細い雨の筋に、とけかけた灰色の氷のかたまりがまじって降る。足元では雨がはね、つぶれたシャーベットが一瞬残って消える。実写のような質感。",
+    "en": "Thin rain streaks mixed with greyish, half-melted lumps of ice. Rain splashes on the ground and squashed slush stays for a moment before fading. Photographic look.",
+    "ko": "가는 빗줄기에 반쯤 녹은 회색 얼음 덩어리가 섞여 내린다. 발밑에서는 비가 튀고, 으깨진 셔벗이 잠깐 남았다가 사라진다. 실사 같은 질감.",
+    "zh": "细细的雨丝中夹杂着半融化的灰色冰块落下。地面上雨水飞溅，被压扁的雪泥短暂停留后消失。写实质感。"
+   },
+   "tags": [
+    "みぞれ",
+    "霙",
+    "雨",
+    "氷",
+    "天気",
+    "sleet",
+    "rain",
+    "ice",
+    "weather",
+    "진눈깨비",
+    "비",
+    "날씨",
+    "雨夹雪",
+    "雨",
+    "天气"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 1,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "level",
+     "type": "select",
+     "label": {
+      "ja": "降り方",
+      "en": "Intensity",
+      "ko": "강도",
+      "zh": "强度"
+     },
+     "options": [
+      {
+       "value": "light",
+       "label": {
+        "ja": "小降り（ほぼ真下）",
+        "en": "Light (almost straight down)",
+        "ko": "약하게 (거의 수직)",
+        "zh": "小（几乎垂直）"
+       }
+      },
+      {
+       "value": "heavy",
+       "label": {
+        "ja": "激しい（斜め・もや濃い）",
+        "en": "Heavy (slanted, hazy)",
+        "ko": "거세게 (비스듬히·뿌옇게)",
+        "zh": "猛烈（倾斜・浓雾）"
+       }
+      }
+     ],
+     "default": "light"
+    },
+    {
+     "key": "amount",
+     "type": "range",
+     "label": {
+      "ja": "量",
+      "en": "Amount",
+      "ko": "양",
+      "zh": "数量"
+     },
+     "min": 0.3,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    },
+    {
+     "key": "size",
+     "type": "range",
+     "label": {
+      "ja": "氷の粒の大きさ",
+      "en": "Ice size",
+      "ko": "얼음 크기",
+      "zh": "冰粒大小"
+     },
+     "min": 0.6,
+     "max": 1.6,
+     "step": 0.1,
+     "default": 1
+    },
+    {
+     "key": "dir",
+     "type": "select",
+     "label": {
+      "ja": "向き",
+      "en": "Direction",
+      "ko": "방향",
+      "zh": "方向"
+     },
+     "options": [
+      {
+       "value": "right",
+       "label": {
+        "ja": "右へ",
+        "en": "To the right",
+        "ko": "오른쪽으로",
+        "zh": "向右"
+       }
+      },
+      {
+       "value": "left",
+       "label": {
+        "ja": "左へ",
+        "en": "To the left",
+        "ko": "왼쪽으로",
+        "zh": "向左"
+       }
+      }
+     ],
+     "default": "right"
+    },
+    {
+     "key": "ground",
+     "type": "toggle",
+     "label": {
+      "ja": "足元のしぶき",
+      "en": "Ground splashes",
+      "ko": "땅의 물보라",
+      "zh": "地面水花"
+     },
+     "default": true
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 20,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "weather/sleet",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "element.embers",
    "version": 1,
    "status": "test",
