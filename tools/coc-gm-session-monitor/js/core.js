@@ -1436,13 +1436,18 @@
     var status = [];
     if (isNum(d.HP)) status.push({ label: "HP", value: d.HP, max: d.HP });
     if (isNum(d.MP)) status.push({ label: "MP", value: d.MP, max: d.MP });
+    // 装甲はステータスに数値で置く（「2」「1D6」「なし」等の先頭の数。文字の説明はメモへ）
+    var armorText = String(cr.armor || "");
+    if (armorText.normalize) armorText = armorText.normalize("NFKC");
+    var am = /^\D*?(\d+)(?!\s*D)/i.exec(armorText);   // 「1D6」のようなダイス式は数にしない
+    var armorNum = am && !/\d+\s*D/i.test(armorText) ? Number(am[1]) : 0;
+    status.push({ label: "装甲", value: armorNum, max: armorNum });
     var params = [];
     LIB_STATS.forEach(function (k) { if (isNum(st.values[k])) params.push({ label: k, value: String(st.values[k]) }); });
     var hasDbParam = d.DB !== null && d.DB !== undefined && String(d.DB).trim() !== "";
     if (hasDbParam) { var dbv = String(d.DB).trim(); params.push({ label: "DB", value: /^[+-]/.test(dbv) ? dbv : "+" + dbv }); }
     if (ed === "7e" && d.Build !== null && d.Build !== undefined) params.push({ label: "ビルド", value: String(d.Build) });
     if (cr.mov) params.push({ label: "MOV", value: String(cr.mov) });
-    if (cr.armor) params.push({ label: "装甲", value: String(cr.armor) });
     var lines = [];
     if (opts.attacks !== false) {
       String(cr.attacks || "").split(/\r?\n/).map(parseAttackLine).filter(Boolean).forEach(function (a) {
@@ -1491,13 +1496,14 @@
     return {
       name: d.name || "",
       initiative: d.initiative == null ? "" : String(d.initiative),
-      status: (d.status || []).map(function (x) { return x.label + " " + x.value + (x.max != null && x.max !== x.value ? "/" + x.max : ""); }).join("\n"),
-      params: (d.params || []).map(function (x) { return x.label + " " + x.value; }).join("\n"),
+      status: (d.status || []).map(function (x) { return { label: String(x.label || ""), value: x.value == null ? "" : String(x.value), max: x.max == null ? "" : String(x.max) }; }),
+      params: (d.params || []).map(function (x) { return { label: String(x.label || ""), value: x.value == null ? "" : String(x.value) }; }),
       commands: d.commands || "",
       memo: d.memo || ""
     };
   }
 
+  // e.status / e.params は行の配列（空ラベルの行は捨てる）。値は数値（最大を空にすると値と同じ）
   function komaFromEditable(e, base) {
     var out = JSON.parse(JSON.stringify(base || { kind: "character", data: {} }));
     var d = out.data = out.data || {};
@@ -1506,22 +1512,18 @@
     var ini = toNum(e.initiative);
     d.initiative = isNum(ini) ? ini : 0;
     d.status = [];
-    String(e.status || "").split(/\r?\n/).forEach(function (line, i) {
-      var t = line.trim();
-      if (!t) return;
-      if (t.normalize) t = t.normalize("NFKC");
-      var m = /^(.+?)\s+(-?\d+)\s*(?:\/\s*(-?\d+))?$/.exec(t);
-      if (!m) { errors.push("ステータス " + (i + 1) + "行目：「ラベル 値/最大」の形で（例：HP 12/12）"); return; }
-      var v = Number(m[2]);
-      d.status.push({ label: m[1], value: v, max: m[3] != null ? Number(m[3]) : v });
+    (e.status || []).forEach(function (x) {
+      var label = String(x.label || "").trim();
+      if (!label) return;
+      var v = toNum(x.value), m = String(x.max == null ? "" : x.max).trim() === "" ? v : toNum(x.max);
+      if (!isNum(v) || !isNum(m)) { errors.push("ステータス「" + label + "」の値・最大は数字で"); return; }
+      d.status.push({ label: label, value: v, max: m });
     });
     d.params = [];
-    String(e.params || "").split(/\r?\n/).forEach(function (line, i) {
-      var t = line.trim();
-      if (!t) return;
-      var m = /^(\S+)\s+(.+)$/.exec(t);
-      if (!m) { errors.push("パラメータ " + (i + 1) + "行目：「ラベル 値」の形で（例：STR 13）"); return; }
-      d.params.push({ label: m[1], value: m[2].trim() });
+    (e.params || []).forEach(function (x) {
+      var label = String(x.label || "").trim();
+      if (!label) return;
+      d.params.push({ label: label, value: String(x.value == null ? "" : x.value).trim() });
     });
     d.commands = String(e.commands || "").replace(/\r\n/g, "\n").replace(/\s+$/, "");
     d.memo = String(e.memo || "").replace(/\r\n/g, "\n").replace(/\s+$/, "");

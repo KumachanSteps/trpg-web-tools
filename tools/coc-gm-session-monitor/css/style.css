@@ -489,7 +489,7 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .lib-form .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .lib-form .stat-grid label { display: flex; flex-direction: column; font-size: 12px; color: var(--sub); }
 @media (max-width: 900px) {
-  .lib-layout { grid-template-columns: 1fr; }
+  .lib-layout, .lib-layout.out-closed { grid-template-columns: minmax(0, 1fr); }
   .lib-list { max-height: 260px; }
   .lib-form { grid-template-columns: 1fr; }
   .lib-form .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -505,6 +505,14 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .koma-edit-col { display: flex; flex-direction: column; gap: 6px; }
 .koma-edit textarea { width: 100%; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; }
 .koma-err { color: var(--danger); display: block; min-height: 0; }
+.koma-rows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 30px; gap: 4px 6px; align-items: center; margin-top: 2px; }
+.koma-rows.with-max { grid-template-columns: minmax(0, 1.2fr) 72px 72px 30px; }
+.koma-rows-h { font-size: 11px; color: var(--sub); }
+.koma-rows input { width: 100%; min-width: 0; padding: 4px 8px; }
+.koma-rows input.koma-num { text-align: right; font-variant-numeric: tabular-nums; }
+.koma-del { width: 28px; height: 28px; padding: 0; }
+.koma-add { align-self: flex-start; margin-top: 4px; }
+.koma-rows-wrap { display: flex; flex-direction: column; }
 .koma-json summary { cursor: pointer; color: var(--sub); font-size: 12px; margin-top: 4px; }
 .koma-gen { min-width: 0; }
 dialog:has(.koma-gen) { width: min(1000px, calc(100vw - 32px)); }

@@ -2227,8 +2227,10 @@
       var json = el("textarea", { rows: "4", readonly: true, class: "koma-out", "aria-label": pc.name + " のコマJSON" });
       var err = el("small", { class: "koma-err", role: "alert" });
       var inputs = {};
+      pc.redraw = [];
       function refresh() {
         Object.keys(inputs).forEach(function (k) { pc.edit[k] = inputs[k].value; });
+        // 行の欄（ステータス・パラメータ）は pc.edit の配列を直接書き換えている
         var r = C.komaFromEditable(pc.edit, pc.base);
         pc.errors = r.errors;
         json.value = JSON.stringify(r.koma);
@@ -2241,7 +2243,41 @@
         inputs[key] = node;
         return field(label, node, hint);
       }
-      pc.reload = function () { Object.keys(inputs).forEach(function (k) { inputs[k].value = pc.edit[k]; }); refresh(); };
+      // ステータス・パラメータの行（ラベル／値〔／最大〕／削除）と「＋ 追加」
+      function rowsEditor(key, title, withMax) {
+        var wrap = el("div", { class: "koma-rows-wrap field" });
+        function draw() {
+          var rows = pc.edit[key];
+          clear(wrap).appendChild(el("span", { text: title }));
+          var grid = el("div", { class: "koma-rows" + (withMax ? " with-max" : "") });
+          grid.appendChild(el("span", { class: "koma-rows-h", text: "ラベル" }));
+          grid.appendChild(el("span", { class: "koma-rows-h", text: "値" }));
+          if (withMax) grid.appendChild(el("span", { class: "koma-rows-h", text: "最大" }));
+          grid.appendChild(el("span"));
+          rows.forEach(function (r, i) {
+            function inp(prop, attrs) {
+              var n = el("input", Object.assign({ type: "text", value: r[prop] }, attrs));
+              n.value = r[prop];
+              n.addEventListener("input", function () { r[prop] = n.value; refresh(); });
+              return n;
+            }
+            grid.appendChild(inp("label", { "aria-label": title + " " + (i + 1) + " のラベル", class: "koma-label" }));
+            grid.appendChild(inp("value", withMax ? { inputmode: "numeric", class: "koma-num", "aria-label": (r.label || "行") + " の値" } : { class: "koma-val", "aria-label": (r.label || "行") + " の値" }));
+            if (withMax) grid.appendChild(inp("max", { inputmode: "numeric", class: "koma-num", placeholder: "＝値", "aria-label": (r.label || "行") + " の最大" }));
+            grid.appendChild(el("button", { type: "button", class: "icon-btn koma-del", title: "この行を消す", "aria-label": (r.label || "行") + " を消す", text: "×", onclick: function () { rows.splice(i, 1); draw(); refresh(); } }));
+          });
+          wrap.appendChild(grid);
+          wrap.appendChild(el("button", { type: "button", class: "btn small ghost koma-add", text: "＋ 追加", onclick: function () {
+            rows.push(withMax ? { label: "", value: "0", max: "" } : { label: "", value: "" });
+            draw(); refresh();
+            var last = wrap.querySelectorAll("input.koma-label"); if (last.length) last[last.length - 1].focus();
+          } }));
+        }
+        pc.redraw.push(draw);
+        draw();
+        return wrap;
+      }
+      pc.reload = function () { Object.keys(inputs).forEach(function (k) { inputs[k].value = pc.edit[k]; }); pc.redraw.forEach(function (f) { f(); }); refresh(); };
       var wrap = el("div", { class: "koma-piece" }, [
         el("div", { class: "koma-piece-head" }, [
           el("b", { text: pc.name }),
@@ -2255,8 +2291,8 @@
           el("div", { class: "koma-edit-col" }, [
             box("name", "名前"),
             box("initiative", "イニシアティブ"),
-            box("status", "ステータス（1行に「ラベル 値/最大」）", 3),
-            box("params", "パラメータ（1行に「ラベル 値」）", 6)
+            rowsEditor("status", "ステータス（数値。最大が空なら値と同じ）", true),
+            rowsEditor("params", "パラメータ", false)
           ]),
           el("div", { class: "koma-edit-col" }, [
             box("commands", "チャットパレット", 9),
