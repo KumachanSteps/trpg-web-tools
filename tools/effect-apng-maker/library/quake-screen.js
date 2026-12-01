@@ -127,17 +127,137 @@ export function drawSandStream(ctx, x0, y0, len, width, seed, alpha = 1, col = '
   const r = rng(seed);
   // 芯：ぼやけた細い流れ（下へ行くほど広がって薄くなる）
   for (let k = 0; k < 3; k++) {
-    const wk = width * (1 + k * 1.6), ak = [0.32, 0.14, 0.06][k] * alpha;
+    const wk = width * (1 + k * 1.6), ak = [0.18, 0.09, 0.05][k] * alpha;
     const g = ctx.createLinearGradient(0, y0, 0, y0 + len);
     g.addColorStop(0, `rgba(${col},${ak})`); g.addColorStop(0.7, `rgba(${col},${ak * 0.5})`); g.addColorStop(1, `rgba(${col},0)`);
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.moveTo(x0 - wk * 0.3, y0); ctx.lineTo(x0 + wk * 0.3, y0); ctx.lineTo(x0 + wk * 1.4, y0 + len); ctx.lineTo(x0 - wk * 1.4, y0 + len); ctx.fill();
   }
   // 粒：流れからこぼれて散る砂（小さく、丸っこく）
-  for (let i = 0; i < len * 0.9; i++) {
-    const t = Math.pow(r(), 0.8), sp = width * (0.4 + t * 2.2);
+  for (let i = 0; i < len * 0.6; i++) {
+    const t = Math.pow(r(), 0.8), sp = width * (0.6 + t * 2.6);
     const s = 0.7 + r() * 1.3;
-    ctx.fillStyle = `rgba(${r() < 0.3 ? '96,88,78' : col},${(0.35 + r() * 0.5) * (1 - t * 0.8) * alpha})`;
+    ctx.fillStyle = `rgba(${r() < 0.45 ? '96,88,78' : col},${(0.25 + r() * 0.4) * (1 - t * 0.8) * alpha})`;
     ctx.fillRect(x0 + (r() + r() - 1) * sp, y0 + t * len, s, s * (1 + r()));
   }
 }
+
+/* ================= 動き ================= */
+const LEVELS = {
+  light:    { amp: 4,  rocks: 14, rmin: 6,  rmax: 18,  big: 0, streams: 4, dust: 0.45, grit: 160, puffs: 0 },
+  strong:   { amp: 9,  rocks: 48, rmin: 8,  rmax: 60,  big: 3, streams: 3, dust: 0.65, grit: 420, puffs: 1 },
+  collapse: { amp: 14, rocks: 60, rmin: 10, rmax: 70,  big: 12, streams: 2, dust: 1,  grit: 700, puffs: 1 }
+};
+
+/** 揺れの強さ（0..1）：すぐ立ち上がり、しばらく続き、終わりの前に収まる */
+function envAt(sec, D) {
+  const up = clamp(sec / 0.25), down = clamp((D - 0.35 - sec) / (D * 0.35));
+  return up * Math.min(1, down);
+}
+
+export function prepareQuake({ w, h, seed = 1, level = 'strong', duration = 3, tone = 'concrete', amount = 1 }) {
+  const L = LEVELS[level] || LEVELS.strong, r = rng(seed * 31 + 7), u = h / 540;
+  const G = 2.4 * h;                                   // 重力（px/s²）
+  const lastSpawn = Math.max(0.3, duration - 1.15);   // 最後の石も画面の下まで落ちきる
+  const tones = tone === 'mix' ? ['concrete', 'stone', 'dark', 'concrete', 'brick'] : [tone];
+  const pool = [], bigPool = [];
+  for (let i = 0; i < 10; i++) pool.push(rockSprite(seed * 100 + i, 64, tones[i % tones.length]));
+  for (let i = 0; i < (L.big ? 5 : 0); i++) bigPool.push(rockSprite(seed * 200 + i, 150, tones[i % tones.length]));
+  const rocks = [];
+  const nR = Math.round(L.rocks * amount), nB = Math.round(L.big * amount);
+  for (let i = 0; i < nR + nB; i++) {
+    const big = i >= nR;
+    const size = (big ? 70 + r() * 80 : L.rmin + Math.pow(r(), 2.2) * (L.rmax - L.rmin)) * u;
+    const t0 = 0.12 + Math.pow(r(), 0.8) * (lastSpawn - 0.12);
+    rocks.push({ big, size, t0, x: 0.04 * w + r() * 0.92 * w, vx: (r() - 0.5) * 40 * u, vy: r() * 60 * u, rot: r() * 6.28, vr: (r() - 0.5) * (big ? 1.2 : 4),
+      spr: big ? bigPool[i % bigPool.length] : pool[i % pool.length] });
+  }
+  const streams = [];
+  for (let i = 0; i < L.streams; i++) streams.push({ x: (0.1 + 0.8 * (i + r() * 0.8) / L.streams) * w, t0: 0.15 + r() * 0.5, t1: duration * (0.55 + r() * 0.15), len: (0.35 + r() * 0.35) * h, wd: (4 + r() * 4) * u, seed: seed * 50 + i });
+  const grit = [];
+  for (let i = 0; i < L.grit * amount; i++) grit.push({ t0: 0.1 + r() * (duration - 0.75), x: r() * w, s: (0.8 + r() * 1.8) * u, dark: r() < 0.75, v0: r() * 120 * u, a: 0.55 + r() * 0.45 });
+  const clouds = [];
+  const nc = 7;
+  for (let i = 0; i < nc; i++) clouds.push({ x: (i + 0.2 + r() * 0.6) / nc * w, y: (r() * 0.08 - 0.02) * h, R: (90 + r() * 80) * u * (0.8 + L.dust * 0.5), spr: i % 4, t0: 0.15 + r() * 0.5 });
+  const puffs = [];
+  if (L.puffs) for (const k of rocks) if (k.size > 34 * u) {
+    // 下の端に届く時刻：y = -size + vy t + G t²/2 = h
+    const D = h + k.size * 0.6, t = (-k.vy + Math.sqrt(k.vy * k.vy + 2 * G * D)) / G;
+    puffs.push({ t0: k.t0 + t, x: k.x + k.vx * t, R: k.size * 2.2, spr: Math.floor(r() * 4) });
+  }
+  return { w, h, u, L, G, rocks, streams, grit, clouds, puffs, dust: [1, 2, 3, 4].map(i => dustSprite(seed * 10 + i)), duration, seed };
+}
+
+/** 揺れのずれ（px） */
+export function shakeAt(sec, st, k = 1) {
+  const e = envAt(sec, st.duration) * st.L.amp * st.u * k, T = 6.283;
+  const nx = Math.sin(T * 7.3 * sec + 1.1) * 0.55 + Math.sin(T * 12.7 * sec + 0.4) * 0.3 + Math.sin(T * 3.1 * sec) * 0.15;
+  const ny = Math.sin(T * 9.1 * sec + 2.3) * 0.5 + Math.sin(T * 14.3 * sec + 0.9) * 0.3 + Math.sin(T * 2.3 * sec + 0.3) * 0.2;
+  return [e * nx, e * ny * 0.7];
+}
+
+export function drawQuake(ctx, sec, st, image = null) {
+  const { w, h, u, G, duration: D } = st;
+  const [sx, sy] = shakeAt(sec, st);
+  const env = envAt(sec, D), endFade = clamp((D - sec) / 0.45);
+  if (image) { // 自分の画像ごと揺らす：少し拡大して、ずらしても端が見えないように
+    const k = Math.max(w / image.width, h / image.height) * (1 + (st.L.amp * 2.6 * u) / Math.min(w, h)), iw = image.width * k, ih = image.height * k;
+    ctx.drawImage(image, (w - iw) / 2 + sx, (h - ih) / 2 + sy, iw, ih);
+  }
+  ctx.save(); ctx.translate(sx, sy);
+  // 天井の砂ぼこり（揺れに合わせて広がり、下へ少し沈んでから消える）
+  for (const c of st.clouds) {
+    const t = sec - c.t0; if (t <= 0) continue;
+    const a = clamp(t / 0.6) * st.L.dust * (0.4 + 0.6 * Math.max(env, clamp(1 - (sec - D * 0.6) / (D * 0.4)) * 0.6)) * endFade;
+    const R = c.R * (0.8 + 0.25 * t), y = c.y + t * 14 * u;
+    ctx.globalAlpha = a * 0.85; ctx.drawImage(st.dust[c.spr], c.x - R, y - R * 0.9, R * 2, R * 2);
+  }
+  ctx.globalAlpha = 1;
+  // 天井から流れ落ちる砂
+  for (const s of st.streams) {
+    if (sec < s.t0) continue;
+    const grow = clamp((sec - s.t0) / 0.35), stop = clamp(1 - (sec - s.t1) / 0.4), a = grow * stop * endFade;
+    if (a <= 0.01) continue;
+    drawSandStream(ctx, s.x, 0, s.len * grow, s.wd, s.seed * 97 + Math.floor(sec * 24), a);
+  }
+  // 細かい砂粒・小石
+  for (const g of st.grit) {
+    const t = sec - g.t0; if (t <= 0) continue;
+    const y = g.v0 * t + G * t * t / 2 - 4 * u; if (y > h + 8) continue;
+    const v = g.v0 + G * t, len = Math.min(10 * u, v * 0.006);
+    ctx.fillStyle = `rgba(${g.dark ? '50,46,42' : '150,140,126'},${g.a})`;
+    ctx.fillRect(g.x, y - len, g.s, g.s + len);
+  }
+  // 石（回りながら落ちる、速さに合わせて少しぶれる）
+  for (const k of st.rocks) {
+    const t = sec - k.t0; if (t <= 0) continue;
+    const y = -k.size * 0.7 + k.vy * t + G * t * t / 2; if (y - k.size > h) continue;
+    const x = k.x + k.vx * t, v = k.vy + G * t, sc = k.size / (k.spr.S / 1.25);
+    const { c, S } = k.spr;
+    ctx.save(); ctx.translate(x, y);
+    const blur = Math.min(k.size * 0.6, v / 24 * 0.7);
+    ctx.rotate(k.rot + k.vr * t); ctx.scale(sc, sc);
+    if (blur > 2) {
+      ctx.rotate(-(k.rot + k.vr * t));
+      for (let i = 5; i >= 1; i--) { ctx.globalAlpha = 0.12; ctx.save(); ctx.translate(0, -blur / sc * i / 5); ctx.rotate(k.rot + k.vr * t); ctx.drawImage(c, -S / 2, -S / 2); ctx.restore(); }
+      ctx.globalAlpha = 1; ctx.rotate(k.rot + k.vr * t);
+    }
+    ctx.drawImage(c, -S / 2, -S / 2);
+    ctx.restore();
+  }
+  // 床に落ちたところで舞う砂ぼこり
+  for (const p of st.puffs) {
+    const t = sec - p.t0; if (t <= 0 || t > 1.6) continue;
+    const a = clamp(t / 0.12) * clamp(1 - t / 1.6) * 0.8 * endFade, R = p.R * (0.6 + 0.8 * Math.sqrt(t));
+    ctx.globalAlpha = a; ctx.drawImage(st.dust[p.spr], p.x - R, h - R * 0.75 - t * 10 * u, R * 2, R * 2);
+  }
+  ctx.globalAlpha = 1;
+  ctx.restore();
+}
+
+export const quakeEffect = {
+  setup(P, S) {
+    return prepareQuake({ w: S.w, h: S.h, seed: S.seed || 1, level: P.level || 'strong', duration: S.duration, tone: P.tone || 'mix', amount: P.amount ?? 1 });
+  },
+  draw(ctx, t, P, st, S) { drawQuake(ctx, t * S.duration, st, P.image || null); }
+};
