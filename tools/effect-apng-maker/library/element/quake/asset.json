@@ -18,22 +18,20 @@
     "zh": "地震与落石"
   },
   "desc": {
-    "ja": "地震で揺れ、天井から砂がこぼれ、砂ぼこりが舞い、石やコンクリートの破片が落ちてくる。強さは 小さな揺れ・大きな揺れ・天井が崩れる。場面の画像を入れると、画像ごと揺れる。",
-    "en": "The ground shakes: sand trickles from the ceiling, dust billows and chunks of stone and concrete fall. Strength: small tremor, big quake or ceiling collapse. Add your scene image and the whole picture shakes.",
-    "ko": "지진으로 흔들리며 천장에서 모래가 흘러내리고, 먼지가 일고, 돌과 콘크리트 조각이 떨어진다. 세기는 작은 흔들림·큰 흔들림·천장 붕괴. 장면 이미지를 넣으면 이미지째 흔들린다.",
-    "zh": "地震摇晃：天花板洒下沙土，尘埃飞扬，石块与混凝土碎片落下。强度：轻微摇晃、强烈地震、天花板坍塌。放入场景图片后，整张图会一起摇晃。"
+    "ja": "地震で揺れ、天井から砂がこぼれ、砂ぼこりが舞い、暗い石やがれきが落ちてくる。強さは 小さな揺れ・大きな揺れ。ループで続けられる。場面の画像を入れると、画像ごと揺れる。",
+    "en": "The ground shakes: sand trickles from the ceiling, dust drifts and dark rocks and debris fall. Strength: small tremor or big quake. Loops seamlessly. Add your scene image and the whole picture shakes.",
+    "ko": "지진으로 흔들리며 천장에서 모래가 흘러내리고, 먼지가 떠다니고, 어두운 돌과 잔해가 떨어진다. 세기는 작은 흔들림·큰 흔들림. 끊김 없이 반복된다. 장면 이미지를 넣으면 이미지째 흔들린다.",
+    "zh": "地震摇晃：天花板洒下沙土，尘埃飘浮，深色石块与碎片落下。强度：轻微摇晃、强烈地震。可无缝循环。放入场景图片后，整张图会一起摇晃。"
   },
   "tags": [
     "地震",
     "揺れ",
     "落石",
     "瓦礫",
-    "崩落",
     "砂ぼこり",
     "quake",
     "earthquake",
     "rubble",
-    "collapse",
     "dust",
     "지진",
     "낙석",
@@ -44,10 +42,10 @@
     "overlay"
   ],
   "playback": {
-    "default": "once",
+    "default": "loop",
     "allowed": [
-      "once",
-      "loop"
+      "loop",
+      "once"
     ]
   },
   "duration": {
@@ -84,15 +82,6 @@
             "en": "Big quake (rocks fall)",
             "ko": "큰 흔들림 (돌이 떨어짐)",
             "zh": "强烈地震（落石）"
-          }
-        },
-        {
-          "value": "collapse",
-          "label": {
-            "ja": "天井が崩れる",
-            "en": "Ceiling collapse",
-            "ko": "천장 붕괴",
-            "zh": "天花板坍塌"
           }
         }
       ]
@@ -186,8 +175,8 @@
       960,
       540
     ],
-    "fps": 20,
-    "colors": 128
+    "fps": 15,
+    "colors": 64
   },
   "license": {
     "type": "original",

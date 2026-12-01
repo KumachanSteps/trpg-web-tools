@@ -153,7 +153,8 @@ function envAt(sec, D, hold = false) {
   return up * Math.min(1, down);
 }
 
-export function prepareQuake({ w, h, seed = 1, level = 'strong', duration = 3, tone = 'concrete', amount = 1 }) {
+export function prepareQuake({ w, h, seed = 1, level = 'strong', duration = 3, tone = 'concrete', amount = 1, loop = false }) {
+  if (level === 'collapse') loop = false;
   const L = LEVELS[level] || LEVELS.strong, r = rng(seed * 31 + 7), u = h / 540;
   const G = 2.4 * h;                                   // 重力（px/s²）
   const lastSpawn = Math.max(0.3, duration - 1.15);   // 最後の石も画面の下まで落ちきる
@@ -166,14 +167,14 @@ export function prepareQuake({ w, h, seed = 1, level = 'strong', duration = 3, t
   for (let i = 0; i < nR + nB; i++) {
     const big = i >= nR;
     const size = (big ? 70 + r() * 80 : L.rmin + Math.pow(r(), 2.2) * (L.rmax - L.rmin)) * u;
-    const t0 = 0.12 + Math.pow(r(), 0.8) * (lastSpawn - 0.12);
+    const t0 = loop ? r() * duration : 0.12 + Math.pow(r(), 0.8) * (lastSpawn - 0.12); // ループ：1周の中に均等に
     rocks.push({ big, size, t0, x: 0.04 * w + r() * 0.92 * w, vx: (r() - 0.5) * 40 * u, vy: r() * 60 * u, rot: r() * 6.28, vr: (r() - 0.5) * (big ? 1.2 : 4),
       spr: big ? bigPool[i % bigPool.length] : pool[i % pool.length] });
   }
   const streams = [];
   for (let i = 0; i < L.streams; i++) streams.push({ x: (0.1 + 0.8 * (i + r() * 0.8) / L.streams) * w, t0: 0.15 + r() * 0.5, t1: duration * (0.55 + r() * 0.15), len: (0.35 + r() * 0.35) * h, wd: (4 + r() * 4) * u, seed: seed * 50 + i });
   const grit = [];
-  for (let i = 0; i < L.grit * amount; i++) grit.push({ t0: 0.1 + r() * (duration - 0.75), x: r() * w, s: (0.8 + r() * 1.8) * u, dark: r() < 0.75, v0: r() * 120 * u, a: 0.55 + r() * 0.45 });
+  for (let i = 0; i < L.grit * amount; i++) grit.push({ t0: loop ? r() * duration : 0.1 + r() * (duration - 0.75), x: r() * w, s: (0.8 + r() * 1.8) * u, dark: r() < 0.75, v0: r() * 120 * u, a: 0.55 + r() * 0.45 });
   const clouds = [];
   const nc = 7;
   for (let i = 0; i < nc; i++) clouds.push({ x: (i + 0.2 + r() * 0.6) / nc * w, y: (r() * 0.08 - 0.02) * h, R: (90 + r() * 80) * u * (0.8 + L.dust * 0.5), spr: i % 4, t0: 0.15 + r() * 0.5 });
@@ -181,10 +182,10 @@ export function prepareQuake({ w, h, seed = 1, level = 'strong', duration = 3, t
   if (L.puffs) for (const k of rocks) if (k.size > 34 * u) {
     // 下の端に届く時刻：y = -size + vy t + G t²/2 = h
     const D = h + k.size * 0.6, t = (-k.vy + Math.sqrt(k.vy * k.vy + 2 * G * D)) / G;
-    puffs.push({ t0: k.t0 + t, x: k.x + k.vx * t, R: k.size * 2.2, spr: Math.floor(r() * 4) });
+    puffs.push({ t0: loop ? (k.t0 + t) % duration : k.t0 + t, x: k.x + k.vx * t, R: k.size * 2.2, spr: Math.floor(r() * 4) });
   }
   const pile = level === 'collapse' ? preparePile({ w, h, u, G, D: duration, r, tones }) : null;
-  return { w, h, u, L, G, rocks, streams, grit, clouds, puffs, pile, dust: [1, 2, 3, 4].map(i => dustSprite(seed * 10 + i)), darkDust: pile ? [1, 2, 3, 4].map(i => dustSprite(seed * 20 + i, 160, [58, 54, 50])) : null, duration, seed };
+  return { w, h, u, L, G, rocks, streams, grit, clouds, puffs, pile, dust: [1, 2, 3, 4].map(i => dustSprite(seed * 10 + i)), darkDust: pile ? [1, 2, 3, 4].map(i => dustSprite(seed * 20 + i, 160, [58, 54, 50])) : null, duration, seed, loop };
 }
 
 
@@ -275,17 +276,19 @@ function drawPile(ctx, sec, st) {
 
 /** 揺れのずれ（px） */
 export function shakeAt(sec, st, k = 1) {
-  let e = envAt(sec, st.duration, !!st.pile) * st.L.amp * st.u * k; const T = 6.283;
+  let e = (st.loop ? 1 : envAt(sec, st.duration, !!st.pile)) * st.L.amp * st.u * k; const T = 6.283;
+  const D = st.duration, f = v => Math.max(1, Math.round(v * D)) / D; // 周波数を1周に合わせる（ループの継ぎ目が見えない）
   if (st.pile) for (const c of st.pile.chunks) { const t = sec - c.tl; if (t > 0 && t < 0.4) e += c.R / st.h * 40 * st.u * k * (1 - t / 0.4) ** 2; }
-  const nx = Math.sin(T * 7.3 * sec + 1.1) * 0.55 + Math.sin(T * 12.7 * sec + 0.4) * 0.3 + Math.sin(T * 3.1 * sec) * 0.15;
-  const ny = Math.sin(T * 9.1 * sec + 2.3) * 0.5 + Math.sin(T * 14.3 * sec + 0.9) * 0.3 + Math.sin(T * 2.3 * sec + 0.3) * 0.2;
+  const nx = Math.sin(T * f(7.3) * sec + 1.1) * 0.55 + Math.sin(T * f(12.7) * sec + 0.4) * 0.3 + Math.sin(T * f(3.1) * sec) * 0.15;
+  const ny = Math.sin(T * f(9.1) * sec + 2.3) * 0.5 + Math.sin(T * f(14.3) * sec + 0.9) * 0.3 + Math.sin(T * f(2.3) * sec + 0.3) * 0.2;
   return [e * nx, e * ny * 0.7];
 }
 
 export function drawQuake(ctx, sec, st, image = null) {
   const { w, h, u, G, duration: D } = st;
   const [sx, sy] = shakeAt(sec, st);
-  const env = envAt(sec, D), endFade = clamp((D - sec) / 0.45);
+  const loop = st.loop, env = loop ? 1 : envAt(sec, D), endFade = loop ? 1 : clamp((D - sec) / 0.45);
+  const lt = t0 => loop ? (((sec - t0) % D) + D) % D : sec - t0; // ループでは1周前の続きも描く
   if (image) { // 自分の画像ごと揺らす：少し拡大して、ずらしても端が見えないように
     const k = Math.max(w / image.width, h / image.height) * (1 + (st.L.amp * 2.6 * u) / Math.min(w, h)), iw = image.width * k, ih = image.height * k;
     ctx.drawImage(image, (w - iw) / 2 + sx, (h - ih) / 2 + sy, iw, ih);
@@ -293,6 +296,10 @@ export function drawQuake(ctx, sec, st, image = null) {
   ctx.save(); ctx.translate(sx, sy);
   // 天井の砂ぼこり（揺れに合わせて広がり、下へ少し沈んでから消える）
   for (const c of st.clouds) {
+    if (loop) { // ループ：ずっと漂う（ゆっくり息をする）
+      const ph = Math.sin(6.283 * sec / D + c.t0 * 9), R = c.R * (0.95 + 0.06 * ph), y = c.y + 6 * u * (1 + ph);
+      ctx.globalAlpha = st.L.dust * 0.62 * 0.85; ctx.drawImage(st.dust[c.spr], c.x - R, y - R * 0.9, R * 2, R * 2); continue;
+    }
     const t = sec - c.t0; if (t <= 0) continue;
     const a = clamp(t / 0.6) * st.L.dust * (0.4 + 0.6 * Math.max(env, clamp(1 - (sec - D * 0.6) / (D * 0.4)) * 0.6)) * endFade;
     const R = c.R * (0.8 + 0.25 * t), y = c.y + t * 14 * u;
@@ -301,14 +308,14 @@ export function drawQuake(ctx, sec, st, image = null) {
   ctx.globalAlpha = 1;
   // 天井から流れ落ちる砂
   for (const s of st.streams) {
-    if (sec < s.t0) continue;
-    const grow = clamp((sec - s.t0) / 0.35), stop = clamp(1 - (sec - s.t1) / 0.4), a = grow * stop * endFade;
+    if (!loop && sec < s.t0) continue;
+    const grow = loop ? 1 : clamp((sec - s.t0) / 0.35), stop = loop ? 1 : clamp(1 - (sec - s.t1) / 0.4), a = grow * stop * endFade;
     if (a <= 0.01) continue;
     drawSandStream(ctx, s.x, 0, s.len * grow, s.wd, s.seed * 97 + Math.floor(sec * 24), a);
   }
   // 細かい砂粒・小石
   for (const g of st.grit) {
-    const t = sec - g.t0; if (t <= 0) continue;
+    const t = lt(g.t0); if (t <= 0) continue;
     const y = g.v0 * t + G * t * t / 2 - 4 * u; if (y > h + 8) continue;
     const v = g.v0 + G * t, len = Math.min(10 * u, v * 0.006);
     ctx.fillStyle = `rgba(${g.dark ? '50,46,42' : '150,140,126'},${g.a})`;
@@ -316,7 +323,7 @@ export function drawQuake(ctx, sec, st, image = null) {
   }
   // 石（回りながら落ちる、速さに合わせて少しぶれる）
   for (const k of st.rocks) {
-    const t = sec - k.t0; if (t <= 0) continue;
+    const t = lt(k.t0); if (t <= 0) continue;
     const y = -k.size * 0.7 + k.vy * t + G * t * t / 2; if (y - k.size > h) continue;
     const x = k.x + k.vx * t, v = k.vy + G * t, sc = k.size / (k.spr.S / 1.1);
     const { c, S } = k.spr;
@@ -333,7 +340,7 @@ export function drawQuake(ctx, sec, st, image = null) {
   }
   // 床に落ちたところで舞う砂ぼこり
   for (const p of st.puffs) {
-    const t = sec - p.t0; if (t <= 0 || t > 1.6) continue;
+    const t = lt(p.t0); if (t <= 0 || t > 1.6) continue;
     const a = clamp(t / 0.12) * clamp(1 - t / 1.6) * 0.8 * endFade, R = p.R * (0.6 + 0.8 * Math.sqrt(t));
     ctx.globalAlpha = a; ctx.drawImage(st.dust[p.spr], p.x - R, h - R * 0.75 - t * 10 * u, R * 2, R * 2);
   }
@@ -346,9 +353,17 @@ export function drawQuake(ctx, sec, st, image = null) {
   }
 }
 
+/** 天井が崩れる（1回だけ・最後は画面がふさがる）：別のアセット element.ceiling-collapse 用 */
+export const collapseEffect = {
+  setup(P, S) {
+    return prepareQuake({ w: S.w, h: S.h, seed: S.seed || 1, level: 'collapse', duration: S.duration, tone: P.tone || 'mix', amount: P.amount ?? 1 });
+  },
+  draw(ctx, t, P, st, S) { drawQuake(ctx, t * S.duration, st, P.image || null); }
+};
+
 export const quakeEffect = {
   setup(P, S) {
-    return prepareQuake({ w: S.w, h: S.h, seed: S.seed || 1, level: P.level || 'strong', duration: S.duration, tone: P.tone || 'mix', amount: P.amount ?? 1 });
+    return prepareQuake({ w: S.w, h: S.h, seed: S.seed || 1, level: P.level || 'strong', duration: S.duration, tone: P.tone || 'mix', amount: P.amount ?? 1, loop: S.play === 'loop' });
   },
   draw(ctx, t, P, st, S) { drawQuake(ctx, t * S.duration, st, P.image || null); }
 };

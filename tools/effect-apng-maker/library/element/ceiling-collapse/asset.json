@@ -1,0 +1,154 @@
+{
+  "id": "element.ceiling-collapse",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-01",
+  "order": 19,
+  "category": "element",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.7,
+  "name": {
+    "ja": "天井が崩れる",
+    "en": "Ceiling collapse",
+    "ko": "천장 붕괴",
+    "zh": "天花板坍塌"
+  },
+  "desc": {
+    "ja": "激しく揺れて石が落ち、数秒後に大きな黒い瓦礫が崩れ落ちて下から積み重なり、最後は画面全体をふさぐ。1回だけ再生。場面の画像を入れると、画像ごと揺れる。",
+    "en": "A violent quake brings rocks down, then after a few seconds large black debris collapses, piles up from the bottom and finally buries the whole screen. Plays once. Add your scene image and the whole picture shakes.",
+    "ko": "격하게 흔들리며 돌이 떨어지고, 몇 초 뒤 커다란 검은 잔해가 무너져 아래부터 쌓여 마지막에는 화면 전체를 덮는다. 1회 재생. 장면 이미지를 넣으면 이미지째 흔들린다.",
+    "zh": "剧烈摇晃、落石，数秒后巨大的黑色瓦砾崩落，从下方堆积，最后堵满整个画面。只播放一次。放入场景图片后，整张图会一起摇晃。"
+  },
+  "tags": [
+    "天井",
+    "崩落",
+    "崩れる",
+    "瓦礫",
+    "生き埋め",
+    "地震",
+    "collapse",
+    "cave-in",
+    "rubble",
+    "buried",
+    "붕괴",
+    "잔해",
+    "坍塌",
+    "瓦砾"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 3,
+    "min": 2.5,
+    "max": 5
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "tone",
+      "type": "select",
+      "label": {
+        "ja": "石の種類",
+        "en": "Rubble",
+        "ko": "돌 종류",
+        "zh": "石块种类"
+      },
+      "default": "mix",
+      "options": [
+        {
+          "value": "mix",
+          "label": {
+            "ja": "まぜる",
+            "en": "Mixed",
+            "ko": "섞기",
+            "zh": "混合"
+          }
+        },
+        {
+          "value": "concrete",
+          "label": {
+            "ja": "コンクリート",
+            "en": "Concrete",
+            "ko": "콘크리트",
+            "zh": "混凝土"
+          }
+        },
+        {
+          "value": "stone",
+          "label": {
+            "ja": "石",
+            "en": "Stone",
+            "ko": "돌",
+            "zh": "石头"
+          }
+        },
+        {
+          "value": "brick",
+          "label": {
+            "ja": "れんが",
+            "en": "Brick",
+            "ko": "벽돌",
+            "zh": "砖块"
+          }
+        },
+        {
+          "value": "dark",
+          "label": {
+            "ja": "黒っぽい岩",
+            "en": "Dark rock",
+            "ko": "검은 바위",
+            "zh": "深色岩石"
+          }
+        }
+      ]
+    },
+    {
+      "key": "amount",
+      "type": "range",
+      "label": {
+        "ja": "落ちる石の量",
+        "en": "Amount of rubble",
+        "ko": "낙석 양",
+        "zh": "落石数量"
+      },
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "key": "image",
+      "type": "image",
+      "label": {
+        "ja": "いっしょに揺らす場面の画像",
+        "en": "Scene image to shake",
+        "ko": "함께 흔들 장면 이미지",
+        "zh": "一起摇晃的场景图片"
+      },
+      "default": ""
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 20,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
