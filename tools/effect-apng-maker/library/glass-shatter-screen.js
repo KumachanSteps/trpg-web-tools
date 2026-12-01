@@ -24,7 +24,7 @@ function clipHalf(poly, ax, ay, bx, by) {
   return out;
 }
 
-export function prepareShatter({ w, h, seed = 1, hub, count = 1 }) {
+export function prepareShatter({ w, h, seed = 1, hub, count = 1, tone = 'white' }) {
   const r = rng(seed * 3571 + 3);
   const u = h / 360;
   const hx = hub ? hub.x : w / 2, hy = hub ? hub.y : h / 2;
@@ -65,7 +65,8 @@ export function prepareShatter({ w, h, seed = 1, hub, count = 1 }) {
     const a = r() * TAU, d = Math.pow(r(), 0.7) * far * 0.35;
     return { x: hx + Math.cos(a) * d * 0.4, y: hy + Math.sin(a) * d * 0.3, vx: Math.cos(a) * (200 + r() * 700) * u, vy: Math.sin(a) * (200 + r() * 700) * u - 80 * u, s: (0.6 + r() * 1.6) * u, life: 0.3 + r() * 0.5, tw: r() * TAU };
   });
-  return { w, h, u, hx, hy, pieces, dust };
+  // 破片の縁と粉の色はひびの色に合わせる（黒いひびなら黒）
+  return { w, h, u, hx, hy, pieces, dust, edge: tone === 'black' ? '0,0,0' : '255,255,255' };
 }
 
 /**
@@ -73,7 +74,7 @@ export function prepareShatter({ w, h, seed = 1, hub, count = 1 }) {
  * glass：場面＋ひびの絵（破片に写す）。bg：うしろの色（'#000' / '#fff'）、null なら透明。
  */
 export function drawShatter(ctx, sec, st, glass, bg = '#000') {
-  const { w, h, u, hx, hy, pieces, dust } = st;
+  const { w, h, u, hx, hy, pieces, dust, edge = '255,255,255' } = st;
   ctx.save();
   // 揺れ（弾けた瞬間に大きく、すぐ収まる）
   if (sec >= 0) {
@@ -117,19 +118,19 @@ export function drawShatter(ctx, sec, st, glass, bg = '#000') {
     if (shade > 0) { ctx.fillStyle = `rgba(0,0,0,${shade})`; ctx.fill(); }
     // 面の照り返し（回るとちらっと光る）
     const glint = tau > 0 ? Math.max(0, Math.sin(p.flip0 + p.flip * tau * 1.3)) ** 6 * 0.55 : 0;
-    if (glint > 0.01) { ctx.fillStyle = `rgba(255,255,255,${glint})`; ctx.fill(); }
+    if (glint > 0.01) { ctx.fillStyle = `rgba(${edge},${glint})`; ctx.fill(); }
     ctx.restore();
     if (tau > 0 || sec >= 0) {
       // ガラスの断面の光る縁
       ctx.lineWidth = 1.4 * u / s;
-      ctx.strokeStyle = `rgba(255,255,255,${tau > 0 ? 0.75 : 0.35})`;
+      ctx.strokeStyle = `rgba(${edge},${tau > 0 ? 0.75 : 0.35})`;
       ctx.stroke();
     }
     ctx.restore();
   }
   // 粉
   if (sec > 0) {
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = `rgb(${edge})`;
     for (const d of dust) {
       if (sec > d.life) continue;
       const a = (1 - sec / d.life) * (0.5 + 0.5 * Math.abs(Math.sin(d.tw + sec * 40)));
