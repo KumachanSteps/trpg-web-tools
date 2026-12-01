@@ -1222,7 +1222,7 @@
         el("button", { type: "button", class: "btn small ghost danger", text: "削除", onclick: function () {
           confirmDialog("削除", "「" + it.name + "」を削除します。", "削除", true).then(function (ok) {
             if (!ok) return;
-            var arr = supItems(supKind), i = arr.indexOf(it);
+            var arr = supItems(supKind), i = arr.findIndex(function (x) { return x.id === it.id; });
             if (i >= 0) arr.splice(i, 1);
             Store.save(); supClose(); renderSupplements(); toast("削除しました：" + it.name);
           });
@@ -1270,7 +1270,7 @@
       if (!n) return "名前を入れてください。";
       n.updatedAt = Store.nowIso();
       var arr = supItems(k.key);
-      var i = isNew ? -1 : arr.indexOf(it);
+      var i = isNew ? -1 : arr.findIndex(function (x) { return x.id === it.id; });   // 読み込みで差し替わっていても ID で探す
       if (i >= 0) arr[i] = n; else arr.push(n);
       Store.save();
       supKind = k.key; supSelId = n.id;
@@ -1291,6 +1291,7 @@
     });
     Store.save();
     renderSupplements();
+    if (supSelId) renderSupDetail(false);   // 開いている項目が上書きされたら、新しい内容で描き直す
     return { added: added, updated: updated };
   }
 
