@@ -116,7 +116,7 @@ const DEPTH_BUCKETS = 10;
  * opts: w, h, seed, kind 'hail'|'sleet', amount (0.3..2), angle（垂直からの傾き・ラジアン、＋で右へ流れる）,
  *       size (0.6..1.6) 粒の大きさ, ground (true) 下で跳ねる, haze (0..2) もや
  */
-export function prepareHail({ w, h, seed = 1, kind = 'hail', amount = 1, angle = 0.22, size = 1, ground = true, haze = 1 }) {
+export function prepareHail({ w, h, seed = 1, kind = 'hail', amount = 1, angle = 0.22, size = 1, ground = true, haze = 1, loop = 0 }) {
   const r = rng(seed * 6151 + (kind === 'sleet' ? 77 : 11));
   const u = h / 360;
   const sleet = kind === 'sleet';
@@ -180,7 +180,13 @@ export function prepareHail({ w, h, seed = 1, kind = 'hail', amount = 1, angle =
   const puff = puffSprite(Math.ceil(14 * u), '232,238,244', 0.5);
   const dot = streakSprite({ R: 1.1 * u, L: 2.5 * u, B: 0.15 * u, alpha: 1, hi: 0.8 });
   const drop = streakSprite({ R: 0.7 * u, L: 2 * u, B: 0.2 * u, alpha: 0.7, hi: 0.5, core: '225,232,240', edge: '190,200,212' });
-  return { w, h, u, kind, sleet, angle, buckets, parts, rain, hits, rest, restBalls, bounceBalls, puff, dot, drop, haze, period: 1 };
+  // くり返し再生：loop 秒でちょうど元に戻るよう、粒の速さと跳ねる周期を整える
+  const span = h * 1.25, ca = Math.cos(angle);
+  const fit = (speed, jit) => { if (!loop) return speed * jit; const n = Math.max(1, Math.round(speed * jit * loop * ca / span)); return n * span / (loop * ca); };
+  for (const p of parts) p.spd = fit(buckets[p.b].speed, p.jit);
+  for (const p of rain) p.spd = fit(rain.sprites[p.k].speed, p.jit);
+  if (loop) for (const H of hits) { const L0 = H.life || BOUNCE_LIFE; H.life = loop / Math.max(1, Math.round(loop / L0)); }
+  return { w, h, u, kind, sleet, angle, buckets, parts, rain, hits, rest, restBalls, bounceBalls, puff, dot, drop, haze, span, loop };
 }
 
 const BOUNCE_LIFE = 0.32;
@@ -197,25 +203,24 @@ export function drawHail(ctx, sec, st) {
     g.addColorStop(1, `rgba(226,232,238,${0.12 * haze})`);
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   }
-  const span = h * 1.25, spanX = w + span * Math.tan(angle) + 80 * u;
-  const place = (p, speed, jit) => {
-    const d = speed * jit * sec;
-    const yy = ((p.y * span + d * ca) % span + span) % span - span * 0.12;
-    const xx = (((p.x * spanX + d * sa) % spanX) + spanX) % spanX - (angle > 0 ? span * Math.tan(angle) : 0) - 40 * u;
-    return [xx, yy];
+  const span = st.span, ta = Math.tan(angle), spanX = w + span * Math.abs(ta) + 80 * u;
+  // 上で生まれて下へ抜けるまで斜めに進み、また同じ所から（くり返しがつながる）
+  const place = p => {
+    const q = ((p.y * span + p.spd * sec * ca) % span + span) % span;
+    return [p.x * spanX - (ta > 0 ? span * ta : 0) - 40 * u + q * ta, q - span * 0.12];
   };
   const stamp = (s, x, y, scale = 1) => {
     ctx.save(); ctx.translate(x, y); ctx.rotate(dir); ctx.scale(scale, scale);
     ctx.drawImage(s.c, -s.ox, -s.oy); ctx.restore();
   };
   // 雨の筋（みぞれ）：奥 → 手前
-  if (sleet) for (const p of rain) { const R = rain.sprites[p.k]; const [x, y] = place(p, R.speed, p.jit); ctx.globalAlpha = p.a; stamp(R.s, x, y); }
+  if (sleet) for (const p of rain) { const R = rain.sprites[p.k]; const [x, y] = place(p); ctx.globalAlpha = p.a; stamp(R.s, x, y); }
   ctx.globalAlpha = 1;
   // 氷の粒：奥 → 手前
   for (const p of parts) {
     const B = buckets[p.b];
-    let [x, y] = place(p, B.speed, p.jit);
-    if (sleet) x += Math.sin(sec * 5 + p.wob) * 2 * u * B.z; // とけかけは少しゆれる
+    let [x, y] = place(p);
+    if (sleet) x += Math.sin(sec * (st.loop ? 2 * Math.PI * Math.max(1, Math.round(st.loop * 0.8)) / st.loop : 5) + p.wob) * 2 * u * B.z; // とけかけは少しゆれる
     ctx.globalAlpha = p.a;
     stamp(B.variants[p.v], x, y);
   }
@@ -257,3 +262,14 @@ export function drawHail(ctx, sec, st) {
     ctx.globalAlpha = 1;
   }
 }
+
+/* ツールに登録する「ひょう」（TK 2026-12-01 v2：氷の玉・2回はずむ・地面に転がる粒） */
+const HAIL_LEVELS = { light: { amount: 0.7, angle: 0.12, haze: 0.7, size: 1 }, heavy: { amount: 1.6, angle: 0.38, haze: 1.6, size: 1.2 } };
+export const hailEffect = {
+  setup(P, S) {
+    const L = HAIL_LEVELS[P.level] || HAIL_LEVELS.light;
+    const sgn = P.dir === 'left' ? -1 : 1;
+    return prepareHail({ w: S.w, h: S.h, seed: S.seed || 1, kind: 'hail', amount: L.amount * (P.amount ?? 1), angle: L.angle * sgn, haze: L.haze, size: L.size * (P.size ?? 1), ground: P.ground ?? true, loop: S.play === 'loop' ? S.duration : 0 });
+  },
+  draw(ctx, t, P, st, S) { drawHail(ctx, t * S.duration, st); }
+};
