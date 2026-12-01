@@ -11,6 +11,18 @@
   var Schema = window.ChatPaletteSchema;
   var TABLES = { INITIAL_6E: Parser.INITIAL_6E, INITIAL_7E: Parser.INITIAL_7E, categorize: Parser.categorize };
 
+  // スクロール中の要素にだけ一時的にスクロールバーを出す（CSS の .is-scrolling）
+  (function () {
+    var timers = typeof WeakMap === "function" ? new WeakMap() : null;
+    document.addEventListener("scroll", function (e) {
+      var t = e.target === document ? document.documentElement : e.target;
+      if (!t || !t.classList || !timers) return;
+      t.classList.add("is-scrolling");
+      clearTimeout(timers.get(t));
+      timers.set(t, setTimeout(function () { t.classList.remove("is-scrolling"); }, 900));
+    }, { capture: true, passive: true });
+  })();
+
   var REPORT_PENDING_IMPORT_KEY = "trpgWebTools.sessionReportGenerator.pendingImport";
   var SESSION_LOG_TRANSFER_KEY = "trpg-web-tools:session-log-transfer";
   var COLORS = ["#e9c46a", "#e07a6f", "#6fa8dc", "#8fc18f", "#c39bd3", "#f4a261", "#76c7c0", "#d4a5a5", "#b5b5b5", "#a3c4f3"];
