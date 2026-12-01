@@ -8,13 +8,13 @@
   <title>CoC GMセッションモニター｜TRPG WEBツール観測所</title>
   <meta name="description" content="CoC 6版・7版の卓で、探索者のMP・SAN管理、能力値・技能の比較、choice、ダイス表、卓報告をまとめて扱うGM補助ツールです。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css?v=20261201-10" />
+  <link rel="stylesheet" href="./css/style.css?v=20261201-11" />
 </head>
 <body>
   <header class="app-header">
     <div class="brand">
       <a class="portal-link" href="../../">← 観測所</a>
-      <h1>CoC GMセッションモニター <span class="version">v0.94 / 2026.12.01</span></h1>
+      <h1>CoC GMセッションモニター <span class="version">v0.95 / 2026.12.01</span></h1>
       <span class="badge-test">限定テスト版</span>
     </div>
     <div class="table-switch">
@@ -26,6 +26,8 @@
         <button type="button" role="menuitem" data-action="edit-table">卓の設定</button>
         <button type="button" role="menuitem" data-action="dup-table">卓を複製</button>
         <button type="button" role="menuitem" data-action="archive-table">アーカイブ / 復元</button>
+        <hr />
+        <button type="button" role="menuitem" data-action="scroll-lock" id="scrollLockItem">パネルごとに止める：ON</button>
         <hr />
         <button type="button" role="menuitem" data-action="export">バックアップを保存（JSON）</button>
         <button type="button" role="menuitem" data-action="import">バックアップから復元</button>
@@ -457,8 +459,8 @@
   <script src="../../shared/coc-palette/schema.js"></script>
   <script src="../../shared/session-log/growth-parser.js?v=20261129-01"></script>
   <script src="../../shared/session-log/dice-parser.js?v=20261129-01"></script>
-  <script src="./js/core.js?v=20261201-10"></script>
-  <script src="./js/store.js?v=20261201-10"></script>
-  <script src="./js/app.js?v=20261201-10"></script>
+  <script src="./js/core.js?v=20261201-11"></script>
+  <script src="./js/store.js?v=20261201-11"></script>
+  <script src="./js/app.js?v=20261201-11"></script>
 </body>
 </html>

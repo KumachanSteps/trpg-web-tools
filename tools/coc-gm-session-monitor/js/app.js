@@ -2126,6 +2126,7 @@
 
   function onMenu(action) {
     var t = T();
+    if (action === "scroll-lock") { sectionLock.toggle(); return; }
     if (action === "new-table") {
       var nt = Store.newTable("新しい卓");
       tableSettingsDialog(nt, "新しい卓").then(function (ok) {
@@ -2266,6 +2267,116 @@
     var focusable = node.querySelector("summary, input, button");
     if (focusable) focusable.focus({ preventScroll: true });
   }
+
+  /* ---------- パネルごとに止まるスクロール ----------
+   * マウスホイール・トラックパッドでのスクロールを、いまのパネルの端でいったん止める。
+   * 端で止まったあと、もう一度スクロールすると次（前）のパネルへ移る。
+   * 右列（チェック・choice・ダイス表・卓報告）は区切りにしない。キーボード・スクロールバー・タッチはそのまま。 */
+  var sectionLock = (function () {
+    var IDS = ["importPanel", "cardsPanel", "comparePanel", "logPanel", "occPanel", "supPanel", "colorPanel", "libPanel"];
+    var KEY = "coc-gm-session-monitor:scroll-lock";
+    var GAP = 350; // これより間が空いたら新しいスクロール操作とみなす
+    var enabled = true;
+    try { enabled = localStorage.getItem(KEY) !== "off"; } catch (e) { /* 保存できない環境では毎回 ON */ }
+    var lock = null, lastWheel = 0, animUntil = 0;
+
+    function paint() {
+      var b = $("scrollLockItem");
+      if (b) b.textContent = "パネルごとに止める：" + (enabled ? "ON" : "OFF");
+    }
+    function offset() {
+      var nav = document.querySelector(".subnav");
+      return nav ? Math.max(0, nav.getBoundingClientRect().bottom) + 8 : 8;
+    }
+    function stops() {
+      var y = window.scrollY, off = offset();
+      return IDS.map(function (id) { return $(id); })
+        .filter(function (n) { return n && n.getClientRects().length; })
+        .map(function (n) { return Math.min(maxY(), y + n.getBoundingClientRect().top - off); })
+        .sort(function (a, b) { return a - b; })
+        // ページの最後で上まで来られない短いパネルは、ひとつの区切りにまとめる
+        .filter(function (v, k, arr) { return k === 0 || v - arr[k - 1] > 2; });
+    }
+    function maxY() { return Math.max(0, document.documentElement.scrollHeight - window.innerHeight); }
+    function indexAt(y, list) {
+      var i = 0;
+      for (var k = 0; k < list.length; k++) if (list[k] <= y + 2) i = k;
+      return i;
+    }
+    function limits(i, list) {
+      var m = maxY();
+      var up = i === 0 ? 0 : list[i];
+      var down = i + 1 < list.length ? Math.max(list[i], list[i + 1] + offset() - window.innerHeight) : m;
+      return { up: Math.max(0, up), down: Math.min(m, down) };
+    }
+    function innerScrolls(target, dy) {
+      for (var n = target; n && n.nodeType === 1 && n !== document.body && n !== document.documentElement; n = n.parentElement) {
+        if (n.scrollHeight > n.clientHeight + 1 && /(auto|scroll)/.test(getComputedStyle(n).overflowY)) {
+          if (dy > 0 ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0) return true;
+        }
+      }
+      return false;
+    }
+    function onWheel(e) {
+      if (!enabled || e.ctrlKey || e.defaultPrevented) return;
+      if ($("dialog") && $("dialog").open) return;
+      var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+      if (!dy || Math.abs(e.deltaX) > Math.abs(dy)) return;
+      if (innerScrolls(e.target, dy)) return;
+      var now = performance.now();
+      var fresh = now - lastWheel > GAP;
+      lastWheel = now;
+      // パネルを移った操作の残り（トラックパッドの慣性など）は捨てる
+      if (now < animUntil || (!fresh && lock && lock.moved)) { e.preventDefault(); return; }
+      var list = stops();
+      if (list.length < 2) return;
+      var y = window.scrollY;
+      if (fresh || !lock) lock = { i: indexAt(y, list) };
+      var lim = limits(lock.i, list);
+      if (fresh) {
+        // 端で止まっている状態から新しくスクロールしたら、隣のパネルへ移る
+        var next = null;
+        if (dy > 0 && y >= lim.down - 2 && lock.i + 1 < list.length) next = { i: lock.i + 1, y: list[lock.i + 1] };
+        if (dy < 0 && y <= lim.up + 2 && lock.i > 0) next = { i: lock.i - 1, y: limits(lock.i - 1, list).down };
+        if (next) {
+          e.preventDefault();
+          lock = { i: next.i, moved: true };
+          animUntil = now + 450;
+          window.scrollTo({ top: next.y, behavior: "smooth" });
+          return;
+        }
+      }
+      var to = y + dy;
+      if (to > lim.down) { e.preventDefault(); if (y < lim.down) window.scrollTo(0, lim.down); }
+      else if (to < lim.up) { e.preventDefault(); if (y > lim.up) window.scrollTo(0, lim.up); }
+    }
+    function onScroll() {
+      // ブラウザのなめらかスクロールで端を越えた分を戻す（ホイール操作の最中だけ）
+      if (!enabled || !lock || performance.now() < animUntil || performance.now() - lastWheel > 600) return;
+      var list = stops();
+      if (list.length < 2 || lock.i >= list.length) return;
+      var lim = limits(lock.i, list), y = window.scrollY;
+      if (y > lim.down + 1) window.scrollTo(0, lim.down);
+      else if (y < lim.up - 1) window.scrollTo(0, lim.up);
+    }
+    return {
+      bind: function () {
+        paint();
+        window.addEventListener("wheel", onWheel, { passive: false });
+        window.addEventListener("scroll", onScroll, { passive: true });
+        // キー・スクロールバー・ナビのボタン・タッチなど、ホイール以外で動かすときは止めるのをやめる
+        function release() { lock = null; lastWheel = 0; animUntil = 0; }
+        ["keydown", "pointerdown", "touchstart"].forEach(function (t) { window.addEventListener(t, release, { capture: true, passive: true }); });
+      },
+      toggle: function () {
+        enabled = !enabled;
+        lock = null;
+        try { localStorage.setItem(KEY, enabled ? "on" : "off"); } catch (e) { /* 無視 */ }
+        paint();
+        toast(enabled ? "パネルの端でスクロールを止めます。" : "パネルごとに止めるのをやめました。");
+      }
+    };
+  })();
 
   var renderedTableId = null;
   /* ---------- 呪文・神話生物（全卓共通の自分用データ） ---------- */
@@ -2923,6 +3034,7 @@
     bindMenu();
     bindSkillControls();
     bindRollTools();
+    sectionLock.bind();
     bindOccupations();
     bindSupplements();
     bindPalette();
