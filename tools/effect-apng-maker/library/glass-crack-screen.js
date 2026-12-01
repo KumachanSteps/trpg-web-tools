@@ -635,7 +635,7 @@ export function prepareGlassBreak({ w, h, seed = 2, tone = 'white', shake = 1, s
     }
   };
   spawn(0, 0.55, 9, Math.round(34 * shards)); spawn(2, 0.3, 0.55, Math.round(26 * shards)); spawn(4, -1, 0.3, Math.round(40 * shards));
-  return { w, h, u, pad, frames, imp, frags, shake, col: tone === 'black' ? '0,0,0' : '255,255,255' };
+  return { w, h, u, pad, frames, imp, frags, shake, hub, col: tone === 'black' ? '0,0,0' : '255,255,255' };
 }
 
 /** sec 秒目の絵を描く */

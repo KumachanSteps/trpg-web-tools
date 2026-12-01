@@ -6,6 +6,7 @@
  * prepareShatter() で破片を作り、drawShatter(ctx, sec, st) で sec 秒目を描く。
  */
 import { rng, TAU } from './kit.js';
+import { prepareGlassBreak, drawGlassBreak } from './glass-crack-screen.js';
 
 /** 凸多角形 poly を、点 a より点 b に近い側を切り落として返す（ボロノイの作り方） */
 function clipHalf(poly, ax, ay, bx, by) {
@@ -114,6 +115,10 @@ export function drawShatter(ctx, sec, st, glass, bg = '#000') {
     ctx.closePath();
     ctx.save();
     ctx.clip();
+    // 破片の形にうしろの色を抜いてから、ガラスの絵（場面＋ひび）を写す。絵のない所は透けて下の背景が見える
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
     ctx.drawImage(glass, -p.cx, -p.cy);
     if (shade > 0) { ctx.fillStyle = `rgba(0,0,0,${shade})`; ctx.fill(); }
     // 面の照り返し（回るとちらっと光る）
@@ -153,4 +158,55 @@ export function drawShatter(ctx, sec, st, glass, bg = '#000') {
     ctx.fillRect(0, 0, w, h);
     ctx.restore();
   }
+}
+
+function makeCanvas(w, h) {
+  if (typeof OffscreenCanvas !== 'undefined') return new OffscreenCanvas(w, h);
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  return c;
+}
+
+const TO_COLOR = { black: '#000000', white: '#ffffff', transparent: null };
+const BURST = 1.05; // 弾けてから破片がすべて消えるまでの秒数（これより長い分は、ひびの入った画面のまま待つ）
+
+/**
+ * 場面転換「ガラスが砕ける（白／黒）」。tone はひびの色。
+ *   覆うとき（out）：ひびの入ったガラス（＝いまの場面、または選んだ画像）が弾け飛び、うしろの「砕けたあと」の色になる
+ *   現れるとき（in / inout の後半）：ひびの入った「砕けたあと」の色の板が弾け飛び、次の場面が見える
+ */
+export function shatterTransition(tone) {
+  return {
+    setup(P, S) {
+      const { w, h } = S;
+      const gb = prepareGlassBreak({ w, h, seed: 1 + (S.seed || 1), tone, shards: 0 });
+      const crack = makeCanvas(w, h);
+      drawGlassBreak(crack.getContext('2d'), 10, gb);
+      const to = TO_COLOR[P.to] !== undefined ? TO_COLOR[P.to] : '#000000';
+      // 覆うときのガラス：選んだ画像（なければ透明）＋ひび
+      const out = makeCanvas(w, h);
+      const o = out.getContext('2d');
+      if (P.image) {
+        const iw = P.image.width, ih = P.image.height, k = Math.max(w / iw, h / ih);
+        o.drawImage(P.image, (w - iw * k) / 2, (h - ih * k) / 2, iw * k, ih * k);
+      }
+      o.drawImage(crack, 0, 0);
+      // 現れるときのガラス：「砕けたあと」の色の板＋ひび
+      const inn = makeCanvas(w, h);
+      const i = inn.getContext('2d');
+      if (to) { i.fillStyle = to; i.fillRect(0, 0, w, h); }
+      i.drawImage(crack, 0, 0);
+      const sh = prepareShatter({ w, h, seed: S.seed || 1, hub: gb.hub, tone, count: P.pieces ?? 1 });
+      return { sh, out, inn, to };
+    },
+    cover(ctx, p, P, st, S) {
+      const revealing = !!S.revealing;
+      const q = revealing ? 1 - p : p;
+      const D = S.duration * (S.direction === 'inout' ? 0.5 : 1); // 行って戻るときは、半分ずつ
+      const sec = q * D - Math.max(0, D - BURST);
+      if (revealing) drawShatter(ctx, sec, st.sh, st.inn, null);
+      else drawShatter(ctx, sec, st.sh, st.out, st.to);
+    }
+  };
 }

@@ -60,7 +60,7 @@ export class EffectInstance {
 
   async init() {
     const { asset, opts } = this;
-    const S = { w: opts.w, h: opts.h, duration: opts.duration, fps: opts.fps, play: opts.play, seed: opts.seed || 1 };
+    const S = { w: opts.w, h: opts.h, duration: opts.duration, fps: opts.fps, play: opts.play, seed: opts.seed || 1, direction: opts.direction };
     if (asset.kind === 'combo') {
       for (const layer of asset.layers) {
         const sub = this.lookup(layer.asset);
