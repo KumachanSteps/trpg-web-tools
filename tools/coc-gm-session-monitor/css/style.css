@@ -545,7 +545,7 @@ dialog:has(.koma-gen) { width: min(1000px, calc(100vw - 32px)); }
 .occ-note-edit summary { cursor: pointer; color: var(--sub); font-size: 13px; }
 .occ-note-edit textarea, .occ-note-edit input { width: 100%; }
 textarea.occ-copy { width: 100%; font-size: 13px; line-height: 1.6; resize: vertical; }
-.occ-results { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
+.occ-results { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }  /* 最大2列：詳細を開いても列数が変わらない */
 .occ-item { cursor: pointer; transition: border-color .15s; }
 .occ-item:hover { border-color: var(--line-strong); }
 .occ-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -558,4 +558,4 @@ textarea.occ-copy { width: 100%; font-size: 13px; line-height: 1.6; resize: vert
   .occ-layout.open .occ-detail { margin-bottom: 12px; }
   .occ-detail-card { max-height: none; }
 }
-@media (max-width: 480px) { .occ-results { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .occ-results { grid-template-columns: minmax(0, 1fr); } }
