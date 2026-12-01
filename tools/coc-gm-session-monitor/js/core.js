@@ -531,15 +531,12 @@
   /*
    * 職業の詳細（v0.90）
    * 職業データ（探索者ヘルパー由来）には説明・特記・ポイントの式が無い。
-   * 6版は基本ルールの「EDU×20／INT×10」を既定にし、それ以外は利用者のメモ（occNotes）から出す。
+   * 職業技能ポイントの式は 6版の基本ルール「EDU×20」を既定にし、それ以外は利用者のメモ（occNotes）から出す。
    */
-  var OCC_ABILITY_ALIASES = { "STR": "STR", "CON": "CON", "POW": "POW", "DEX": "DEX", "APP": "APP", "SIZ": "SIZ", "INT": "INT", "EDU": "EDU",
-    "筋力": "STR", "体力": "CON", "精神力": "POW", "敏捷性": "DEX", "敏捷": "DEX", "外見": "APP", "容姿": "APP", "体格": "SIZ", "知性": "INT", "教育": "EDU" };
-
   function occDefaultFormulas(job) {
-    if (job && job.ruleType === "6e") return { points: "EDU×20", interest: "INT×10", note: "6版の基本ルール" };
-    if (job && job.ruleType === "7e") return { points: "", interest: "INT×2", note: "7版の個人的な関心は基本ルール。職業技能ポイントの式は職業ごとに違うのでメモに書いてください" };
-    return { points: "", interest: "", note: "" };
+    if (job && job.ruleType === "6e") return { points: "EDU×20", note: "6版の基本ルール" };
+    if (job && job.ruleType === "7e") return { points: "", note: "7版は職業ごとに式が違うので、メモに書いてください" };
+    return { points: "", note: "" };
   }
 
   function normalizeOccNote(n) {
@@ -549,64 +546,8 @@
     return Object.keys(out).length ? out : null;
   }
 
-  // 「EDU×2＋(STRかDEX)×2」「EDU*4」「EDU×2+DEX×2+STR×2」などを能力値で計算する。
-  // かっこ内の「か／or／・／/／|」は大きい方を使う。読めない式は null
-  function evalOccFormula(text, abilities) {
-    var s = String(text || "");
-    if (s.normalize) s = s.normalize("NFKC");
-    // 「DEX」の X を掛け算と取り違えないよう、x は数字の直前だけ掛け算にする
-    s = s.replace(/\s+/g, "").replace(/[×＊]/g, "*").replace(/[xX](?=\d)/g, "*").replace(/[〜~].*$/, "");
-    if (!s) return null;
-    var used = [];
-    var pos = 0;
-    function stat() {
-      var m = /^(STR|CON|POW|DEX|APP|SIZ|INT|EDU|筋力|体力|精神力|敏捷性|敏捷|外見|容姿|体格|知性|教育)/i.exec(s.slice(pos));
-      if (!m) return undefined;
-      pos += m[0].length;
-      var key = OCC_ABILITY_ALIASES[m[0].toUpperCase()] || OCC_ABILITY_ALIASES[m[0]];
-      if (used.indexOf(key) < 0) used.push(key);
-      var v = abilities ? toNum(abilities[key]) : null;
-      return { key: key, label: key, value: isNum(v) ? v : null };
-    }
-    function factor() {
-      var c = s.charAt(pos);
-      if (c === "(") {
-        pos++;
-        var alts = [];
-        for (;;) {
-          var a = stat(); if (a === undefined) return undefined;
-          alts.push(a);
-          var m = /^(か|or|OR|・|\/|\||、|,)/.exec(s.slice(pos));
-          if (m) { pos += m[0].length; continue; }
-          break;
-        }
-        if (s.charAt(pos) !== ")") return undefined;
-        pos++;
-        if (alts.some(function (a) { return a.value === null; })) return { value: null, label: "(" + alts.map(function (a) { return a.key; }).join("か") + ")" };
-        var best = alts.reduce(function (x, y) { return y.value > x.value ? y : x; });
-        return { value: best.value, label: best.key };
-      }
-      var n = /^\d+/.exec(s.slice(pos));
-      if (n) { pos += n[0].length; return { value: Number(n[0]), label: n[0] }; }
-      return stat();
-    }
-    var total = 0, unknown = false, parts = [];
-    for (;;) {
-      var f = factor(); if (f === undefined) return null;
-      var mult = 1;
-      while (s.charAt(pos) === "*") { pos++; var m2 = /^\d+/.exec(s.slice(pos)); if (!m2) return null; pos += m2[0].length; mult *= Number(m2[0]); }
-      if (f.value === null) unknown = true; else total += f.value * mult;
-      parts.push(f.label + (mult !== 1 ? "×" + mult : ""));
-      if (s.charAt(pos) === "+") { pos++; continue; }
-      break;
-    }
-    if (pos !== s.length) return null;
-    return { value: unknown ? null : total, used: used, detail: parts.join("＋") };
-  }
-
-  // コピー用の職業テキスト（キャラ作成時の貼り付け用）。points: [{ name, value }] があれば添える
-  function occupationText(job, note, opts) {
-    opts = opts || {};
+  // コピー用の職業テキスト（キャラ作成時の貼り付け用）
+  function occupationText(job, note) {
     note = note || {};
     var def = occDefaultFormulas(job);
     var lines = [];
@@ -618,8 +559,7 @@
       lines.push("選択：" + o.label + (list.length ? "（" + list.join("、") + "）" : ""));
     });
     var formula = note.formula || def.points;
-    if (formula) lines.push("職業技能ポイント：" + formula + (opts.points != null ? " = " + opts.points : ""));
-    if (def.interest) lines.push((job.ruleType === "7e" ? "個人的な関心" : "趣味技能ポイント") + "：" + def.interest + (opts.interest != null ? " = " + opts.interest : ""));
+    if (formula) lines.push("職業技能ポイント：" + formula);
     if (note.traits) lines.push("特記：" + note.traits);
     return lines.join("\n");
   }
@@ -2104,7 +2044,6 @@
     occSkillMatched: occSkillMatched,
     occDefaultFormulas: occDefaultFormulas,
     normalizeOccNote: normalizeOccNote,
-    evalOccFormula: evalOccFormula,
     occupationText: occupationText,
     occupationOptions: occupationOptions,
     logNameKey: logNameKey,

@@ -541,11 +541,6 @@ dialog:has(.koma-gen) { width: min(1000px, calc(100vw - 32px)); }
 .occ-desc { margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
 .occ-skill.core { border-color: var(--gold); }
 .occ-points { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
-.occ-pt { color: var(--gold); font-weight: 700; font-variant-numeric: tabular-nums; }
-.occ-stats { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 6px; }
-.occ-stat { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--sub); }
-.occ-stat input { width: 64px; }
-.occ-pc-fill { margin-top: 6px; align-items: center; }
 .occ-note-edit { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
 .occ-note-edit summary { cursor: pointer; color: var(--sub); font-size: 13px; }
 .occ-note-edit textarea, .occ-note-edit input { width: 100%; }
