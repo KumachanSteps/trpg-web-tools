@@ -564,6 +564,99 @@
     return lines.join("\n");
   }
 
+  /*
+   * サプリ情報（v0.92）：特徴表（6版）・経験パッケージ（7版）・異才のエントリー（7版）。
+   * ルールブック・サプリの本文は同梱しない。利用者が自分の言葉で要約して登録するか、JSON で読み込む。
+   */
+  var SUP_FORMAT = "trpg-web-tools:gm-session-monitor:supplements:v1";
+  var SUP_KINDS = [
+    { key: "trait", list: "traits", label: "特徴表", edition: "6版",
+      fields: [["code", "出目（例：3-5）"], ["name", "名前"], ["effect", "効果の要約"], ["source", "出典"], ["memo", "メモ"]] },
+    { key: "package", list: "packages", label: "経験パッケージ", edition: "7版",
+      fields: [["name", "名前"], ["requirement", "条件"], ["skills", "技能・ポイント"], ["sanity", "正気度・クトゥルフ神話の増減"], ["effect", "効果の要約"], ["source", "出典"], ["memo", "メモ"]] },
+    { key: "talent", list: "talents", label: "異才のエントリー", edition: "7版",
+      fields: [["name", "名前"], ["category", "分類"], ["requirement", "条件・コスト"], ["effect", "効果の要約"], ["source", "出典"], ["memo", "メモ"]] }
+  ];
+  function supKindOf(key) { return SUP_KINDS.find(function (k) { return k.key === key || k.list === key; }) || SUP_KINDS[0]; }
+  function emptySupplements() { var o = {}; SUP_KINDS.forEach(function (k) { o[k.list] = []; }); return o; }
+
+  // 特徴表の出目「3-5」「35」「３－５」を "3-5" にそろえる（D6 2個。読めなければ ""）
+  function supTraitCode(v) {
+    var s = String(v == null ? "" : v);
+    if (s.normalize) s = s.normalize("NFKC");
+    var m = /^\D*([1-6])\D*([1-6])\D*$/.exec(s);
+    return m ? m[1] + "-" + m[2] : "";
+  }
+
+  function normalizeSupEntry(kind, o) {
+    if (!o || typeof o !== "object") return null;
+    var k = supKindOf(kind);
+    var out = { id: String(o.id || "") || uid("sup") };
+    k.fields.forEach(function (f) { var v = String(o[f[0]] == null ? "" : o[f[0]]).trim(); if (v) out[f[0]] = v.slice(0, 4000); });
+    if (k.key === "trait" && out.code) out.code = supTraitCode(out.code) || out.code;
+    if (!out.name) return null;
+    if (o.updatedAt) out.updatedAt = String(o.updatedAt);
+    return out;
+  }
+
+  function supSort(kind, items) {
+    var k = supKindOf(kind);
+    return (items || []).slice().sort(function (a, b) {
+      if (k.key === "trait") { var c = String(a.code || "9-9").localeCompare(String(b.code || "9-9")); if (c) return c; }
+      return String(a.name).localeCompare(String(b.name), "ja");
+    });
+  }
+
+  function searchSupplements(kind, items, query) {
+    var k = supKindOf(kind);
+    var toks = searchTokens(query);
+    return supSort(kind, (items || []).filter(function (it) {
+      if (!toks.length) return true;
+      var hay = normalizeSearch(k.fields.map(function (f) { return it[f[0]] || ""; }).join(" "));
+      return toks.every(function (t) { return hay.indexOf(t) >= 0; });
+    }));
+  }
+
+  // コピー用テキスト（キャラ作成・卓での貼り付け用）
+  function supText(kind, it) {
+    var k = supKindOf(kind);
+    var head = "【" + k.label + "】" + (k.key === "trait" && it.code ? it.code + " " : "") + it.name;
+    var lines = [head];
+    k.fields.forEach(function (f) {
+      if (f[0] === "name" || f[0] === "code" || f[0] === "memo" || !it[f[0]]) return;
+      lines.push(f[1].replace(/（.*）$/, "").replace(/の要約$/, "") + "：" + it[f[0]]);
+    });
+    return lines.join("\n");
+  }
+
+  function supExport(sup, nowIsoStr) {
+    var o = { format: SUP_FORMAT, exportedAt: nowIsoStr || null };
+    SUP_KINDS.forEach(function (k) { o[k.list] = sup[k.list] || []; });
+    return JSON.stringify(o, null, 2);
+  }
+
+  function parseSupImport(text) {
+    var data = JSON.parse(text);
+    if (!data || typeof data !== "object") throw new Error("JSON の形が違います");
+    if (data.format && data.format !== SUP_FORMAT) throw new Error("サプリ情報の書き出しファイルではありません（" + data.format + "）");
+    var out = emptySupplements(), skipped = 0, any = false;
+    SUP_KINDS.forEach(function (k) {
+      if (!Array.isArray(data[k.list])) return;
+      any = true;
+      data[k.list].forEach(function (o) { var n = normalizeSupEntry(k.key, o); if (n) out[k.list].push(n); else skipped++; });
+    });
+    if (!any) throw new Error("traits / packages / talents が見つかりません");
+    out.skipped = skipped;
+    return out;
+  }
+
+  // 入力欄の書き方を示す架空の例（実在のルールブックの内容ではない）
+  var SUP_SAMPLE = {
+    traits: [{ id: "sample-trait", code: "1-1", name: "夜更かし上手（サンプル）", effect: "徹夜しても翌日の判定にペナルティがない。", source: "このツールの入力例（架空） p.1", memo: "書き方の例です。消してかまいません。" }],
+    packages: [{ id: "sample-package", name: "元・探偵助手（サンプル）", requirement: "職業が探偵・記者のどれか", skills: "目星・追跡に＋10", sanity: "正気度 −5", effect: "調査の現場に慣れている。", source: "このツールの入力例（架空） p.1" }],
+    talents: [{ id: "sample-talent", name: "地図読み（サンプル）", category: "知覚", requirement: "幸運を5消費", effect: "迷ったときに一度だけ正しい道を選べる。", source: "このツールの入力例（架空） p.1" }]
+  };
+
   /* ---------- 卓後ログの解析（名前の対応・出目の集計） ---------- */
 
   // ログ上の名前と探索者名を比べるキー：空白を除き、末尾の（…）を外す
@@ -2017,6 +2110,16 @@
     normalizeLibraryEntry: normalizeLibraryEntry,
     parseLibraryImport: parseLibraryImport,
     libraryExport: libraryExport,
+    SUP_KINDS: SUP_KINDS,
+    SUP_SAMPLE: SUP_SAMPLE,
+    supKindOf: supKindOf,
+    emptySupplements: emptySupplements,
+    supTraitCode: supTraitCode,
+    normalizeSupEntry: normalizeSupEntry,
+    searchSupplements: searchSupplements,
+    supText: supText,
+    supExport: supExport,
+    parseSupImport: parseSupImport,
     searchLibrary: searchLibrary,
     ABILITY_KEYS: ABILITY_KEYS,
     RENAMED_6E_TO_7E: RENAMED_6E_TO_7E,

@@ -610,3 +610,20 @@ test("OCC-05 職業の詳細：ポイントの式の既定値・コピー用テ�
   assert.ok(t.includes("職業技能ポイント：EDU×20") && !t.includes("INT") && t.includes("特記：信用 30-80"));
   assert.ok(C.occupationText(Object.assign({}, job, { ruleType: "7e" }), { formula: "EDU×2＋DEX×2" }).includes("職業技能ポイント：EDU×2＋DEX×2"));
 });
+
+test("SUP-01 サプリ情報：出目の正規化・検索・コピー用テキスト・書き出しと読み込み", () => {
+  assert.equal(C.supTraitCode("３－５"), "3-5");
+  assert.equal(C.supTraitCode("35"), "3-5");
+  assert.equal(C.supTraitCode("7-1"), "");
+  assert.equal(C.normalizeSupEntry("trait", { code: "1 1" }), null);              // 名前が無いものは捨てる
+  const traits = [{ code: "4-2", name: "B" }, { code: "1-6", name: "A" }].map(o => C.normalizeSupEntry("trait", o));
+  assert.deepEqual(C.searchSupplements("trait", traits, "").map(t => t.code), ["1-6", "4-2"]);   // 出目順
+  const pk = C.normalizeSupEntry("package", C.SUP_SAMPLE.packages[0]);
+  assert.equal(C.searchSupplements("package", [pk], "探偵 追跡").length, 1);
+  const t = C.supText("package", pk);
+  assert.ok(t.startsWith("【経験パッケージ】") && t.includes("条件：") && t.includes("効果：") && !t.includes("メモ"));
+  const back = C.parseSupImport(C.supExport({ traits, packages: [pk] }, "2026-12-01"));
+  assert.equal(back.traits.length, 2);
+  assert.equal(back.packages[0].name, pk.name);
+  assert.throws(() => C.parseSupImport(JSON.stringify({ format: "other" })));
+});
