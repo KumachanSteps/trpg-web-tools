@@ -17,10 +17,10 @@
     "zh": "玻璃粉碎（白）"
   },
   "desc": {
-    "ja": "白いひびのガラスがバリーンと砕ける。はじまり：①ひびの入った状態から（2秒）／②「ガラスが割れる」のあとに（3秒）。砕け方：透明のガラスが黒／白の画面へ砕ける、または黒／白の画面が砕けて透明になる。",
-    "en": "Glass with white cracks bursts apart. Start: 1. from the cracked state (2 s), or 2. crack first, then shatter (3 s). Either clear glass shatters into a black or white screen, or that screen shatters away to clear.",
-    "ko": "흰 금이 간 유리가 와장창 깨진다. 시작: ① 금 간 상태에서(2초) / ② 금이 간 뒤에(3초). 투명 유리가 검정/흰 화면으로 깨지거나, 검정/흰 화면이 깨져 투명해진다.",
-    "zh": "带白色裂纹的玻璃哗啦迸碎。开始：①从已裂开的状态（2秒）／②先裂开再粉碎（3秒）。透明玻璃碎成黑/白画面，或黑/白画面碎裂后变透明。"
+    "ja": "白いひびのガラスがバリーンと砕ける。はじまり：①ひびの入った状態から（2秒）／②「ガラスが割れる」のあとに（2.5秒）。砕け方：透明のガラスが黒／白の画面へ砕ける、または黒／白の画面が砕けて透明になる。",
+    "en": "Glass with white cracks bursts apart. Start: 1. from the cracked state (2 s), or 2. crack first, then shatter (2.5 s). Either clear glass shatters into a black or white screen, or that screen shatters away to clear.",
+    "ko": "흰 금이 간 유리가 와장창 깨진다. 시작: ① 금 간 상태에서(2초) / ② 금이 간 뒤에(2.5초). 투명 유리가 검정/흰 화면으로 깨지거나, 검정/흰 화면이 깨져 투명해진다.",
+    "zh": "带白色裂纹的玻璃哗啦迸碎。开始：①从已裂开的状态（2秒）／②先裂开再粉碎（2.5秒）。透明玻璃碎成黑/白画面，或黑/白画面碎裂后变透明。"
   },
   "tags": [
     "ガラス",
@@ -78,10 +78,10 @@
         {
           "value": "break",
           "label": {
-            "ja": "② 割れてから（3秒）",
-            "en": "2. Crack first (3 s)",
-            "ko": "② 금이 간 뒤 (3초)",
-            "zh": "② 先裂开（3秒）"
+            "ja": "② 割れてから（2.5秒）",
+            "en": "2. Crack first (2.5 s)",
+            "ko": "② 금이 간 뒤 (2.5초)",
+            "zh": "② 先裂开（2.5秒）"
           }
         }
       ]
@@ -191,7 +191,7 @@
     "param": "start",
     "values": {
       "cracked": 2,
-      "break": 3
+      "break": 2.5
     }
   }
 }

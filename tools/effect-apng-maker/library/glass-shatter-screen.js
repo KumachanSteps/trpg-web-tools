@@ -180,6 +180,7 @@ const BURST = 1.05; // 弾けてから破片がすべて消えるまでの秒数
  * 前半・後半それぞれで、ひび → （待つ）→ 砕ける を最後まで見せる（短すぎるときは砕ける動きを速める）。
  */
 const CRACK = 0.45; // ひびが入って揺れが収まるまで
+const PAUSE = 0.15; // ② で、ひびが入ってから砕けるまでの一瞬の間
 export function shatterTransition(tone) {
   return {
     setup(P, S) {
@@ -265,10 +266,11 @@ export function shatterEffect(tone) {
       const D = S.duration, sec = t * D;
       const Tc = st.crackFirst ? Math.min(CRACK, D * 0.3) : 0;
       const room = D - Tc;
-      const burstAt = Tc + Math.max(0, room - BURST);
+      // ② 割れてから：ひびが入って揺れが収まったら、すぐ砕ける（こぼれるかけらが落ち切るのは待たない。TK 2026-12-02）
+      const burstAt = st.crackFirst ? Math.min(Tc + PAUSE, Tc + Math.max(0, room - BURST)) : Tc + Math.max(0, room - BURST);
       const speed = room < BURST ? BURST / room : 1;
       if (sec < burstAt) {
-        if (st.crackFirst && sec < Tc + 0.6) { ctx.drawImage(st.base, 0, 0); drawGlassBreak(ctx, sec, st.anim); }
+        if (st.crackFirst) { ctx.drawImage(st.base, 0, 0); drawGlassBreak(ctx, sec, st.anim); }
         else ctx.drawImage(st.glass, 0, 0);
         return;
       }
