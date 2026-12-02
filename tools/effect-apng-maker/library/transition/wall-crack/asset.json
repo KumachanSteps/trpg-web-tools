@@ -1,6 +1,6 @@
 {
   "id": "transition.wall-crack",
-  "version": 1,
+  "version": 2,
   "status": "test",
   "added": "2026-12-01",
   "order": 14,
@@ -48,7 +48,7 @@
     ]
   },
   "duration": {
-    "default": 1,
+    "default": 1.5,
     "min": 0.6,
     "max": 3
   },

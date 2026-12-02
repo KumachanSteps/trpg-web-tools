@@ -172,41 +172,60 @@ const TO_COLOR = { black: '#000000', white: '#ffffff', transparent: null };
 const BURST = 1.05; // 弾けてから破片がすべて消えるまでの秒数（これより長い分は、ひびの入った画面のまま待つ）
 
 /**
- * 場面転換「ガラスが砕ける（白／黒）」。tone はひびの色。
- *   覆うとき（out）：ひびの入ったガラス（＝いまの場面、または選んだ画像）が弾け飛び、うしろの「砕けたあと」の色になる
- *   現れるとき（in / inout の後半）：ひびの入った「砕けたあと」の色の板が弾け飛び、次の場面が見える
+ * 場面転換「ガラスが砕ける（白／黒）」。tone はひびの色。TK 2026-12-02 に整理：
+ *   はじまり（start）：cracked ひびの入った状態から砕ける / break 「ガラスが割れる」のひびが入ってから砕ける
+ *   覆う（out）：ガラス（いまの場面、または選んだ画像）が砕けて、「砕けたあと」の色（黒／白）の画面になる
+ *   現れる（in）：「砕けたあと」の色の画面が砕けて、透明になる（次の場面が見える）
+ *   覆って現れる（inout）：前半で色の画面になり、後半でその画面にひびが入って砕け、透明になる
+ * 前半・後半それぞれで、ひび → （待つ）→ 砕ける を最後まで見せる（短すぎるときは砕ける動きを速める）。
  */
+const CRACK = 0.45; // ひびが入って揺れが収まるまで
 export function shatterTransition(tone) {
   return {
     setup(P, S) {
       const { w, h } = S;
-      const gb = prepareGlassBreak({ w, h, seed: 1 + (S.seed || 1), tone, shards: 0 });
+      const seed = 1 + (S.seed || 1);
+      const gb = prepareGlassBreak({ w, h, seed, tone, shards: 0 });
+      const anim = prepareGlassBreak({ w, h, seed, tone, shards: 1 }); // ひびが入る動き（揺れ・こぼれる破片つき）
       const crack = makeCanvas(w, h);
       drawGlassBreak(crack.getContext('2d'), 10, gb);
       const to = TO_COLOR[P.to] !== undefined ? TO_COLOR[P.to] : '#000000';
-      // 覆うときのガラス：選んだ画像（なければ透明）＋ひび
-      const out = makeCanvas(w, h);
-      const o = out.getContext('2d');
+      // 覆うときのガラスの中身：選んだ画像（なければ透明）
+      const base = makeCanvas(w, h), b = base.getContext('2d');
       if (P.image) {
         const iw = P.image.width, ih = P.image.height, k = Math.max(w / iw, h / ih);
-        o.drawImage(P.image, (w - iw * k) / 2, (h - ih * k) / 2, iw * k, ih * k);
+        b.drawImage(P.image, (w - iw * k) / 2, (h - ih * k) / 2, iw * k, ih * k);
       }
-      o.drawImage(crack, 0, 0);
-      // 現れるときのガラス：「砕けたあと」の色の板＋ひび
-      const inn = makeCanvas(w, h);
-      const i = inn.getContext('2d');
-      if (to) { i.fillStyle = to; i.fillRect(0, 0, w, h); }
-      i.drawImage(crack, 0, 0);
+      // 現れるときのガラスの中身：「砕けたあと」の色の画面（透明を選んだときは画像、なければ透明）
+      const board = makeCanvas(w, h), bo = board.getContext('2d');
+      if (to) { bo.fillStyle = to; bo.fillRect(0, 0, w, h); } else bo.drawImage(base, 0, 0);
+      const withCrack = src => { const c = makeCanvas(w, h), x = c.getContext('2d'); x.drawImage(src, 0, 0); x.drawImage(crack, 0, 0); return c; };
       const sh = prepareShatter({ w, h, seed: S.seed || 1, hub: gb.hub, tone, count: P.pieces ?? 1 });
-      return { sh, out, inn, to };
+      // 覆って現れるで「透明」のときは、前半で画像はもう消えているので、後半のガラスは透明（ひびだけ）にする
+      const clear = makeCanvas(w, h);
+      return { sh, anim, base, board, clear, out: withCrack(base), inn: withCrack(board), innClear: withCrack(clear), to, start: P.start === 'break' ? 'break' : 'cracked' };
     },
     cover(ctx, p, P, st, S) {
-      const revealing = !!S.revealing;
-      const q = revealing ? 1 - p : p;
-      const D = S.duration * (S.direction === 'inout' ? 0.5 : 1); // 行って戻るときは、半分ずつ
-      const sec = q * D - Math.max(0, D - BURST);
-      if (revealing) drawShatter(ctx, sec, st.sh, st.inn, null);
-      else drawShatter(ctx, sec, st.sh, st.out, st.to);
+      const revealing = !!S.revealing, inout = S.direction === 'inout';
+      const q = revealing ? 1 - p : p;                       // この半分の中での進み 0→1
+      const D = S.duration * (inout ? 0.5 : 1);
+      const local = q * D;
+      // inout の後半は、色の画面にまだひびがないので、いつもひびから始める
+      const doCrack = st.start === 'break' || (inout && revealing);
+      const Tc = doCrack ? Math.min(CRACK, D * 0.35) : 0;
+      const room = D - Tc;                                    // ひびのあとに残る時間
+      const burstAt = Tc + Math.max(0, room - BURST);         // 時間があれば、ひびの入った画面のまま待ってから砕ける
+      const speed = room < BURST ? BURST / room : 1;          // 足りなければ砕ける動きを速める
+      const keepClear = inout && revealing && !st.to;
+      const src = revealing ? (keepClear ? st.clear : st.board) : st.base;
+      const glass = revealing ? (keepClear ? st.innClear : st.inn) : st.out, bg = revealing ? null : st.to;
+      if (local < burstAt) {
+        // 砕ける前：ガラスの中身＋ひび（ひびの入る動き、または入ったまま）
+        if (doCrack && local < Tc + 0.6) { ctx.drawImage(src, 0, 0); drawGlassBreak(ctx, local, st.anim); }
+        else ctx.drawImage(glass, 0, 0);
+        return;
+      }
+      drawShatter(ctx, (local - burstAt) * speed, st.sh, glass, bg);
     }
   };
 }

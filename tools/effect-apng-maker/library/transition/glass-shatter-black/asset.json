@@ -1,6 +1,6 @@
 {
   "id": "transition.glass-shatter-black",
-  "version": 1,
+  "version": 2,
   "status": "test",
   "added": "2026-12-01",
   "order": 13,
@@ -17,10 +17,10 @@
     "zh": "玻璃粉碎（黑）"
   },
   "desc": {
-    "ja": "黒いひびの入ったガラスがバリーンと弾け飛び、中央から順に破片が手前へ飛び散る。砕けたあとは黒・白・透明から選べる。場面の画像を選ぶと、その絵が破片になって飛ぶ。",
-    "en": "Glass with black cracks bursts apart; shards fly toward the viewer from the centre outward. Choose black, white or transparent behind. Pick a scene image to have it break into the shards.",
-    "ko": "검정 금이 간 유리가 쨍그랑 터지며 가운데부터 조각이 앞으로 흩날린다. 깨진 뒤는 검정·흰색·투명 중에서 고른다. 장면 이미지를 고르면 그 그림이 조각이 되어 날아간다.",
-    "zh": "带黑色裂纹的玻璃砰然炸开，碎片从中央开始朝镜头飞散。碎后可选黑、白或透明。选择场景图片后，该图会化作碎片飞散。"
+    "ja": "黒いひびの入ったガラスが、バリーンと弾け飛ぶ。はじまりは「ひびの入った状態から」か「ガラスが割れるのあとに」。覆う：砕けて「砕けたあと」の色（黒／白）の画面になる。現れる：その色の画面が砕けて透明になる。覆って現れる：両方を続けて。",
+    "en": "Glass with black cracks bursts apart. Start from the cracked state, or crack first and then shatter. Cover: the glass shatters into a black or white screen. Reveal: that screen shatters away to transparent. Cover then reveal: both in turn.",
+    "ko": "검은 금이 간 유리가 와장창 흩어진다. 시작은 금 간 상태에서, 또는 금이 간 뒤에. 덮기: 깨지면서 검정/흰 화면이 된다. 나타나기: 그 화면이 깨지며 투명해진다. 덮고 나타나기: 둘을 이어서.",
+    "zh": "带黒色裂纹的玻璃哗啦一声迸碎。可从已裂开的状态开始，或先裂开再粉碎。覆盖：玻璃碎裂后变成黑/白画面。显现：该画面碎裂后变透明。覆盖后显现：依次进行。"
   },
   "tags": [
     "ガラス",
@@ -49,12 +49,43 @@
     ]
   },
   "duration": {
-    "default": 1.3,
+    "default": 2,
     "min": 1,
     "max": 4
   },
   "transparent": true,
   "params": [
+    {
+      "key": "start",
+      "type": "select",
+      "label": {
+        "ja": "はじまり",
+        "en": "Start",
+        "ko": "시작",
+        "zh": "开始"
+      },
+      "default": "cracked",
+      "options": [
+        {
+          "value": "cracked",
+          "label": {
+            "ja": "ひびの入った状態から砕ける",
+            "en": "Shatter from the cracked state",
+            "ko": "금 간 상태에서 깨짐",
+            "zh": "从已裂开的状态碎裂"
+          }
+        },
+        {
+          "value": "break",
+          "label": {
+            "ja": "「ガラスが割れる」のあとに砕ける",
+            "en": "Crack first (Glass break), then shatter",
+            "ko": "「유리가 깨진다」 뒤에 산산조각",
+            "zh": "先「玻璃碎裂」再粉碎"
+          }
+        }
+      ]
+    },
     {
       "key": "to",
       "type": "select",
