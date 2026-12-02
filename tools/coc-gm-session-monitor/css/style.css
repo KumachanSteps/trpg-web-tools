@@ -153,6 +153,7 @@ label.block { display: flex; flex-direction: column; gap: 4px; font-size: 13px; 
 .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .grid3 > label:not(.check) { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--sub); }
 
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .btn {
   background: var(--gold-soft); color: var(--text); border: 1px solid #6d5d3f; border-radius: 8px;
   padding: 7px 14px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;

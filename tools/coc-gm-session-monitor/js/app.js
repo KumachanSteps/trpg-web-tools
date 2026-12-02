@@ -3116,7 +3116,7 @@
     $("checkOpenOnly").addEventListener("change", function () { T().checklist.openOnly = $("checkOpenOnly").checked; touch(); renderChecklist(); });
     document.querySelectorAll("[data-jump]").forEach(function (b) { b.addEventListener("click", function () { jump(b.getAttribute("data-jump")); }); });
     $("navAfter").addEventListener("click", function () { openView("after"); });
-    $("afterBack").addEventListener("click", function () { openView("main"); });
+    $("afterBack").addEventListener("click", function (e) { e.preventDefault(); openView("main"); });
     window.addEventListener("popstate", syncViewFromUrl);
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === "z" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !$("dialog").open) { e.preventDefault(); undoLast(); }
