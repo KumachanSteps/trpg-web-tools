@@ -10,7 +10,9 @@ export default {
     return prepareBarrier({ w: S.w, h: S.h, seed: S.seed || 1, pattern: 'pulse', style: v === 'shock' ? 'shock' : 'burst', count: v === 'burst2' ? 2 : 3 });
   },
   draw(ctx, t, P, st, S) {
-    const D = S.duration, sec = t * D, period = D / Math.max(1, Math.round(D / 1.2));
+    const D = S.duration, period = D / Math.max(1, Math.round(D / 1.2));
+    // 1回再生：最後のコマ（t = 1）で次の波紋が始まって白く光ったまま終わらないよう、終わりの直前で止める
+    const sec = S.play === 'once' ? Math.min(t * D, D - 1e-3) : t * D;
     drawPulse(ctx, sec, st, { loop: D, period, flash: true });
   }
 };
