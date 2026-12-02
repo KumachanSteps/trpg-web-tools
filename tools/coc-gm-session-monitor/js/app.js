@@ -1741,7 +1741,7 @@
     var body = el("div", null, [
       el("p", { class: "hint", text: "コピーして、ココフォリアの盤面に貼り付けるとコマができます。元にしたデータ：" + base.from + "。" }),
       el("label", { class: "check" }, [cur, " いまのHP・MP・SANを反映する（コマに幸運欄があれば幸運も。オフなら取込時の値）"]),
-      el("label", { class: "check" }, [org, " チャットパレットを整理する（CoCチャパレ整形ツールv2 と同じ並べ方。初期値の技能・能力値ロールも足します）"]),
+      el("label", { class: "check" }, [org, " チャットパレットを整理する"]),
       el("label", { class: "check" }, [add, " よく使うコマンドを先頭に足す（:HP- :SAN-" + (edition === "7e" ? "" : "、RESB・CBRB") + "）"]),
       field("コマJSON", out),
       field("チャットパレット", pal),
