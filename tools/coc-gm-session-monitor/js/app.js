@@ -2699,13 +2699,20 @@
     statsIn.value = o.stats;
     // 判定の形式：クリックで 6版（CCB<=）と 7版（CC<=）を切り替える。自分で選んだ形式は次のコマにも使う
     var dice = o.dice || (it.edition === "7e" ? "CC" : "CCB");
-    var diceBtn = el("button", { type: "button", class: "btn small koma-dice", title: "クリックで6版と7版を切り替え", onclick: function () {
+    var diceSw = el("button", { type: "button", role: "switch", class: "koma-switch-track", "aria-label": "判定の形式（オンで7版 CC<=、オフで6版 CCB<=）", onclick: function () {
       dice = o.dice = dice === "CC" ? "CCB" : "CC";
       paintDice(); build(false);
-    } });
+    } }, [el("span", { class: "koma-switch-knob" })]);
+    var diceBtn = el("div", { class: "koma-switch" }, [
+      el("span", { class: "koma-switch-label six", text: "6版", onclick: function () { if (dice === "CC") diceSw.click(); } }),
+      diceSw,
+      el("span", { class: "koma-switch-label seven", text: "7版", onclick: function () { if (dice !== "CC") diceSw.click(); } })
+    ]);
     function paintDice() {
-      diceBtn.textContent = dice === "CC" ? "判定：7版（CC<=）" : "判定：6版（CCB<=）";
-      diceBtn.setAttribute("aria-label", "判定の形式：" + (dice === "CC" ? "7版 CC" : "6版 CCB") + "。クリックで切り替え");
+      var seven = dice === "CC";
+      diceSw.setAttribute("aria-checked", String(seven));
+      diceSw.title = seven ? "7版（CC<=）。クリックで6版に" : "6版（CCB<=）。クリックで7版に";
+      diceBtn.classList.toggle("is-seven", seven);
     }
     paintDice();
     var atkIn = el("input", { type: "checkbox", checked: o.attacks });
@@ -2820,7 +2827,7 @@
         el("label", { class: "check" }, [atkIn, " 攻撃の判定とダメージ"]),
         el("label", { class: "check" }, [abIn, " 能力値ロール"]),
         el("label", { class: "check" }, [secretIn, " 非公開"]),
-        el("label", { class: "check" }, [invisibleIn, " 非表示（盤面に出さない）"]),
+        el("label", { class: "check" }, [invisibleIn, " 非表示"]),
         el("label", { class: "check" }, [colorOn, " 名前の色 ", colorIn])
       ]),
       list
