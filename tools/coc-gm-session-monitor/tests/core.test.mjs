@@ -647,3 +647,14 @@ test("SUP-01 サプリ情報：出目の正規化・検索・コピー用テキ�
   assert.equal(back.packages[0].name, pk.name);
   assert.throws(() => C.parseSupImport(JSON.stringify({ format: "other" })));
 });
+
+test("WPN-01 武器：チャットパレット用の技能判定・ダメージ判定", () => {
+  const w = C.weaponPalette({ name: "ナイフ", skill: "ナイフ", damage: "1D4+2+DB", edition: "6e" });
+  assert.equal(w.skill, "CCB<={ナイフ} 【ナイフ】");
+  assert.equal(w.damage, "1D4+2{DB} 【ナイフダメージ】");
+  const g = C.weaponPalette({ name: "拳銃", skill: "拳銃", damage: "1D10", edition: "7e" });
+  assert.equal(g.skill, "CC<={拳銃} 【拳銃】");
+  assert.equal(g.damage, "1D10 【拳銃ダメージ】");
+  assert.equal(C.weaponPalette({ name: "x", damage: "2D6×2 + DB" }).damage, "2D6*2{DB} 【xダメージ】");
+  assert.equal(C.weaponPalette({ name: "x" }).skill, "");
+});

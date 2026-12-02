@@ -1737,6 +1737,19 @@
   }
 
   // 武器：探索者ごとの命中判定（その人の技能値）とダメージ（その人のDB）
+  // チャットパレット用の武器コマンド（技能値はパレット変数 {技能名}、ダメージの DB は {DB} を参照）
+  // 例：CCB<={ナイフ} 【ナイフ】 / 1D4+2{DB} 【ナイフダメージ】
+  function weaponPalette(w) {
+    var dice = w.edition === "7e" ? "CC" : "CCB";
+    var skill = String(w.skill || "").trim();
+    var dmg = String(w.damage || "").trim();
+    if (dmg) dmg = dmg.replace(/\s*[+＋]?\s*(DB|ＤＢ)/ig, "{DB}").replace(/×/g, "*").replace(/\s+/g, "");
+    return {
+      skill: skill ? dice + "<={" + skill + "} 【" + w.name + "】" : "",
+      damage: dmg ? dmg + " 【" + w.name + "ダメージ】" : ""
+    };
+  }
+
   function weaponLines(w, pcs) {
     var lines = [];
     (pcs || []).forEach(function (p) {
@@ -2137,6 +2150,7 @@
     parseSanLoss: parseSanLoss,
     sanCheckLines: sanCheckLines,
     sanAnnounce: sanAnnounce,
+    weaponPalette: weaponPalette,
     creaturePaletteMemo: creaturePaletteMemo,
     joinPalette: joinPalette,
     creatureKoma: creatureKoma,

@@ -2632,16 +2632,15 @@
   function renderWeaponBody(box, it) {
     var info = infoRow([["使用技能", it.skill], ["ダメージ", it.damage], ["射程", it.range], ["攻撃回数", it.rof], ["装弾数", it.ammo], ["故障", it.malfunction], ["価格", it.price], ["年代", it.era]]);
     if (info) box.appendChild(libSection("性能", [info]));
-    var pcs = libPcs();
-    var withSkill = pcs.filter(function (p) { return it.skill && C.findSkillValue(p.skills, it.skill) !== null; }).length;
+    var wp = C.weaponPalette(it);
+    var both = [wp.skill, wp.damage].filter(Boolean).join("\n");
     box.appendChild(libSection("判定・ダメージ", [
       el("div", { class: "lib-links" }, [
-        el("button", { type: "button", class: "btn small ghost", text: pcs.length ? "探索者" + pcs.length + "人分の判定・ダメージをコピー" : "ダメージロールをコピー", disabled: !it.damage && !withSkill, onclick: function () {
-          copyText(C.weaponLines(it, libPcs()).join("\n"), "判定・ダメージをコピーしました");
-        } }),
-        copyBtn("ダメージだけ（DBなし）", it.damage ? C.damageCommand(it.damage, "", it.name + " ダメージ") : "", "ダメージロールをコピーしました")
+        copyBtn("技能判定をコピー", both, "技能判定とダメージのコマンドをコピーしました"),
+        copyBtn("ダメージ判定をコピー", wp.damage, "ダメージ判定をコピーしました")
       ]),
-      el("small", { class: "muted", text: pcs.length ? "命中判定は「" + (it.skill || "（使用技能が未入力）") + "」の技能値がある探索者だけ（" + withSkill + "人）。ダメージの「DB」は各探索者のDBに置き換えます。" : "この卓に探索者がいないので、ダメージロールだけです。" })
+      both ? el("pre", { class: "lib-cmd-preview", text: both }) : null,
+      el("small", { class: "muted", text: "技能値はチャットパレットの「{" + (it.skill || "使用技能") + "}」、ダメージの DB は「{DB}」を参照します（探索者のコマのパラメータやチャットパレットの変数）。" })
     ]));
   }
 
