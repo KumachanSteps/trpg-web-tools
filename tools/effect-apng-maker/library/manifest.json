@@ -5057,6 +5057,629 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "element.explosion",
+   "version": 2,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 16,
+   "category": "element",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.12,
+   "name": {
+    "ja": "爆発",
+    "en": "Explosion",
+    "ko": "폭발",
+    "zh": "爆炸"
+   },
+   "desc": {
+    "ja": "空中で爆発する。閃光で画面が白く焼け、火球がふくらみ、火の粉と破片が飛び、衝撃波の輪が広がる。火は煤に変わり、煙はその場で薄れて消える（2秒）。大きさは 標準・大きい・巨大。「閃光」をオンにすると、爆発のあと画面が白く飛んだまま終わる。",
+    "en": "A mid-air explosion: a white flash, a swelling fireball, sparks and debris, and a shockwave ring. The fire turns to soot and the smoke dissolves in place (2s). Size: normal, big or huge. Turn on the flash option and the screen blows out to white after the blast and stays white.",
+    "ko": "공중에서 폭발한다. 섬광에 화면이 하얗게 타고, 화구가 부풀며 불똥과 파편이 날고 충격파의 고리가 퍼진다. 불은 그을음이 되고 연기는 그 자리에서 옅어져 사라진다(2초). 크기는 보통·크게·거대. 섬광을 켜면 폭발 후 화면이 하얗게 날아간 채로 끝난다.",
+    "zh": "空中爆炸：闪光让画面一片白，火球膨胀，火星与碎片飞溅，冲击波环扩散。火焰化为烟炱，烟雾在原地消散（2秒）。大小可选：普通、大、巨大。开启闪光后，爆炸后画面变白并保持白色。"
+   },
+   "tags": [
+    "爆発",
+    "爆炎",
+    "火球",
+    "衝撃波",
+    "炎",
+    "explosion",
+    "blast",
+    "fireball",
+    "fire",
+    "폭발",
+    "화염",
+    "爆炸",
+    "火球"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once",
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 2,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "size",
+     "type": "select",
+     "label": {
+      "ja": "大きさ",
+      "en": "Size",
+      "ko": "크기",
+      "zh": "大小"
+     },
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": {
+        "ja": "標準",
+        "en": "Normal",
+        "ko": "보통",
+        "zh": "普通"
+       }
+      },
+      {
+       "value": "big",
+       "label": {
+        "ja": "大きい",
+        "en": "Big",
+        "ko": "크게",
+        "zh": "大"
+       }
+      },
+      {
+       "value": "huge",
+       "label": {
+        "ja": "巨大（画面いっぱい）",
+        "en": "Huge (fills the screen)",
+        "ko": "거대 (화면 가득)",
+        "zh": "巨大（充满画面）"
+       }
+      }
+     ]
+    },
+    {
+     "key": "flashbang",
+     "type": "toggle",
+     "label": {
+      "ja": "爆発のあと、閃光で画面が白くなる（白いまま）",
+      "en": "Flash to white after the blast (stays white)",
+      "ko": "폭발 후 섬광으로 화면이 하얘짐(하얀 채로)",
+      "zh": "爆炸后闪光使画面变白（保持白色）"
+     },
+     "default": false
+    },
+    {
+     "key": "x",
+     "type": "range",
+     "label": {
+      "ja": "横の位置",
+      "en": "Horizontal position",
+      "ko": "가로 위치",
+      "zh": "水平位置"
+     },
+     "min": 0.1,
+     "max": 0.9,
+     "step": 0.05,
+     "default": 0.5
+    },
+    {
+     "key": "y",
+     "type": "range",
+     "label": {
+      "ja": "縦の位置",
+      "en": "Vertical position",
+      "ko": "세로 위치",
+      "zh": "垂直位置"
+     },
+     "min": 0.2,
+     "max": 0.85,
+     "step": 0.05,
+     "default": 0.55
+    },
+    {
+     "key": "debris",
+     "type": "range",
+     "label": {
+      "ja": "破片・火の粉の量",
+      "en": "Debris and sparks",
+      "ko": "파편·불똥 양",
+      "zh": "碎片与火星数量"
+     },
+     "min": 0,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "element/explosion",
+   "thumb": "thumb.webp?v=2"
+  },
+  {
+   "id": "element.fireballs",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 17,
+   "category": "element",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.3,
+   "name": {
+    "ja": "小さな火球の爆発",
+    "en": "Small fireball blasts",
+    "ko": "작은 화구 폭발",
+    "zh": "小火球爆炸"
+   },
+   "desc": {
+    "ja": "小さな火球がポンッと爆ぜて、黄→橙→赤に燃えつきる。煙は出ない。数を増やすと、画面のあちこちで少しずつ時間をずらして続けて起きる。",
+    "en": "Small fireballs pop and burn out from yellow to orange to deep red, with no smoke. With a higher count they go off one after another around the screen.",
+    "ko": "작은 화구가 펑 하고 터져 노랑→주황→빨강으로 타 버린다. 연기는 나지 않는다. 수를 늘리면 화면 여기저기서 조금씩 시간을 두고 이어서 터진다.",
+    "zh": "小火球砰地炸开，由黄到橙再到深红燃尽，不产生烟。增加数量后，会在画面各处依次接连爆炸。"
+   },
+   "tags": [
+    "爆発",
+    "火球",
+    "連続",
+    "炎",
+    "explosion",
+    "fireball",
+    "blast",
+    "fire",
+    "폭발",
+    "화구",
+    "爆炸",
+    "火球"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once",
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 1.8,
+    "min": 1,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "count",
+     "type": "range",
+     "label": {
+      "ja": "数",
+      "en": "Count",
+      "ko": "개수",
+      "zh": "数量"
+     },
+     "min": 1,
+     "max": 8,
+     "step": 1,
+     "default": 3
+    },
+    {
+     "key": "size",
+     "type": "range",
+     "label": {
+      "ja": "大きさ",
+      "en": "Size",
+      "ko": "크기",
+      "zh": "大小"
+     },
+     "min": 0.5,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    },
+    {
+     "key": "spread",
+     "type": "range",
+     "label": {
+      "ja": "広がり",
+      "en": "Spread",
+      "ko": "퍼짐",
+      "zh": "分布范围"
+     },
+     "min": 0.2,
+     "max": 1.4,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "element/fireballs",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "element.quake",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 18,
+   "category": "element",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.45,
+   "name": {
+    "ja": "地震と落石",
+    "en": "Quake and falling rubble",
+    "ko": "지진과 낙석",
+    "zh": "地震与落石"
+   },
+   "desc": {
+    "ja": "地震で揺れ、天井から砂がこぼれ、砂ぼこりが舞い、暗い石やがれきが落ちてくる。強さは 小さな揺れ・大きな揺れ。ループで続けられる。場面の画像を入れると、画像ごと揺れる。",
+    "en": "The ground shakes: sand trickles from the ceiling, dust drifts and dark rocks and debris fall. Strength: small tremor or big quake. Loops seamlessly. Add your scene image and the whole picture shakes.",
+    "ko": "지진으로 흔들리며 천장에서 모래가 흘러내리고, 먼지가 떠다니고, 어두운 돌과 잔해가 떨어진다. 세기는 작은 흔들림·큰 흔들림. 끊김 없이 반복된다. 장면 이미지를 넣으면 이미지째 흔들린다.",
+    "zh": "地震摇晃：天花板洒下沙土，尘埃飘浮，深色石块与碎片落下。强度：轻微摇晃、强烈地震。可无缝循环。放入场景图片后，整张图会一起摇晃。"
+   },
+   "tags": [
+    "地震",
+    "揺れ",
+    "落石",
+    "瓦礫",
+    "砂ぼこり",
+    "quake",
+    "earthquake",
+    "rubble",
+    "dust",
+    "지진",
+    "낙석",
+    "地震",
+    "落石"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 3,
+    "min": 2,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "level",
+     "type": "select",
+     "label": {
+      "ja": "強さ",
+      "en": "Strength",
+      "ko": "세기",
+      "zh": "强度"
+     },
+     "default": "strong",
+     "options": [
+      {
+       "value": "light",
+       "label": {
+        "ja": "小さな揺れ（砂がこぼれる）",
+        "en": "Small tremor (sand trickles)",
+        "ko": "작은 흔들림 (모래가 흘러내림)",
+        "zh": "轻微摇晃（洒下沙土）"
+       }
+      },
+      {
+       "value": "strong",
+       "label": {
+        "ja": "大きな揺れ（石が落ちる）",
+        "en": "Big quake (rocks fall)",
+        "ko": "큰 흔들림 (돌이 떨어짐)",
+        "zh": "强烈地震（落石）"
+       }
+      }
+     ]
+    },
+    {
+     "key": "tone",
+     "type": "select",
+     "label": {
+      "ja": "石の種類",
+      "en": "Rubble",
+      "ko": "돌 종류",
+      "zh": "石块种类"
+     },
+     "default": "mix",
+     "options": [
+      {
+       "value": "mix",
+       "label": {
+        "ja": "まぜる",
+        "en": "Mixed",
+        "ko": "섞기",
+        "zh": "混合"
+       }
+      },
+      {
+       "value": "concrete",
+       "label": {
+        "ja": "コンクリート",
+        "en": "Concrete",
+        "ko": "콘크리트",
+        "zh": "混凝土"
+       }
+      },
+      {
+       "value": "stone",
+       "label": {
+        "ja": "石",
+        "en": "Stone",
+        "ko": "돌",
+        "zh": "石头"
+       }
+      },
+      {
+       "value": "brick",
+       "label": {
+        "ja": "れんが",
+        "en": "Brick",
+        "ko": "벽돌",
+        "zh": "砖块"
+       }
+      },
+      {
+       "value": "dark",
+       "label": {
+        "ja": "黒っぽい岩",
+        "en": "Dark rock",
+        "ko": "검은 바위",
+        "zh": "深色岩石"
+       }
+      }
+     ]
+    },
+    {
+     "key": "amount",
+     "type": "range",
+     "label": {
+      "ja": "落ちる石の量",
+      "en": "Amount of rubble",
+      "ko": "낙석 양",
+      "zh": "落石数量"
+     },
+     "min": 0.3,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    },
+    {
+     "key": "image",
+     "type": "image",
+     "label": {
+      "ja": "いっしょに揺らす場面の画像",
+      "en": "Scene image to shake",
+      "ko": "함께 흔들 장면 이미지",
+      "zh": "一起摇晃的场景图片"
+     },
+     "default": ""
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "element/quake",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "element.ceiling-collapse",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 19,
+   "category": "element",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.7,
+   "name": {
+    "ja": "天井が崩れる",
+    "en": "Ceiling collapse",
+    "ko": "천장 붕괴",
+    "zh": "天花板坍塌"
+   },
+   "desc": {
+    "ja": "激しく揺れて石が落ち、数秒後に大きな黒い瓦礫が崩れ落ちて下から積み重なり、最後は画面全体をふさぐ。1回だけ再生。場面の画像を入れると、画像ごと揺れる。",
+    "en": "A violent quake brings rocks down, then after a few seconds large black debris collapses, piles up from the bottom and finally buries the whole screen. Plays once. Add your scene image and the whole picture shakes.",
+    "ko": "격하게 흔들리며 돌이 떨어지고, 몇 초 뒤 커다란 검은 잔해가 무너져 아래부터 쌓여 마지막에는 화면 전체를 덮는다. 1회 재생. 장면 이미지를 넣으면 이미지째 흔들린다.",
+    "zh": "剧烈摇晃、落石，数秒后巨大的黑色瓦砾崩落，从下方堆积，最后堵满整个画面。只播放一次。放入场景图片后，整张图会一起摇晃。"
+   },
+   "tags": [
+    "天井",
+    "崩落",
+    "崩れる",
+    "瓦礫",
+    "生き埋め",
+    "地震",
+    "collapse",
+    "cave-in",
+    "rubble",
+    "buried",
+    "붕괴",
+    "잔해",
+    "坍塌",
+    "瓦砾"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 3,
+    "min": 2.5,
+    "max": 5
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "tone",
+     "type": "select",
+     "label": {
+      "ja": "石の種類",
+      "en": "Rubble",
+      "ko": "돌 종류",
+      "zh": "石块种类"
+     },
+     "default": "mix",
+     "options": [
+      {
+       "value": "mix",
+       "label": {
+        "ja": "まぜる",
+        "en": "Mixed",
+        "ko": "섞기",
+        "zh": "混合"
+       }
+      },
+      {
+       "value": "concrete",
+       "label": {
+        "ja": "コンクリート",
+        "en": "Concrete",
+        "ko": "콘크리트",
+        "zh": "混凝土"
+       }
+      },
+      {
+       "value": "stone",
+       "label": {
+        "ja": "石",
+        "en": "Stone",
+        "ko": "돌",
+        "zh": "石头"
+       }
+      },
+      {
+       "value": "brick",
+       "label": {
+        "ja": "れんが",
+        "en": "Brick",
+        "ko": "벽돌",
+        "zh": "砖块"
+       }
+      },
+      {
+       "value": "dark",
+       "label": {
+        "ja": "黒っぽい岩",
+        "en": "Dark rock",
+        "ko": "검은 바위",
+        "zh": "深色岩石"
+       }
+      }
+     ]
+    },
+    {
+     "key": "amount",
+     "type": "range",
+     "label": {
+      "ja": "落ちる石の量",
+      "en": "Amount of rubble",
+      "ko": "낙석 양",
+      "zh": "落石数量"
+     },
+     "min": 0.3,
+     "max": 2,
+     "step": 0.1,
+     "default": 1
+    },
+    {
+     "key": "image",
+     "type": "image",
+     "label": {
+      "ja": "いっしょに揺らす場面の画像",
+      "en": "Scene image to shake",
+      "ko": "함께 흔들 장면 이미지",
+      "zh": "一起摇晃的场景图片"
+     },
+     "default": ""
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "element/ceiling-collapse",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "horror.heartbeat",
    "version": 1,
    "status": "test",
@@ -9439,6 +10062,121 @@
    },
    "poster": 0.2,
    "path": "combat/slash-crescent",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "combat.flashbang",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-01",
+   "order": 11,
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.6,
+   "name": {
+    "ja": "閃光",
+    "en": "Flash bang",
+    "ko": "섬광",
+    "zh": "闪光弹"
+   },
+   "desc": {
+    "ja": "閃光弾のように、一瞬で画面が真っ白になる。中央から白い光がはじけて画面を埋め、しばらく白いまま、耳鳴りのように白さが2回ぶり返しながら戻る。「白いまま」にすると戻らない。",
+    "en": "Like a flash bang, the screen goes white in an instant: white light bursts from the centre and fills the screen, holds, then fades back with two ringing flickers. Choose Stays white and it never fades back.",
+    "ko": "섬광탄처럼 순식간에 화면이 새하얘진다. 중앙에서 흰 빛이 터져 화면을 채우고, 잠시 하얀 채로 있다가 이명처럼 두 번 하얘지며 돌아온다. '하얀 채로'를 고르면 돌아오지 않는다.",
+    "zh": "如闪光弹般画面瞬间变白：白光从中央爆开填满画面，保持片刻，再像耳鸣般两次泛白后恢复。选择“保持白色”则不会恢复。"
+   },
+   "tags": [
+    "閃光",
+    "閃光弾",
+    "フラッシュ",
+    "白",
+    "flash",
+    "flash bang",
+    "white",
+    "섬광",
+    "섬광탄",
+    "闪光",
+    "闪光弹"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once",
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 1,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "style",
+     "type": "select",
+     "label": {
+      "ja": "白くなったあと",
+      "en": "After the white",
+      "ko": "하얘진 뒤",
+      "zh": "变白之后"
+     },
+     "default": "ring",
+     "options": [
+      {
+       "value": "ring",
+       "label": {
+        "ja": "2回ぶり返して戻る",
+        "en": "Fades back with two flickers",
+        "ko": "두 번 되살아나며 돌아옴",
+        "zh": "两次泛白后恢复"
+       }
+      },
+      {
+       "value": "stay",
+       "label": {
+        "ja": "白いまま",
+        "en": "Stays white",
+        "ko": "하얀 채로",
+        "zh": "保持白色"
+       }
+      }
+     ]
+    },
+    {
+     "key": "hold",
+     "type": "range",
+     "label": {
+      "ja": "白いままの時間（秒）",
+      "en": "White hold (seconds)",
+      "ko": "하얀 시간(초)",
+      "zh": "保持白色的时间（秒）"
+     },
+     "min": 0,
+     "max": 1.5,
+     "step": 0.05,
+     "default": 0.3
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 20,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "combat/flashbang",
    "thumb": "thumb.webp?v=1"
   },
   {
