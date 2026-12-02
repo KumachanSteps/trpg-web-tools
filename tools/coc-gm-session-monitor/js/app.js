@@ -2405,15 +2405,20 @@
     var GAP = 350; // これより間が空いたら新しいスクロール操作とみなす
     var enabled = true;
     try { enabled = localStorage.getItem(KEY) !== "off"; } catch (e) { /* 保存できない環境では毎回 ON */ }
-    var lock = null, lastWheel = 0, animUntil = 0;
+    var lock = null, lastWheel = 0, anim = null;
+    var PUSH = 60; // 端で止まったあと、この量だけ押し込んだら隣のパネルへ移る
 
     function paint() {
       var b = $("scrollLockItem");
       if (b) b.textContent = "パネルごとに止める：" + (enabled ? "ON" : "OFF");
     }
     function offset() {
+      // 固定されたときのナビの下端（いまの位置で測ると、スクロール直後は数pxずれて区切りが動いてしまう）
       var nav = document.querySelector(".subnav");
-      return nav ? Math.max(0, nav.getBoundingClientRect().bottom) + 8 : 8;
+      if (!nav) return 8;
+      var cs = getComputedStyle(nav);
+      if (cs.position !== "sticky") return Math.max(0, nav.getBoundingClientRect().bottom) + 8;
+      return (parseFloat(cs.top) || 0) + nav.offsetHeight + 8;
     }
     function stops() {
       var y = window.scrollY, off = offset();
@@ -2444,6 +2449,25 @@
       }
       return false;
     }
+    // スクロールは自前のアニメーションで動かす（ブラウザのなめらかスクロールと押し戻しがぶつかるとカクつくため）
+    // 目標位置を追いかける1本のループ。ホイールのたびに目標だけ動かすので、イベントが続いても止まらない
+    function step(now) {
+      if (!anim) return;
+      var dt = anim.last == null ? 16 : Math.max(1, Math.min(64, now - anim.last)); anim.last = now;
+      var y = window.scrollY, d = anim.to - y;
+      if (Math.abs(d) <= 1) { window.scrollTo(0, anim.to); anim = null; return; }
+      var mv = d * (1 - Math.exp(-dt / anim.tau));
+      if (Math.abs(mv) < 1) mv = d > 0 ? 1 : -1;   // 端数で止まったままにならないよう、最低1pxは進める
+      window.scrollTo(0, y + mv);
+      anim.raf = requestAnimationFrame(step);
+    }
+    function animateTo(y, tau) {
+      if (anim) { anim.to = y; anim.tau = tau; return; }
+      if (Math.abs(y - window.scrollY) <= 1) return;
+      anim = { to: y, tau: tau, last: null };
+      anim.raf = requestAnimationFrame(step);
+    }
+    function stop() { if (anim) cancelAnimationFrame(anim.raf); anim = null; }
     function onWheel(e) {
       if (!enabled || e.ctrlKey || e.defaultPrevented) return;
       if ($("dialog") && $("dialog").open) return;
@@ -2453,51 +2477,44 @@
       var now = performance.now();
       var fresh = now - lastWheel > GAP;
       lastWheel = now;
+      var base = anim ? anim.to : window.scrollY;
+      if (fresh || !lock) {
+        var list = stops();
+        if (list.length < 2) { lock = null; return; }
+        lock = { list: list, i: indexAt(base, list), push: 0 };
+        var l0 = limits(lock.i, list);
+        lock.edge = (dy > 0 ? base >= l0.down - 2 : base <= l0.up + 2) ? Math.sign(dy) : 0;
+      }
+      e.preventDefault();
       // パネルを移った操作の残り（トラックパッドの慣性など）は捨てる
-      if (now < animUntil || (!fresh && lock && lock.moved)) { e.preventDefault(); return; }
-      var list = stops();
-      if (list.length < 2) return;
-      var y = window.scrollY;
-      if (fresh || !lock) lock = { i: indexAt(y, list) };
-      var lim = limits(lock.i, list);
-      if (fresh) {
-        // 端で止まっている状態から新しくスクロールしたら、隣のパネルへ移る
-        var next = null;
-        if (dy > 0 && y >= lim.down - 2 && lock.i + 1 < list.length) next = { i: lock.i + 1, y: list[lock.i + 1] };
-        if (dy < 0 && y <= lim.up + 2 && lock.i > 0) next = { i: lock.i - 1, y: limits(lock.i - 1, list).down };
-        if (next) {
-          e.preventDefault();
-          lock = { i: next.i, moved: true };
-          animUntil = now + 450;
-          window.scrollTo({ top: next.y, behavior: "smooth" });
+      if (lock.moved) return;
+      var lim = limits(lock.i, lock.list);
+      if (lock.edge && Math.sign(dy) !== lock.edge) lock.edge = 0;   // 途中で向きを変えたら普通のスクロールに戻す
+      if (lock.edge) {
+        var ni = lock.i + lock.edge;
+        if (ni >= 0 && ni < lock.list.length) {
+          lock.push += dy;
+          if (Math.abs(lock.push) < PUSH) return;
+          var y = dy > 0 ? lock.list[ni] : limits(ni, lock.list).down;
+          lock.i = ni; lock.moved = true;
+          animateTo(y, 90);
           return;
         }
       }
-      var to = y + dy;
-      if (to > lim.down) { e.preventDefault(); if (y < lim.down) window.scrollTo(0, lim.down); }
-      else if (to < lim.up) { e.preventDefault(); if (y > lim.up) window.scrollTo(0, lim.up); }
-    }
-    function onScroll() {
-      // ブラウザのなめらかスクロールで端を越えた分を戻す（ホイール操作の最中だけ）
-      if (!enabled || !lock || performance.now() < animUntil || performance.now() - lastWheel > 600) return;
-      var list = stops();
-      if (list.length < 2 || lock.i >= list.length) return;
-      var lim = limits(lock.i, list), y = window.scrollY;
-      if (y > lim.down + 1) window.scrollTo(0, lim.down);
-      else if (y < lim.up - 1) window.scrollTo(0, lim.up);
+      var to = Math.max(lim.up, Math.min(lim.down, base + dy));
+      animateTo(to, 60);
     }
     return {
       bind: function () {
         paint();
         window.addEventListener("wheel", onWheel, { passive: false });
-        window.addEventListener("scroll", onScroll, { passive: true });
         // キー・スクロールバー・ナビのボタン・タッチなど、ホイール以外で動かすときは止めるのをやめる
-        function release() { lock = null; lastWheel = 0; animUntil = 0; }
+        function release() { lock = null; lastWheel = 0; stop(); }
         ["keydown", "pointerdown", "touchstart"].forEach(function (t) { window.addEventListener(t, release, { capture: true, passive: true }); });
       },
       toggle: function () {
         enabled = !enabled;
-        lock = null;
+        lock = null; stop();
         try { localStorage.setItem(KEY, enabled ? "on" : "off"); } catch (e) { /* 無視 */ }
         paint();
         toast(enabled ? "パネルの端でスクロールを止めます。" : "パネルごとに止めるのをやめました。");
