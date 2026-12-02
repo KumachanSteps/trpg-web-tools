@@ -478,6 +478,7 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .lib-detail { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; min-height: 200px; }
 .lib-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
 .lib-head h3 { margin: 0; font-size: 20px; }
+.lib-head-act { margin-left: auto; align-self: center; }
 .lib-meta { color: var(--sub); font-size: 13px; }
 .lib-sec { margin-top: 12px; }
 .lib-sec h4 { margin: 0 0 6px; font-size: 13px; color: var(--gold); letter-spacing: .04em; }
