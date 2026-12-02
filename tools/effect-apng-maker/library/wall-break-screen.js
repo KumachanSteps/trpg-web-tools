@@ -437,7 +437,7 @@ export function drawWallCrack(ctx, sec, st, col = '14,14,16', shake = 1) {
   for (const b of bits) {
     const t = sec - b.t0;
     if (t < 0) continue;
-    const y = b.y + b.vy * t + 0.5 * 900 * u * t * t;
+    const y = b.y + b.vy * t + 0.5 * (st.g || 900 * u) * t * t;
     if (y > h + 10 * u) continue;
     ctx.save();
     ctx.translate(b.x + b.vx * t, y);
@@ -473,6 +473,20 @@ export const wallCrackEffect = {
     const mode = P.hit === 'run' ? 'run' : 'bang';
     const st = prepareWallCrack({ w: S.w, h: S.h, seed: S.seed || 1, mode, runTime: Math.min(RUN_TIME, S.duration * 0.9) });
     st.bitCol = C.bit; st.bitEdge = C.edge;
+    // TK 2026-12-02：かけらが空中で止まったまま終わらないように、長さの中で画面の下まで落ち切らせる。
+    // 間に合わないときは落ちる速さ（重力）を上げる。
+    const end = S.duration - 0.04, u = st.u;
+    const exitAt = g => Math.max(0, ...st.bits.map(b => {
+      const d = S.h + 12 * u - b.y; // 落ちる距離
+      return b.t0 + (-b.vy + Math.sqrt(b.vy * b.vy + 2 * g * d)) / g;
+    }));
+    let g = 900 * u;
+    for (let i = 0; i < 10 && exitAt(g) > end; i++) g *= 1.15; // 速くしても約4倍まで
+    st.g = g;
+    if (exitAt(g) > end) { // それでも間に合わない（とても短い長さ）ときは、かけらの出る時刻を前へ詰める
+      const maxT0 = Math.max(...st.bits.map(b => b.t0)), fall = exitAt(g) - maxT0, k = Math.max(0, end - fall) / maxT0;
+      st.bits.forEach(b => { b.t0 *= Math.min(1, k); });
+    }
     return { st, C, shake: P.shake ?? 1 };
   },
   draw(ctx, t, P, o, S) {
