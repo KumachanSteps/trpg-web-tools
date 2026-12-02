@@ -2067,7 +2067,8 @@
     $("sendGrowth").addEventListener("click", function () { send("coc-growth-checker", "../coc-growth-checker/"); });
     $("sendDice").addEventListener("click", function () { send("dice-stat-analyst", "../dice-stat-analyst/"); });
     $("logAnalyzeBtn").addEventListener("click", analyzeLog);
-    ["growthMode", "growthParam", "logPcOnly"].forEach(function (id) { $(id).addEventListener("change", renderLogResult); });
+    ["growthMode", "growthParam", "logPcOnly", "logMinOn", "logMin"].forEach(function (id) { $(id).addEventListener("change", renderLogResult); });
+    $("logMin").addEventListener("input", renderLogResult);
   }
 
   /* ---------- 卓後ログの解析（shared/session-log） ---------- */
@@ -2106,7 +2107,12 @@
     var map = C.matchLogNames(names, ps.map(function (p) { return { id: p.id, name: charOf(p).name }; }));
     var matched = names.filter(function (n) { return map[n]; });
     var pcOnly = $("logPcOnly").checked && matched.length > 0;
-    function keep(n) { return !pcOnly || !!map[n]; }
+    // 足切り：判定（ダイス解析で数えたロール）が最低数に満たないキャラは、成長候補・集計ともに出さない
+    var minRolls = $("logMinOn").checked ? Math.max(0, parseInt($("logMin").value, 10) || 0) : 0;
+    var rollCount = {};
+    a.dice.rolls.forEach(function (r) { var n = r.character || "不明"; rollCount[n] = (rollCount[n] || 0) + 1; });
+    var cut = names.filter(function (n) { return (!pcOnly || map[n]) && (rollCount[n] || 0) < minRolls; });
+    function keep(n) { return (!pcOnly || !!map[n]) && (rollCount[n] || 0) >= minRolls; }
     function who(n) {
       var p = map[n] && ps.find(function (x) { return x.id === map[n]; });
       return el("span", { class: "log-who" }, [
@@ -2115,7 +2121,7 @@
         p && charOf(p).name !== n ? el("span", { class: "muted", text: " → " + displayName(p) }) : null
       ]);
     }
-    $("logSummary").textContent = (a.dice.detectedEdition === "7e" ? "7版" : "6版") + "のログ・判定 " + a.dice.rolls.length + "件・" + names.length + "人（探索者と対応 " + matched.length + "人）";
+    $("logSummary").textContent = (a.dice.detectedEdition === "7e" ? "7版" : "6版") + "のログ・判定 " + a.dice.rolls.length + "件・" + names.length + "人（探索者と対応 " + matched.length + "人）" + (cut.length ? "・判定" + minRolls + "回未満の" + cut.length + "人を除外" : "");
     if (!a.growthRolls.length && !a.dice.rolls.length) { box.appendChild(el("p", { class: "muted", text: "判定のロールが見つかりませんでした。" })); return; }
     if ($("logPcOnly").checked && !matched.length) box.appendChild(el("p", { class: "hint", text: "ログの名前と登録した探索者が対応しなかったので、全員を表示しています。" }));
 

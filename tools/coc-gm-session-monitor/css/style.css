@@ -102,6 +102,8 @@ body *:hover::-webkit-scrollbar-thumb, body *:focus-within::-webkit-scrollbar-th
 .log-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .log-mode { display: inline-flex; flex: 1 1 320px; align-items: center; gap: 8px; font-size: 13px; color: var(--sub); max-width: 100%; min-width: 0; white-space: nowrap; }
 .log-mode select { width: auto; max-width: 100%; min-width: 0; flex: 1 1 auto; }
+.log-min { display: inline-flex; align-items: center; gap: 6px; }
+.log-min input[type=number] { width: 64px; padding: 4px 8px; }
 .after-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 @media (max-width: 1100px) {
   .after-grid { grid-template-columns: 1fr; }
