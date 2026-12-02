@@ -668,3 +668,21 @@ test("WPN-02 武器ステータスのフラットテキスト", () => {
   const n = C.normalizeLibraryEntry("weapon", { name: "x", chance: "30", durability: "12" });
   assert.equal(n.chance, "30"); assert.equal(n.durability, "12");
 });
+
+test("LIB-05 種類のない武器配列（attacks＝攻撃回数、hit＝命中）は神話生物ではなく武器として読む", () => {
+  const arr = [{
+    id: "flintlock_pistol_6e", name: "フリントロック式短銃", ruleType: "6e", group: "射撃武器", category: "拳銃", skill: "拳銃",
+    hit: "20", damage: "1D6+1", range: "10m", attacks: "1/4", ammo: "1", durability: "8", malfunction: "95",
+    source: "クトゥルフ2015", page: "p.77-82", tags: ["射撃武器", "拳銃"], description: "説明", note: "注", ammunition: "さまざま"
+  }, { name: "フォイル", ruleType: "6e", skill: "ソード", hit: "20", damage: "1D6+db", range: "タッチ", attacks: "1", ammo: "―", malfunction: "―" }];
+  const d = C.parseLibraryImport(JSON.stringify(arr));
+  assert.equal(d.weapons.length, 2); assert.equal(d.creatures.length, 0);
+  const w = d.weapons[0];
+  assert.equal(w.edition, "6e"); assert.equal(w.chance, "20"); assert.equal(w.rof, "1/4");
+  assert.equal(w.source, "クトゥルフ2015 p.77-82"); assert.equal(w.memo, "説明\n\n注\n\n弾薬：さまざま");
+  assert.deepEqual(w.tags, ["射撃武器", "拳銃"]);
+  assert.equal(C.weaponStatusText(d.weapons[1]), "武器：フォイル\n成功率20｜ダメージ1D6+db｜射程タッチ｜\n回数1回｜装弾数-｜耐久力-｜故障-");
+  // 神話生物（攻撃の行・能力値）は今までどおり神話生物
+  const c = C.parseLibraryImport(JSON.stringify([{ name: "霧", stats: { STR: "3D6" }, attacks: "触手 50% 1D6" }, { name: "影", attacks: "噛みつき 40% 1D4", abilities: "x" }]));
+  assert.equal(c.creatures.length, 2); assert.equal(c.weapons.length, 0);
+});

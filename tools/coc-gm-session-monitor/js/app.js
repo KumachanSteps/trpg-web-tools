@@ -2980,17 +2980,23 @@
   }
 
   function libMerge(data) {
-    var added = 0, updated = 0;
+    var added = 0, updated = 0, moved = 0;
     C.LIB_KINDS.forEach(function (k) {
       var arr = LIB()[k.list];
       (data[k.list] || []).forEach(function (n) {
+        // 同じIDが別の種類に入っていたら（以前に種類を取り違えて読み込んだもの）、そちらからは外す
+        C.LIB_KINDS.forEach(function (o) {
+          if (o.list === k.list) return;
+          var other = LIB()[o.list], j = other.findIndex(function (x) { return x.id === n.id; });
+          if (j >= 0) { other.splice(j, 1); moved++; if (libSelected[o.key] === n.id) libSelected[o.key] = null; }
+        });
         var i = arr.findIndex(function (x) { return x.id === n.id; });
         if (i >= 0) { arr[i] = n; updated++; } else { arr.push(n); added++; }
         delete libRolled[n.id]; // 上書きした神話生物の古いロール結果は捨てる
       });
     });
     libSave(); renderLibrary();
-    return { added: added, updated: updated };
+    return { added: added, updated: updated, moved: moved };
   }
 
   /* 右の出力パネル（卓ごとに保存。自由に編集できる） */
@@ -3069,7 +3075,7 @@
         confirmDialog("資料を読み込む", C.LIB_KINDS.map(function (k) { return k.label + " " + data[k.list].length + "件"; }).join("・") + (data.skipped ? "（名前の無い " + data.skipped + "件は飛ばします）" : "") + "。同じIDのものは上書き、それ以外は追加します。", "読み込む").then(function (ok) {
           if (!ok) return;
           var r = libMerge(data);
-          toast("追加 " + r.added + "件・上書き " + r.updated + "件");
+          toast("追加 " + r.added + "件・上書き " + r.updated + "件" + (r.moved ? "・種類を直した " + r.moved + "件" : ""));
         });
       });
     });

@@ -1742,7 +1742,7 @@
   //   成功率25｜ダメージ1D6｜射程タッチ｜
   //   回数1回｜装弾数-｜耐久力15｜故障-
   function weaponStatusText(w) {
-    function v(x) { var t = String(x == null ? "" : x).replace(/\s+/g, " ").trim(); return t && t !== "—" && t !== "－" ? t : "-"; }
+    function v(x) { var t = String(x == null ? "" : x).replace(/\s+/g, " ").trim(); return t && !/^[—－―‐-]$/.test(t) ? t : "-"; }
     function unit(x, u) { var t = v(x); return /^\d+$/.test(t) ? t + u : t; }
     var chance = v(w.chance).replace(/[%％]$/, "");
     return [
@@ -1779,8 +1779,26 @@
   }
 
   // 取り込み・保存の前に形をそろえる（知らない項目は捨てる。名前が無ければ null）
+  // ほかのツールで作った武器データの項目名をこのツールの項目にそろえる
+  // （ruleType→版、hit→成功率、attacks→回数、page→出典に足す、description・note・ammunition→メモ）
+  function weaponAliases(o) {
+    var w = Object.assign({}, o);
+    if (w.edition === undefined && w.ruleType !== undefined) w.edition = w.ruleType;
+    if (w.chance === undefined && w.hit !== undefined) w.chance = w.hit;
+    if (w.rof === undefined && w.attacks !== undefined && typeof w.attacks !== "object") w.rof = w.attacks;
+    if (w.page && w.source && String(w.source).indexOf(String(w.page)) < 0) w.source = String(w.source).trim() + " " + String(w.page).trim();
+    else if (w.page && !w.source) w.source = String(w.page);
+    if (w.memo === undefined) {
+      var memo = [w.description, w.note, w.ammunition ? "弾薬：" + w.ammunition : ""].map(function (x) { return String(x || "").trim(); }).filter(Boolean);
+      if (memo.length) w.memo = memo.join("\n\n");
+    }
+    if (w.tags === undefined && (w.group || w.category)) w.tags = [w.group, w.category].filter(Boolean);
+    return w;
+  }
+
   function normalizeLibraryEntry(kind, o) {
     if (!o || typeof o !== "object") return null;
+    if (libKindOf(kind).key === "weapon") o = weaponAliases(o);
     var out = { id: typeof o.id === "string" && o.id ? o.id : uid(libKindOf(kind).key) };
     libKindOf(kind).fields.forEach(function (k) {
       if (o[k] !== undefined && o[k] !== null) out[k] = String(o[k]).slice(0, 4000);
@@ -1798,6 +1816,20 @@
     return out;
   }
 
+  // 種類の書いていない配列の1件が何かを推測する。武器は「攻撃回数」を attacks に持つことがあるので、
+  // 神話生物（能力値・特殊能力）より先に、使用技能＋ダメージ・射程・装弾数・故障・命中を武器の印として見る
+  function guessLibraryKind(o) {
+    if (o.stats && typeof o.stats === "object") return "creature";
+    var weaponish = (o.damage !== undefined && (o.skill !== undefined || o.range !== undefined))
+      || o.malfunction !== undefined || o.ammo !== undefined || o.hit !== undefined || o.chance !== undefined;
+    if (weaponish) return "weapon";
+    if (o.attacks !== undefined || o.abilities !== undefined || o.sanLoss !== undefined && o.mov !== undefined) return "creature";
+    if (o.castTime !== undefined || o.duration !== undefined) return "spell";
+    if (o.cost !== undefined || o.effect !== undefined) return "artifact";
+    if (o.damage !== undefined || o.skill !== undefined) return "weapon";
+    return "creature";
+  }
+
   // JSON（このツールの書き出し形式、または { creatures, spells } / 配列）を読む
   function parseLibraryImport(text) {
     var data = JSON.parse(text);
@@ -1805,8 +1837,7 @@
     if (Array.isArray(data)) {
       data.forEach(function (o) {
         if (!o || typeof o !== "object") return;
-        var k = o.kind && LIB_KINDS.some(function (x) { return x.key === o.kind; }) ? o.kind
-          : o.stats || o.attacks || o.abilities ? "creature" : o.damage !== undefined || o.skill !== undefined ? "weapon" : o.castTime !== undefined || o.duration !== undefined ? "spell" : o.cost !== undefined || o.effect !== undefined ? "artifact" : "creature";
+        var k = o.kind && LIB_KINDS.some(function (x) { return x.key === o.kind; }) ? o.kind : guessLibraryKind(o);
         raw[libKindOf(k).list].push(o);
       });
     } else if (data && typeof data === "object") {
