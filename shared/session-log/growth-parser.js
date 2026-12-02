@@ -16,7 +16,8 @@
 const EXCLUDED_TABS = ["雑談", "other", "info", "お祓い", "おはらい", "運試し"];
 const MYTH_SKILL_PATTERN = /クトゥルフ\s*神話(?:技能)?|cthulhu\s*mythos/i;
 const SAN_SKILL_PATTERN = /^(?:正気度ロール|正気度|正気度チェック|SAN|SANC|SANチェック|SAN値チェック)$/i;
-const SAN_TEXT_PATTERN = /(?:正気度ロール|正気度チェック|正気度|SAN値チェック|SANチェック|\bSANC\b|\bSAN\b)/i;
+// 「1d100 SAN減少」のように数字や日本語に挟まれた SAN も正気度のロールとして扱う（英字に挟まれた SANDY などは除く）
+const SAN_TEXT_PATTERN = /(?:正気度ロール|正気度チェック|正気度|SAN値チェック|SANチェック|(?<![A-Za-z])SANC?(?![A-Za-z]))/i;
 const LUCK_SKILL_PATTERN = /^(?:幸運|〈幸運〉|《幸運》|LUCK)$/i;
 const PARAM_SKILL_PATTERN = /^(?:アイデア|知識|STR|CON|POW|DEX|APP|SIZ|INT|EDU)(?:[×xX*]\d+)?$/i;
 const DICE_COMMAND_PATTERN = /(?:S?CCB\d*|S?CC\d*|S?CBR\d*|S?RESB|RESB|CBR\d*|(?<!\d)1D100|(?<!\d)D100|S1D100|SD100|D%|D％)/i;
@@ -132,16 +133,22 @@ function parseRolls(raw){
     if (character) currentCharacter = character;
     const parsedCharacter = character || currentCharacter || t("common.unknown", "不明");
     const skill = normalizeSkillName(extractSkillName(line));
-    const target = extractTargetNumber(line);
-    const values = extractRollValues(line);
-    values.forEach((value, i) => {
+    const lineTarget = extractTargetNumber(line);
+    // 「x4 CCB<=… #1 (1D100<=15) > 83 > 失敗 #2 …」のような繰り返しロールは、#n ごとに目標値・出目・結果を読む
+    const segments = splitRepeatSegments(line);
+    const parts = [];
+    segments.forEach(seg => {
+      const segTarget = segments.length > 1 ? (extractTargetNumber(seg) ?? lineTarget) : lineTarget;
+      extractRollValues(seg).forEach(value => parts.push({ value, target: segTarget, text: seg }));
+    });
+    parts.forEach(({ value, target, text: segText }, i) => {
       rolls.push({
         id: `${index + 1}-${i}`,
         character: parsedCharacter,
         skill,
         target,
         value,
-        classification: classifyRoll(value, target, line),
+        classification: classifyRoll(value, target, segText),
         line: normalizeOutputLine(line),
         lineNo: index + 1,
         isMyth: MYTH_SKILL_PATTERN.test(skill),
@@ -202,12 +209,27 @@ function normalizeSkillName(skill){
   return normalized || t("skill.unknown", "技能名不明");
 }
 
+// 目標値は補正を足した後の値を使う。ダイスボットが書く「(1D100<=15)」があればそれを、
+// なければ「CCB<=5+10」の式を計算する（初期値5の技能に補正+10なら目標値15で、初期値成功ではない）
 function extractTargetNumber(line){
   const afterDice = String(line || "").slice(Math.max(0, findDiceIndex(line)));
-  const match = afterDice.match(/(?:<=|≦|=<)\s*(\d{1,3})/);
-  if (!match) return null;
-  const value = Number(match[1]);
-  return value >= 1 && value <= 100 ? value : null;
+  const resolved = afterDice.match(/[(（]\s*1?D100\s*(?:<=|≦|=<)\s*(\d{1,3})\s*[)）]/i);
+  let value = null;
+  if (resolved) value = Number(resolved[1]);
+  else {
+    const match = afterDice.match(/(?:<=|≦|=<)\s*(\d{1,3}(?:\s*[+\-]\s*\d{1,3})*)/);
+    if (!match) return null;
+    value = match[1].replace(/\s+/g, "").match(/[+\-]?\d+/g).reduce((sum, n) => sum + Number(n), 0);
+  }
+  // 補正で100を超える目標値（80+30＝110 など）もそのまま残す
+  return value >= 1 && value <= 999 ? value : null;
+}
+
+function splitRepeatSegments(line){
+  const text = String(line || "");
+  const marks = [...text.matchAll(/#\d+\s*[(（]/g)];
+  if (marks.length < 2) return [text];
+  return marks.map((m, i) => text.slice(m.index, i + 1 < marks.length ? marks[i + 1].index : text.length));
 }
 
 function extractRollValues(line){
@@ -265,6 +287,7 @@ function isParamSkill(skill){
 function isInitialSuccess(roll){
   return roll
     && roll.classification === "success"
+    && roll.target !== null && roll.target !== undefined
     && Number.isFinite(Number(roll.target))
     && Number(roll.target) <= 5;
 }
@@ -323,6 +346,8 @@ function sortSkillsByPriority(items){
 
 function isEligibleForGrowth(roll, mode, successSeen, includeParamRolls){
   if (!roll || roll.isMyth || roll.isSan) return null;
+  // 技能名も目標値もない素の 1D100（「1D100 > 97」など）は技能の判定ではないので、成長の候補にしない
+  if (roll.target === null && roll.skill === t("skill.unknown", "技能名不明")) return null;
 
   if (roll.isLuck) {
     return roll.classification === "critical" && roll.value === 1
