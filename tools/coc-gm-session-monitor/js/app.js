@@ -2530,7 +2530,8 @@
     var head = el("div", { class: "lib-head" }, [
       el("h3", { text: it.name }),
       el("span", { class: "chip ed", text: edLabel(it.edition) }),
-      (it.aliases || []).length ? el("span", { class: "lib-meta", text: "別名：" + it.aliases.join("、") }) : null
+      (it.aliases || []).length ? el("span", { class: "lib-meta", text: "別名：" + it.aliases.join("、") }) : null,
+      libKind === "creature" ? el("button", { type: "button", class: "btn small lib-head-act", text: "コマを作る（ココフォリア）", onclick: function () { libKomaDialog(it); } }) : null
     ]);
     box.appendChild(head);
     if ((it.tags || []).length) box.appendChild(el("div", { class: "lib-links", style: "margin-top:6px" }, it.tags.map(function (t) {
@@ -2548,6 +2549,7 @@
     if (it.source) box.appendChild(libSection("出典", [el("p", { class: "lib-text", text: it.source })]));
     if (it.memo) box.appendChild(libSection("メモ", [el("p", { class: "lib-text", text: it.memo })]));
     var btns = [
+      libKind === "creature" ? el("button", { type: "button", class: "btn small", text: "コマを作る（ココフォリア）", onclick: function () { libKomaDialog(it); } }) : null,
       el("button", { type: "button", class: "btn small", text: "テキストに追加", title: "右の出力パネルに、規則に沿ったテキストを足す", onclick: function () { libOutAdd([[libKind, it]]); } }),
       el("button", { type: "button", class: "btn small ghost", text: "編集", onclick: function () { libEdit(libKind, it); } }),
       el("button", { type: "button", class: "btn small ghost", text: "複製", onclick: function () {
@@ -2570,9 +2572,6 @@
   }
 
   function renderCreatureBody(box, it) {
-    box.appendChild(el("div", { class: "lib-links", style: "margin-top:10px" }, [
-      el("button", { type: "button", class: "btn small", text: "コマを作る（ココフォリア）", title: "ココフォリア用のコマJSONを作る（複数体・能力値ロール・チャットパレット）", onclick: function () { libKomaDialog(it); } })
-    ]));
     var rolled = libRolled[it.id];
     var avg = C.creatureStats(it, "avg");
     var st = rolled || avg;
@@ -2587,11 +2586,7 @@
         ])
       ]);
       box.appendChild(libSection("能力値", [
-        el("div", { class: "lib-stats-wrap" }, [table]),
-        el("div", { class: "lib-btns", style: "border:0;margin-top:6px;padding-top:0" }, [
-          el("button", { type: "button", class: "btn small", text: rolled ? "振り直す" : "能力値をロール", onclick: function () { libRolled[it.id] = C.creatureStats(it, "roll"); renderLibrary(); } }),
-          rolled ? el("button", { type: "button", class: "btn small ghost", text: "平均に戻す", onclick: function () { delete libRolled[it.id]; renderLibrary(); } }) : null
-        ])
+        el("div", { class: "lib-stats-wrap" }, [table])
       ]));
     }
     var d = st.derived;
@@ -2612,26 +2607,17 @@
       }))])]));
     }
     if (it.sanLoss) {
-      var pcCount = libPcs().filter(function (p) { return typeof p.san === "number"; }).length;
       box.appendChild(libSection("正気度喪失", [
         el("p", { class: "lib-text", text: it.sanLoss + "（成功/失敗）" }),
         el("div", { class: "lib-links" }, [
           el("button", { type: "button", class: "btn small", text: "正気度ロールをコピー", title: C.sanAnnounce(it.sanLoss), onclick: function () {
             copyText(C.sanAnnounce(it.sanLoss), "「" + C.sanAnnounce(it.sanLoss) + "」をコピーしました");
-          } }),
-          // 現在SANはコピーした時点の値で作る（カードでSANを変えた後でも古い値を使わない）
-          el("button", { type: "button", class: "btn small ghost", text: pcCount ? "探索者" + pcCount + "人分の判定コマンドをコピー" : "喪失ロールをコピー", onclick: function () {
-            copyText(C.sanCheckLines(it.name, it.sanLoss, libPcs(), ed).join("\n"), "正気度ロールのコマンドをコピーしました");
           } })
-        ]),
-        el("small", { class: "muted", text: "「正気度ロールをコピー」は「" + C.sanAnnounce(it.sanLoss) + "」をコピーします。" + (pcCount ? "判定コマンドは、この卓の探索者の現在SANで1行ずつ作り、最後に成功・失敗の喪失ロールを付けます。" : "この卓に探索者がいないので、判定コマンドは喪失ロールだけです。") })
+        ])
       ]));
     }
     if (it.abilities) box.appendChild(libSection("特殊能力", [el("p", { class: "lib-text", text: it.abilities })]));
     if (it.spells) box.appendChild(spellLinks(it.spells, "呪文"));
-    box.appendChild(el("div", { class: "lib-btns", style: "border:0;padding-top:0" }, [
-      el("button", { type: "button", class: "btn small", text: "コマを作る（ココフォリア）", onclick: function () { libKomaDialog(it); } })
-    ]));
   }
 
   function nameList(text) { return String(text || "").split(/[,，、\n]+/).map(function (n) { return n.trim(); }).filter(Boolean); }
