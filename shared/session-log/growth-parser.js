@@ -221,7 +221,8 @@ function extractTargetNumber(line){
     if (!match) return null;
     value = match[1].replace(/\s+/g, "").match(/[+\-]?\d+/g).reduce((sum, n) => sum + Number(n), 0);
   }
-  return value >= 1 && value <= 100 ? value : null;
+  // 補正で100を超える目標値（80+30＝110 など）もそのまま残す
+  return value >= 1 && value <= 999 ? value : null;
 }
 
 function splitRepeatSegments(line){
@@ -286,6 +287,7 @@ function isParamSkill(skill){
 function isInitialSuccess(roll){
   return roll
     && roll.classification === "success"
+    && roll.target !== null && roll.target !== undefined
     && Number.isFinite(Number(roll.target))
     && Number(roll.target) <= 5;
 }
