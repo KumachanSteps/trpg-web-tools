@@ -1710,7 +1710,7 @@
 
   var CREATURE_TEXT = ["name", "edition", "hp", "mp", "db", "build", "mov", "armor", "attacks", "sanLoss", "abilities", "spells", "public", "source", "memo"];
   var SPELL_TEXT = ["name", "edition", "cost", "castTime", "duration", "range", "effect", "public", "source", "memo"];
-  var WEAPON_TEXT = ["name", "edition", "skill", "damage", "range", "rof", "ammo", "malfunction", "price", "era", "source", "memo"];
+  var WEAPON_TEXT = ["name", "edition", "skill", "chance", "damage", "range", "rof", "ammo", "durability", "malfunction", "price", "era", "source", "memo"];
   var ARTIFACT_TEXT = ["name", "edition", "category", "sanLoss", "mythos", "study", "cost", "effect", "spells", "public", "source", "memo"];
   // 種類（タブの順）。key は保存・取り込みで使う
   var LIB_KINDS = [
@@ -1737,6 +1737,21 @@
   }
 
   // 武器：探索者ごとの命中判定（その人の技能値）とダメージ（その人のDB）
+  // 探索者シートやメモに貼る武器ステータス（フラットテキスト）。空の項目は「-」
+  //   武器：警棒
+  //   成功率25｜ダメージ1D6｜射程タッチ｜
+  //   回数1回｜装弾数-｜耐久力15｜故障-
+  function weaponStatusText(w) {
+    function v(x) { var t = String(x == null ? "" : x).replace(/\s+/g, " ").trim(); return t && t !== "—" && t !== "－" ? t : "-"; }
+    function unit(x, u) { var t = v(x); return /^\d+$/.test(t) ? t + u : t; }
+    var chance = v(w.chance).replace(/[%％]$/, "");
+    return [
+      "武器：" + v(w.name),
+      "成功率" + chance + "｜ダメージ" + v(w.damage) + "｜射程" + v(w.range) + "｜",
+      "回数" + unit(w.rof, "回") + "｜装弾数" + unit(w.ammo, "発") + "｜耐久力" + v(w.durability) + "｜故障" + v(w.malfunction)
+    ].join("\n");
+  }
+
   // チャットパレット用の武器コマンド（技能値はパレット変数 {技能名}、ダメージの DB は {DB} を参照）
   // 例：CCB<={ナイフ} 【ナイフ】 / 1D4+2{DB} 【ナイフダメージ】
   function weaponPalette(w) {
@@ -1841,7 +1856,7 @@
       ["R1", "原文をそのまま、またはほぼそのまま写さない。説明は自分の言葉の要約にする。"],
       ["R2", "背景設定・歴史・フレーバーテキストは書かない（必要なら「原本 p.○ 参照」）。"],
       ["R3", "表・一覧を丸ごと載せない。そのシナリオで使う項目だけ。"],
-      ["R4", "数値は判定・処理に要るものだけ（武器：技能・ダメージ・射程・回数・装弾数・故障／神話生物：能力値・HP・DB・MOV・装甲・攻撃・SAN／呪文：コスト・時間・持続・範囲・効果要約／アーティファクト：種類・SAN・神話・研究期間・コスト・効果要約・呪文名）。"],
+      ["R4", "数値は判定・処理に要るものだけ（武器：技能・成功率・ダメージ・射程・回数・装弾数・耐久力・故障／神話生物：能力値・HP・DB・MOV・装甲・攻撃・SAN／呪文：コスト・時間・持続・範囲・効果要約／アーティファクト：種類・SAN・神話・研究期間・コスト・効果要約・呪文名）。"],
       ["R5", "要約・描写は1項目120字以内。足りなければ原本参照。"],
       ["R6", "出典（書名とページ）を必ず書く。"],
       ["R7", "自作・改変した値は出典の横に「（改変）」「（自作）」。"],
@@ -1874,7 +1889,7 @@
     function add(s) { if (s && String(s).trim()) lines.push(s); }
     var pl = mode === "pl";
     if (k.key === "weapon") {
-      add(joinParts([["技能", it.skill], ["ダメージ", it.damage], ["射程", it.range], ["回数", it.rof], ["装弾数", it.ammo], ["故障", it.malfunction]]));
+      add(joinParts([["技能", it.skill], ["成功率", it.chance], ["ダメージ", it.damage], ["射程", it.range], ["回数", it.rof], ["装弾数", it.ammo], ["耐久力", it.durability], ["故障", it.malfunction]]));
       add(joinParts([["価格", it.price], ["年代", it.era]]));
     } else if (k.key === "creature") {
       if (pl) {
@@ -1939,7 +1954,7 @@
   var LIBRARY_SAMPLE = {
     weapons: [{
       id: "weapon-sample-gonaitan", name: "古びた護身刀（サンプル）", edition: "6e", tags: ["サンプル", "架空", "近接"],
-      skill: "ナイフ", damage: "1D4+2+DB", range: "タッチ", rof: "1", ammo: "", malfunction: "", price: "—", era: "1920年代",
+      skill: "ナイフ", chance: "25", damage: "1D4+2+DB", range: "タッチ", rof: "1", ammo: "", durability: "15", malfunction: "", price: "—", era: "1920年代",
       source: "このツールの入力例（架空） p.1", memo: "登録の書き方の見本です。技能名は探索者の技能と同じ名前にすると、判定コマンドにその人の技能値が入ります。"
     }],
     artifacts: [{
@@ -2151,6 +2166,7 @@
     sanCheckLines: sanCheckLines,
     sanAnnounce: sanAnnounce,
     weaponPalette: weaponPalette,
+    weaponStatusText: weaponStatusText,
     creaturePaletteMemo: creaturePaletteMemo,
     joinPalette: joinPalette,
     creatureKoma: creatureKoma,

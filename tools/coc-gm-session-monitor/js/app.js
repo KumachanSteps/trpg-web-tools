@@ -2643,17 +2643,16 @@
   }
 
   function renderWeaponBody(box, it) {
-    var info = infoRow([["使用技能", it.skill], ["ダメージ", it.damage], ["射程", it.range], ["攻撃回数", it.rof], ["装弾数", it.ammo], ["故障", it.malfunction], ["価格", it.price], ["年代", it.era]]);
+    var info = infoRow([["使用技能", it.skill], ["成功率", it.chance], ["ダメージ", it.damage], ["射程", it.range], ["攻撃回数", it.rof], ["装弾数", it.ammo], ["耐久力", it.durability], ["故障", it.malfunction], ["価格", it.price], ["年代", it.era]]);
     if (info) box.appendChild(libSection("性能", [info]));
     var wp = C.weaponPalette(it);
     var both = [wp.skill, wp.damage].filter(Boolean).join("\n");
     box.appendChild(libSection("判定・ダメージ", [
       el("div", { class: "lib-links" }, [
+        copyBtn("武器ステータスをコピー", C.weaponStatusText(it), "武器ステータスをコピーしました"),
         copyBtn("技能判定をコピー", both, "技能判定とダメージのコマンドをコピーしました"),
         copyBtn("ダメージ判定をコピー", wp.damage, "ダメージ判定をコピーしました")
-      ]),
-      both ? el("pre", { class: "lib-cmd-preview", text: both }) : null,
-      el("small", { class: "muted", text: "技能値はチャットパレットの「{" + (it.skill || "使用技能") + "}」、ダメージの DB は「{DB}」を参照します（探索者のコマのパラメータやチャットパレットの変数）。" })
+      ])
     ]));
   }
 
@@ -2869,8 +2868,8 @@
       text("tags", "タグ（、区切り。例：奉仕種族、海）")
     ];
     if (kind === "weapon") {
-      parts.push(text("skill", "使用技能（探索者の技能名と同じに）", { placeholder: "例：拳銃、ナイフ" }), text("damage", "ダメージ", { placeholder: "例：1D10、1D4+2+DB" }),
-        text("range", "射程"), text("rof", "攻撃回数"), text("ammo", "装弾数"), text("malfunction", "故障ナンバー"), text("price", "価格"), text("era", "年代"));
+      parts.push(text("skill", "使用技能（探索者の技能名と同じに）", { placeholder: "例：拳銃、ナイフ" }), text("chance", "成功率（基本成功率）", { placeholder: "例：25" }), text("damage", "ダメージ", { placeholder: "例：1D10、1D4+2+DB" }),
+        text("range", "射程"), text("rof", "攻撃回数"), text("ammo", "装弾数"), text("durability", "耐久力"), text("malfunction", "故障ナンバー"), text("price", "価格"), text("era", "年代"));
     } else if (kind === "artifact") {
       parts.push(text("category", "種類", { placeholder: "例：書物、道具、装置" }), text("sanLoss", "正気度喪失", { placeholder: "例：1D6、または 0/1D4" }),
         text("mythos", "クトゥルフ神話技能", { placeholder: "例：+5%" }), text("study", "研究・使用にかかる時間"), text("cost", "使用コスト"), text("spells", "含まれる呪文（、区切り）"),

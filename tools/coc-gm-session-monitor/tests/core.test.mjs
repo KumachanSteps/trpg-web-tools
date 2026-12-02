@@ -658,3 +658,13 @@ test("WPN-01 武器：チャットパレット用の技能判定・ダメージ�
   assert.equal(C.weaponPalette({ name: "x", damage: "2D6×2 + DB" }).damage, "2D6*2{DB} 【xダメージ】");
   assert.equal(C.weaponPalette({ name: "x" }).skill, "");
 });
+
+test("WPN-02 武器ステータスのフラットテキスト", () => {
+  assert.equal(C.weaponStatusText({ name: "警棒", chance: "25", damage: "1D6", range: "タッチ", rof: "1", ammo: "", durability: "15", malfunction: "" }),
+    "武器：警棒\n成功率25｜ダメージ1D6｜射程タッチ｜\n回数1回｜装弾数-｜耐久力15｜故障-");
+  assert.equal(C.weaponStatusText({ name: "38口径9㎜リボルバー", chance: "60%", damage: "1D10", range: "15m", rof: "2", ammo: "6", durability: "10", malfunction: "00" }),
+    "武器：38口径9㎜リボルバー\n成功率60｜ダメージ1D10｜射程15m｜\n回数2回｜装弾数6発｜耐久力10｜故障00");
+  assert.ok(C.weaponStatusText({ name: "x", rof: "1/2" }).includes("回数1/2｜"));
+  const n = C.normalizeLibraryEntry("weapon", { name: "x", chance: "30", durability: "12" });
+  assert.equal(n.chance, "30"); assert.equal(n.durability, "12");
+});
