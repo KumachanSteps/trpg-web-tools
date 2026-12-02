@@ -8,7 +8,7 @@
   <title>CoC GMセッションモニター｜TRPG WEBツール観測所</title>
   <meta name="description" content="CoC 6版・7版の卓で、探索者のMP・SAN管理、能力値・技能の比較、choice、ダイス表、卓報告をまとめて扱うGM補助ツールです。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css?v=20261202-14" />
+  <link rel="stylesheet" href="./css/style.css?v=20261202-15" />
 </head>
 <body>
   <header class="app-header">
@@ -417,12 +417,11 @@
               <label class="check"><input type="checkbox" id="logPcOnly" checked /> 登録した探索者だけ</label>
               <span class="log-min"><label class="check"><input type="checkbox" id="logMinOn" checked /> 最低限必要な判定数</label><input type="number" id="logMin" value="10" min="1" step="1" inputmode="numeric" aria-label="最低限必要な判定数" />回</span>
             </div>
-            <div class="after-actions">
+            <div id="logResult"></div>
+            <div class="after-actions after-foot">
               <button type="button" class="btn ghost" id="sendGrowth">成長チェッカーで開く</button>
               <button type="button" class="btn ghost" id="sendDice">ダイス解析で開く</button>
-              <button type="button" class="btn" id="logAnalyzeBtn">解析する</button>
             </div>
-            <div id="logResult"></div>
           </section>
           <section class="panel after-panel" id="reportPanel">
             <div class="after-panel-head"><h2 class="panel-title">卓報告</h2></div>
@@ -463,8 +462,8 @@
   <script src="../../shared/coc-palette/schema.js"></script>
   <script src="../../shared/session-log/growth-parser.js?v=20261129-01"></script>
   <script src="../../shared/session-log/dice-parser.js?v=20261129-01"></script>
-  <script src="./js/core.js?v=20261202-14"></script>
-  <script src="./js/store.js?v=20261202-14"></script>
-  <script src="./js/app.js?v=20261202-14"></script>
+  <script src="./js/core.js?v=20261202-15"></script>
+  <script src="./js/store.js?v=20261202-15"></script>
+  <script src="./js/app.js?v=20261202-15"></script>
 </body>
 </html>

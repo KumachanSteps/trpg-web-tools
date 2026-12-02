@@ -2066,7 +2066,12 @@
     }
     $("sendGrowth").addEventListener("click", function () { send("coc-growth-checker", "../coc-growth-checker/"); });
     $("sendDice").addEventListener("click", function () { send("dice-stat-analyst", "../dice-stat-analyst/"); });
-    $("logAnalyzeBtn").addEventListener("click", analyzeLog);
+    // 貼り付け・入力・ファイル読み込みのたびに自動で解析する（大きなログでも打鍵ごとに走らないよう少し待つ）
+    var logTimer = null;
+    $("logText").addEventListener("input", function () {
+      clearTimeout(logTimer);
+      logTimer = setTimeout(function () { analyzeLog(true); }, 300);
+    });
     ["growthMode", "growthParam", "logPcOnly", "logMinOn", "logMin"].forEach(function (id) { $(id).addEventListener("change", renderLogResult); });
     $("logMin").addEventListener("input", renderLogResult);
   }
@@ -2078,9 +2083,13 @@
   var logAnalysis = null; // { growthRolls, dice: { rolls, detectedEdition }, labels } — メモリだけ、保存しない
   var REASON_LABELS = { success: "成功", critical: "クリティカル", fumble: "ファンブル", initial: "初期値成功" };
 
-  function analyzeLog() {
+  function analyzeLog(quiet) {
     var raw = $("logText").value;
-    if (!raw.trim()) { toast("ログを貼り付けるか、ファイルを読み込んでください。", "warn"); return; }
+    if (!raw.trim()) {
+      logAnalysis = null; renderLogResult();
+      if (!quiet) toast("ログを貼り付けるか、ファイルを読み込んでください。", "warn");
+      return;
+    }
     if (!GrowthLog || !DiceLog) { toast("解析部品を読み込めませんでした。", "error"); return; }
     try {
       var text = GrowthLog.normalizeEscapedNewlines(raw);
