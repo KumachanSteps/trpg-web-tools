@@ -100,7 +100,7 @@ body *:hover::-webkit-scrollbar-thumb, body *:focus-within::-webkit-scrollbar-th
 .after-panel .grid2 { margin: 0; }
 .after-panel .grid2 > label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--sub); }
 .log-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.log-mode { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--sub); max-width: 100%; min-width: 0; }
+.log-mode { display: inline-flex; flex: 1 1 320px; align-items: center; gap: 8px; font-size: 13px; color: var(--sub); max-width: 100%; min-width: 0; white-space: nowrap; }
 .log-mode select { width: auto; max-width: 100%; min-width: 0; flex: 1 1 auto; }
 .after-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 @media (max-width: 1100px) {
