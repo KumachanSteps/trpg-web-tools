@@ -1683,8 +1683,21 @@
   }
 
   // CoCチャパレ整形ツールv2 と同じ方式（shared/coc-palette/parser.js）でチャットパレットを整理する
+  // 「//目星=80」のようなパレット変数で書かれた判定（CCB<={目星}）は、先に値へ置き換えてから整理する。
+  // 整形ツールは {…} の閾値を読めず「//目星 = {」を作ってしまうため。変数の行は整理後のパラメータ化欄で作り直される。
+  function resolvePaletteVars(text) {
+    var vars = {}, keep = [];
+    String(text || "").replace(/\r\n/g, "\n").split("\n").forEach(function (line) {
+      var m = /^\/\/\s*(.+?)\s*=\s*(-?\d+)\s*$/.exec(line.trim());
+      if (m) vars[m[1]] = m[2]; else keep.push(line);
+    });
+    if (!Object.keys(vars).length) return String(text || "");
+    return keep.join("\n").replace(/<=\s*\{([^{}]+)\}/g, function (all, name) {
+      return Object.prototype.hasOwnProperty.call(vars, name.trim()) ? "<=" + vars[name.trim()] : all;
+    });
+  }
   function organizePalette(text, edition) {
-    var ex = Parser.extractPaletteText(String(text || ""));
+    var ex = Parser.extractPaletteText(resolvePaletteVars(text));
     if (!ex.text) return String(text || "");
     var ed = edition === "6e" || edition === "7e" ? edition : Parser.detectEdition(ex.text);
     return Parser.buildOutput(ex.text, ed, {});
