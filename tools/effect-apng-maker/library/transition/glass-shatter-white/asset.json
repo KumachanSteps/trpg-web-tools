@@ -1,12 +1,12 @@
 {
   "id": "transition.glass-shatter-white",
-  "version": 2,
+  "version": 3,
   "status": "test",
   "added": "2026-12-01",
   "order": 12,
   "category": "transition",
   "kind": "procedural",
-  "type": "transition",
+  "type": "effect",
   "priority": "P1",
   "origin": "TK",
   "heavy": true,
@@ -17,10 +17,10 @@
     "zh": "玻璃粉碎（白）"
   },
   "desc": {
-    "ja": "白いひびの入ったガラスが、バリーンと弾け飛ぶ。はじまりは「ひびの入った状態から」か「ガラスが割れるのあとに」。覆う：砕けて「砕けたあと」の色（黒／白）の画面になる。現れる：その色の画面が砕けて透明になる。覆って現れる：両方を続けて。",
-    "en": "Glass with white cracks bursts apart. Start from the cracked state, or crack first and then shatter. Cover: the glass shatters into a black or white screen. Reveal: that screen shatters away to transparent. Cover then reveal: both in turn.",
-    "ko": "흰 금이 간 유리가 와장창 흩어진다. 시작은 금 간 상태에서, 또는 금이 간 뒤에. 덮기: 깨지면서 검정/흰 화면이 된다. 나타나기: 그 화면이 깨지며 투명해진다. 덮고 나타나기: 둘을 이어서.",
-    "zh": "带白色裂纹的玻璃哗啦一声迸碎。可从已裂开的状态开始，或先裂开再粉碎。覆盖：玻璃碎裂后变成黑/白画面。显现：该画面碎裂后变透明。覆盖后显现：依次进行。"
+    "ja": "白いひびのガラスがバリーンと砕ける。はじまり：①ひびの入った状態から（2秒）／②「ガラスが割れる」のあとに（3秒）。砕け方：透明のガラスが黒／白の画面へ砕ける、または黒／白の画面が砕けて透明になる。",
+    "en": "Glass with white cracks bursts apart. Start: 1. from the cracked state (2 s), or 2. crack first, then shatter (3 s). Either clear glass shatters into a black or white screen, or that screen shatters away to clear.",
+    "ko": "흰 금이 간 유리가 와장창 깨진다. 시작: ① 금 간 상태에서(2초) / ② 금이 간 뒤에(3초). 투명 유리가 검정/흰 화면으로 깨지거나, 검정/흰 화면이 깨져 투명해진다.",
+    "zh": "带白色裂纹的玻璃哗啦迸碎。开始：①从已裂开的状态（2秒）／②先裂开再粉碎（3秒）。透明玻璃碎成黑/白画面，或黑/白画面碎裂后变透明。"
   },
   "tags": [
     "ガラス",
@@ -40,7 +40,7 @@
     "白"
   ],
   "use": [
-    "transition"
+    "overlay"
   ],
   "playback": {
     "default": "once",
@@ -51,7 +51,7 @@
   "duration": {
     "default": 2,
     "min": 1,
-    "max": 4
+    "max": 5
   },
   "transparent": true,
   "params": [
@@ -69,19 +69,50 @@
         {
           "value": "cracked",
           "label": {
-            "ja": "ひびの入った状態から砕ける",
-            "en": "Shatter from the cracked state",
-            "ko": "금 간 상태에서 깨짐",
-            "zh": "从已裂开的状态碎裂"
+            "ja": "① ひびの状態から（2秒）",
+            "en": "1. From cracked (2 s)",
+            "ko": "① 금 간 상태에서 (2초)",
+            "zh": "① 从裂开状态（2秒）"
           }
         },
         {
           "value": "break",
           "label": {
-            "ja": "「ガラスが割れる」のあとに砕ける",
-            "en": "Crack first (Glass break), then shatter",
-            "ko": "「유리가 깨진다」 뒤에 산산조각",
-            "zh": "先「玻璃碎裂」再粉碎"
+            "ja": "② 割れてから（3秒）",
+            "en": "2. Crack first (3 s)",
+            "ko": "② 금이 간 뒤 (3초)",
+            "zh": "② 先裂开（3秒）"
+          }
+        }
+      ]
+    },
+    {
+      "key": "mode",
+      "type": "select",
+      "label": {
+        "ja": "砕け方",
+        "en": "How it shatters",
+        "ko": "깨지는 방식",
+        "zh": "碎裂方式"
+      },
+      "default": "to-screen",
+      "options": [
+        {
+          "value": "to-screen",
+          "label": {
+            "ja": "透明 → 画面へ",
+            "en": "Clear → screen",
+            "ko": "투명 → 화면",
+            "zh": "透明 → 画面"
+          }
+        },
+        {
+          "value": "to-clear",
+          "label": {
+            "ja": "画面 → 透明へ",
+            "en": "Screen → clear",
+            "ko": "화면 → 투명",
+            "zh": "画面 → 透明"
           }
         }
       ]
@@ -90,10 +121,10 @@
       "key": "to",
       "type": "select",
       "label": {
-        "ja": "砕けたあと",
-        "en": "After shattering",
-        "ko": "깨진 뒤",
-        "zh": "碎裂后"
+        "ja": "画面の色",
+        "en": "Screen colour",
+        "ko": "화면 색",
+        "zh": "画面颜色"
       },
       "default": "black",
       "options": [
@@ -114,28 +145,8 @@
             "ko": "흰색",
             "zh": "白"
           }
-        },
-        {
-          "value": "transparent",
-          "label": {
-            "ja": "透明",
-            "en": "Transparent",
-            "ko": "투명",
-            "zh": "透明"
-          }
         }
       ]
-    },
-    {
-      "key": "image",
-      "type": "image",
-      "label": {
-        "ja": "破片にする場面の画像",
-        "en": "Scene image for the shards",
-        "ko": "조각이 될 장면 이미지",
-        "zh": "化作碎片的场景图片"
-      },
-      "default": ""
     },
     {
       "key": "pieces",
@@ -150,6 +161,17 @@
       "max": 2,
       "step": 0.1,
       "default": 1
+    },
+    {
+      "key": "image",
+      "type": "image",
+      "label": {
+        "ja": "破片にする場面の画像（透明→画面のみ）",
+        "en": "Scene image for the shards (clear → screen)",
+        "ko": "조각이 될 장면 이미지 (투명→화면)",
+        "zh": "碎片的场景图片（透明→画面）"
+      },
+      "default": ""
     }
   ],
   "budget": {
@@ -163,5 +185,13 @@
   "license": {
     "type": "original",
     "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  },
+  "paramsFirst": true,
+  "durationBy": {
+    "param": "start",
+    "values": {
+      "cracked": 2,
+      "break": 3
+    }
   }
 }

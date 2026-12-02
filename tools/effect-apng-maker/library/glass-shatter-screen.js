@@ -229,3 +229,50 @@ export function shatterTransition(tone) {
     }
   };
 }
+
+/**
+ * 演出「ガラスが砕ける（白／黒）」（1回再生）。TK 2026-12-02 の整理：
+ *   はじまり start：cracked ひびの入った状態から（2秒）／ break 「ガラスが割れる」のあとに（3秒）
+ *   砕け方 mode：to-screen 透明（＝いまの場面）のガラスが砕けて、黒／白の画面になる
+ *                to-clear  黒／白の画面が砕けて、透明になる
+ *   画面の色 to：black / white
+ * ひびが入る（break のとき）→ ひびの入ったまま待つ → 砕ける（約1秒）で、最後のコマは 画面の色 か 透明。
+ */
+export function shatterEffect(tone) {
+  return {
+    setup(P, S) {
+      const { w, h } = S;
+      const seed = 1 + (S.seed || 1);
+      const gb = prepareGlassBreak({ w, h, seed, tone, shards: 0 });
+      const anim = prepareGlassBreak({ w, h, seed, tone, shards: 1 });
+      const crack = makeCanvas(w, h);
+      drawGlassBreak(crack.getContext('2d'), 10, gb);
+      const color = P.to === 'white' ? '#ffffff' : '#000000';
+      const toClear = P.mode === 'to-clear';
+      // ガラスの中身：to-screen は透明（画像を選んだときはその画像）、to-clear は色の画面
+      const base = makeCanvas(w, h), b = base.getContext('2d');
+      if (toClear) { b.fillStyle = color; b.fillRect(0, 0, w, h); }
+      else if (P.image) {
+        const iw = P.image.width, ih = P.image.height, k = Math.max(w / iw, h / ih);
+        b.drawImage(P.image, (w - iw * k) / 2, (h - ih * k) / 2, iw * k, ih * k);
+      }
+      const glass = makeCanvas(w, h), g = glass.getContext('2d');
+      g.drawImage(base, 0, 0); g.drawImage(crack, 0, 0);
+      const sh = prepareShatter({ w, h, seed: S.seed || 1, hub: gb.hub, tone, count: P.pieces ?? 1 });
+      return { sh, anim, base, glass, bg: toClear ? null : color, crackFirst: P.start === 'break' };
+    },
+    draw(ctx, t, P, st, S) {
+      const D = S.duration, sec = t * D;
+      const Tc = st.crackFirst ? Math.min(CRACK, D * 0.3) : 0;
+      const room = D - Tc;
+      const burstAt = Tc + Math.max(0, room - BURST);
+      const speed = room < BURST ? BURST / room : 1;
+      if (sec < burstAt) {
+        if (st.crackFirst && sec < Tc + 0.6) { ctx.drawImage(st.base, 0, 0); drawGlassBreak(ctx, sec, st.anim); }
+        else ctx.drawImage(st.glass, 0, 0);
+        return;
+      }
+      drawShatter(ctx, (sec - burstAt) * speed, st.sh, st.glass, st.bg);
+    }
+  };
+}
