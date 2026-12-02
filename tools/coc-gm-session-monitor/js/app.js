@@ -1738,21 +1738,28 @@
     }
     [cur, org, add].forEach(function (n) { n.addEventListener("change", render); });
     render();
-    var body = el("div", null, [
-      el("p", { class: "hint", text: "コピーして、ココフォリアの盤面に貼り付けるとコマができます。元にしたデータ：" + base.from + "。" }),
-      el("label", { class: "check" }, [cur, " いまのHP・MP・SANを反映する（コマに幸運欄があれば幸運も。オフなら取込時の値）"]),
-      el("label", { class: "check" }, [org, " チャットパレットを整理する"]),
-      el("label", { class: "check" }, [add, " よく使うコマンドを先頭に足す（:HP- :SAN-" + (edition === "7e" ? "" : "、RESB・CBRB") + "）"]),
+    var body = el("div", { class: "koma-pc" }, [
+      el("div", { class: "koma-pc-checks" }, [
+        el("label", { class: "check" }, [cur, " いまのHP・MP・SANを反映する（コマに幸運欄があれば幸運も。オフなら取込時の値）"]),
+        el("label", { class: "check" }, [org, " チャットパレットを整理する"]),
+        el("label", { class: "check" }, [add, " よく使うコマンドを先頭に足す（:HP- :SAN-" + (edition === "7e" ? "" : "、RESB・CBRB") + "）"])
+      ]),
       field("コマJSON", out),
-      field("チャットパレット", pal),
-      el("div", { class: "lib-links" }, [
-        el("button", { type: "button", class: "btn small ghost", text: "チャットパレットだけコピー", onclick: function () { copyText(pal.value, "チャットパレットをコピーしました"); } })
-      ])
+      field("チャットパレット", pal)
     ]);
     openDialog((c.name || "名称未設定") + " のコマ", body, [
       { label: "閉じる", value: "cancel" },
+      { label: "チャットパレットだけをコピー", value: "pal", kind: "ghost" },
       { label: "コマJSONをコピー", value: "copy" }
-    ], function () { copyText(out.value, "コマJSONをコピーしました"); return null; });
+    ]);
+    // コピーのボタンはダイアログを閉じずにコピーだけする
+    var acts = $("dialogActions");
+    [["pal", function () { copyText(pal.value, "チャットパレットをコピーしました"); }],
+     ["copy", function () { copyText(out.value, "コマJSONをコピーしました"); }]].forEach(function (a) {
+      var b = acts.querySelector('button[value="' + a[0] + '"]');
+      b.type = "button";
+      b.addEventListener("click", a[1]);
+    });
   }
 
   function bindSkillControls() {
