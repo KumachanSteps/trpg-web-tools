@@ -2657,8 +2657,9 @@
     box.appendChild(libSection("判定・ダメージ", [
       el("div", { class: "lib-links" }, [
         copyBtn("武器ステータスをコピー", C.weaponStatusText(it), "武器ステータスをコピーしました"),
-        copyBtn("技能判定をコピー", both, "技能判定とダメージのコマンドをコピーしました"),
-        copyBtn("ダメージ判定をコピー", wp.damage, "ダメージ判定をコピーしました")
+        copyBtn("技能判定をコピー", wp.skill, "技能判定をコピーしました"),
+        copyBtn("ダメージ判定をコピー", wp.damage, "ダメージ判定をコピーしました"),
+        copyBtn("技能判定とダメージ判定をコピー", both, "技能判定とダメージ判定をコピーしました")
       ])
     ]));
   }
