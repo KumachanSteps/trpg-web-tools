@@ -47,3 +47,19 @@ for (const f of TEXT_FIXTURES) {
     }
   });
 }
+
+// 2026-12-02 TK確認：技能名がなくても目標値のあるロールは成長の候補に残し、技能名も目標値もない素の 1D100 と SAN減少、
+// 補正込みの目標値（5+10）での成功は外す
+test("growth: targeted unnamed rolls stay, bare 1D100 / SAN減少 / 補正込み are excluded", () => {
+  const log = [
+    "[main] A: CCB<=76 (1D100<=76) > 1 > 決定的成功/スペシャル",
+    "[main] A: 1D100 (1D100) > 97",
+    "[main] A: 1d100 SAN減少 (1D100) > 97",
+    "[main] B: x4 CCB<=5+10 【値切り】 #1 (1D100<=15) > 83 > 失敗 #2 (1D100<=15) > 56 > 失敗 #3 (1D100<=15) > 12 > 成功 #4 (1D100<=15) > 63 > 失敗",
+    "[main] B: CCB<=80+30 【目星】 (1D100<=110) > 60 > 成功",
+    "[main] B: CCB<=5 【値切り】 (1D100<=5) > 3 > 成功",
+  ].join("\n");
+  const rolls = G.parseRolls(log);
+  const cands = G.buildGrowthCandidates(rolls, "critFumble", false).map((c) => [c.character, c.skill, c.target, c.value, c.reason]);
+  assert.deepEqual(cands, [["A", "技能名不明", 76, 1, "critical"], ["B", "値切り", 5, 3, "initial"]]);
+});
