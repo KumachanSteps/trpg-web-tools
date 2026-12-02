@@ -8,13 +8,13 @@
   <title>CoC GMセッションモニター｜TRPG WEBツール観測所</title>
   <meta name="description" content="CoC 6版・7版の卓で、探索者のMP・SAN管理、能力値・技能の比較、choice、ダイス表、卓報告をまとめて扱うGM補助ツールです。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css?v=20261202-22" />
+  <link rel="stylesheet" href="./css/style.css?v=20261202-23" />
 </head>
 <body>
   <header class="app-header">
     <div class="brand">
       <a class="portal-link" href="../../">← 観測所</a>
-      <h1>CoC GMセッションモニター <span class="version">v1.04 / 2026.12.02</span></h1>
+      <h1>CoC GMセッションモニター <span class="version">v1.05 / 2026.12.02</span></h1>
       <span class="badge-test">限定テスト版</span>
     </div>
     <div class="table-switch">
@@ -242,6 +242,7 @@
               </div>
               <p class="hint">同じ結果を複数行に書くと、その分だけ出やすくなります（空行は無視）。表の書式はBCDiceのオリジナル表形式です。ココフォリアの <code>/roll-table</code> での読み込みはまだ実機で確かめていません。</p>
               <div class="row gap wrap">
+                <select id="dicePreset" class="dice-preset" aria-label="プリセットから追加"><option value="">プリセットから追加</option></select>
                 <button type="button" class="btn ghost small" id="diceExport">JSONを保存</button>
                 <button type="button" class="btn ghost small" id="diceImport">JSONを読み込む</button>
                 <button type="button" class="btn ghost small danger" id="diceDelete">この表を削除</button>
@@ -296,7 +297,7 @@
                 <button type="button" class="btn small ghost" id="supSample">架空の入力例を入れる</button>
               </div>
               <div id="supResults" class="occ-results"></div>
-              <p class="legend muted">特徴表（6版）・経験パッケージ（7版）・異才のエントリー（7版）を、自分の言葉で要約して登録する全卓共通のリファレンスです。ルールブック・サプリの本文や表はツールに入っていません（出典とページを書き、詳細は原本で確認）。カードをクリックすると右に詳細とコピー用テキストが開きます。</p>
+              <p class="legend muted">特徴表・経験パッケージ・異才のエントリー・パルプのアーキタイプとタレントを、自分の言葉で要約して登録する全卓共通のリファレンスです。ルールブック・サプリの本文や表はツールに入っていません（出典とページを書き、詳細は原本で確認）。カードをクリックすると右に詳細とコピー用テキストが開きます。</p>
             </div>
             <aside class="occ-detail" id="supDetail" aria-label="サプリ情報の詳細"></aside>
           </div>
@@ -465,8 +466,9 @@
   <script src="../../shared/coc-palette/schema.js"></script>
   <script src="../../shared/session-log/growth-parser.js?v=20261202-02"></script>
   <script src="../../shared/session-log/dice-parser.js?v=20261129-01"></script>
-  <script src="./js/core.js?v=20261202-22"></script>
-  <script src="./js/store.js?v=20261202-22"></script>
-  <script src="./js/app.js?v=20261202-22"></script>
+  <script src="./js/core.js?v=20261202-23"></script>
+  <script src="./js/store.js?v=20261202-23"></script>
+  <script src="./js/dice-presets.js?v=20261202-23"></script>
+  <script src="./js/app.js?v=20261202-23"></script>
 </body>
 </html>

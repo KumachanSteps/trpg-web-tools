@@ -1137,7 +1137,7 @@
     if (scroll && window.matchMedia && window.matchMedia("(max-width: 1100px)").matches) card.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  /* ---------- サプリ情報（特徴表・経験パッケージ・異才のエントリー） ---------- */
+  /* ---------- サプリ情報（特徴表・経験パッケージ・異才のエントリー・アーキタイプ・パルプ・タレント） ---------- */
 
   var supKind = "trait";
   var supSelId = null;
@@ -1965,6 +1965,19 @@
   }
 
   function bindDice() {
+    var presets = window.GMDicePresets || [];
+    presets.forEach(function (pr, i) { $("dicePreset").appendChild(el("option", { value: String(i), text: pr.name + "（" + pr.items.length + "）" })); });
+    $("dicePreset").addEventListener("change", function () {
+      var pr = presets[Number($("dicePreset").value)];
+      $("dicePreset").value = "";
+      if (!pr) return;
+      var d = T().dice, cur = currentDice();
+      // 空の表を開いているときはそこに入れる。それ以外は新しい表として足す
+      if (cur && !cur.name && !String(cur.text || "").trim()) { cur.name = pr.name; cur.text = pr.items.join("\n"); }
+      else { var nt = { id: C.uid("dt"), name: pr.name, text: pr.items.join("\n") }; d.tables.push(nt); d.current = nt.id; }
+      touch(); renderDice();
+      toast("「" + pr.name + "」を追加しました。");
+    });
     $("diceName").addEventListener("input", function () { currentDice().name = $("diceName").value; Store.save(); updateDiceOut(); });
     $("diceName").addEventListener("change", function () { touch(); renderDice(); });
     $("diceItems").addEventListener("input", function () { currentDice().text = $("diceItems").value; Store.save(); updateDiceOut(); });

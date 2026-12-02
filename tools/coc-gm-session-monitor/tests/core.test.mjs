@@ -696,3 +696,14 @@ test("SUP-04 種類の書いていない配列（特徴表・異才・経験パ�
   const p = C.parseSupImport(JSON.stringify([{ id: "war", name: "戦争", description: "d", notes: ["年齢：a", "正気度：b"], tags: ["戦争"] }]));
   assert.equal(p.packages.length, 1); assert.equal(p.packages[0].effects, "年齢：a\n正気度：b");
 });
+
+test("SUP-05 パルプのアーキタイプ・タレントを読む（英語名の項目・配列もそろえる）", () => {
+  const a = C.parseSupImport(JSON.stringify([{ id: "a1", name: "冒険家", coreCharacteristic: "DEX", bonusSkillPoints: 100, suggestedSkills: ["登攀", "跳躍"], suggestedOccupations: ["探検家"], talentCount: 2, description: "x" }]));
+  assert.equal(a.archetypes.length, 1); assert.equal(a.archetypes[0].core, "DEX"); assert.equal(a.archetypes[0].skills, "登攀、跳躍"); assert.equal(a.archetypes[0].bonus, "100");
+  const t = C.parseSupImport(JSON.stringify([{ id: "t1", category: "身体", name: "頑健", effect: "e" }]));
+  assert.equal(t.pulpTalents.length, 1); assert.equal(t.traits.length, 0);
+  const w = C.parseSupImport(JSON.stringify({ archetypes: [{ name: "A" }], pulpTalents: [{ name: "B", category: "戦闘" }] }));
+  assert.equal(w.archetypes.length, 1); assert.equal(w.pulpTalents.length, 1);
+  // 既存の種類の推測は変わらない
+  assert.equal(C.guessSupKind([{ dice: "1-01", name: "x", effect: "e" }]), "trait");
+});
