@@ -9264,6 +9264,327 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "magic.barrier-hex",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-02",
+   "order": 7,
+   "category": "magic",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "結界（六角形）",
+    "en": "Barrier (hexagons)",
+    "ko": "결계 (육각형)",
+    "zh": "结界（六边形）"
+   },
+   "desc": {
+    "ja": "画面の手前に張られた六角形の光の膜。中央は透けて、端ほど濃い。別々の場所に3回当たり、当たるたびに白く光って六角形の波紋が広がる。色は 青白・金。",
+    "en": "A sheet of hexagonal light across the front of the screen, clear in the middle and stronger toward the edges. It is hit three times at different spots; each hit flashes white and sends a hexagon ripple outward. Colours: blue-white or gold.",
+    "ko": "화면 앞에 펼쳐진 육각형 빛의 막. 가운데는 비치고 가장자리로 갈수록 진하다. 서로 다른 곳에 세 번 맞고, 맞을 때마다 하얗게 빛나며 육각형 파문이 퍼진다. 색은 청백·금.",
+    "zh": "张在画面前方的六边形光膜，中间透明、越靠边越浓。在不同位置被击中三次，每次都会发白光并扩散出六边形波纹。颜色：青白、金。"
+   },
+   "tags": [
+    "結界",
+    "バリア",
+    "障壁",
+    "防御",
+    "魔法",
+    "barrier",
+    "shield",
+    "force field",
+    "결계",
+    "배리어",
+    "结界",
+    "护盾",
+    "六角形",
+    "hexagon"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 3,
+    "min": 2,
+    "max": 5
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "color",
+     "type": "select",
+     "label": {
+      "ja": "色",
+      "en": "Colour",
+      "ko": "색",
+      "zh": "颜色"
+     },
+     "default": "cyan",
+     "options": [
+      {
+       "value": "cyan",
+       "label": {
+        "ja": "青白",
+        "en": "Blue-white",
+        "ko": "청백",
+        "zh": "青白"
+       }
+      },
+      {
+       "value": "gold",
+       "label": {
+        "ja": "金",
+        "en": "Gold",
+        "ko": "금",
+        "zh": "金"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 15,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "magic/barrier/hex",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "magic.barrier-shock",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-02",
+   "order": 8,
+   "category": "magic",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "結界（衝撃の波紋）",
+    "en": "Barrier (shock ripples)",
+    "ko": "결계 (충격 파문)",
+    "zh": "结界（冲击波纹）"
+   },
+   "desc": {
+    "ja": "1.2秒ごとに画面が一瞬白く光り、中央から波紋がひと息に広がる。見た目は 衝撃波の輪（強い輪＋余波）・やわらかい波2本・やわらかい波3本。",
+    "en": "Every 1.2 seconds the screen flashes white and ripples burst out from the centre. Looks: a shockwave ring with aftershocks, or two or three soft waves at once.",
+    "ko": "1.2초마다 화면이 순간 하얗게 빛나고 중앙에서 파문이 단숨에 퍼진다. 스타일: 충격파 고리(강한 고리+여파)·부드러운 파도 2개·3개.",
+    "zh": "每隔1.2秒画面闪白一次，波纹从中央一口气扩散开。样式：冲击波环（强环+余波）、柔和波浪2道、3道。"
+   },
+   "tags": [
+    "結界",
+    "バリア",
+    "障壁",
+    "防御",
+    "魔法",
+    "barrier",
+    "shield",
+    "force field",
+    "결계",
+    "배리어",
+    "结界",
+    "护盾",
+    "衝撃波",
+    "波紋",
+    "shockwave",
+    "ripple"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2.4,
+    "min": 1.2,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "style",
+     "type": "select",
+     "label": {
+      "ja": "見た目",
+      "en": "Look",
+      "ko": "스타일",
+      "zh": "样式"
+     },
+     "default": "burst3",
+     "options": [
+      {
+       "value": "shock",
+       "label": {
+        "ja": "衝撃波の輪",
+        "en": "Shockwave ring",
+        "ko": "충격파 고리",
+        "zh": "冲击波环"
+       }
+      },
+      {
+       "value": "burst2",
+       "label": {
+        "ja": "やわらかい波2本",
+        "en": "Two soft waves",
+        "ko": "부드러운 파도 2개",
+        "zh": "柔和波浪2道"
+       }
+      },
+      {
+       "value": "burst3",
+       "label": {
+        "ja": "やわらかい波3本",
+        "en": "Three soft waves",
+        "ko": "부드러운 파도 3개",
+        "zh": "柔和波浪3道"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "magic/barrier/shock",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "magic.barrier-shield",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-02",
+   "order": 9,
+   "category": "magic",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "結界を張る（円形のバリア）",
+    "en": "Raise a barrier (round shield)",
+    "ko": "결계 치기 (원형 배리어)",
+    "zh": "张开结界（圆形屏障）"
+   },
+   "desc": {
+    "ja": "画面が一瞬白く光り、中央から波が広がる。そのあとを追って円形の白いバリアが張られ、そのまま残る。バリアは中央ほど濃く、同心円のむらがゆらぐ。ループにすると、張ったまま波がくり返し出る。",
+    "en": "The screen flashes white and waves spread from the centre; a round white barrier opens behind them and stays. It is denser in the middle, with uneven concentric bands that shimmer. On loop, the barrier stays up and the waves repeat.",
+    "ko": "화면이 순간 하얗게 빛나고 중앙에서 파도가 퍼진다. 그 뒤를 따라 원형의 흰 배리어가 쳐지고 그대로 남는다. 가운데일수록 진하고 동심원 얼룩이 일렁인다. 루프로 하면 배리어를 친 채 파도가 반복된다.",
+    "zh": "画面闪白，波从中央扩散，随后圆形白色屏障张开并保持。屏障中央更浓，同心圆状的浓淡不均会轻轻摇曳。循环播放时屏障保持张开，波纹反复出现。"
+   },
+   "tags": [
+    "結界",
+    "バリア",
+    "障壁",
+    "防御",
+    "魔法",
+    "barrier",
+    "shield",
+    "force field",
+    "결계",
+    "배리어",
+    "结界",
+    "护盾",
+    "円形",
+    "round",
+    "dome"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 3,
+    "min": 2,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "count",
+     "type": "select",
+     "label": {
+      "ja": "波の本数",
+      "en": "Waves",
+      "ko": "파도 수",
+      "zh": "波数"
+     },
+     "default": "2",
+     "options": [
+      {
+       "value": "2",
+       "label": {
+        "ja": "2本",
+        "en": "2",
+        "ko": "2개",
+        "zh": "2道"
+       }
+      },
+      {
+       "value": "3",
+       "label": {
+        "ja": "3本",
+        "en": "3",
+        "ko": "3개",
+        "zh": "3道"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "magic/barrier/shield",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "combat.fang",
    "version": 1,
    "status": "test",
