@@ -2054,7 +2054,7 @@
       var f = $("logFile").files && $("logFile").files[0];
       if (!f) return;
       if (f.size > 8 * 1024 * 1024) { toast("ログが大きすぎます（8MBまで）。", "error"); return; }
-      f.text().then(function (text) { $("logText").value = text; toast("「" + f.name + "」を読み込みました（" + Math.round(f.size / 1024) + "KB）。"); analyzeLog(); });
+      f.text().then(function (text) { $("logText").value = text; toast("「" + f.name + "」を読み込みました（" + Math.round(f.size / 1024) + "KB）。"); analyzeLog(); collapseLogText(); });
     });
     function send(target, url) {
       var text = $("logText").value;
@@ -2068,6 +2068,9 @@
     $("sendDice").addEventListener("click", function () { send("dice-stat-analyst", "../dice-stat-analyst/"); });
     // 貼り付け・入力・ファイル読み込みのたびに自動で解析する（大きなログでも打鍵ごとに走らないよう少し待つ）
     var logTimer = null;
+    // 「解析」：解析してログ欄を小さくたたみ、成長判定の候補を広く見せる。ログ欄をクリックすると元の大きさに戻る
+    $("logAnalyzeBtn").addEventListener("click", function () { analyzeLog(); collapseLogText(); });
+    $("logText").addEventListener("focus", function () { $("logText").classList.remove("is-collapsed"); });
     $("logText").addEventListener("input", function () {
       clearTimeout(logTimer);
       logTimer = setTimeout(function () { analyzeLog(true); }, 300);
@@ -2083,6 +2086,13 @@
   var logAnalysis = null; // { growthRolls, dice: { rolls, detectedEdition }, labels } — メモリだけ、保存しない
   var REASON_LABELS = { success: "成功", critical: "クリティカル", fumble: "ファンブル", initial: "初期値成功" };
 
+  function collapseLogText() {
+    if (!logAnalysis) return;
+    var t = $("logText");
+    t.classList.add("is-collapsed");
+    t.blur();
+    t.scrollTop = 0;
+  }
   function analyzeLog(quiet) {
     var raw = $("logText").value;
     if (!raw.trim()) {
