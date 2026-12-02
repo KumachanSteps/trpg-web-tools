@@ -8,13 +8,13 @@
   <title>CoC GMセッションモニター｜TRPG WEBツール観測所</title>
   <meta name="description" content="CoC 6版・7版の卓で、探索者のMP・SAN管理、能力値・技能の比較、choice、ダイス表、卓報告をまとめて扱うGM補助ツールです。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/style.css?v=20261202-10" />
+  <link rel="stylesheet" href="./css/style.css?v=20261202-18" />
 </head>
 <body>
   <header class="app-header">
     <div class="brand">
       <a class="portal-link" href="../../">← 観測所</a>
-      <h1>CoC GMセッションモニター <span class="version">v0.99 / 2026.12.02</span></h1>
+      <h1>CoC GMセッションモニター <span class="version">v1.00 / 2026.12.02</span></h1>
       <span class="badge-test">限定テスト版</span>
     </div>
     <div class="table-switch">
@@ -50,8 +50,7 @@
     <button type="button" data-jump="checkPanel" id="navCheck">チェック</button>
     <button type="button" data-jump="choicePanel">choice</button>
     <button type="button" data-jump="dicePanel">ダイス表</button>
-    <button type="button" data-jump="logPanel">ログ解析</button>
-    <button type="button" data-jump="reportPanel">卓報告</button>
+    <button type="button" data-view="after" id="navAfter">ログ解析・卓報告</button>
   </nav>
 
   <div class="archived-banner" id="archivedBanner" hidden>
@@ -61,6 +60,7 @@
   <main id="workspace">
     <fieldset id="workspaceFields" class="plain">
       <legend class="sr-only">卓のデータ</legend>
+      <div id="mainView">
 
       <section class="panel" id="importPanel">
         <details id="importDetails">
@@ -174,31 +174,6 @@
             </details>
           </section>
 
-          <section class="panel" id="logPanel">
-            <details id="logPanelDetails">
-              <summary><span class="panel-title">卓後のログ解析</span> <span class="muted" id="logSummary"></span></summary>
-              <p class="hint">ココフォリアのログ（HTML / テキスト）を貼るか読み込むと、成長判定の候補と出目の集計をここで出します。解析は成長チェッカー・ダイス解析アナライザーと同じ部品なので、結果も同じです。ログはこのツールには保存しません。</p>
-              <textarea id="logText" rows="4" placeholder="ログを貼り付け"></textarea>
-              <div class="row gap wrap">
-                <input type="file" id="logFile" accept=".html,.htm,.txt,text/html,text/plain" aria-label="ログファイルを読み込む" />
-                <button type="button" class="btn" id="logAnalyzeBtn">解析する</button>
-                <button type="button" class="btn ghost" id="sendGrowth">成長チェッカーで開く</button>
-                <button type="button" class="btn ghost" id="sendDice">ダイス解析で開く</button>
-              </div>
-              <div class="skill-controls log-controls">
-                <label for="growthMode">成長の出し方</label>
-                <select id="growthMode">
-                  <option value="rulebook">基本ルルブ準拠（全成功技能を1回づつ表示）</option>
-                  <option value="critFumble">クリティカル / ファンブル / 初期値（該当ロールを全て表示）</option>
-                  <option value="both">合算① クリファン全件 + 成功技能1回づつ</option>
-                  <option value="bothPrime">合算② クリティカル全件 + 成功技能1回づつ</option>
-                </select>
-                <label class="check"><input type="checkbox" id="growthParam" /> アイデア、知識、能力値ロールを加える</label>
-                <label class="check"><input type="checkbox" id="logPcOnly" checked /> 登録した探索者だけ</label>
-              </div>
-              <div id="logResult"></div>
-            </details>
-          </section>
         </div>
 
         <div class="col-side">
@@ -274,24 +249,6 @@
             </details>
           </section>
 
-          <section class="panel" id="reportPanel">
-            <details open>
-              <summary><span class="panel-title">卓報告</span> <span class="muted">登録済みのPCから作成</span></summary>
-              <div class="grid3">
-                <label>シナリオ名<input type="text" id="repScenario" placeholder="例：悪霊の家" /></label>
-                <label>KP名<input type="text" id="repKp" placeholder="KPの名前" /></label>
-                <label>版<select id="repEdition"><option value="auto">自動</option><option value="6e">6版</option><option value="7e">7版</option></select></label>
-              </div>
-              <label class="block">日付<input type="date" id="repDate" /></label>
-              <div class="output-row">
-                <textarea id="repOut" rows="6" aria-label="卓報告テキスト"></textarea>
-                <button type="button" class="btn" id="repCopy">コピー</button>
-              </div>
-              <p class="hint">HO名・PL名は各カードの設定の内容を使います。SAN・メモは出力しません。</p>
-              <button type="button" class="btn ghost" id="repSend">卓報告ジェネレーターで続きを作る</button>
-
-            </details>
-          </section>
         </div>
       </div>
 
@@ -436,6 +393,55 @@
           <p class="legend muted">ルールブックの本文や数値はこのツールに入っていません。武器・アーティファクト・神話生物・呪文を、手元のルールブックやシナリオから必要な分だけ自分で登録して使います（このブラウザとバックアップにだけ保存。全卓共通）。能力値は「3D6×5」「2D6+6」「80」のような式で書けば、平均とロールを切り替えられます。HP・MP・DB・ビルドは空欄なら能力値から計算します（6版：HP＝(CON+SIZ)÷2 切上げ、7版：HP＝(CON+SIZ)÷10 切捨て、MP＝POW÷5）。攻撃は1行に「名前 成功率 ダメージ メモ」（例：触手 50% 1D6+DB）。武器の使用技能を探索者の技能名と同じにすると、判定コマンドにその人の技能値が入り、ダメージの「DB」はその人のDBになります。</p>
         </details>
       </section>
+      </div>
+
+      <div id="afterView" class="after-view" hidden>
+        <div class="after-head">
+          <a href="./" class="btn ghost" id="afterBack" role="button">← GMモニターに戻る</a><!-- アーカイブ中は fieldset ごと無効になるので、ボタンではなくリンクにしている -->
+        </div>
+        <div class="after-grid">
+          <section class="panel after-panel" id="logPanel">
+            <div class="after-panel-head"><h2 class="panel-title">ログ解析</h2> <span class="muted" id="logSummary"></span></div>
+            <textarea id="logText" class="after-grow" placeholder="ココフォリアのログ（HTML / テキスト）を貼り付け" aria-label="ログ"></textarea>
+            <div class="log-opts">
+              <input type="file" id="logFile" accept=".html,.htm,.txt,text/html,text/plain" aria-label="ログファイルを読み込む" />
+              <label class="log-mode">成長の出し方
+                <select id="growthMode">
+                  <option value="rulebook">基本ルルブ準拠（全成功技能を1回づつ表示）</option>
+                  <option value="critFumble">クリティカル / ファンブル / 初期値（該当ロールを全て表示）</option>
+                  <option value="both">合算① クリファン全件 + 成功技能1回づつ</option>
+                  <option value="bothPrime">合算② クリティカル全件 + 成功技能1回づつ</option>
+                </select>
+              </label>
+              <label class="check"><input type="checkbox" id="growthParam" /> アイデア、知識、能力値ロールを加える</label>
+              <label class="check"><input type="checkbox" id="logPcOnly" checked /> 登録した探索者だけ</label>
+              <span class="log-min"><label class="check"><input type="checkbox" id="logMinOn" checked /> 最低限必要な判定数</label><input type="number" id="logMin" value="10" min="1" step="1" inputmode="numeric" aria-label="最低限必要な判定数" />回</span>
+            </div>
+            <div class="after-actions">
+              <button type="button" class="btn small log-wide" id="logAnalyzeBtn">解析</button>
+            </div>
+            <div id="logResult"></div>
+            <div class="after-actions after-foot">
+              <button type="button" class="btn ghost" id="sendGrowth">成長チェッカーで開く</button>
+              <button type="button" class="btn ghost" id="sendDice">ダイス解析で開く</button>
+            </div>
+          </section>
+          <section class="panel after-panel" id="reportPanel">
+            <div class="after-panel-head"><h2 class="panel-title">卓報告</h2></div>
+            <div class="grid2">
+              <label>シナリオ名<input type="text" id="repScenario" placeholder="例：悪霊の家" /></label>
+              <label>KP名<input type="text" id="repKp" placeholder="KPの名前" /></label>
+              <label>版<select id="repEdition"><option value="auto">自動</option><option value="6e">6版</option><option value="7e">7版</option></select></label>
+              <label>日付<input type="date" id="repDate" /></label>
+            </div>
+            <textarea id="repOut" class="after-grow" aria-label="卓報告テキスト"></textarea>
+            <div class="after-actions">
+              <button type="button" class="btn ghost" id="repSend">卓報告ジェネレーターで続きを作る</button>
+              <button type="button" class="btn" id="repCopy">コピー</button>
+            </div>
+          </section>
+        </div>
+      </div>
     </fieldset>
   </main>
 
@@ -459,8 +465,8 @@
   <script src="../../shared/coc-palette/schema.js"></script>
   <script src="../../shared/session-log/growth-parser.js?v=20261129-01"></script>
   <script src="../../shared/session-log/dice-parser.js?v=20261129-01"></script>
-  <script src="./js/core.js?v=20261202-10"></script>
-  <script src="./js/store.js?v=20261202-10"></script>
-  <script src="./js/app.js?v=20261202-10"></script>
+  <script src="./js/core.js?v=20261202-18"></script>
+  <script src="./js/store.js?v=20261202-18"></script>
+  <script src="./js/app.js?v=20261202-18"></script>
 </body>
 </html>

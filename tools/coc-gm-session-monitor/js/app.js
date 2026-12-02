@@ -2054,7 +2054,7 @@
       var f = $("logFile").files && $("logFile").files[0];
       if (!f) return;
       if (f.size > 8 * 1024 * 1024) { toast("ログが大きすぎます（8MBまで）。", "error"); return; }
-      f.text().then(function (text) { $("logText").value = text; toast("「" + f.name + "」を読み込みました（" + Math.round(f.size / 1024) + "KB）。"); analyzeLog(); });
+      f.text().then(function (text) { $("logText").value = text; toast("「" + f.name + "」を読み込みました（" + Math.round(f.size / 1024) + "KB）。"); analyzeLog(); collapseLogText(); });
     });
     function send(target, url) {
       var text = $("logText").value;
@@ -2066,8 +2066,17 @@
     }
     $("sendGrowth").addEventListener("click", function () { send("coc-growth-checker", "../coc-growth-checker/"); });
     $("sendDice").addEventListener("click", function () { send("dice-stat-analyst", "../dice-stat-analyst/"); });
-    $("logAnalyzeBtn").addEventListener("click", analyzeLog);
-    ["growthMode", "growthParam", "logPcOnly"].forEach(function (id) { $(id).addEventListener("change", renderLogResult); });
+    // 貼り付け・入力・ファイル読み込みのたびに自動で解析する（大きなログでも打鍵ごとに走らないよう少し待つ）
+    var logTimer = null;
+    // 「解析」：解析してログ欄を小さくたたみ、成長判定の候補を広く見せる。ログ欄をクリックすると元の大きさに戻る
+    $("logAnalyzeBtn").addEventListener("click", function () { analyzeLog(); collapseLogText(); });
+    $("logText").addEventListener("focus", function () { $("logText").classList.remove("is-collapsed"); });
+    $("logText").addEventListener("input", function () {
+      clearTimeout(logTimer);
+      logTimer = setTimeout(function () { analyzeLog(true); }, 300);
+    });
+    ["growthMode", "growthParam", "logPcOnly", "logMinOn", "logMin"].forEach(function (id) { $(id).addEventListener("change", renderLogResult); });
+    $("logMin").addEventListener("input", renderLogResult);
   }
 
   /* ---------- 卓後ログの解析（shared/session-log） ---------- */
@@ -2077,9 +2086,20 @@
   var logAnalysis = null; // { growthRolls, dice: { rolls, detectedEdition }, labels } — メモリだけ、保存しない
   var REASON_LABELS = { success: "成功", critical: "クリティカル", fumble: "ファンブル", initial: "初期値成功" };
 
-  function analyzeLog() {
+  function collapseLogText() {
+    if (!logAnalysis) return;
+    var t = $("logText");
+    t.classList.add("is-collapsed");
+    t.blur();
+    t.scrollTop = 0;
+  }
+  function analyzeLog(quiet) {
     var raw = $("logText").value;
-    if (!raw.trim()) { toast("ログを貼り付けるか、ファイルを読み込んでください。", "warn"); return; }
+    if (!raw.trim()) {
+      logAnalysis = null; renderLogResult();
+      if (!quiet) toast("ログを貼り付けるか、ファイルを読み込んでください。", "warn");
+      return;
+    }
     if (!GrowthLog || !DiceLog) { toast("解析部品を読み込めませんでした。", "error"); return; }
     try {
       var text = GrowthLog.normalizeEscapedNewlines(raw);
@@ -2106,7 +2126,12 @@
     var map = C.matchLogNames(names, ps.map(function (p) { return { id: p.id, name: charOf(p).name }; }));
     var matched = names.filter(function (n) { return map[n]; });
     var pcOnly = $("logPcOnly").checked && matched.length > 0;
-    function keep(n) { return !pcOnly || !!map[n]; }
+    // 足切り：判定（ダイス解析で数えたロール）が最低数に満たないキャラは、成長候補・集計ともに出さない
+    var minRolls = $("logMinOn").checked ? Math.max(0, parseInt($("logMin").value, 10) || 0) : 0;
+    var rollCount = {};
+    a.dice.rolls.forEach(function (r) { var n = r.character || "不明"; rollCount[n] = (rollCount[n] || 0) + 1; });
+    var cut = names.filter(function (n) { return (!pcOnly || map[n]) && (rollCount[n] || 0) < minRolls; });
+    function keep(n) { return (!pcOnly || !!map[n]) && (rollCount[n] || 0) >= minRolls; }
     function who(n) {
       var p = map[n] && ps.find(function (x) { return x.id === map[n]; });
       return el("span", { class: "log-who" }, [
@@ -2115,9 +2140,8 @@
         p && charOf(p).name !== n ? el("span", { class: "muted", text: " → " + displayName(p) }) : null
       ]);
     }
-    $("logSummary").textContent = (a.dice.detectedEdition === "7e" ? "7版" : "6版") + "のログ・判定 " + a.dice.rolls.length + "件・" + names.length + "人（探索者と対応 " + matched.length + "人）";
+    $("logSummary").textContent = (a.dice.detectedEdition === "7e" ? "7版" : "6版") + "のログ・判定 " + a.dice.rolls.length + "件・" + names.length + "人（探索者と対応 " + matched.length + "人）" + (cut.length ? "・判定" + minRolls + "回未満の" + cut.length + "人を除外" : "");
     if (!a.growthRolls.length && !a.dice.rolls.length) { box.appendChild(el("p", { class: "muted", text: "判定のロールが見つかりませんでした。" })); return; }
-    if ($("logPcOnly").checked && !matched.length) box.appendChild(el("p", { class: "hint", text: "ログの名前と登録した探索者が対応しなかったので、全員を表示しています。" }));
 
     // 成長判定の候補
     var mode = $("growthMode").value;
@@ -2144,7 +2168,7 @@
     var growthText = textLines.join("\n");
     box.appendChild(el("div", { class: "log-head" }, [
       el("h3", { class: "sub-title", text: "成長判定の候補" }),
-      order.length ? el("button", { type: "button", class: "btn ghost small", text: "成長候補をコピー", onclick: function () { copyText(growthText, "成長候補をコピーしました"); } }) : null
+      order.length ? el("button", { type: "button", class: "btn ghost small log-wide", text: "成長候補をコピー", onclick: function () { copyText(growthText, "成長候補をコピーしました"); } }) : null
     ]));
     box.appendChild(growthBox);
 
@@ -2161,7 +2185,6 @@
       ].map(function (v) { return el("td", { text: String(v) }); })));
     });
     box.appendChild(el("div", { class: "table-wrap" }, [el("table", { class: "grid-table log-stats" }, [el("thead", null, [head]), el("tbody", null, body)])]));
-    box.appendChild(el("p", { class: "legend muted", text: "成功・失敗にはクリティカル・ファンブルも含みます。成功率は成功÷（成功＋失敗）。目標値のない1D100などは「回数」にだけ入ります。正気度ロールと素の1D100のクリティカル・ファンブルは数えません（ダイス解析の既定と同じ）。" }));
   }
 
   /* ---------- 卓メニュー ---------- */
@@ -2322,15 +2345,52 @@
 
   /* ---------- 全体 ---------- */
 
+  /* ---------- ページ（GMモニター本体／卓後のログ解析・卓報告） ----------
+   * 卓後の2パネルは本体のスクロールに入れず、別ページのように切り替える。#after で開き、ブラウザの戻るで本体へ戻る。 */
+  function viewOf(node) { return $("afterView").contains(node) ? "after" : "main"; }
+  var mainScrollY = 0; // 本体に戻ったとき、離れた位置から続けられるように
+  function showView(name, keepScroll) {
+    var after = name === "after";
+    if (after && !$("mainView").hidden) mainScrollY = window.scrollY;
+    var wasAfter = !$("afterView").hidden;
+    $("mainView").hidden = after;
+    $("afterView").hidden = !after;
+    $("navAfter").setAttribute("aria-current", after ? "page" : "false");
+    if (after) fitAfterView();
+    if (!keepScroll) window.scrollTo(0, after || !wasAfter ? 0 : mainScrollY);
+  }
+  // 卓後ページの2パネルを、開いたときの画面の高さいっぱいに広げる（ナビの高さは幅で変わるので測る）
+  function fitAfterView() {
+    var v = $("afterView");
+    if (v.hidden) return;
+    var top = v.querySelector(".after-grid").getBoundingClientRect().top + window.scrollY;
+    v.style.setProperty("--after-top", Math.round(top) + "px");
+  }
+  function openView(name) {
+    var cur = location.hash === "#after" ? "after" : "main";
+    if (cur === name) { showView(name); return; }
+    if (name === "after") history.pushState({ view: "after" }, "", "#after");
+    else if (history.state && history.state.view === "after") { history.back(); return; }
+    else history.replaceState(null, "", location.pathname + location.search);
+    showView(name);
+  }
+  function syncViewFromUrl() { showView(location.hash === "#after" ? "after" : "main"); }
+
   function jump(id) {
     var node = $(id);
     if (!node) return;
+    if (viewOf(node) === "main" && $("mainView").hidden) {
+      // 卓後ページから本体のパネルへ：履歴は積まずに本体へ戻してからスクロールする
+      history.replaceState(null, "", location.pathname + location.search);
+      showView("main", true);
+      var instant = true;
+    }
     var d = node.querySelector("details");
     if (node.tagName !== "DETAILS" && d) d.open = true;
     // 上に固定されたヘッダーとナビの下にパネルの見出しが隠れないよう、その高さ分ずらす
     var nav = document.querySelector(".subnav");
     var offset = nav ? Math.max(0, nav.getBoundingClientRect().bottom) + 8 : 8;
-    window.scrollTo({ top: window.scrollY + node.getBoundingClientRect().top - offset, behavior: "smooth" });
+    window.scrollTo({ top: window.scrollY + node.getBoundingClientRect().top - offset, behavior: instant ? "auto" : "smooth" });
     var focusable = node.querySelector("summary, input, button");
     if (focusable) focusable.focus({ preventScroll: true });
   }
@@ -2338,9 +2398,9 @@
   /* ---------- パネルごとに止まるスクロール ----------
    * マウスホイール・トラックパッドでのスクロールを、いまのパネルの端でいったん止める。
    * 端で止まったあと、もう一度スクロールすると次（前）のパネルへ移る。
-   * 右列（チェック・choice・ダイス表・卓報告）は区切りにしない。キーボード・スクロールバー・タッチはそのまま。 */
+   * 右列（チェック・choice・ダイス表）は区切りにしない。卓後のページはスクロールを止めない。キーボード・スクロールバー・タッチはそのまま。 */
   var sectionLock = (function () {
-    var IDS = ["importPanel", "cardsPanel", "comparePanel", "logPanel", "occPanel", "supPanel", "colorPanel", "libPanel"];
+    var IDS = ["importPanel", "cardsPanel", "comparePanel", "occPanel", "supPanel", "colorPanel", "libPanel"];
     var KEY = "coc-gm-session-monitor:scroll-lock";
     var GAP = 350; // これより間が空いたら新しいスクロール操作とみなす
     var enabled = true;
@@ -3085,6 +3145,10 @@
     $("checkPerChar").addEventListener("change", function () { T().checklist.perChar = $("checkPerChar").checked; touch(); renderChecklist(); });
     $("checkOpenOnly").addEventListener("change", function () { T().checklist.openOnly = $("checkOpenOnly").checked; touch(); renderChecklist(); });
     document.querySelectorAll("[data-jump]").forEach(function (b) { b.addEventListener("click", function () { jump(b.getAttribute("data-jump")); }); });
+    $("navAfter").addEventListener("click", function () { openView("after"); });
+    $("afterBack").addEventListener("click", function (e) { e.preventDefault(); openView("main"); });
+    window.addEventListener("popstate", syncViewFromUrl);
+    window.addEventListener("resize", fitAfterView);
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === "z" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !$("dialog").open) { e.preventDefault(); undoLast(); }
     });
@@ -3103,6 +3167,7 @@
     bindLibrary();
     renderAll();
     if (!T().participants.length) $("importDetails").open = true;
+    if (location.hash === "#after") showView("after");
   }
 
   init();
