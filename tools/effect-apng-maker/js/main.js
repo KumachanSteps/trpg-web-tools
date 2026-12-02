@@ -2,9 +2,9 @@
  * 演出APNGメーカー — 画面のつなぎこみ
  *   ライブラリ（左）→ 選んだアセットを プレビュー（中央）に重ね、調整（右）で設定を変えて書き出す。
  */
-import { I18N } from './i18n.js?v=20261202-3';
-import { loadManifest, EffectInstance, defaultParams, frameTimes } from './engine.js?v=20261202-3';
-import { Stage, dbGet, dbSet } from './stage.js?v=20261202-3';
+import { I18N } from './i18n.js?v=20261202-4';
+import { loadManifest, EffectInstance, defaultParams, frameTimes } from './engine.js?v=20261202-4';
+import { Stage, dbGet, dbSet } from './stage.js?v=20261202-4';
 
 const C = window.TextApngCodec;
 const STORE_KEY = 'effectApngMaker.settings';
@@ -360,14 +360,25 @@ function renderControls() {
   plays.push(['count', m.playCount]);
   let html = field(m.playback, seg('play', plays, s.play) + (s.play === 'count' ? `<div class="count-row"><input type="number" data-count min="1" max="99" value="${s.count}" /> ${m.playTimes}</div>` : ''));
   if (a.type === 'transition') html += field(m.direction, seg('direction', [['out', m.dirOut], ['in', m.dirIn], ['inout', m.dirInOut]], s.direction));
+  // paramsFirst：アセット固有の設定を、再生（・向き）のすぐ次に置く（TK 2026-12-02、ガラスが砕ける）
+  const ownParams = paramsHtml(a, s, m);
+  if (a.paramsFirst) html += ownParams;
   const dmax = a.type === 'transition' && s.direction === 'inout' ? a.duration.max * 2 : a.duration.max;
   html += field(m.duration, rangeInput('duration', a.duration.min, dmax, 0.1, s.duration, m.seconds));
   html += field(m.opacity, rangeInput('opacity', 0.1, 1, 0.05, s.opacity));
   html += `<button type="button" class="link-button" id="seedBtn">🎲 ${escapeHtml(m.seed)}</button>`;
   els.common.innerHTML = html;
 
-  // アセット固有の設定（asset.json の params から自動で作る）
-  els.params.innerHTML = (a.params || []).map(p => {
+  els.params.innerHTML = a.paramsFirst ? '' : ownParams;
+  els.params.parentNode.hidden = !!a.paramsFirst || !(a.params || []).length;
+
+  // 書き出し
+  renderOutputControls(m);
+}
+
+/** アセット固有の設定（asset.json の params から自動で作る） */
+function paramsHtml(a, s, m) {
+  return (a.params || []).map(p => {
     const v = s.params[p.key];
     const label = escapeHtml(pick(p.label));
     if (p.type === 'range') return field(label, rangeInput(`p:${p.key}`, p.min, p.max, p.step, v));
@@ -387,8 +398,9 @@ function renderControls() {
     if (p.type === 'point') return field(label, `<div class="point-row"><span class="point-readout">X ${Math.round(v.x * 100)}% · Y ${Math.round(v.y * 100)}%</span><button type="button" class="ghost-button small" data-pick="${p.key}">${escapeHtml(m.pickOnStage)}</button></div>`);
     return '';
   }).join('');
+}
 
-  // 書き出し
+function renderOutputControls(m) {
   const o = app.output;
   let out = field(m.outSize, seg('size', SIZES.map(([w, h], i) => [i, `${w}×${h}`]), o.size));
   out += field(m.fps, `<select data-out-select="fps">${FPS_LIST.map(f => `<option value="${f}" ${f === o.fps ? 'selected' : ''}>${f} fps</option>`).join('')}</select>`, 'half');
@@ -445,6 +457,9 @@ function onControlClick(e) {
     if (name === 'size') { app.output.size = Number(v); renderControls(); refreshEstimate(); return; }
     if (name.startsWith('p:')) s.params[name.slice(2)] = v;
     else s[name] = v;
+    // durationBy：選んだ設定に合わせて長さを変える（例：ガラスが砕ける はじまり=割れてから → 3秒）
+    const db = a.durationBy;
+    if (db && name === `p:${db.param}` && db.values[v] !== undefined) s.duration = db.values[v];
     if (name === 'direction' && v === 'inout' && s.duration < a.duration.default * 1.6) s.duration = Math.min(a.duration.max * 2, a.duration.default * 2);
     if (name === 'direction' && v !== 'inout' && s.duration > a.duration.max) s.duration = a.duration.default;
     persist();
