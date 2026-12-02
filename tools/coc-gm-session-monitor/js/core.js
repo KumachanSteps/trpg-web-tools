@@ -1560,14 +1560,38 @@
       lines.push(rollCommand(p.edition || edition, p.san, "正気度ロール：" + tag + (p.name ? "／" + p.name : "")));
     });
     if (loss) {
-      if (!/^0+$/.test(String(loss.success).trim())) lines.push(String(loss.success).replace(/×/g, "*") + " 【SAN減少（成功）：" + name + "】");
-      lines.push(String(loss.failure).replace(/×/g, "*") + " 【SAN減少（失敗）：" + name + "】");
+      if (!/^0+$/.test(String(loss.success).trim())) lines.push(String(loss.success).replace(/×/g, "*") + " 【正気度喪失（成功）：" + name + "】");
+      lines.push(String(loss.failure).replace(/×/g, "*") + " 【正気度喪失（失敗）：" + name + "】");
     }
     return lines;
   }
 
+  // チャットに流す正気度ロールの告知文（例：▽正気度ロール：0/1D6）
+  function sanAnnounce(sanLoss) {
+    var t = String(sanLoss || "").replace(/\s+/g, " ").trim();
+    return t ? "▽正気度ロール：" + t : "";
+  }
+
+  // 神話生物のチャットパレット用メモ（KP用：正気度喪失・装甲・特殊能力・呪文）。チャットパレットの先頭に置く
+  function creaturePaletteMemo(cr) {
+    var memo = [];
+    if (cr.sanLoss) memo.push("正気度喪失: " + cr.sanLoss);
+    if (cr.armor) memo.push("装甲: " + cr.armor);
+    if (cr.abilities) memo.push(String(cr.abilities));
+    if (cr.spells) memo.push("呪文: " + cr.spells);
+    return memo.join("\n");
+  }
+
+  // チャットパレット用メモとコマンドをまとめる（メモが先頭、1行あけてコマンド）
+  function joinPalette(palMemo, commands) {
+    var m = String(palMemo || "").replace(/\r\n/g, "\n").replace(/\s+$/, "");
+    var c = String(commands || "").replace(/\r\n/g, "\n").replace(/\s+$/, "");
+    return m && c ? m + "\n\n" + c : (m || c);
+  }
+
   // 神話生物のコマ（ココフォリア形式）。stats は creatureStats の結果
-  // opts: { name, attacks(既定 true), abilityRolls(既定 false), memo: "kp"|"pl"|"none"（既定 kp）, secret(既定 true), color,
+  // opts: { name, attacks(既定 true), abilityRolls(既定 false), memo: キャラ駒メモ（既定 空）, palMemo: チャットパレット用メモ（既定 creaturePaletteMemo）,
+  //         secret(既定 true), invisible(既定 false), color,
   //         dice: "CCB"|"CC"（既定は版どおり：6版 CCB／7版 CC。能力値ロールの ×5 は版で決まる） }
   function creatureKoma(cr, st, opts) {
     opts = opts || {};
@@ -1606,26 +1630,24 @@
         lines.push(ed === "7e" ? dice + "<={" + k + "} 【" + k + "】" : dice + "<={" + k + "}*5 【" + k + "×5】");
       });
     }
-    var memo = [];
-    var mode = opts.memo || "kp";
-    if (mode === "kp") {
-      if (cr.sanLoss) memo.push("SAN喪失: " + cr.sanLoss);
-      if (cr.armor) memo.push("装甲: " + cr.armor);
-      if (cr.abilities) memo.push(String(cr.abilities));
-      if (cr.spells) memo.push("呪文: " + cr.spells);
-    } else if (mode === "pl" && cr.public) memo.push(String(cr.public));
+    var palMemo = opts.palMemo != null ? String(opts.palMemo) : creaturePaletteMemo(cr);
     var data = {
       name: opts.name || cr.name || "神話生物",
       initiative: isNum(st.values.DEX) ? st.values.DEX : 0,
       externalUrl: null,
       status: status,
       params: params,
-      commands: lines.join("\n"),
-      memo: memo.join("\n"),
-      secret: opts.secret !== false
+      commands: joinPalette(palMemo, lines.join("\n")),
+      memo: String(opts.memo || ""),
+      secret: opts.secret !== false,
+      invisible: opts.invisible === true
     };
     if (opts.color && /^#[0-9a-f]{6}$/i.test(opts.color)) data.color = opts.color;
-    return { kind: "character", data: data };
+    var koma = { kind: "character", data: data };
+    // 手直し欄用に、メモとコマンドを分けたものも持たせる（JSON には出ない）
+    Object.defineProperty(koma, "palMemo", { value: palMemo, enumerable: false });
+    Object.defineProperty(koma, "paletteCommands", { value: lines.join("\n"), enumerable: false });
+    return koma;
   }
 
   /*
@@ -1639,7 +1661,8 @@
       initiative: d.initiative == null ? "" : String(d.initiative),
       status: (d.status || []).map(function (x) { return { label: String(x.label || ""), value: x.value == null ? "" : String(x.value), max: x.max == null ? "" : String(x.max) }; }),
       params: (d.params || []).map(function (x) { return { label: String(x.label || ""), value: x.value == null ? "" : String(x.value) }; }),
-      commands: d.commands || "",
+      palMemo: (k && k.palMemo) || "",
+      commands: (k && k.palMemo != null) ? (k.paletteCommands || "") : (d.commands || ""),
       memo: d.memo || ""
     };
   }
@@ -1666,7 +1689,7 @@
       if (!label) return;
       d.params.push({ label: label, value: String(x.value == null ? "" : x.value).trim() });
     });
-    d.commands = String(e.commands || "").replace(/\r\n/g, "\n").replace(/\s+$/, "");
+    d.commands = joinPalette(e.palMemo, e.commands);
     d.memo = String(e.memo || "").replace(/\r\n/g, "\n").replace(/\s+$/, "");
     return { koma: out, errors: errors };
   }
@@ -1687,7 +1710,7 @@
 
   var CREATURE_TEXT = ["name", "edition", "hp", "mp", "db", "build", "mov", "armor", "attacks", "sanLoss", "abilities", "spells", "public", "source", "memo"];
   var SPELL_TEXT = ["name", "edition", "cost", "castTime", "duration", "range", "effect", "public", "source", "memo"];
-  var WEAPON_TEXT = ["name", "edition", "skill", "damage", "range", "rof", "ammo", "malfunction", "price", "era", "source", "memo"];
+  var WEAPON_TEXT = ["name", "edition", "skill", "chance", "damage", "range", "rof", "ammo", "durability", "malfunction", "price", "era", "source", "memo"];
   var ARTIFACT_TEXT = ["name", "edition", "category", "sanLoss", "mythos", "study", "cost", "effect", "spells", "public", "source", "memo"];
   // 種類（タブの順）。key は保存・取り込みで使う
   var LIB_KINDS = [
@@ -1714,6 +1737,34 @@
   }
 
   // 武器：探索者ごとの命中判定（その人の技能値）とダメージ（その人のDB）
+  // 探索者シートやメモに貼る武器ステータス（フラットテキスト）。空の項目は「-」
+  //   武器：警棒
+  //   成功率25｜ダメージ1D6｜射程タッチ｜
+  //   回数1回｜装弾数-｜耐久力15｜故障-
+  function weaponStatusText(w) {
+    function v(x) { var t = String(x == null ? "" : x).replace(/\s+/g, " ").trim(); return t && t !== "—" && t !== "－" ? t : "-"; }
+    function unit(x, u) { var t = v(x); return /^\d+$/.test(t) ? t + u : t; }
+    var chance = v(w.chance).replace(/[%％]$/, "");
+    return [
+      "武器：" + v(w.name),
+      "成功率" + chance + "｜ダメージ" + v(w.damage) + "｜射程" + v(w.range) + "｜",
+      "回数" + unit(w.rof, "回") + "｜装弾数" + unit(w.ammo, "発") + "｜耐久力" + v(w.durability) + "｜故障" + v(w.malfunction)
+    ].join("\n");
+  }
+
+  // チャットパレット用の武器コマンド（技能値はパレット変数 {技能名}、ダメージの DB は {DB} を参照）
+  // 例：CCB<={ナイフ} 【ナイフ】 / 1D4+2{DB} 【ナイフダメージ】
+  function weaponPalette(w) {
+    var dice = w.edition === "7e" ? "CC" : "CCB";
+    var skill = String(w.skill || "").trim();
+    var dmg = String(w.damage || "").trim();
+    if (dmg) dmg = dmg.replace(/\s*[+＋]?\s*(DB|ＤＢ)/ig, "{DB}").replace(/×/g, "*").replace(/\s+/g, "");
+    return {
+      skill: skill ? dice + "<={" + skill + "} 【" + w.name + "】" : "",
+      damage: dmg ? dmg + " 【" + w.name + "ダメージ】" : ""
+    };
+  }
+
   function weaponLines(w, pcs) {
     var lines = [];
     (pcs || []).forEach(function (p) {
@@ -1805,7 +1856,7 @@
       ["R1", "原文をそのまま、またはほぼそのまま写さない。説明は自分の言葉の要約にする。"],
       ["R2", "背景設定・歴史・フレーバーテキストは書かない（必要なら「原本 p.○ 参照」）。"],
       ["R3", "表・一覧を丸ごと載せない。そのシナリオで使う項目だけ。"],
-      ["R4", "数値は判定・処理に要るものだけ（武器：技能・ダメージ・射程・回数・装弾数・故障／神話生物：能力値・HP・DB・MOV・装甲・攻撃・SAN／呪文：コスト・時間・持続・範囲・効果要約／アーティファクト：種類・SAN・神話・研究期間・コスト・効果要約・呪文名）。"],
+      ["R4", "数値は判定・処理に要るものだけ（武器：技能・成功率・ダメージ・射程・回数・装弾数・耐久力・故障／神話生物：能力値・HP・DB・MOV・装甲・攻撃・SAN／呪文：コスト・時間・持続・範囲・効果要約／アーティファクト：種類・SAN・神話・研究期間・コスト・効果要約・呪文名）。"],
       ["R5", "要約・描写は1項目120字以内。足りなければ原本参照。"],
       ["R6", "出典（書名とページ）を必ず書く。"],
       ["R7", "自作・改変した値は出典の横に「（改変）」「（自作）」。"],
@@ -1838,7 +1889,7 @@
     function add(s) { if (s && String(s).trim()) lines.push(s); }
     var pl = mode === "pl";
     if (k.key === "weapon") {
-      add(joinParts([["技能", it.skill], ["ダメージ", it.damage], ["射程", it.range], ["回数", it.rof], ["装弾数", it.ammo], ["故障", it.malfunction]]));
+      add(joinParts([["技能", it.skill], ["成功率", it.chance], ["ダメージ", it.damage], ["射程", it.range], ["回数", it.rof], ["装弾数", it.ammo], ["耐久力", it.durability], ["故障", it.malfunction]]));
       add(joinParts([["価格", it.price], ["年代", it.era]]));
     } else if (k.key === "creature") {
       if (pl) {
@@ -1903,7 +1954,7 @@
   var LIBRARY_SAMPLE = {
     weapons: [{
       id: "weapon-sample-gonaitan", name: "古びた護身刀（サンプル）", edition: "6e", tags: ["サンプル", "架空", "近接"],
-      skill: "ナイフ", damage: "1D4+2+DB", range: "タッチ", rof: "1", ammo: "", malfunction: "", price: "—", era: "1920年代",
+      skill: "ナイフ", chance: "25", damage: "1D4+2+DB", range: "タッチ", rof: "1", ammo: "", durability: "15", malfunction: "", price: "—", era: "1920年代",
       source: "このツールの入力例（架空） p.1", memo: "登録の書き方の見本です。技能名は探索者の技能と同じ名前にすると、判定コマンドにその人の技能値が入ります。"
     }],
     artifacts: [{
@@ -2113,6 +2164,11 @@
     damageCommand: damageCommand,
     parseSanLoss: parseSanLoss,
     sanCheckLines: sanCheckLines,
+    sanAnnounce: sanAnnounce,
+    weaponPalette: weaponPalette,
+    weaponStatusText: weaponStatusText,
+    creaturePaletteMemo: creaturePaletteMemo,
+    joinPalette: joinPalette,
     creatureKoma: creatureKoma,
     pieceNames: pieceNames,
     komaToEditable: komaToEditable,

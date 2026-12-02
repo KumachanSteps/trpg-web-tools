@@ -348,7 +348,7 @@ dialog p { white-space: pre-line; }
 .resist-vs { color: var(--gold); font-weight: 700; }
 .resist-side select { width: auto; }
 .koma-btn { font-size: 13px; }
-textarea.koma-out { width: 100%; margin-top: 8px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; }
+textarea.koma-out { width: 100%; margin-top: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; }
 
 /* ---------- 職業検索 (v0.30) ---------- */
 .occ-results { display: grid; gap: 8px; margin-top: 8px; }
@@ -507,17 +507,27 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 }
 
 /* 神話生物のコマ生成 (v0.83) */
-.koma-opts { display: grid; grid-template-columns: 100px minmax(0, 1fr) 150px minmax(0, 1.3fr); gap: 6px 12px; align-items: end; }
-.koma-checks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 8px 0 10px; }
-.koma-checks .btn { margin-left: auto; }
-.koma-checks .btn + .btn { margin-left: 0; }
+.koma-checks { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 12px; }
+.koma-switch { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.koma-switch-label { cursor: pointer; color: var(--sub); user-select: none; }
+.koma-switch:not(.is-seven) .six, .koma-switch.is-seven .seven { color: var(--gold); }
+.koma-switch-track { position: relative; width: 52px; height: 28px; padding: 0; border-radius: 999px; border: 2px solid var(--gold); background: var(--surface-3); cursor: pointer; transition: background .18s; }
+.koma-switch-knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--text); transition: transform .18s; }
+.koma-switch.is-seven .koma-switch-track { background: var(--gold); }
+.koma-switch.is-seven .koma-switch-knob { transform: translateX(24px); background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .koma-switch-track, .koma-switch-knob { transition: none; } }
 .koma-checks input[type=color] { width: 34px; height: 24px; padding: 0 2px; vertical-align: middle; }
 .koma-foot { display: block; margin-top: 8px; }
 .koma-list { display: flex; flex-direction: column; gap: 10px; }
 .koma-piece { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--surface-2); }
-.koma-piece-head { display: grid; grid-template-columns: minmax(0, 1fr) 120px auto; align-items: end; gap: 8px 12px; }
+.koma-piece-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) 100px auto; align-items: end; gap: 8px 12px; }
+.koma-stats-row { display: flex; gap: 6px; align-items: center; }
+.koma-stats-row select { min-width: 9em; }
 .koma-piece-head > .btn { margin-bottom: 2px; }
-.koma-piece textarea.koma-out { margin-top: 4px; font-size: 11px; }
+.koma-piece textarea.koma-out { font-size: 11px; }
+.koma-pc { display: flex; flex-direction: column; gap: 14px; }
+.koma-pc-checks { display: flex; flex-direction: column; gap: 6px; }
+.koma-pc .field { gap: 6px; }
 .koma-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 12px; margin-top: 6px; }
 .koma-edit-col { display: flex; flex-direction: column; gap: 6px; }
 .koma-edit textarea { width: 100%; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12px; }
@@ -534,7 +544,8 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .koma-gen { min-width: 0; }
 dialog:has(.koma-gen) { width: min(1000px, calc(100vw - 32px)); }
 @media (max-width: 760px) { .koma-edit { grid-template-columns: 1fr; } }
-@media (max-width: 640px) { .koma-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .koma-piece-head { grid-template-columns: minmax(0, 1fr) 96px; } .koma-piece-head > .btn { grid-column: 1 / -1; } }
+@media (max-width: 860px) { .koma-piece-head { grid-template-columns: minmax(0, 1fr) 100px; } .koma-piece-head > :nth-child(2), .koma-piece-head > .koma-stats { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .koma-piece-head { grid-template-columns: minmax(0, 1fr) 96px; } }
 
 /* ---------- 職業検索：全幅＋右から開く詳細（v0.90） ---------- */
 /* 詳細の幅は右列（行動チェックリスト・choice）とそろえる：.columns の右列幅からパネルの余白（16px＋枠1px）を引く */
