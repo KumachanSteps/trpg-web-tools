@@ -2142,7 +2142,6 @@
     }
     $("logSummary").textContent = (a.dice.detectedEdition === "7e" ? "7版" : "6版") + "のログ・判定 " + a.dice.rolls.length + "件・" + names.length + "人（探索者と対応 " + matched.length + "人）" + (cut.length ? "・判定" + minRolls + "回未満の" + cut.length + "人を除外" : "");
     if (!a.growthRolls.length && !a.dice.rolls.length) { box.appendChild(el("p", { class: "muted", text: "判定のロールが見つかりませんでした。" })); return; }
-    if ($("logPcOnly").checked && !matched.length) box.appendChild(el("p", { class: "hint", text: "ログの名前と登録した探索者が対応しなかったので、全員を表示しています。" }));
 
     // 成長判定の候補
     var mode = $("growthMode").value;
