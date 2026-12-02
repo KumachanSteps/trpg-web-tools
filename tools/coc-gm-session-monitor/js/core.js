@@ -1560,14 +1560,38 @@
       lines.push(rollCommand(p.edition || edition, p.san, "正気度ロール：" + tag + (p.name ? "／" + p.name : "")));
     });
     if (loss) {
-      if (!/^0+$/.test(String(loss.success).trim())) lines.push(String(loss.success).replace(/×/g, "*") + " 【SAN減少（成功）：" + name + "】");
-      lines.push(String(loss.failure).replace(/×/g, "*") + " 【SAN減少（失敗）：" + name + "】");
+      if (!/^0+$/.test(String(loss.success).trim())) lines.push(String(loss.success).replace(/×/g, "*") + " 【正気度喪失（成功）：" + name + "】");
+      lines.push(String(loss.failure).replace(/×/g, "*") + " 【正気度喪失（失敗）：" + name + "】");
     }
     return lines;
   }
 
+  // チャットに流す正気度ロールの告知文（例：▽正気度ロール：0/1D6）
+  function sanAnnounce(sanLoss) {
+    var t = String(sanLoss || "").replace(/\s+/g, " ").trim();
+    return t ? "▽正気度ロール：" + t : "";
+  }
+
+  // 神話生物のチャットパレット用メモ（KP用：正気度喪失・装甲・特殊能力・呪文）。チャットパレットの先頭に置く
+  function creaturePaletteMemo(cr) {
+    var memo = [];
+    if (cr.sanLoss) memo.push("正気度喪失: " + cr.sanLoss);
+    if (cr.armor) memo.push("装甲: " + cr.armor);
+    if (cr.abilities) memo.push(String(cr.abilities));
+    if (cr.spells) memo.push("呪文: " + cr.spells);
+    return memo.join("\n");
+  }
+
+  // チャットパレット用メモとコマンドをまとめる（メモが先頭、1行あけてコマンド）
+  function joinPalette(palMemo, commands) {
+    var m = String(palMemo || "").replace(/\r\n/g, "\n").replace(/\s+$/, "");
+    var c = String(commands || "").replace(/\r\n/g, "\n").replace(/\s+$/, "");
+    return m && c ? m + "\n\n" + c : (m || c);
+  }
+
   // 神話生物のコマ（ココフォリア形式）。stats は creatureStats の結果
-  // opts: { name, attacks(既定 true), abilityRolls(既定 false), memo: "kp"|"pl"|"none"（既定 kp）, secret(既定 true), color,
+  // opts: { name, attacks(既定 true), abilityRolls(既定 false), memo: キャラ駒メモ（既定 空）, palMemo: チャットパレット用メモ（既定 creaturePaletteMemo）,
+  //         secret(既定 true), invisible(既定 false), color,
   //         dice: "CCB"|"CC"（既定は版どおり：6版 CCB／7版 CC。能力値ロールの ×5 は版で決まる） }
   function creatureKoma(cr, st, opts) {
     opts = opts || {};
@@ -1606,26 +1630,24 @@
         lines.push(ed === "7e" ? dice + "<={" + k + "} 【" + k + "】" : dice + "<={" + k + "}*5 【" + k + "×5】");
       });
     }
-    var memo = [];
-    var mode = opts.memo || "kp";
-    if (mode === "kp") {
-      if (cr.sanLoss) memo.push("SAN喪失: " + cr.sanLoss);
-      if (cr.armor) memo.push("装甲: " + cr.armor);
-      if (cr.abilities) memo.push(String(cr.abilities));
-      if (cr.spells) memo.push("呪文: " + cr.spells);
-    } else if (mode === "pl" && cr.public) memo.push(String(cr.public));
+    var palMemo = opts.palMemo != null ? String(opts.palMemo) : creaturePaletteMemo(cr);
     var data = {
       name: opts.name || cr.name || "神話生物",
       initiative: isNum(st.values.DEX) ? st.values.DEX : 0,
       externalUrl: null,
       status: status,
       params: params,
-      commands: lines.join("\n"),
-      memo: memo.join("\n"),
-      secret: opts.secret !== false
+      commands: joinPalette(palMemo, lines.join("\n")),
+      memo: String(opts.memo || ""),
+      secret: opts.secret !== false,
+      invisible: opts.invisible === true
     };
     if (opts.color && /^#[0-9a-f]{6}$/i.test(opts.color)) data.color = opts.color;
-    return { kind: "character", data: data };
+    var koma = { kind: "character", data: data };
+    // 手直し欄用に、メモとコマンドを分けたものも持たせる（JSON には出ない）
+    Object.defineProperty(koma, "palMemo", { value: palMemo, enumerable: false });
+    Object.defineProperty(koma, "paletteCommands", { value: lines.join("\n"), enumerable: false });
+    return koma;
   }
 
   /*
@@ -1639,7 +1661,8 @@
       initiative: d.initiative == null ? "" : String(d.initiative),
       status: (d.status || []).map(function (x) { return { label: String(x.label || ""), value: x.value == null ? "" : String(x.value), max: x.max == null ? "" : String(x.max) }; }),
       params: (d.params || []).map(function (x) { return { label: String(x.label || ""), value: x.value == null ? "" : String(x.value) }; }),
-      commands: d.commands || "",
+      palMemo: (k && k.palMemo) || "",
+      commands: (k && k.palMemo != null) ? (k.paletteCommands || "") : (d.commands || ""),
       memo: d.memo || ""
     };
   }
@@ -1666,7 +1689,7 @@
       if (!label) return;
       d.params.push({ label: label, value: String(x.value == null ? "" : x.value).trim() });
     });
-    d.commands = String(e.commands || "").replace(/\r\n/g, "\n").replace(/\s+$/, "");
+    d.commands = joinPalette(e.palMemo, e.commands);
     d.memo = String(e.memo || "").replace(/\r\n/g, "\n").replace(/\s+$/, "");
     return { koma: out, errors: errors };
   }
@@ -2113,6 +2136,9 @@
     damageCommand: damageCommand,
     parseSanLoss: parseSanLoss,
     sanCheckLines: sanCheckLines,
+    sanAnnounce: sanAnnounce,
+    creaturePaletteMemo: creaturePaletteMemo,
+    joinPalette: joinPalette,
     creatureKoma: creatureKoma,
     pieceNames: pieceNames,
     komaToEditable: komaToEditable,

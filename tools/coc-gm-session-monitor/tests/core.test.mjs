@@ -498,7 +498,7 @@ test("LIB-01 呪文・神話生物：ダイス式・副能力値・コマンド�
   assert.equal(C.damageCommand("1D6+DB", "-1", "触手"), "1D6-1 【触手】");
   // 正気度ロール
   const lines = C.sanCheckLines("X", "1/1D6", [{ name: "甲", san: 50, edition: "6e" }, { name: "乙", san: 40, edition: "7e" }, { name: "丙", san: null }], "6e");
-  assert.deepEqual(lines, ["CCB<=50 【正気度ロール：X（1/1D6）／甲】", "CC<=40 【正気度ロール：X（1/1D6）／乙】", "1 【SAN減少（成功）：X】", "1D6 【SAN減少（失敗）：X】"]);
+  assert.deepEqual(lines, ["CCB<=50 【正気度ロール：X（1/1D6）／甲】", "CC<=40 【正気度ロール：X（1/1D6）／乙】", "1 【正気度喪失（成功）：X】", "1D6 【正気度喪失（失敗）：X】"]);
   assert.equal(C.sanCheckLines("X", "0/1D10", [], "6e").length, 1);
   // コマ
   const sample = C.normalizeLibraryEntry("creature", C.LIBRARY_SAMPLE.creatures[0]);
@@ -552,20 +552,26 @@ test("LIB-02 シナリオ用テキスト：KP用・PL公開用・規則チェッ
 test("LIB-03 神話生物のコマ：DBパラメータ参照・能力値ロール・メモ・複数体の名前", () => {
   const cr = C.normalizeLibraryEntry("creature", C.LIBRARY_SAMPLE.creatures[0]);
   const st = C.creatureStats(cr, "avg");
-  const k = C.creatureKoma(cr, st, { name: "霧喰み A", abilityRolls: true, memo: "pl", secret: false, color: "#112233" });
+  const k = C.creatureKoma(cr, st, { name: "霧喰み A", abilityRolls: true, memo: "霧喰み（仮）", secret: false, invisible: true, color: "#112233" });
   assert.equal(k.data.name, "霧喰み A");
   assert.ok(k.data.commands.includes("1D6{DB} 【絡みつく霧 ダメージ】"));
   assert.ok(k.data.commands.includes("CCB<={POW}*5 【POW×5】"));
   assert.equal(k.data.params.find((p) => p.label === "DB").value, "+1D4");
-  assert.equal(k.data.memo, cr.public);
-  assert.equal(k.data.secret, false); assert.equal(k.data.color, "#112233");
-  const k7 = C.creatureKoma(Object.assign({}, cr, { edition: "7e" }), C.creatureStats(Object.assign({}, cr, { edition: "7e" }), "avg"), { abilityRolls: true, attacks: false, memo: "none" });
+  assert.equal(k.data.memo, "霧喰み（仮）");                                     // キャラ駒メモ
+  assert.ok(k.data.commands.startsWith("正気度喪失: 0/1D6\n装甲: "));               // チャットパレット用メモが先頭
+  assert.ok(k.data.commands.includes("呪文: 霧の呼び声（サンプル）\n\nCCB<="));
+  assert.equal(k.palMemo, C.creaturePaletteMemo(cr));
+  assert.ok(!JSON.stringify(k).includes("palMemo"));                            // JSON には出さない
+  assert.equal(k.data.secret, false); assert.equal(k.data.invisible, true); assert.equal(k.data.color, "#112233");
+  assert.equal(C.creatureKoma(cr, st, {}).data.invisible, false);
+  assert.equal(C.sanAnnounce(" 0/1D6 "), "▽正気度ロール：0/1D6");
+  const k7 = C.creatureKoma(Object.assign({}, cr, { edition: "7e" }), C.creatureStats(Object.assign({}, cr, { edition: "7e" }), "avg"), { abilityRolls: true, attacks: false, palMemo: "" });
   assert.ok(k7.data.commands.startsWith("CC<={STR} 【STR】") && !k7.data.commands.includes("絡みつく"));
   assert.equal(k7.data.memo, "");
   // 判定の形式を切り替え：6版の神話生物を CC<= で、7版を CCB<= で（×5 は版で決まる）
-  const k6cc = C.creatureKoma(cr, st, { abilityRolls: true, dice: "CC" });
+  const k6cc = C.creatureKoma(cr, st, { abilityRolls: true, dice: "CC", palMemo: "" });
   assert.ok(/^CC<=\d+ 【/.test(k6cc.data.commands) && k6cc.data.commands.includes("CC<={STR}*5 【STR×5】") && !k6cc.data.commands.includes("CCB"));
-  const k7ccb = C.creatureKoma(Object.assign({}, cr, { edition: "7e" }), C.creatureStats(Object.assign({}, cr, { edition: "7e" }), "avg"), { abilityRolls: true, attacks: false, dice: "CCB" });
+  const k7ccb = C.creatureKoma(Object.assign({}, cr, { edition: "7e" }), C.creatureStats(Object.assign({}, cr, { edition: "7e" }), "avg"), { abilityRolls: true, attacks: false, dice: "CCB", palMemo: "" });
   assert.ok(k7ccb.data.commands.startsWith("CCB<={STR} 【STR】"));
   assert.deepEqual(C.pieceNames("深きもの", 3), ["深きもの A", "深きもの B", "深きもの C"]);
   assert.deepEqual(C.pieceNames("深きもの", 1), ["深きもの"]);
@@ -582,6 +588,8 @@ test("LIB-04 コマ：既定のステータス（HP・MP・装甲）と手直し
   }
   const e = C.komaToEditable(k);
   assert.deepEqual(e.status[0], { label: "HP", value: "13", max: "13" });
+  assert.equal(e.palMemo, C.creaturePaletteMemo(cr));
+  assert.ok(e.commands.startsWith("CCB<=") && !e.commands.includes("正気度喪失"));
   const back = C.komaFromEditable(e, k);
   assert.deepEqual(back.errors, []);
   assert.deepEqual(back.koma, k);
@@ -594,7 +602,8 @@ test("LIB-04 コマ：既定のステータス（HP・MP・装甲）と手直し
   const r = C.komaFromEditable(ed, k);
   assert.deepEqual(r.koma.data.status, [{ label: "HP", value: 8, max: 13 }, { label: "SAN", value: 0, max: 0 }]);
   assert.deepEqual(r.koma.data.params, [{ label: "STR", value: "9" }, { label: "装甲メモ", value: "霧の体" }]);
-  assert.equal(r.koma.data.commands, "CCB<=60 【絡みつく霧】");
+  assert.equal(r.koma.data.commands, C.creaturePaletteMemo(cr) + "\n\nCCB<=60 【絡みつく霧】");
+  assert.equal(C.komaFromEditable(Object.assign({}, ed, { palMemo: "" }), k).koma.data.commands, "CCB<=60 【絡みつく霧】");
   assert.equal(r.koma.data.initiative, 9);
   assert.equal(r.koma.data.color, "#112233");
   assert.equal(C.komaFromEditable(Object.assign({}, e, { status: [{ label: "HP", value: "たくさん", max: "" }] }), k).errors.length, 1);

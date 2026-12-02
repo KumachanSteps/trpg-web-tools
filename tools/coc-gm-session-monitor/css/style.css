@@ -515,7 +515,7 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .koma-foot { display: block; margin-top: 8px; }
 .koma-list { display: flex; flex-direction: column; gap: 10px; }
 .koma-piece { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--surface-2); }
-.koma-piece-head { display: grid; grid-template-columns: minmax(0, 1fr) 120px auto; align-items: end; gap: 8px 12px; }
+.koma-piece-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 120px; align-items: end; gap: 8px 12px; }
 .koma-piece-head > .btn { margin-bottom: 2px; }
 .koma-piece textarea.koma-out { margin-top: 4px; font-size: 11px; }
 .koma-edit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 8px 12px; margin-top: 6px; }
@@ -534,7 +534,7 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .koma-gen { min-width: 0; }
 dialog:has(.koma-gen) { width: min(1000px, calc(100vw - 32px)); }
 @media (max-width: 760px) { .koma-edit { grid-template-columns: 1fr; } }
-@media (max-width: 640px) { .koma-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .koma-piece-head { grid-template-columns: minmax(0, 1fr) 96px; } .koma-piece-head > .btn { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .koma-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .koma-piece-head { grid-template-columns: minmax(0, 1fr) 96px; } .koma-piece-head > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; } }
 
 /* ---------- 職業検索：全幅＋右から開く詳細（v0.90） ---------- */
 /* 詳細の幅は右列（行動チェックリスト・choice）とそろえる：.columns の右列幅からパネルの余白（16px＋枠1px）を引く */
