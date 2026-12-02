@@ -507,10 +507,12 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 }
 
 /* 神話生物のコマ生成 (v0.83) */
-.koma-opts { display: grid; grid-template-columns: 100px minmax(0, 1fr) 150px minmax(0, 1.3fr); gap: 6px 12px; align-items: end; }
-.koma-checks { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 8px 0 10px; }
-.koma-checks .btn { margin-left: auto; }
-.koma-checks .btn + .btn { margin-left: 0; }
+.koma-settings { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 28px; align-items: center; margin-bottom: 12px; }
+.koma-opts { display: grid; grid-template-columns: 90px 190px 150px; gap: 6px 12px; align-items: end; }
+.koma-checks { display: grid; grid-template-columns: repeat(2, max-content); align-items: center; gap: 6px 22px; }
+.koma-check-btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+.koma-check-btns .btn { white-space: normal; text-align: left; max-width: 100%; }
+.koma-check-btns:not(:has(.btn:not([hidden]))) { display: none; }
 .koma-checks input[type=color] { width: 34px; height: 24px; padding: 0 2px; vertical-align: middle; }
 .koma-foot { display: block; margin-top: 8px; }
 .koma-list { display: flex; flex-direction: column; gap: 10px; }
@@ -534,7 +536,8 @@ kbd { font: 11px ui-monospace, monospace; border: 1px solid currentColor; border
 .koma-gen { min-width: 0; }
 dialog:has(.koma-gen) { width: min(1000px, calc(100vw - 32px)); }
 @media (max-width: 760px) { .koma-edit { grid-template-columns: 1fr; } }
-@media (max-width: 640px) { .koma-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .koma-piece-head { grid-template-columns: minmax(0, 1fr) 96px; } .koma-piece-head > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; } }
+@media (max-width: 860px) { .koma-settings { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .koma-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .koma-checks { grid-template-columns: minmax(0, 1fr); } .koma-piece-head { grid-template-columns: minmax(0, 1fr) 96px; } .koma-piece-head > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; } }
 
 /* ---------- 職業検索：全幅＋右から開く詳細（v0.90） ---------- */
 /* 詳細の幅は右列（行動チェックリスト・choice）とそろえる：.columns の右列幅からパネルの余白（16px＋枠1px）を引く */

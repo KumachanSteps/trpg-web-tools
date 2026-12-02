@@ -2827,6 +2827,7 @@
     } });
     [diceIn, countIn, statsIn, atkIn, abIn, secretIn, invisibleIn, colorOn, colorIn].forEach(function (n) { n.addEventListener("change", function () { build(false); }); });
     var body = el("div", { class: "koma-gen" }, [
+      el("div", { class: "koma-settings" }, [
       el("div", { class: "koma-opts" }, [
         field("体数", countIn), field("能力値", statsIn), field("判定", diceIn)
       ]),
@@ -2836,7 +2837,8 @@
         el("label", { class: "check" }, [secretIn, " 非公開"]),
         el("label", { class: "check" }, [invisibleIn, " 非表示（盤面に出さない）"]),
         el("label", { class: "check" }, [colorOn, " 名前の色 ", colorIn]),
-        rerollBtn, syncBtn
+        el("div", { class: "koma-check-btns" }, [rerollBtn, syncBtn])
+      ])
       ]),
       list
     ]);
