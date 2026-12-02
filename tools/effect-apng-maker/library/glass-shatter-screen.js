@@ -201,7 +201,9 @@ export function shatterTransition(tone) {
       if (to) { bo.fillStyle = to; bo.fillRect(0, 0, w, h); } else bo.drawImage(base, 0, 0);
       const withCrack = src => { const c = makeCanvas(w, h), x = c.getContext('2d'); x.drawImage(src, 0, 0); x.drawImage(crack, 0, 0); return c; };
       const sh = prepareShatter({ w, h, seed: S.seed || 1, hub: gb.hub, tone, count: P.pieces ?? 1 });
-      return { sh, anim, base, board, out: withCrack(base), inn: withCrack(board), to, start: P.start === 'break' ? 'break' : 'cracked' };
+      // 覆って現れるで「透明」のときは、前半で画像はもう消えているので、後半のガラスは透明（ひびだけ）にする
+      const clear = makeCanvas(w, h);
+      return { sh, anim, base, board, clear, out: withCrack(base), inn: withCrack(board), innClear: withCrack(clear), to, start: P.start === 'break' ? 'break' : 'cracked' };
     },
     cover(ctx, p, P, st, S) {
       const revealing = !!S.revealing, inout = S.direction === 'inout';
@@ -214,7 +216,9 @@ export function shatterTransition(tone) {
       const room = D - Tc;                                    // ひびのあとに残る時間
       const burstAt = Tc + Math.max(0, room - BURST);         // 時間があれば、ひびの入った画面のまま待ってから砕ける
       const speed = room < BURST ? BURST / room : 1;          // 足りなければ砕ける動きを速める
-      const src = revealing ? st.board : st.base, glass = revealing ? st.inn : st.out, bg = revealing ? null : st.to;
+      const keepClear = inout && revealing && !st.to;
+      const src = revealing ? (keepClear ? st.clear : st.board) : st.base;
+      const glass = revealing ? (keepClear ? st.innClear : st.inn) : st.out, bg = revealing ? null : st.to;
       if (local < burstAt) {
         // 砕ける前：ガラスの中身＋ひび（ひびの入る動き、または入ったまま）
         if (doCrack && local < Tc + 0.6) { ctx.drawImage(src, 0, 0); drawGlassBreak(ctx, local, st.anim); }
