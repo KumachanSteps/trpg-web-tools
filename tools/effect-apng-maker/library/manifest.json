@@ -8342,6 +8342,130 @@
    "thumb": "thumb.webp?v=2"
   },
   {
+   "id": "visual.old-film",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-02",
+   "order": 8,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "古いフィルム",
+    "en": "Old film",
+    "ko": "오래된 필름",
+    "zh": "老电影胶片"
+   },
+   "desc": {
+    "ja": "色あせ、粒子、縦の傷、ほこり、明るさのちらつき。背景に重ねるだけで昔の映像のようになる。見た目は セピア・無声映画・傷とほこりだけ・傷んだフィルム。",
+    "en": "Faded tint, grain, vertical scratches, dust and flicker. Lay it over any background for an old-footage look. Looks: sepia, silent film, scratches and dust only, or damaged film.",
+    "ko": "바랜 색, 입자, 세로 흠집, 먼지, 밝기 깜빡임. 배경에 겹치기만 하면 옛 영상처럼 된다. 세피아·무성 영화·흠집과 먼지만·손상된 필름.",
+    "zh": "褪色、颗粒、竖向划痕、灰尘与明暗闪烁。叠在背景上即可呈现老影像效果。样式：棕褐色、无声电影、仅划痕与灰尘、受损胶片。"
+   },
+   "tags": [
+    "古いフィルム",
+    "フィルム",
+    "セピア",
+    "無声映画",
+    "回想",
+    "昔",
+    "傷",
+    "粒子",
+    "old film",
+    "sepia",
+    "vintage",
+    "flashback",
+    "grain",
+    "오래된 필름",
+    "세피아",
+    "老电影",
+    "怀旧"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 1,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "style",
+     "type": "select",
+     "label": {
+      "ja": "見た目",
+      "en": "Look",
+      "ko": "스타일",
+      "zh": "样式"
+     },
+     "default": "sepia",
+     "options": [
+      {
+       "value": "sepia",
+       "label": {
+        "ja": "セピア",
+        "en": "Sepia",
+        "ko": "세피아",
+        "zh": "棕褐色"
+       }
+      },
+      {
+       "value": "mono",
+       "label": {
+        "ja": "無声映画（灰色・角の丸い窓）",
+        "en": "Silent film (grey, rounded frame)",
+        "ko": "무성 영화 (회색·둥근 틀)",
+        "zh": "无声电影（灰色·圆角画框）"
+       }
+      },
+      {
+       "value": "light",
+       "label": {
+        "ja": "傷とほこりだけ",
+        "en": "Scratches and dust only",
+        "ko": "흠집과 먼지만",
+        "zh": "仅划痕与灰尘"
+       }
+      },
+      {
+       "value": "damaged",
+       "label": {
+        "ja": "傷んだフィルム（光もれ）",
+        "en": "Damaged film (light leaks)",
+        "ko": "손상된 필름 (빛샘)",
+        "zh": "受损胶片（漏光）"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 12,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "visual/old-film",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "magic.circle-floor-cast",
    "version": 1,
    "status": "test",
