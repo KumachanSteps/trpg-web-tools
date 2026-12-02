@@ -597,8 +597,33 @@
   }
   function supCodeOrder(c) { var m = /^(\d+)-(\d+)$/.exec(c || ""); return m ? Number(m[1]) * 100 + Number(m[2]) : 9999; }
 
+  // 他のツールの書き出し形式（dice / dice1+dice10 / notes 配列 / tags 配列 / page）をこのツールの項目にそろえる
+  function supAliases(o) {
+    var r = Object.assign({}, o);
+    if (r.code == null && r.dice1 != null && r.dice10 != null) r.code = r.dice1 + "-" + r.dice10;
+    if (r.code == null && r.dice != null) r.code = r.dice;
+    if (r.effects == null && r.notes != null) r.effects = r.notes;
+    if (Array.isArray(r.effects)) r.effects = r.effects.join("\n");
+    if (Array.isArray(r.tags)) r.tags = r.tags.join("、");
+    if (r.page) r.source = (r.source ? r.source : "") + "（" + r.page + "）";
+    return r;
+  }
+
+  // 種類の書いていない配列が、特徴表・経験パッケージ・異才のエントリーのどれかを推測する
+  function guessSupKind(arr) {
+    var n = { trait: 0, package: 0, talent: 0 };
+    (arr || []).slice(0, 20).forEach(function (o) {
+      if (!o || typeof o !== "object") return;
+      if (o.dice1 != null || o.dice10 != null || /異才/.test(String(o.source || ""))) n.talent++;
+      else if (o.dice != null || o.code != null || o.effect != null) n.trait++;
+      else if (o.description != null || o.notes != null || o.effects != null) n.package++;
+    });
+    return Object.keys(n).sort(function (a, b) { return n[b] - n[a]; })[0];
+  }
+
   function normalizeSupEntry(kind, o) {
     if (!o || typeof o !== "object") return null;
+    o = supAliases(o);
     var k = supKindOf(kind);
     var out = { id: String(o.id || "") || uid("sup") };
     k.fields.forEach(function (f) { var v = String(o[f[0]] == null ? "" : o[f[0]]).trim(); if (v) out[f[0]] = v.slice(0, 4000); });
@@ -648,6 +673,8 @@
   function parseSupImport(text) {
     var data = JSON.parse(text);
     if (!data || typeof data !== "object") throw new Error("JSON の形が違います");
+    if (Array.isArray(data)) { var w = {}; w[supKindOf(guessSupKind(data)).list] = data; data = w; }
+    else if (!data.traits && Array.isArray(data.features)) data = Object.assign({}, data, { traits: data.features });
     if (data.format && data.format !== SUP_FORMAT) throw new Error("サプリ情報の書き出しファイルではありません（" + data.format + "）");
     var out = emptySupplements(), skipped = 0, any = false;
     SUP_KINDS.forEach(function (k) {
@@ -2217,6 +2244,7 @@
     supText: supText,
     supExport: supExport,
     parseSupImport: parseSupImport,
+    guessSupKind: guessSupKind,
     searchLibrary: searchLibrary,
     ABILITY_KEYS: ABILITY_KEYS,
     RENAMED_6E_TO_7E: RENAMED_6E_TO_7E,
