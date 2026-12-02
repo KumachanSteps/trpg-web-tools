@@ -1,6 +1,8 @@
 // node --test shared/session-log/tests/session-log.test.mjs
 // 成長チェッカー・ダイス解析を共通部品へ移したときの結果（expected.json）と同じになるかを確かめる。
 // expected.json は移す前の2ツールを実ブラウザで動かして記録した値（HTMLの分はブラウザでしか解析できないので、ここではテキストだけ比べる）。
+// 2026-12-02 成長側を更新：繰り返しロール（x2 … #1 #2）を #n ごとに読む、目標値は補正後（(1D100<=15) / 5+10）、
+// SAN減少など SAN の付くロールと、技能名も目標値もない素の 1D100 は成長の候補にしない（HTML分も実ブラウザで再記録）。
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
