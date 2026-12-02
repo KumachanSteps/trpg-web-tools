@@ -2322,15 +2322,45 @@
 
   /* ---------- 全体 ---------- */
 
+  /* ---------- ページ（GMモニター本体／卓後のログ解析・卓報告） ----------
+   * 卓後の2パネルは本体のスクロールに入れず、別ページのように切り替える。#after で開き、ブラウザの戻るで本体へ戻る。 */
+  function viewOf(node) { return $("afterView").contains(node) ? "after" : "main"; }
+  var mainScrollY = 0; // 本体に戻ったとき、離れた位置から続けられるように
+  function showView(name, keepScroll) {
+    var after = name === "after";
+    if (after && !$("mainView").hidden) mainScrollY = window.scrollY;
+    var wasAfter = !$("afterView").hidden;
+    $("mainView").hidden = after;
+    $("afterView").hidden = !after;
+    $("navAfter").setAttribute("aria-current", after ? "page" : "false");
+    if (after) { $("logPanelDetails").open = true; }
+    if (!keepScroll) window.scrollTo(0, after || !wasAfter ? 0 : mainScrollY);
+  }
+  function openView(name) {
+    var cur = location.hash === "#after" ? "after" : "main";
+    if (cur === name) { showView(name); return; }
+    if (name === "after") history.pushState({ view: "after" }, "", "#after");
+    else if (history.state && history.state.view === "after") { history.back(); return; }
+    else history.replaceState(null, "", location.pathname + location.search);
+    showView(name);
+  }
+  function syncViewFromUrl() { showView(location.hash === "#after" ? "after" : "main"); }
+
   function jump(id) {
     var node = $(id);
     if (!node) return;
+    if (viewOf(node) === "main" && $("mainView").hidden) {
+      // 卓後ページから本体のパネルへ：履歴は積まずに本体へ戻してからスクロールする
+      history.replaceState(null, "", location.pathname + location.search);
+      showView("main", true);
+      var instant = true;
+    }
     var d = node.querySelector("details");
     if (node.tagName !== "DETAILS" && d) d.open = true;
     // 上に固定されたヘッダーとナビの下にパネルの見出しが隠れないよう、その高さ分ずらす
     var nav = document.querySelector(".subnav");
     var offset = nav ? Math.max(0, nav.getBoundingClientRect().bottom) + 8 : 8;
-    window.scrollTo({ top: window.scrollY + node.getBoundingClientRect().top - offset, behavior: "smooth" });
+    window.scrollTo({ top: window.scrollY + node.getBoundingClientRect().top - offset, behavior: instant ? "auto" : "smooth" });
     var focusable = node.querySelector("summary, input, button");
     if (focusable) focusable.focus({ preventScroll: true });
   }
@@ -2338,9 +2368,9 @@
   /* ---------- パネルごとに止まるスクロール ----------
    * マウスホイール・トラックパッドでのスクロールを、いまのパネルの端でいったん止める。
    * 端で止まったあと、もう一度スクロールすると次（前）のパネルへ移る。
-   * 右列（チェック・choice・ダイス表・卓報告）は区切りにしない。キーボード・スクロールバー・タッチはそのまま。 */
+   * 右列（チェック・choice・ダイス表）は区切りにしない。卓後のページはスクロールを止めない。キーボード・スクロールバー・タッチはそのまま。 */
   var sectionLock = (function () {
-    var IDS = ["importPanel", "cardsPanel", "comparePanel", "logPanel", "occPanel", "supPanel", "colorPanel", "libPanel"];
+    var IDS = ["importPanel", "cardsPanel", "comparePanel", "occPanel", "supPanel", "colorPanel", "libPanel"];
     var KEY = "coc-gm-session-monitor:scroll-lock";
     var GAP = 350; // これより間が空いたら新しいスクロール操作とみなす
     var enabled = true;
@@ -3085,6 +3115,9 @@
     $("checkPerChar").addEventListener("change", function () { T().checklist.perChar = $("checkPerChar").checked; touch(); renderChecklist(); });
     $("checkOpenOnly").addEventListener("change", function () { T().checklist.openOnly = $("checkOpenOnly").checked; touch(); renderChecklist(); });
     document.querySelectorAll("[data-jump]").forEach(function (b) { b.addEventListener("click", function () { jump(b.getAttribute("data-jump")); }); });
+    $("navAfter").addEventListener("click", function () { openView("after"); });
+    $("afterBack").addEventListener("click", function () { openView("main"); });
+    window.addEventListener("popstate", syncViewFromUrl);
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === "z" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !$("dialog").open) { e.preventDefault(); undoLast(); }
     });
@@ -3103,6 +3136,7 @@
     bindLibrary();
     renderAll();
     if (!T().participants.length) $("importDetails").open = true;
+    if (location.hash === "#after") showView("after");
   }
 
   init();

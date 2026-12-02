@@ -90,6 +90,9 @@ body *:hover::-webkit-scrollbar-thumb, body *:focus-within::-webkit-scrollbar-th
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .subnav button:hover { background: var(--surface-3); border-color: var(--line-strong); }
+.subnav button[aria-current=page] { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+.after-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; }
+.after-head h2 { margin: 0; font-size: 18px; }
 
 .archived-banner { margin: 12px 20px 0; padding: 10px 14px; border: 1px solid var(--warn); border-radius: var(--radius); color: var(--warn); background: #3a2f1a; }
 
