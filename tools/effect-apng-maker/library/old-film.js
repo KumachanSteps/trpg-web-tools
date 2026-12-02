@@ -68,7 +68,7 @@ export function prepareOldFilm({ w, h, seed = 1, style = 'sepia', duration = 3, 
 /** 縦の傷：少し揺れながら、上下の一部だけに出る */
 function scratch(x, r, w, h, u, light) {
   const x0 = (0.05 + r() * 0.9) * w, y0 = r() < 0.5 ? -10 : r() * h * 0.5, len = (0.4 + r() * 0.8) * h, wd = (0.6 + r() * 1.4) * u;
-  x.strokeStyle = light ? `rgba(245,240,225,${0.25 + r() * 0.35})` : `rgba(20,14,8,${0.3 + r() * 0.35})`;
+  x.strokeStyle = light ? `rgba(245,240,225,${0.18 + r() * 0.27})` : `rgba(20,14,8,${0.22 + r() * 0.28})`;
   x.lineWidth = wd; x.beginPath(); x.moveTo(x0, y0);
   let px = x0;
   for (let y = y0; y < y0 + len; y += 18 * u) { px += (r() - 0.5) * 1.6 * u; x.lineTo(px, y); }
@@ -108,11 +108,11 @@ export function drawOldFilm(ctx, sec, st) {
   ctx.globalAlpha = S.grain; const pat = ctx.createPattern(G, 'repeat');
   ctx.save(); ctx.translate(-ox, -oy); ctx.fillStyle = pat; ctx.fillRect(ox, oy, w + 256, h + 256); ctx.restore(); ctx.globalAlpha = 1;
   // 5) 傷とほこり
-  const ns = Math.floor(r() * (S.scratches + 1));
-  for (let i = 0; i < ns; i++) scratch(ctx, r, w, h, u, r() < 0.6);
+  // TK 2026-12-02：縦線は少なめに。コマごとの短い傷は出ないコマのほうが多い
+  if (r() < S.scratches * 0.12) scratch(ctx, r, w, h, u, r() < 0.6);
   // 長く残る傷（数コマ続く）
   const rr = rng(st.seed * 77 + Math.floor(f / 6));
-  if (rr() < 0.7) scratch(ctx, rr, w, h, u, true);
+  if (rr() < 0.3) scratch(ctx, rr, w, h, u, true);
   dust(ctx, r, w, h, u, Math.floor(S.dust * (0.4 + r())), S.hairs);
   // 6) 傷んだフィルム：端からの光もれ、焼け
   if (S.leak) {
