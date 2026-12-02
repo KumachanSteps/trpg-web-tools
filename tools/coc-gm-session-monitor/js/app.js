@@ -2161,7 +2161,6 @@
       ].map(function (v) { return el("td", { text: String(v) }); })));
     });
     box.appendChild(el("div", { class: "table-wrap" }, [el("table", { class: "grid-table log-stats" }, [el("thead", null, [head]), el("tbody", null, body)])]));
-    box.appendChild(el("p", { class: "legend muted", text: "成功・失敗にはクリティカル・ファンブルも含みます。成功率は成功÷（成功＋失敗）。目標値のない1D100などは「回数」にだけ入ります。正気度ロールと素の1D100のクリティカル・ファンブルは数えません（ダイス解析の既定と同じ）。" }));
   }
 
   /* ---------- 卓メニュー ---------- */
@@ -2333,8 +2332,15 @@
     $("mainView").hidden = after;
     $("afterView").hidden = !after;
     $("navAfter").setAttribute("aria-current", after ? "page" : "false");
-    if (after) { $("logPanelDetails").open = true; }
+    if (after) fitAfterView();
     if (!keepScroll) window.scrollTo(0, after || !wasAfter ? 0 : mainScrollY);
+  }
+  // 卓後ページの2パネルを、開いたときの画面の高さいっぱいに広げる（ナビの高さは幅で変わるので測る）
+  function fitAfterView() {
+    var v = $("afterView");
+    if (v.hidden) return;
+    var top = v.querySelector(".after-grid").getBoundingClientRect().top + window.scrollY;
+    v.style.setProperty("--after-top", Math.round(top) + "px");
   }
   function openView(name) {
     var cur = location.hash === "#after" ? "after" : "main";
@@ -3118,6 +3124,7 @@
     $("navAfter").addEventListener("click", function () { openView("after"); });
     $("afterBack").addEventListener("click", function (e) { e.preventDefault(); openView("main"); });
     window.addEventListener("popstate", syncViewFromUrl);
+    window.addEventListener("resize", fitAfterView);
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === "z" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !$("dialog").open) { e.preventDefault(); undoLast(); }
     });
