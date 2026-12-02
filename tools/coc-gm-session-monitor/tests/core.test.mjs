@@ -686,3 +686,13 @@ test("LIB-05 種類のない武器配列（attacks＝攻撃回数、hit＝命中
   const c = C.parseLibraryImport(JSON.stringify([{ name: "霧", stats: { STR: "3D6" }, attacks: "触手 50% 1D6" }, { name: "影", attacks: "噛みつき 40% 1D4", abilities: "x" }]));
   assert.equal(c.creatures.length, 2); assert.equal(c.weapons.length, 0);
 });
+
+test("SUP-04 種類の書いていない配列（特徴表・異才・経験パッケージ）を正しい種類で読む", () => {
+  const t = C.parseSupImport(JSON.stringify([{ id: "feature_1_01", dice: "1-01", name: "A", effect: "e", source: "S", page: "p.18", tags: ["x", "y"] }]));
+  assert.equal(t.traits.length, 1); assert.equal(t.traits[0].code, "1-1");
+  assert.equal(t.traits[0].source, "S（p.18）"); assert.equal(t.traits[0].tags, "x、y");
+  const e = C.parseSupImport(JSON.stringify([{ id: "1-10", dice1: 1, dice10: 10, label: "【1-10】B", name: "B", effect: "e", source: "異才なエントリー", tags: ["【1】"] }]));
+  assert.equal(e.talents.length, 1); assert.equal(e.traits.length, 0); assert.equal(e.talents[0].code, "1-10");
+  const p = C.parseSupImport(JSON.stringify([{ id: "war", name: "戦争", description: "d", notes: ["年齢：a", "正気度：b"], tags: ["戦争"] }]));
+  assert.equal(p.packages.length, 1); assert.equal(p.packages[0].effects, "年齢：a\n正気度：b");
+});
