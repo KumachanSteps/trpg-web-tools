@@ -1,0 +1,101 @@
+{
+  "id": "magic.barrier-ripple",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-02",
+  "order": 8,
+  "category": "magic",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "name": {
+    "ja": "結界（中央の白い波紋）",
+    "en": "Barrier (white ripples from the centre)",
+    "ko": "결계 (중앙의 흰 파문)",
+    "zh": "结界（中央白色波纹）"
+  },
+  "desc": {
+    "ja": "画面の中央に白く脈打つ光の核があり、そこから白い円の波紋が絶え間なく外へ広がって消えていく。見た目は 細い輪・やわらかい波。",
+    "en": "A white glowing core pulses at the centre of the screen and white circular ripples keep spreading outward and fading. Looks: thin rings or soft waves.",
+    "ko": "화면 중앙에서 하얗게 맥동하는 빛의 핵으로부터 흰 원형 파문이 끊임없이 밖으로 퍼지며 사라진다. 스타일: 가는 고리·부드러운 파도.",
+    "zh": "画面中央有一个白色脉动的光核，白色圆形波纹从那里不断向外扩散并消失。样式：细环、柔和波浪。"
+  },
+  "tags": [
+    "結界",
+    "バリア",
+    "障壁",
+    "防御",
+    "魔法",
+    "barrier",
+    "shield",
+    "force field",
+    "결계",
+    "배리어",
+    "结界",
+    "护盾",
+    "波紋",
+    "ripple"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 3,
+    "min": 1.5,
+    "max": 6
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "style",
+      "type": "select",
+      "label": {
+        "ja": "見た目",
+        "en": "Look",
+        "ko": "스타일",
+        "zh": "样式"
+      },
+      "default": "wave",
+      "options": [
+        {
+          "value": "clean",
+          "label": {
+            "ja": "細い輪",
+            "en": "Thin rings",
+            "ko": "가는 고리",
+            "zh": "细环"
+          }
+        },
+        {
+          "value": "wave",
+          "label": {
+            "ja": "やわらかい波",
+            "en": "Soft waves",
+            "ko": "부드러운 파도",
+            "zh": "柔和波浪"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      640,
+      360
+    ],
+    "fps": 15,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

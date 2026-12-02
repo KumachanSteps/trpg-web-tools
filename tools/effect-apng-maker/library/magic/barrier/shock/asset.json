@@ -1,0 +1,112 @@
+{
+  "id": "magic.barrier-shock",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-02",
+  "order": 9,
+  "category": "magic",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "name": {
+    "ja": "結界（衝撃の波紋）",
+    "en": "Barrier (shock ripples)",
+    "ko": "결계 (충격 파문)",
+    "zh": "结界（冲击波纹）"
+  },
+  "desc": {
+    "ja": "1.2秒ごとに画面が一瞬白く光り、中央から波紋がひと息に広がる。見た目は 衝撃波の輪（強い輪＋余波）・やわらかい波2本・やわらかい波3本。",
+    "en": "Every 1.2 seconds the screen flashes white and ripples burst out from the centre. Looks: a shockwave ring with aftershocks, or two or three soft waves at once.",
+    "ko": "1.2초마다 화면이 순간 하얗게 빛나고 중앙에서 파문이 단숨에 퍼진다. 스타일: 충격파 고리(강한 고리+여파)·부드러운 파도 2개·3개.",
+    "zh": "每隔1.2秒画面闪白一次，波纹从中央一口气扩散开。样式：冲击波环（强环+余波）、柔和波浪2道、3道。"
+  },
+  "tags": [
+    "結界",
+    "バリア",
+    "障壁",
+    "防御",
+    "魔法",
+    "barrier",
+    "shield",
+    "force field",
+    "결계",
+    "배리어",
+    "结界",
+    "护盾",
+    "衝撃波",
+    "波紋",
+    "shockwave",
+    "ripple"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 2.4,
+    "min": 1.2,
+    "max": 6
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "style",
+      "type": "select",
+      "label": {
+        "ja": "見た目",
+        "en": "Look",
+        "ko": "스타일",
+        "zh": "样式"
+      },
+      "default": "burst3",
+      "options": [
+        {
+          "value": "shock",
+          "label": {
+            "ja": "衝撃波の輪",
+            "en": "Shockwave ring",
+            "ko": "충격파 고리",
+            "zh": "冲击波环"
+          }
+        },
+        {
+          "value": "burst2",
+          "label": {
+            "ja": "やわらかい波2本",
+            "en": "Two soft waves",
+            "ko": "부드러운 파도 2개",
+            "zh": "柔和波浪2道"
+          }
+        },
+        {
+          "value": "burst3",
+          "label": {
+            "ja": "やわらかい波3本",
+            "en": "Three soft waves",
+            "ko": "부드러운 파도 3개",
+            "zh": "柔和波浪3道"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
