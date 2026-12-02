@@ -2169,7 +2169,7 @@
     var growthText = textLines.join("\n");
     box.appendChild(el("div", { class: "log-head" }, [
       el("h3", { class: "sub-title", text: "成長判定の候補" }),
-      order.length ? el("button", { type: "button", class: "btn ghost small", text: "成長候補をコピー", onclick: function () { copyText(growthText, "成長候補をコピーしました"); } }) : null
+      order.length ? el("button", { type: "button", class: "btn ghost small log-wide", text: "成長候補をコピー", onclick: function () { copyText(growthText, "成長候補をコピーしました"); } }) : null
     ]));
     box.appendChild(growthBox);
 
