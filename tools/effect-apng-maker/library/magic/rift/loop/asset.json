@@ -1,0 +1,144 @@
+{
+  "id": "magic.rift-loop",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-03",
+  "order": 12,
+  "category": "magic",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "name": {
+    "ja": "空間の裂け目（開いたまま）",
+    "en": "Dimensional rift (open)",
+    "ko": "공간의 균열 (열린 채)",
+    "zh": "空间裂缝（张开）"
+  },
+  "desc": {
+    "ja": "空中に開いた空間の裂け目から、ドクン…ドクン…と拍動するように光が漏れ続ける。割れる動きのあとに続けて使える。開き具合は 標準・横に広く、色は 怪しい紫・毒々しい青緑・青灰色。",
+    "en": "An open rift in the air keeps leaking light in a slow heartbeat. Use it after the cracking-open version. Opening: standard or wide. Colours: eerie purple, toxic teal or blue-grey.",
+    "ko": "허공에 열린 균열에서 심장 박동처럼 빛이 계속 새어 나온다. 갈라져 열리는 버전 뒤에 이어 쓸 수 있다. 벌어짐: 표준·넓게. 색: 수상한 보라·독한 청록·청회색.",
+    "zh": "空中张开的裂缝中，光如心跳般持续脉动渗出。可接在“裂开”版本之后使用。张开程度：标准、宽。颜色：诡异紫、剧毒青绿、青灰。"
+  },
+  "tags": [
+    "空間の裂け目",
+    "裂け目",
+    "次元",
+    "異界",
+    "ポータル",
+    "ゲート",
+    "亀裂",
+    "地割れ",
+    "クトゥルフ",
+    "rift",
+    "dimensional rift",
+    "portal",
+    "crack",
+    "fissure",
+    "균열",
+    "차원",
+    "裂缝",
+    "次元裂隙"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop"
+    ]
+  },
+  "duration": {
+    "default": 3.4,
+    "min": 1.7,
+    "max": 6.8
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "width",
+      "type": "select",
+      "label": {
+        "ja": "開き具合",
+        "en": "Opening",
+        "ko": "벌어짐",
+        "zh": "张开程度"
+      },
+      "default": "normal",
+      "options": [
+        {
+          "value": "normal",
+          "label": {
+            "ja": "標準",
+            "en": "Standard",
+            "ko": "표준",
+            "zh": "标准"
+          }
+        },
+        {
+          "value": "wide",
+          "label": {
+            "ja": "横に広く",
+            "en": "Wide",
+            "ko": "넓게",
+            "zh": "宽"
+          }
+        }
+      ]
+    },
+    {
+      "key": "color",
+      "type": "select",
+      "label": {
+        "ja": "色",
+        "en": "Colour",
+        "ko": "색",
+        "zh": "颜色"
+      },
+      "default": "violet",
+      "options": [
+        {
+          "value": "violet",
+          "label": {
+            "ja": "怪しい紫",
+            "en": "Eerie purple",
+            "ko": "수상한 보라",
+            "zh": "诡异紫"
+          }
+        },
+        {
+          "value": "toxic",
+          "label": {
+            "ja": "毒々しい青緑",
+            "en": "Toxic teal",
+            "ko": "독한 청록",
+            "zh": "剧毒青绿"
+          }
+        },
+        {
+          "value": "bluegray",
+          "label": {
+            "ja": "青灰色",
+            "en": "Blue-grey",
+            "ko": "청회색",
+            "zh": "青灰"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
