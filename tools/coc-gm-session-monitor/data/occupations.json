@@ -6299,7 +6299,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
-  "credit": "9～70%"
+  "credit": "9～70%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_02",
@@ -6325,7 +6326,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×4",
-  "credit": "30～80%"
+  "credit": "30～80%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_03",
@@ -6354,7 +6356,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×4",
-  "credit": "30～60%"
+  "credit": "30～60%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_04",
@@ -6390,7 +6393,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×2＋APP×2",
-  "credit": "9～70%"
+  "credit": "9～70%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_05",
@@ -6423,7 +6427,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×2＋APP×2 または EDU×2＋POW×2",
-  "credit": "0～30%"
+  "credit": "0～30%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_06",
@@ -6449,7 +6454,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×4",
-  "credit": "20～70%"
+  "credit": "20～70%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_07",
@@ -6490,7 +6496,8 @@
    "目星"
   ],
   "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
-  "credit": "9～30%"
+  "credit": "9～30%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_08",
@@ -6536,7 +6543,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
-  "credit": "20～50%"
+  "credit": "20～50%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_09",
@@ -6580,7 +6588,8 @@
    "目星"
   ],
   "pointsFormula": "EDU×2＋POW×2 または EDU×2＋DEX×2",
-  "credit": "9～50%"
+  "credit": "9～50%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_10",
@@ -6619,7 +6628,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×4",
-  "credit": "30～70%"
+  "credit": "30～70%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_11",
@@ -6655,7 +6665,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×4",
-  "credit": "9～30%"
+  "credit": "9～30%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_12",
@@ -6690,7 +6701,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
-  "credit": "20～70%"
+  "credit": "20～70%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_13",
@@ -6716,7 +6728,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×4",
-  "credit": "9～35%"
+  "credit": "9～35%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_14",
@@ -6753,7 +6766,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×4",
-  "credit": "9～30%"
+  "credit": "9～30%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_15",
@@ -6792,7 +6806,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
-  "credit": "9～30%"
+  "credit": "9～30%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_16",
@@ -6831,7 +6846,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×4",
-  "credit": "9～60%"
+  "credit": "9～60%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_17",
@@ -6860,7 +6876,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×4",
-  "credit": "9～30%"
+  "credit": "9～30%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_18",
@@ -6894,7 +6911,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×2＋APP×2",
-  "credit": "50～99%"
+  "credit": "50～99%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_19",
@@ -6929,7 +6947,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×4",
-  "credit": "0～30%"
+  "credit": "0～30%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_20",
@@ -6962,7 +6981,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
-  "credit": "0～15%"
+  "credit": "0～15%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_21",
@@ -6998,7 +7018,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
-  "credit": "9～30%"
+  "credit": "9～30%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_22",
@@ -7024,7 +7045,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×2＋DEX×2",
-  "credit": "20～70%"
+  "credit": "20～70%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_23",
@@ -7062,7 +7084,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×4",
-  "credit": "10～70%"
+  "credit": "10～70%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_24",
@@ -7105,7 +7128,8 @@
    "目星"
   ],
   "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
-  "credit": "5～65%"
+  "credit": "5～65%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_25",
@@ -7142,7 +7166,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
-  "credit": "9～30%"
+  "credit": "9～30%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_26",
@@ -7178,7 +7203,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×4",
-  "credit": "30～80%"
+  "credit": "30～80%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_27",
@@ -7215,7 +7241,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×2＋APP×2 または EDU×2＋DEX×2 または EDU×2＋STR×2",
-  "credit": "0～5%"
+  "credit": "0～5%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc7_core_28",
@@ -7250,7 +7277,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋POW×2",
-  "credit": "9～30%"
+  "credit": "9～30%",
+  "descriptionNote": "原典に個別の説明はありません。"
  },
  {
   "id": "coc2020_001",

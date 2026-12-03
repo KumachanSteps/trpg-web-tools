@@ -949,7 +949,7 @@
   var occJobs = null, occLoading = false, occLimit = 30;
   var occSelId = null;          // 詳細を開いている職業
   var occDetailState = null;    // 詳細を描いたときの state（復元・全消去で入れ替わったら描き直す）
-  var OCC_URL = "./data/occupations.json?v=20261203-02"; // データを更新したら上げる（force-cache のため）
+  var OCC_URL = "./data/occupations.json?v=20261203-03"; // データを更新したら上げる（force-cache のため）
 
   function loadOccupations() {
     if (occJobs || occLoading) return;
@@ -1144,7 +1144,7 @@
         el("span", { class: "muted occ-src", text: (job.sourceShort || job.source || "") + (job.page ? " " + job.page : "") })
       ]),
       el("h4", { text: "説明" }),
-      descText ? el("div", null, paras(descText)) : el("p", { class: "muted occ-desc", text: "未登録" }),
+      descText ? el("div", null, paras(descText)) : el("p", { class: "muted occ-desc", text: job.descriptionNote || "未登録" }),
       el("h4", { text: "職業技能" }),
       el("div", { class: "chips" }, skills),
       optList.length ? el("ul", { class: "occ-opts occ-groups" }, optList) : null,
