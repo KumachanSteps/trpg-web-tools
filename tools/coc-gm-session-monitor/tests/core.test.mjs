@@ -277,8 +277,9 @@ test("OCC-01 職業検索: 283件、版・出典・カテゴリで絞る", () =>
   assert.equal(C.searchOccupations(JOBS, { edition: "7e" }).length, 209);
   assert.equal(C.searchOccupations(JOBS, { edition: "pulp" }).length, 1);
   assert.equal(C.searchOccupations(JOBS, { source: "クトゥルフ2020" }).length, 84);
-  // 説明文などルールブックの本文はリポジトリのデータに入れない
-  JOBS.forEach((j) => ["description", "descriptionSummary", "special", "alliesExample"].forEach((k) => assert.ok(!(k in j), j.id + " " + k)));
+  // 説明もデータに入っている（TKさんの判断 2026-12-03）
+  assert.ok(JOBS.filter((j) => j.description).length >= 180);
+  assert.ok(C.searchOccupations(JOBS, { query: "検死" }).length > 0);
   const cat = C.searchOccupations(JOBS, { category: "医療・保険・福祉系" });
   assert.equal(cat.length, 22);
 });

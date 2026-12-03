@@ -504,7 +504,7 @@
       var options = occupationOptions(job);
       if (tokens.length) {
         var tx = (opts.texts && opts.texts[job.id]) || {};
-        var hay = normalizeSearch([job.name, job.occupationCategory, job.source, tx.description, tx.special, tx.note].concat(job.skills || [], options, job.keywords || []).join("|"));
+        var hay = normalizeSearch([job.name, job.occupationCategory, job.source, tx.description || job.description, tx.special || job.special, tx.note || job.note].concat(job.skills || [], options, job.keywords || []).join("|"));
         var hayKeys = (job.skills || []).concat(options).map(occSkillKey).join("|");
         if (!tokens.every(function (t) { return hay.indexOf(t) >= 0 || hayKeys.indexOf(occSkillKey(t)) >= 0; })) return;
       }

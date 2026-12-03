@@ -949,7 +949,7 @@
   var occJobs = null, occLoading = false, occLimit = 30;
   var occSelId = null;          // 詳細を開いている職業
   var occDetailState = null;    // 詳細を描いたときの state（復元・全消去で入れ替わったら描き直す）
-  var OCC_URL = "./data/occupations.json?v=20261203-01"; // データを更新したら上げる（force-cache のため）
+  var OCC_URL = "./data/occupations.json?v=20261203-02"; // データを更新したら上げる（force-cache のため）
 
   function loadOccupations() {
     if (occJobs || occLoading) return;
@@ -1069,7 +1069,8 @@
     if (!job) { $("occLayout").classList.remove("open"); return; }
     $("occLayout").classList.add("open");
     var note = occNotes()[job.id] || {};
-    var text = occTexts()[job.id] || {};
+    // データに入っている説明などに、読み込んだ説明（あれば）を上書きする
+    var text = Object.assign({ description: job.description, special: job.special, alliesExample: job.alliesExample, note: job.note }, occTexts()[job.id] || {});
     var def = C.occDefaultFormulas(job);
     var pointsF = note.formula || def.points;
     var copyBox = el("textarea", { rows: "6", class: "occ-copy", spellcheck: "false", "aria-label": "コピー用テキスト（自由に直せます。保存はしません）" });
