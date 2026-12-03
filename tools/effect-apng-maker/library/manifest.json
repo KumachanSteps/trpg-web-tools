@@ -9264,6 +9264,619 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "magic.barrier-hex",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-02",
+   "order": 7,
+   "category": "magic",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "結界（六角形）",
+    "en": "Barrier (hexagons)",
+    "ko": "결계 (육각형)",
+    "zh": "结界（六边形）"
+   },
+   "desc": {
+    "ja": "画面の手前に張られた六角形の光の膜。中央は透けて、端ほど濃い。別々の場所に3回当たり、当たるたびに白く光って六角形の波紋が広がる。色は 青白・金。",
+    "en": "A sheet of hexagonal light across the front of the screen, clear in the middle and stronger toward the edges. It is hit three times at different spots; each hit flashes white and sends a hexagon ripple outward. Colours: blue-white or gold.",
+    "ko": "화면 앞에 펼쳐진 육각형 빛의 막. 가운데는 비치고 가장자리로 갈수록 진하다. 서로 다른 곳에 세 번 맞고, 맞을 때마다 하얗게 빛나며 육각형 파문이 퍼진다. 색은 청백·금.",
+    "zh": "张在画面前方的六边形光膜，中间透明、越靠边越浓。在不同位置被击中三次，每次都会发白光并扩散出六边形波纹。颜色：青白、金。"
+   },
+   "tags": [
+    "結界",
+    "バリア",
+    "障壁",
+    "防御",
+    "魔法",
+    "barrier",
+    "shield",
+    "force field",
+    "결계",
+    "배리어",
+    "结界",
+    "护盾",
+    "六角形",
+    "hexagon"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 3,
+    "min": 2,
+    "max": 5
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "color",
+     "type": "select",
+     "label": {
+      "ja": "色",
+      "en": "Colour",
+      "ko": "색",
+      "zh": "颜色"
+     },
+     "default": "cyan",
+     "options": [
+      {
+       "value": "cyan",
+       "label": {
+        "ja": "青白",
+        "en": "Blue-white",
+        "ko": "청백",
+        "zh": "青白"
+       }
+      },
+      {
+       "value": "gold",
+       "label": {
+        "ja": "金",
+        "en": "Gold",
+        "ko": "금",
+        "zh": "金"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 15,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "magic/barrier/hex",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "magic.barrier-shock",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-02",
+   "order": 8,
+   "category": "magic",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "結界（衝撃の波紋）",
+    "en": "Barrier (shock ripples)",
+    "ko": "결계 (충격 파문)",
+    "zh": "结界（冲击波纹）"
+   },
+   "desc": {
+    "ja": "1.2秒ごとに画面が一瞬白く光り、中央から波紋がひと息に広がる。見た目は 衝撃波の輪（強い輪＋余波）・やわらかい波2本・やわらかい波3本。",
+    "en": "Every 1.2 seconds the screen flashes white and ripples burst out from the centre. Looks: a shockwave ring with aftershocks, or two or three soft waves at once.",
+    "ko": "1.2초마다 화면이 순간 하얗게 빛나고 중앙에서 파문이 단숨에 퍼진다. 스타일: 충격파 고리(강한 고리+여파)·부드러운 파도 2개·3개.",
+    "zh": "每隔1.2秒画面闪白一次，波纹从中央一口气扩散开。样式：冲击波环（强环+余波）、柔和波浪2道、3道。"
+   },
+   "tags": [
+    "結界",
+    "バリア",
+    "障壁",
+    "防御",
+    "魔法",
+    "barrier",
+    "shield",
+    "force field",
+    "결계",
+    "배리어",
+    "结界",
+    "护盾",
+    "衝撃波",
+    "波紋",
+    "shockwave",
+    "ripple"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2.4,
+    "min": 1.2,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "style",
+     "type": "select",
+     "label": {
+      "ja": "見た目",
+      "en": "Look",
+      "ko": "스타일",
+      "zh": "样式"
+     },
+     "default": "burst3",
+     "options": [
+      {
+       "value": "shock",
+       "label": {
+        "ja": "衝撃波の輪",
+        "en": "Shockwave ring",
+        "ko": "충격파 고리",
+        "zh": "冲击波环"
+       }
+      },
+      {
+       "value": "burst2",
+       "label": {
+        "ja": "やわらかい波2本",
+        "en": "Two soft waves",
+        "ko": "부드러운 파도 2개",
+        "zh": "柔和波浪2道"
+       }
+      },
+      {
+       "value": "burst3",
+       "label": {
+        "ja": "やわらかい波3本",
+        "en": "Three soft waves",
+        "ko": "부드러운 파도 3개",
+        "zh": "柔和波浪3道"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "magic/barrier/shock",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "magic.barrier-shield",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-02",
+   "order": 9,
+   "category": "magic",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "結界を張る（円形のバリア）",
+    "en": "Raise a barrier (round shield)",
+    "ko": "결계 치기 (원형 배리어)",
+    "zh": "张开结界（圆形屏障）"
+   },
+   "desc": {
+    "ja": "画面が一瞬白く光り、中央から波が広がる。そのあとを追って円形の白いバリアが張られ、そのまま残る。バリアは中央ほど濃く、同心円のむらがゆらぐ。ループにすると、張ったまま波がくり返し出る。",
+    "en": "The screen flashes white and waves spread from the centre; a round white barrier opens behind them and stays. It is denser in the middle, with uneven concentric bands that shimmer. On loop, the barrier stays up and the waves repeat.",
+    "ko": "화면이 순간 하얗게 빛나고 중앙에서 파도가 퍼진다. 그 뒤를 따라 원형의 흰 배리어가 쳐지고 그대로 남는다. 가운데일수록 진하고 동심원 얼룩이 일렁인다. 루프로 하면 배리어를 친 채 파도가 반복된다.",
+    "zh": "画面闪白，波从中央扩散，随后圆形白色屏障张开并保持。屏障中央更浓，同心圆状的浓淡不均会轻轻摇曳。循环播放时屏障保持张开，波纹反复出现。"
+   },
+   "tags": [
+    "結界",
+    "バリア",
+    "障壁",
+    "防御",
+    "魔法",
+    "barrier",
+    "shield",
+    "force field",
+    "결계",
+    "배리어",
+    "结界",
+    "护盾",
+    "円形",
+    "round",
+    "dome"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 3,
+    "min": 2,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "count",
+     "type": "select",
+     "label": {
+      "ja": "波の本数",
+      "en": "Waves",
+      "ko": "파도 수",
+      "zh": "波数"
+     },
+     "default": "2",
+     "options": [
+      {
+       "value": "2",
+       "label": {
+        "ja": "2本",
+        "en": "2",
+        "ko": "2개",
+        "zh": "2道"
+       }
+      },
+      {
+       "value": "3",
+       "label": {
+        "ja": "3本",
+        "en": "3",
+        "ko": "3개",
+        "zh": "3道"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "magic/barrier/shield",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "magic.rift-open",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-03",
+   "order": 11,
+   "category": "magic",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "空間の裂け目（割れて開く）",
+    "en": "Dimensional rift (cracks open)",
+    "ko": "공간의 균열 (갈라져 열림)",
+    "zh": "空间裂缝（裂开）"
+   },
+   "desc": {
+    "ja": "バキン！と光とともに1本の亀裂が空中を走り、バキキン！と3段に割れ開く。開いたあとは、ドクン…ドクン…と拍動するように光が漏れる。開き具合は 標準・横に広く、色は 冷たい青（既定）・シアンと紫のもや・怪しい紫。",
+    "en": "With a flash, a single crack snaps through the air, then splits open in three jolts. Once open, eerie light leaks out in a slow heartbeat. Opening: standard or wide. Colours: cold blue (default), cyan with violet haze or eerie purple.",
+    "ko": "번쩍임과 함께 균열 하나가 허공을 가르고, 세 번에 걸쳐 갈라져 열린다. 열린 뒤에는 심장 박동처럼 빛이 새어 나온다. 벌어짐: 표준·넓게. 색: 차가운 파랑(기본)·청록과 보라 안개·수상한 보라.",
+    "zh": "伴随闪光，一道裂纹划过空中，随后分三段裂开。裂开后，光如心跳般缓缓脉动渗出。张开程度：标准、宽。颜色：冷蓝（默认）、青色与紫雾、诡异紫。"
+   },
+   "tags": [
+    "空間の裂け目",
+    "裂け目",
+    "次元",
+    "異界",
+    "ポータル",
+    "ゲート",
+    "亀裂",
+    "地割れ",
+    "クトゥルフ",
+    "rift",
+    "dimensional rift",
+    "portal",
+    "crack",
+    "fissure",
+    "균열",
+    "차원",
+    "裂缝",
+    "次元裂隙"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 5,
+    "min": 3,
+    "max": 8
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "width",
+     "type": "select",
+     "label": {
+      "ja": "開き具合",
+      "en": "Opening",
+      "ko": "벌어짐",
+      "zh": "张开程度"
+     },
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": {
+        "ja": "標準",
+        "en": "Standard",
+        "ko": "표준",
+        "zh": "标准"
+       }
+      },
+      {
+       "value": "wide",
+       "label": {
+        "ja": "横に広く",
+        "en": "Wide",
+        "ko": "넓게",
+        "zh": "宽"
+       }
+      }
+     ]
+    },
+    {
+     "key": "color",
+     "type": "select",
+     "label": {
+      "ja": "色",
+      "en": "Colour",
+      "ko": "색",
+      "zh": "颜色"
+     },
+     "default": "coldblue",
+     "options": [
+      {
+       "value": "coldblue",
+       "label": {
+        "ja": "冷たい青",
+        "en": "Cold blue",
+        "ko": "차가운 파랑",
+        "zh": "冷蓝"
+       }
+      },
+      {
+       "value": "cyanviolet",
+       "label": {
+        "ja": "シアンと紫のもや",
+        "en": "Cyan with violet haze",
+        "ko": "청록과 보라 안개",
+        "zh": "青色与紫雾"
+       }
+      },
+      {
+       "value": "violet",
+       "label": {
+        "ja": "怪しい紫",
+        "en": "Eerie purple",
+        "ko": "수상한 보라",
+        "zh": "诡异紫"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "magic/rift/open",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "magic.rift-loop",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-03",
+   "order": 12,
+   "category": "magic",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "name": {
+    "ja": "空間の裂け目（開いたまま）",
+    "en": "Dimensional rift (open)",
+    "ko": "공간의 균열 (열린 채)",
+    "zh": "空间裂缝（张开）"
+   },
+   "desc": {
+    "ja": "空中に開いた空間の裂け目から、ドクン…ドクン…と拍動するように光が漏れ続ける。割れる動きのあとに続けて使える。開き具合は 標準・横に広く、色は 冷たい青（既定）・シアンと紫のもや・怪しい紫。",
+    "en": "An open rift in the air keeps leaking light in a slow heartbeat. Use it after the cracking-open version. Opening: standard or wide. Colours: cold blue (default), cyan with violet haze or eerie purple.",
+    "ko": "허공에 열린 균열에서 심장 박동처럼 빛이 계속 새어 나온다. 갈라져 열리는 버전 뒤에 이어 쓸 수 있다. 벌어짐: 표준·넓게. 색: 차가운 파랑(기본)·청록과 보라 안개·수상한 보라.",
+    "zh": "空中张开的裂缝中，光如心跳般持续脉动渗出。可接在“裂开”版本之后使用。张开程度：标准、宽。颜色：冷蓝（默认）、青色与紫雾、诡异紫。"
+   },
+   "tags": [
+    "空間の裂け目",
+    "裂け目",
+    "次元",
+    "異界",
+    "ポータル",
+    "ゲート",
+    "亀裂",
+    "地割れ",
+    "クトゥルフ",
+    "rift",
+    "dimensional rift",
+    "portal",
+    "crack",
+    "fissure",
+    "균열",
+    "차원",
+    "裂缝",
+    "次元裂隙"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 3.4,
+    "min": 1.7,
+    "max": 6.8
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "width",
+     "type": "select",
+     "label": {
+      "ja": "開き具合",
+      "en": "Opening",
+      "ko": "벌어짐",
+      "zh": "张开程度"
+     },
+     "default": "normal",
+     "options": [
+      {
+       "value": "normal",
+       "label": {
+        "ja": "標準",
+        "en": "Standard",
+        "ko": "표준",
+        "zh": "标准"
+       }
+      },
+      {
+       "value": "wide",
+       "label": {
+        "ja": "横に広く",
+        "en": "Wide",
+        "ko": "넓게",
+        "zh": "宽"
+       }
+      }
+     ]
+    },
+    {
+     "key": "color",
+     "type": "select",
+     "label": {
+      "ja": "色",
+      "en": "Colour",
+      "ko": "색",
+      "zh": "颜色"
+     },
+     "default": "coldblue",
+     "options": [
+      {
+       "value": "coldblue",
+       "label": {
+        "ja": "冷たい青",
+        "en": "Cold blue",
+        "ko": "차가운 파랑",
+        "zh": "冷蓝"
+       }
+      },
+      {
+       "value": "cyanviolet",
+       "label": {
+        "ja": "シアンと紫のもや",
+        "en": "Cyan with violet haze",
+        "ko": "청록과 보라 안개",
+        "zh": "青色与紫雾"
+       }
+      },
+      {
+       "value": "violet",
+       "label": {
+        "ja": "怪しい紫",
+        "en": "Eerie purple",
+        "ko": "수상한 보라",
+        "zh": "诡异紫"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "magic/rift/loop",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "combat.fang",
    "version": 1,
    "status": "test",

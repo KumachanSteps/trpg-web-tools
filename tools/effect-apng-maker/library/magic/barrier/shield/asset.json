@@ -1,0 +1,102 @@
+{
+  "id": "magic.barrier-shield",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-02",
+  "order": 9,
+  "category": "magic",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "name": {
+    "ja": "結界を張る（円形のバリア）",
+    "en": "Raise a barrier (round shield)",
+    "ko": "결계 치기 (원형 배리어)",
+    "zh": "张开结界（圆形屏障）"
+  },
+  "desc": {
+    "ja": "画面が一瞬白く光り、中央から波が広がる。そのあとを追って円形の白いバリアが張られ、そのまま残る。バリアは中央ほど濃く、同心円のむらがゆらぐ。ループにすると、張ったまま波がくり返し出る。",
+    "en": "The screen flashes white and waves spread from the centre; a round white barrier opens behind them and stays. It is denser in the middle, with uneven concentric bands that shimmer. On loop, the barrier stays up and the waves repeat.",
+    "ko": "화면이 순간 하얗게 빛나고 중앙에서 파도가 퍼진다. 그 뒤를 따라 원형의 흰 배리어가 쳐지고 그대로 남는다. 가운데일수록 진하고 동심원 얼룩이 일렁인다. 루프로 하면 배리어를 친 채 파도가 반복된다.",
+    "zh": "画面闪白，波从中央扩散，随后圆形白色屏障张开并保持。屏障中央更浓，同心圆状的浓淡不均会轻轻摇曳。循环播放时屏障保持张开，波纹反复出现。"
+  },
+  "tags": [
+    "結界",
+    "バリア",
+    "障壁",
+    "防御",
+    "魔法",
+    "barrier",
+    "shield",
+    "force field",
+    "결계",
+    "배리어",
+    "结界",
+    "护盾",
+    "円形",
+    "round",
+    "dome"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 3,
+    "min": 2,
+    "max": 6
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "count",
+      "type": "select",
+      "label": {
+        "ja": "波の本数",
+        "en": "Waves",
+        "ko": "파도 수",
+        "zh": "波数"
+      },
+      "default": "2",
+      "options": [
+        {
+          "value": "2",
+          "label": {
+            "ja": "2本",
+            "en": "2",
+            "ko": "2개",
+            "zh": "2道"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "ja": "3本",
+            "en": "3",
+            "ko": "3개",
+            "zh": "3道"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

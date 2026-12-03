@@ -1,0 +1,101 @@
+{
+  "id": "magic.barrier-hex",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-02",
+  "order": 7,
+  "category": "magic",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "name": {
+    "ja": "結界（六角形）",
+    "en": "Barrier (hexagons)",
+    "ko": "결계 (육각형)",
+    "zh": "结界（六边形）"
+  },
+  "desc": {
+    "ja": "画面の手前に張られた六角形の光の膜。中央は透けて、端ほど濃い。別々の場所に3回当たり、当たるたびに白く光って六角形の波紋が広がる。色は 青白・金。",
+    "en": "A sheet of hexagonal light across the front of the screen, clear in the middle and stronger toward the edges. It is hit three times at different spots; each hit flashes white and sends a hexagon ripple outward. Colours: blue-white or gold.",
+    "ko": "화면 앞에 펼쳐진 육각형 빛의 막. 가운데는 비치고 가장자리로 갈수록 진하다. 서로 다른 곳에 세 번 맞고, 맞을 때마다 하얗게 빛나며 육각형 파문이 퍼진다. 색은 청백·금.",
+    "zh": "张在画面前方的六边形光膜，中间透明、越靠边越浓。在不同位置被击中三次，每次都会发白光并扩散出六边形波纹。颜色：青白、金。"
+  },
+  "tags": [
+    "結界",
+    "バリア",
+    "障壁",
+    "防御",
+    "魔法",
+    "barrier",
+    "shield",
+    "force field",
+    "결계",
+    "배리어",
+    "结界",
+    "护盾",
+    "六角形",
+    "hexagon"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 3,
+    "min": 2,
+    "max": 5
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "color",
+      "type": "select",
+      "label": {
+        "ja": "色",
+        "en": "Colour",
+        "ko": "색",
+        "zh": "颜色"
+      },
+      "default": "cyan",
+      "options": [
+        {
+          "value": "cyan",
+          "label": {
+            "ja": "青白",
+            "en": "Blue-white",
+            "ko": "청백",
+            "zh": "青白"
+          }
+        },
+        {
+          "value": "gold",
+          "label": {
+            "ja": "金",
+            "en": "Gold",
+            "ko": "금",
+            "zh": "金"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      640,
+      360
+    ],
+    "fps": 15,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
