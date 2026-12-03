@@ -497,7 +497,10 @@ export function drawFissure(ctx, sec, st, opts = {}) {
     if (K.aura) for (const f of st.forks) for (const [lw, a] of [[12 * u, 0.18], [3 * u, 0.6]]) { x.strokeStyle = rgba(K.glow, a * pulse); x.lineWidth = lw; line(f.l); x.stroke(); line(f.r); x.stroke(); }
     // 6) 浮かぶかけら
     for (const c of st.chunks) {
-      x.save(); x.translate(c.x + Math.sin(sec * 0.8 + c.ph) * 3 * u, c.y + Math.sin(sec * 1.2 + c.ph) * 4 * u - open * 6 * u); x.rotate(c.rot + sec * c.sp);
+      // ループ（opts.loop 秒）では、浮き沈みも回転も長さの中でちょうど元に戻る動きにする
+      const Lp = opts.loop, f = v => Lp ? TAU * Math.max(1, Math.round(v * Lp / TAU)) / Lp : v;
+      const rot = Lp ? c.rot + Math.sin(sec * f(0.6) + c.ph) * c.sp * 1.5 : c.rot + sec * c.sp;
+      x.save(); x.translate(c.x + Math.sin(sec * f(0.8) + c.ph) * 3 * u, c.y + Math.sin(sec * f(1.2) + c.ph) * 4 * u - open * 6 * u); x.rotate(rot);
       x.beginPath(); c.pts.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath();
       x.fillStyle = rgba(K.wallLo, 0.95 * open); x.fill(); x.strokeStyle = rgba(K.rim, 0.85 * open); x.lineWidth = 1 * u; x.stroke(); x.restore();
     }
@@ -536,7 +539,7 @@ export function drawFissureAnim(ctx, sec, st, { D = 3.2, loop = false } = {}) {
   const T = FISSURE_TIMING, u = st.u;
   if (loop) {
     const P = D / Math.max(1, Math.round(D / 1.7)), b = heartbeat(sec, P);
-    drawFissure(ctx, sec, st, { open: 1, crack: 1, pulse: 0.55 + 0.6 * b, leak: 0.35 + 0.65 * b });
+    drawFissure(ctx, sec, st, { open: 1, crack: 1, pulse: 0.55 + 0.6 * b, leak: 0.35 + 0.65 * b, loop: D });
     return;
   }
   const flashAt = [T.run, ...T.snaps], flashK = [1, 0.55, 0.45, 0.6];
