@@ -368,6 +368,8 @@ export function drawBreach(ctx, sec, st, opts = {}) {
  *   open 0..1 裂け目の開き / crack 0..1 ひびの広がり
  */
 export const FISSURE_LOOKS = {
+  coldblue: { rim: [60, 140, 255], hot: [175, 240, 255], wallHi: [22, 38, 92], wallLo: [3, 5, 18], deep: [0, 1, 6], crack: [170, 225, 255], glow: [40, 190, 255], aura: 1 }, // 既定：ティンダロスの猟犬の青（TK 2026-12-03 案B）
+  cyanviolet: { rim: [70, 215, 255], hot: [215, 250, 255], wallHi: [30, 40, 95], wallLo: [4, 5, 18], deep: [1, 1, 6], crack: [190, 240, 255], glow: [130, 70, 255], aura: 1 }, // シアンの縁＋紫のもや（TK 2026-12-03 案A）
   violet: { rim: [170, 70, 255], hot: [215, 160, 255], wallHi: [52, 30, 88], wallLo: [6, 2, 14], deep: [1, 0, 4], crack: [210, 170, 255], glow: [150, 50, 255], aura: 1 }, // TK 2026-12-03：全体を暗く、縁は怪しい紫の光
   toxic:  { rim: [60, 255, 185], hot: [205, 255, 230], wallHi: [18, 66, 56], wallLo: [2, 12, 10], deep: [0, 4, 3], crack: [180, 255, 220], glow: [25, 225, 140], aura: 1 }, // 毒々しい青緑（TK 2026-12-03）
   bluegray: { rim: [150, 180, 215], hot: [228, 236, 250], wallHi: [44, 54, 72], wallLo: [6, 8, 12], deep: [2, 3, 5], crack: [200, 215, 235], glow: [105, 135, 180], aura: 1 }, // 青灰色（TK 2026-12-03）

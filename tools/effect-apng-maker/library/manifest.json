@@ -9602,10 +9602,10 @@
     "zh": "空间裂缝（裂开）"
    },
    "desc": {
-    "ja": "バキン！と光とともに1本の亀裂が空中を走り、バキキン！と3段に割れ開く。開いたあとは、ドクン…ドクン…と拍動するように紫の光が漏れる。開き具合は 標準・横に広く、色は 怪しい紫・毒々しい青緑・青灰色。",
-    "en": "With a flash, a single crack snaps through the air, then splits open in three jolts. Once open, eerie light leaks out in a slow heartbeat. Opening: standard or wide. Colours: eerie purple, toxic teal or blue-grey.",
-    "ko": "번쩍임과 함께 균열 하나가 허공을 가르고, 세 번에 걸쳐 갈라져 열린다. 열린 뒤에는 심장 박동처럼 빛이 새어 나온다. 벌어짐: 표준·넓게. 색: 수상한 보라·독한 청록·청회색.",
-    "zh": "伴随闪光，一道裂纹划过空中，随后分三段裂开。裂开后，光如心跳般缓缓脉动渗出。张开程度：标准、宽。颜色：诡异紫、剧毒青绿、青灰。"
+    "ja": "バキン！と光とともに1本の亀裂が空中を走り、バキキン！と3段に割れ開く。開いたあとは、ドクン…ドクン…と拍動するように光が漏れる。開き具合は 標準・横に広く、色は 冷たい青（既定）・シアンと紫のもや・怪しい紫。",
+    "en": "With a flash, a single crack snaps through the air, then splits open in three jolts. Once open, eerie light leaks out in a slow heartbeat. Opening: standard or wide. Colours: cold blue (default), cyan with violet haze or eerie purple.",
+    "ko": "번쩍임과 함께 균열 하나가 허공을 가르고, 세 번에 걸쳐 갈라져 열린다. 열린 뒤에는 심장 박동처럼 빛이 새어 나온다. 벌어짐: 표준·넓게. 색: 차가운 파랑(기본)·청록과 보라 안개·수상한 보라.",
+    "zh": "伴随闪光，一道裂纹划过空中，随后分三段裂开。裂开后，光如心跳般缓缓脉动渗出。张开程度：标准、宽。颜色：冷蓝（默认）、青色与紫雾、诡异紫。"
    },
    "tags": [
     "空間の裂け目",
@@ -9683,8 +9683,26 @@
       "ko": "색",
       "zh": "颜色"
      },
-     "default": "violet",
+     "default": "coldblue",
      "options": [
+      {
+       "value": "coldblue",
+       "label": {
+        "ja": "冷たい青",
+        "en": "Cold blue",
+        "ko": "차가운 파랑",
+        "zh": "冷蓝"
+       }
+      },
+      {
+       "value": "cyanviolet",
+       "label": {
+        "ja": "シアンと紫のもや",
+        "en": "Cyan with violet haze",
+        "ko": "청록과 보라 안개",
+        "zh": "青色与紫雾"
+       }
+      },
       {
        "value": "violet",
        "label": {
@@ -9692,24 +9710,6 @@
         "en": "Eerie purple",
         "ko": "수상한 보라",
         "zh": "诡异紫"
-       }
-      },
-      {
-       "value": "toxic",
-       "label": {
-        "ja": "毒々しい青緑",
-        "en": "Toxic teal",
-        "ko": "독한 청록",
-        "zh": "剧毒青绿"
-       }
-      },
-      {
-       "value": "bluegray",
-       "label": {
-        "ja": "青灰色",
-        "en": "Blue-grey",
-        "ko": "청회색",
-        "zh": "青灰"
        }
       }
      ]
@@ -9748,10 +9748,10 @@
     "zh": "空间裂缝（张开）"
    },
    "desc": {
-    "ja": "空中に開いた空間の裂け目から、ドクン…ドクン…と拍動するように光が漏れ続ける。割れる動きのあとに続けて使える。開き具合は 標準・横に広く、色は 怪しい紫・毒々しい青緑・青灰色。",
-    "en": "An open rift in the air keeps leaking light in a slow heartbeat. Use it after the cracking-open version. Opening: standard or wide. Colours: eerie purple, toxic teal or blue-grey.",
-    "ko": "허공에 열린 균열에서 심장 박동처럼 빛이 계속 새어 나온다. 갈라져 열리는 버전 뒤에 이어 쓸 수 있다. 벌어짐: 표준·넓게. 색: 수상한 보라·독한 청록·청회색.",
-    "zh": "空中张开的裂缝中，光如心跳般持续脉动渗出。可接在“裂开”版本之后使用。张开程度：标准、宽。颜色：诡异紫、剧毒青绿、青灰。"
+    "ja": "空中に開いた空間の裂け目から、ドクン…ドクン…と拍動するように光が漏れ続ける。割れる動きのあとに続けて使える。開き具合は 標準・横に広く、色は 冷たい青（既定）・シアンと紫のもや・怪しい紫。",
+    "en": "An open rift in the air keeps leaking light in a slow heartbeat. Use it after the cracking-open version. Opening: standard or wide. Colours: cold blue (default), cyan with violet haze or eerie purple.",
+    "ko": "허공에 열린 균열에서 심장 박동처럼 빛이 계속 새어 나온다. 갈라져 열리는 버전 뒤에 이어 쓸 수 있다. 벌어짐: 표준·넓게. 색: 차가운 파랑(기본)·청록과 보라 안개·수상한 보라.",
+    "zh": "空中张开的裂缝中，光如心跳般持续脉动渗出。可接在“裂开”版本之后使用。张开程度：标准、宽。颜色：冷蓝（默认）、青色与紫雾、诡异紫。"
    },
    "tags": [
     "空間の裂け目",
@@ -9829,8 +9829,26 @@
       "ko": "색",
       "zh": "颜色"
      },
-     "default": "violet",
+     "default": "coldblue",
      "options": [
+      {
+       "value": "coldblue",
+       "label": {
+        "ja": "冷たい青",
+        "en": "Cold blue",
+        "ko": "차가운 파랑",
+        "zh": "冷蓝"
+       }
+      },
+      {
+       "value": "cyanviolet",
+       "label": {
+        "ja": "シアンと紫のもや",
+        "en": "Cyan with violet haze",
+        "ko": "청록과 보라 안개",
+        "zh": "青色与紫雾"
+       }
+      },
       {
        "value": "violet",
        "label": {
@@ -9838,24 +9856,6 @@
         "en": "Eerie purple",
         "ko": "수상한 보라",
         "zh": "诡异紫"
-       }
-      },
-      {
-       "value": "toxic",
-       "label": {
-        "ja": "毒々しい青緑",
-        "en": "Toxic teal",
-        "ko": "독한 청록",
-        "zh": "剧毒青绿"
-       }
-      },
-      {
-       "value": "bluegray",
-       "label": {
-        "ja": "青灰色",
-        "en": "Blue-grey",
-        "ko": "청회색",
-        "zh": "青灰"
        }
       }
      ]
