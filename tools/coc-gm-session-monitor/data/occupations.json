@@ -1,0 +1,9933 @@
+[
+ {
+  "id": "butler_pulp",
+  "name": "執事",
+  "ruleType": "pulp",
+  "source": "パルプクトゥルフ",
+  "sourceShort": "パルプクトゥルフ",
+  "page": "p.x",
+  "occupationCategory": "労働・サービス系",
+  "skills": [
+   "応急手当",
+   "鑑定もしくは経理",
+   "聞き耳",
+   "芸術／製作（任意の分野、例：料理、裁縫、理髪）",
+   "心理学",
+   "目星",
+   "ほかの言語",
+   "個人的な専門または時代に関連する任意のほかの2つの技能"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～40%（雇い主の地位と＜信用＞で変化する）",
+  "description": "主人や家の管理を支える、知識と社交性を備えた職業サンプル。",
+  "alliesExample": "ほかの家庭の給仕係、地元のビジネスマン、店員。"
+ },
+ {
+  "id": "animal_therapist_2015",
+  "name": "アニマルセラピスト",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "聞き耳",
+   "心理学",
+   "精神分析",
+   "生物学",
+   "跳躍",
+   "追跡",
+   "博物学"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
+  "special": "動物が懐きやすい。"
+ },
+ {
+  "id": "nurse_2015",
+  "name": "看護師",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "科学",
+   "生物学",
+   "応急手当",
+   "薬学",
+   "心理学",
+   "聞き耳",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "言いくるめ または 説得",
+    "choose": 1,
+    "options": [
+     "言いくるめ",
+     "説得"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "信用に＋10%のボーナス。患者に対する説得に＋10%のボーナス。"
+ },
+ {
+  "id": "emergency_medical_technician_2015",
+  "name": "救急救命士",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学",
+   "鍵開け",
+   "機械修理",
+   "電気修理",
+   "登攀"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
+  "special": "人間や自然界の動物の死体を見ても正気度ポイントを失わない。ただし、超自然的な原因で死亡していた場合は通常通り正気度ポイントを失う。"
+ },
+ {
+  "id": "plastic_surgeon_2015",
+  "name": "形成外科医",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "経理",
+   "心理学",
+   "説得",
+   "値切り",
+   "薬学",
+   "ほかの言語（英語）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "APP＋1。"
+ },
+ {
+  "id": "surgeon_or_dentist_2015",
+  "name": "外科医 or 歯科医",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "経理",
+   "信用",
+   "生物学",
+   "説得",
+   "薬学",
+   "ほかの言語（英語）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "DEX＋1。"
+ },
+ {
+  "id": "psychiatrist_2015",
+  "name": "精神科医",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "科学",
+   "心理学",
+   "精神分析",
+   "生物学",
+   "説得",
+   "薬学",
+   "ほかの言語"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20 または EDU×10＋APP×10",
+  "special": "1件の狂気において精神分析ロールに失敗しても、環境を整えたり投薬を行うことで、再度精神分析ロールを試みることができる。"
+ },
+ {
+  "id": "underground_doctor_2015",
+  "name": "闇医者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "経理",
+   "説得",
+   "法律",
+   "薬学",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20 または EDU×10＋DEX×10",
+  "special": "不十分な器具や設備でも、有り合わせの道具で十分な応急手当を行える。"
+ },
+ {
+  "id": "coast_guard_2015",
+  "name": "海上保安官",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "機械修理",
+   "重機械操作",
+   "信用",
+   "操縦（船舶）",
+   "登攀",
+   "ナビゲート",
+   "法律",
+   "サバイバル（海）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
+  "special": "目星に＋10%のボーナス。"
+ },
+ {
+  "id": "forensic_scientist_2015",
+  "name": "科学捜査研究員",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "医学",
+   "科学",
+   "コンピューター",
+   "写真術",
+   "人類学",
+   "生物学",
+   "法律",
+   "薬学"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
+  "special": "人間や自然界の動物の死体を見ても正気度ポイントを失わない。ただし、超自然的な原因で死亡していた場合は通常通り正気度ポイントを失う。"
+ },
+ {
+  "id": "mountain_rescue_worker_2015",
+  "name": "山岳救助隊員",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "軍事・警備系",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "跳躍",
+   "追跡",
+   "登攀",
+   "ナビゲート",
+   "サバイバル（山）",
+   "ほかの言語"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
+  "special": "高所恐怖症でない限り、高所で恐怖を感じることはない。"
+ },
+ {
+  "id": "firefighter_2015",
+  "name": "消防士",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "運転（自動車）",
+   "応急手当",
+   "回避",
+   "機械修理",
+   "重機械操作",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
+  "special": "STR＋1またはCON＋1。炎に対する恐怖心を克服している。"
+ },
+ {
+  "id": "artist_basic_2015",
+  "name": "芸術家（基本）",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "芸術・創作系",
+  "skills": [
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "言いくるめ または 説得",
+    "choose": 1,
+    "options": [
+     "言いくるめ",
+     "説得"
+    ]
+   },
+   {
+    "label": "芸術（任意） または 製作（任意）",
+    "choose": 1,
+    "options": [
+     "芸術（任意）",
+     "製作（任意）"
+    ]
+   },
+   {
+    "label": "歴史 または 博物学",
+    "choose": 1,
+    "options": [
+     "歴史",
+     "博物学"
+    ]
+   },
+   {
+    "label": "次の技能から3つ選択",
+    "choose": 3,
+    "options": [
+     "コンピューター",
+     "写真術",
+     "生物学",
+     "天文学",
+     "芸術（任意）",
+     "製作（任意）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋POW×10",
+  "special": "専門とする分野の芸術または製作技能に＋10%のボーナス。"
+ },
+ {
+  "id": "dancer_2015",
+  "name": "ダンサー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "芸術・創作系",
+  "skills": [
+   "回避",
+   "芸術（ダンス）",
+   "忍び歩き",
+   "跳躍",
+   "登攀",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋POW×10",
+  "special": "芸術（ダンス）に＋10%のボーナス。回避に＋10%のボーナス。"
+ },
+ {
+  "id": "designer_2015",
+  "name": "デザイナー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "芸術・創作系",
+  "skills": [
+   "コンピューター",
+   "心理学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "言いくるめ または 説得",
+    "choose": 1,
+    "options": [
+     "言いくるめ",
+     "説得"
+    ]
+   },
+   {
+    "label": "芸術（任意） または 製作（任意）",
+    "choose": 1,
+    "options": [
+     "芸術（任意）",
+     "製作（任意）"
+    ]
+   },
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20 または EDU×10＋POW×10",
+  "special": "流行に敏感。感受性が高く、絵画や彫刻などに込められた暗喩に気づきやすい。"
+ },
+ {
+  "id": "fashion_artist_2015",
+  "name": "ファッション系芸術家",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "心理学",
+   "値切り",
+   "変装",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "言いくるめ または 説得",
+    "choose": 1,
+    "options": [
+     "言いくるめ",
+     "説得"
+    ]
+   },
+   {
+    "label": "芸術（任意） または 製作（任意）",
+    "choose": 1,
+    "options": [
+     "芸術（任意）",
+     "製作（任意）"
+    ]
+   },
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋POW×10",
+  "special": "流行に敏感。相手の服装を見ただけで、社会的地位や収入などがわかる。さりげないアクセサリーの価値もわかる。"
+ },
+ {
+  "id": "jsdf_ground_member_2015",
+  "name": "自衛官（陸上自衛隊員）",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "軍事・警備系",
+  "skills": [
+   "応急手当",
+   "回避",
+   "隠れる"
+  ],
+  "skillOptions": [
+   {
+    "label": "サバイバル（山 または 砂漠）",
+    "choose": 1,
+    "options": [
+     "サバイバル（山）",
+     "サバイバル（砂漠）"
+    ]
+   },
+   {
+    "label": "任意の近接戦技能",
+    "choose": 1,
+    "options": [
+     "こぶし（パンチ）",
+     "キック",
+     "組み付き",
+     "頭突き",
+     "武道（任意）",
+     "日本刀",
+     "ナイフ",
+     "杖"
+    ]
+   },
+   {
+    "label": "任意の火器技能",
+    "choose": 1,
+    "options": [
+     "拳銃",
+     "サブマシンガン",
+     "ショットガン",
+     "マシンガン",
+     "ライフル",
+     "砲"
+    ]
+   },
+   {
+    "label": "次の技能から2つ選択",
+    "choose": 2,
+    "options": [
+     "機械修理",
+     "忍び歩き",
+     "水泳",
+     "登攀",
+     "ほかの言語",
+     "パラシュート",
+     "重機械操作",
+     "砲"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
+  "special": "幹部自衛官（士官）：軍事や戦闘に関する説得に＋10%のボーナス。その他の自衛官（下士官・兵）：STR＋1またはCON＋1。"
+ },
+ {
+  "id": "jsdf_maritime_member_2015",
+  "name": "自衛官（海上自衛隊員･艦上勤務）",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "軍事・警備系",
+  "skills": [
+   "応急手当",
+   "重機械操作",
+   "水泳",
+   "操縦（ボート）",
+   "ナビゲート",
+   "サバイバル（海）"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から2つ選択",
+    "choose": 2,
+    "options": [
+     "機械修理",
+     "電気修理",
+     "任意の近接戦技能",
+     "任意の火器技能",
+     "砲"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
+  "special": "幹部自衛官（士官）：軍事や戦闘に関する説得に＋10%のボーナス。その他の自衛官（下士官・兵）：STR＋1またはCON＋1。"
+ },
+ {
+  "id": "jsdf_pilot_2015",
+  "name": "自衛官（自衛隊パイロット･陸海空）",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "交通系",
+  "skills": [
+   "機械修理",
+   "重機械操作",
+   "操縦（戦闘機、大型機、ヘリコプターなど）",
+   "電気修理",
+   "天文学",
+   "ナビゲート",
+   "パラシュート"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "幹部自衛官（士官）：軍事や戦闘に関する説得に＋10%のボーナス。その他の自衛官（下士官・兵）：STR＋1またはCON＋1。"
+ },
+ {
+  "id": "pmc_member_2015",
+  "name": "民間軍事会社メンバー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "軍事・警備系",
+  "skills": [
+   "回避",
+   "隠れる",
+   "忍び歩き"
+  ],
+  "skillOptions": [
+   {
+    "label": "水泳 または 登攀",
+    "choose": 1,
+    "options": [
+     "水泳",
+     "登攀"
+    ]
+   },
+   {
+    "label": "任意の近接戦技能",
+    "choose": 1,
+    "options": [
+     "こぶし（パンチ）",
+     "キック",
+     "組み付き",
+     "頭突き",
+     "武道（任意）",
+     "ナイフ"
+    ]
+   },
+   {
+    "label": "任意の火器技能",
+    "choose": 1,
+    "options": [
+     "拳銃",
+     "サブマシンガン",
+     "ショットガン",
+     "マシンガン",
+     "ライフル"
+    ]
+   },
+   {
+    "label": "次の技能から2つ選択",
+    "choose": 2,
+    "options": [
+     "応急手当",
+     "機械修理",
+     "サバイバル（山）",
+     "サバイバル（砂漠）",
+     "ほかの言語"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
+  "special": "人類学に＋10%のボーナス。"
+ },
+ {
+  "id": "athlete_dex_2015",
+  "name": "DEX系アスリート",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "競技系",
+  "skills": [
+   "忍び歩き",
+   "回避",
+   "芸術（任意のスポーツ競技）",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から3つ選択",
+    "choose": 3,
+    "options": [
+     "応急手当",
+     "乗馬",
+     "水泳",
+     "こぶし（パンチ）",
+     "キック",
+     "頭突き",
+     "組み付き",
+     "武道（任意）",
+     "日本刀",
+     "薙刀",
+     "杖",
+     "弓",
+     "アーチェリー",
+     "拳銃",
+     "ライフル",
+     "ショットガン"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "CON、STR、SIZ、DEXのいずれかに＋1。EDUに－1。",
+  "note": "テニス、野球、サッカー、エアロ、ヨガ、スポーツトレーナーなど。"
+ },
+ {
+  "id": "athlete_str_2015",
+  "name": "STR系アスリート",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "競技系",
+  "skills": [
+   "回避",
+   "芸術（任意のスポーツ競技）",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から3つ選択",
+    "choose": 3,
+    "options": [
+     "応急手当",
+     "乗馬",
+     "水泳",
+     "こぶし（パンチ）",
+     "キック",
+     "頭突き",
+     "組み付き",
+     "武道（任意）",
+     "日本刀",
+     "薙刀",
+     "杖",
+     "弓",
+     "アーチェリー",
+     "拳銃",
+     "ライフル",
+     "ショットガン"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋STR×10",
+  "special": "CON、STR、SIZ、DEXのいずれかに＋1。EDUに－1。",
+  "note": "力士、レスラーなど。"
+ },
+ {
+  "id": "athlete_con_2015",
+  "name": "CON系アスリート",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "競技系",
+  "skills": [
+   "回避",
+   "芸術（任意のスポーツ競技）",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から3つ選択",
+    "choose": 3,
+    "options": [
+     "応急手当",
+     "乗馬",
+     "水泳",
+     "こぶし（パンチ）",
+     "キック",
+     "頭突き",
+     "組み付き",
+     "武道（任意）",
+     "日本刀",
+     "薙刀",
+     "杖",
+     "弓",
+     "アーチェリー",
+     "拳銃",
+     "ライフル",
+     "ショットガン"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋CON×10",
+  "special": "CON、STR、SIZ、DEXのいずれかに＋1。EDUに－1。",
+  "note": "長距離走選手など。"
+ },
+ {
+  "id": "adventurer_professor_2015",
+  "name": "冒険家教授",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "応急手当",
+   "説得",
+   "跳躍",
+   "登攀",
+   "図書館",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "専門の技能として2つ選択",
+    "choose": 2,
+    "options": [
+     "考古学",
+     "地質学",
+     "歴史"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋CON×10",
+  "special": "研究分野における目星に＋20%のボーナス。"
+ },
+ {
+  "id": "critic_2015",
+  "name": "評論家",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "信用",
+   "心理学",
+   "説得",
+   "図書館",
+   "値切り",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "専門分野として2つ選択",
+    "choose": 2,
+    "options": [
+     "オカルト",
+     "博物学",
+     "歴史"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "専門分野における説得に＋10%のボーナス。"
+ },
+ {
+  "id": "idol_music_talent_2015",
+  "name": "アイドル・音楽タレント",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "言いくるめ",
+   "芸術（歌唱）",
+   "芸術（ダンス）",
+   "心理学",
+   "説得",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋APP×10",
+  "special": "ファンに対する説得に＋20%のボーナス。"
+ },
+ {
+  "id": "announcer_2015",
+  "name": "アナウンサー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "言いくるめ",
+   "信用",
+   "心理学",
+   "説得",
+   "芸術（アナウンス）",
+   "図書館",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20 または EDU×10＋APP×10",
+  "special": "本心を隠すのが上手い。相手の心理学に－10%のペナルティー。"
+ },
+ {
+  "id": "comedian_2015",
+  "name": "コメディアン",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "心理学",
+   "芸術（物語）",
+   "芸術（演劇）",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "言いくるめに＋10%のボーナス。"
+ },
+ {
+  "id": "sports_talent_2015",
+  "name": "スポーツタレント",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "競技系",
+  "skills": [
+   "言いくるめ",
+   "心理学",
+   "芸術（演劇）",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "跳躍 または 登攀",
+    "choose": 1,
+    "options": [
+     "跳躍",
+     "登攀"
+    ]
+   },
+   {
+    "label": "任意の素手の近接戦技能",
+    "choose": 1,
+    "options": [
+     "こぶし（パンチ）",
+     "キック",
+     "組み付き",
+     "頭突き"
+    ]
+   },
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋CON×10 または EDU×10＋STR×10",
+  "special": "CON＋1 または 回避に＋10%のボーナス。EDUに－1。"
+ },
+ {
+  "id": "commentator_2015",
+  "name": "コメンテーター",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "信用",
+   "心理学",
+   "説得",
+   "図書館",
+   "値切り"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20 または EDU×10＋APP×10",
+  "special": "本心を隠すのが上手い。相手の心理学に－10%のペナルティー。"
+ },
+ {
+  "id": "internet_talent_2015",
+  "name": "ネットタレント",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "コンピューター",
+   "心理学",
+   "説得",
+   "電気修理"
+  ],
+  "skillOptions": [
+   {
+    "label": "芸術（歌唱、演劇、ダンス、楽器演奏など）",
+    "choose": 1,
+    "options": [
+     "芸術（歌唱）",
+     "芸術（演劇）",
+     "芸術（ダンス）",
+     "芸術（楽器演奏）"
+    ]
+   },
+   {
+    "label": "個人的な関心の技能3つ",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "APP＋1 または CON＋1。ネット上のうわさ話に関する図書館に＋10%のボーナス。"
+ },
+ {
+  "id": "actor_2015",
+  "name": "俳優",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "言いくるめ",
+   "運転（自動車）",
+   "芸術（演劇）",
+   "心理学",
+   "説得",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋APP×10",
+  "special": "APP＋1。ファンに対する信用に＋10%のボーナス。"
+ },
+ {
+  "id": "producer_manager_2015",
+  "name": "プロデューサー・マネージャー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "言いくるめ",
+   "運転（自動車）",
+   "隠れる",
+   "聞き耳",
+   "忍び歩き",
+   "値切り",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋POW×10",
+  "special": "テレビ局にコネを持っており、自由に出入りできる。うまくすれば、有名人にも近づける。"
+ },
+ {
+  "id": "ghost_hunter_2015",
+  "name": "ゴーストハンター",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "オカルト",
+   "科学",
+   "機械修理",
+   "写真術",
+   "生物学",
+   "説得",
+   "電気修理",
+   "物理学"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "超常現象に関する目星に＋10%のボーナス。"
+ },
+ {
+  "id": "fortune_teller_spiritualist_medium_2015",
+  "name": "占い師・スピリチュアリスト・霊媒師",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "言いくるめ",
+   "オカルト",
+   "芸術（演劇）",
+   "信用",
+   "心理学",
+   "説得",
+   "値切り"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
+  "special": "オカルトを信じている人に対する言いくるめや説得に＋10%のボーナス。"
+ },
+ {
+  "id": "butler_maid_2015",
+  "name": "執事・メイド",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "経理",
+   "心理学",
+   "目星",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "言いくるめ または 説得",
+    "choose": 1,
+    "options": [
+     "言いくるめ",
+     "説得"
+    ]
+   },
+   {
+    "label": "芸術 または 製作（ワイン鑑定、料理、裁縫、掃除など）",
+    "choose": 1,
+    "options": [
+     "芸術（ワイン鑑定）",
+     "製作（料理）",
+     "製作（裁縫）",
+     "製作（掃除）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "主人のそばに控えていれば、主人の言いくるめと信用に＋10%のボーナスを与える。"
+ },
+ {
+  "id": "salesperson_2015",
+  "name": "セールスマン",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "言いくるめ",
+   "運転（自動車）",
+   "芸術（演技）",
+   "経理",
+   "心理学",
+   "説得",
+   "値切り"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
+  "special": "自分の商材に関する言いくるめと説得に＋10%のボーナス。"
+ },
+ {
+  "id": "customer_service_worker_2015",
+  "name": "対面接客業",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "言いくるめ",
+   "回避",
+   "聞き耳",
+   "経理",
+   "心理学",
+   "説得",
+   "値切り",
+   "目星"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
+  "special": "勤務時など完璧な身だしなみを整えている際はAPP＋2の補正が入る（技能ポイントは増えない）。"
+ },
+ {
+  "id": "mechanic_2015",
+  "name": "メカニック",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "登攀",
+   "運転（自動車）",
+   "電気修理",
+   "機械修理",
+   "重機械操作"
+  ],
+  "skillOptions": [
+   {
+    "label": "芸術 または 製作（大工、溶接、配管など）",
+    "choose": 1,
+    "options": [
+     "芸術（任意）",
+     "製作（大工）",
+     "製作（溶接）",
+     "製作（配管）"
+    ]
+   },
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20",
+  "special": "自分の専門分野の構造物や製品であれば、一通り見れば、その構造や不自然な点に気付くことができる。"
+ },
+ {
+  "id": "cook_2015",
+  "name": "料理人",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "科学",
+   "生物学",
+   "博物学",
+   "目星",
+   "ほかの言語",
+   "歴史（特に料理関係）"
+  ],
+  "skillOptions": [
+   {
+    "label": "芸術 または 製作（料理）",
+    "choose": 1,
+    "options": [
+     "芸術（料理）",
+     "製作（料理）"
+    ]
+   },
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "肉切り包丁",
+     "小型ナイフ",
+     "小さい棍棒"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "専門のサービスを提供し、かつ芸術または製作（料理）に成功すれば、信用や説得などに＋10%のボーナス。"
+ },
+ {
+  "id": "gambler_2015",
+  "name": "ギャンブラー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "言いくるめ",
+   "隠す",
+   "聞き耳",
+   "芸術（演劇）",
+   "経理",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋DEX×10",
+  "special": "ギャンブルの際、幸運に＋10%のボーナス。"
+ },
+ {
+  "id": "financial_criminal_2015",
+  "name": "経済犯罪者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "言いくるめ",
+   "経理",
+   "コンピューター",
+   "信用",
+   "心理学",
+   "説得",
+   "値切り",
+   "法律"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20",
+  "special": "年収が＋50%アップ。"
+ },
+ {
+  "id": "street_rogue_2015",
+  "name": "ストリート・ローグ",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "言いくるめ",
+   "隠れる",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から4つ選択",
+    "choose": 4,
+    "options": [
+     "芸術（ダンス）",
+     "芸術（ファッション）",
+     "跳躍",
+     "投擲",
+     "登攀",
+     "変装",
+     "任意の素手の戦闘技能",
+     "ナイフ"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
+  "special": "地元の道や地元の裏のルールに精通している。"
+ },
+ {
+  "id": "cyber_criminal_2015",
+  "name": "ネット犯罪者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "コンピューター",
+   "心理学",
+   "芸術（ハッキング）",
+   "製作（コンピューターウイルス）",
+   "図書館",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "CON－1。ネット上のうわさ話に関する図書館と製作（コンピューターウイルス）に＋10%のボーナス。"
+ },
+ {
+  "id": "bodyguard_hitman_2015",
+  "name": "用心棒",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "軍事・警備系",
+  "skills": [
+   "鍵開け",
+   "隠れる",
+   "忍び歩き",
+   "心理学",
+   "追跡",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意の近接戦技能",
+    "choose": 1,
+    "options": [
+     "こぶし（パンチ）",
+     "キック",
+     "組み付き",
+     "頭突き",
+     "武道（任意）",
+     "ナイフ",
+     "日本刀",
+     "杖"
+    ]
+   },
+   {
+    "label": "任意の火器技能",
+    "choose": 1,
+    "options": [
+     "拳銃",
+     "サブマシンガン",
+     "ショットガン",
+     "マシンガン",
+     "ライフル"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋STR×10 または EDU×10＋DEX×10",
+  "special": "人間や自然界の動物の死体を見ても正気度ポイントを失わない。ただし、超自然的な原因で死亡していた場合は通常通り正気度ポイントを失う。"
+ },
+ {
+  "id": "cultist_2015",
+  "name": "狂信者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "note": "宇宙的恐怖に関わる存在を信仰する探索者の敵となる人間のこと。基本非推奨。詳細はクトゥルフ神話TRPG2015 p.58～p.62を参照。"
+ },
+ {
+  "id": "elected_official_2015",
+  "name": "公選職",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "芸術（握手）",
+   "心理学",
+   "説得",
+   "法律",
+   "歴史",
+   "母国語"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋APP×10",
+  "special": "信用に＋10%のボーナス。自分の選挙区であれば信用にさらに＋10%のボーナス。",
+  "note": "都道府県や市区町村の長や議員、国会議員など。"
+ },
+ {
+  "id": "human_mountain_2015",
+  "name": "人間山脈",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "軍事・警備系",
+  "skills": [
+   "投擲",
+   "武道"
+  ],
+  "skillOptions": [
+   {
+    "label": "素手の近接戦技能2つ",
+    "choose": 2,
+    "options": [
+     "こぶし（パンチ）",
+     "キック",
+     "組み付き",
+     "頭突き"
+    ]
+   },
+   {
+    "label": "個人的な関心の技能3つ",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋SIZ×10",
+  "special": "SIZ＋1。回避、隠れる、忍び歩きに－20%のペナルティー。"
+ },
+ {
+  "id": "game_tester_2015",
+  "name": "テストプレイヤー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "その他",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "芸術（ゲーム）",
+   "コンピューター",
+   "電気修理",
+   "値切り"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "仕事で携わったゲームのファンに対して言いくるめと信用に＋10%のボーナス。"
+ },
+ {
+  "id": "video_journalist_2015",
+  "name": "ビデオジャーナリスト",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "言いくるめ",
+   "隠す",
+   "写真術",
+   "電気修理",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から2つ選択",
+    "choose": 2,
+    "options": [
+     "運転（自動車）",
+     "隠れる",
+     "ナビゲート"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "自分のビデオの視聴者に対する言いくるめと心理学に＋10%のボーナス。"
+ },
+ {
+  "id": "doctor_updated_2015",
+  "name": "医師",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "経理",
+   "信用",
+   "生物学",
+   "説得",
+   "薬学",
+   "ほかの言語（英語、ラテン語、ドイツ語）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20",
+  "special": "信用に＋10%のボーナス。"
+ },
+ {
+  "id": "engineer_updated_2015",
+  "name": "エンジニア",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "機械修理",
+   "コンピューター",
+   "重機械操作",
+   "電気修理",
+   "図書館",
+   "物理学",
+   "ほかの言語（英語）"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "科学",
+     "地質学",
+     "電子工学"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "自分の専門分野の構造物や製品であれば、歴史上の古いものでも構造や異物や図面などから、その構造や設計思想を理解することができる。"
+ },
+ {
+  "id": "police_detective_updated_2015",
+  "name": "警官、刑事",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "心理学",
+   "説得",
+   "追跡",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "運転（二輪車）",
+     "信用",
+     "組み付き",
+     "武道（柔道）",
+     "日本刀",
+     "拳銃",
+     "杖"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×20 または EDU×10＋STR×10",
+  "special": "制服を着ているか、警察手帳を提示すれば、信用に＋20%のボーナス。ただし、何らかの理由で警察に敵意を抱いている者に対しては適用されない。"
+ },
+ {
+  "id": "antiquarian_updated_2015",
+  "name": "古物研究家",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "その他",
+  "skills": [
+   "芸術（任意）",
+   "コンピューター",
+   "製作（古書修復、古美術修復など）",
+   "図書館",
+   "値切り",
+   "ほかの言語（英語、漢文、ラテン語など）",
+   "目星",
+   "歴史"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "古物に関する言いくるめと説得に＋10%のボーナス。"
+ },
+ {
+  "id": "computer_technician_updated_2015",
+  "name": "コンピューター技術者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "言いくるめ",
+   "経理",
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館",
+   "物理学",
+   "ほかの言語（英語、その他）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "コンピューターに＋10%のボーナス。"
+ },
+ {
+  "id": "writer_updated_2015",
+  "name": "作家",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "オカルト",
+   "芸術（トリビア知識、詩的表現など）",
+   "心理学",
+   "説得",
+   "図書館",
+   "ほかの言語（英語など）",
+   "母国語",
+   "歴史"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "作品の得意分野（歴史、SF、法廷、心理サスペンスなど）としている技能に＋10%のボーナス。"
+ },
+ {
+  "id": "journalist_updated_2015",
+  "name": "ジャーナリスト",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "言いくるめ",
+   "写真術",
+   "心理学",
+   "説得",
+   "図書館",
+   "母国語",
+   "ほかの言語（英語など）",
+   "歴史"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "真実が隠蔽された報道を目ざとく見分けることができる。"
+ },
+ {
+  "id": "religious_worker_updated_2015",
+  "name": "宗教家",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "オカルト・宗教系",
+  "skills": [
+   "オカルト",
+   "聞き耳",
+   "経理",
+   "心理学",
+   "説得",
+   "図書館",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "言いくるめ",
+     "信用",
+     "ほかの言語（漢文、梵語、ラテン語など）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "支援者に対する信用に＋10%のボーナス。"
+ },
+ {
+  "id": "shopkeeper_clerk_updated_2015",
+  "name": "商店主、店員",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "経理",
+   "心理学",
+   "信用",
+   "値切り"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "運転（二輪車）",
+     "コンピューター"
+    ]
+   },
+   {
+    "label": "商品知識として好きな技能を1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋APP×10",
+  "special": "交渉の際、相手の言いくるめと値切りに－10%のペナルティー。"
+ },
+ {
+  "id": "private_detective_updated_2015",
+  "name": "私立探偵",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "言いくるめ",
+   "鍵開け",
+   "心理学",
+   "追跡",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "聞き耳",
+     "写真術",
+     "値切り",
+     "こぶし（パンチ）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
+  "special": "隠密行動が得意。隠れるに＋10%のボーナス。"
+ },
+ {
+  "id": "fisheries_worker_updated_2015",
+  "name": "水産業従事者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "農業従事者",
+  "skills": [
+   "機械修理",
+   "重機械操作",
+   "水泳",
+   "操縦（船舶）",
+   "天文学",
+   "ナビゲート",
+   "博物学",
+   "目星"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "CON＋1。"
+ },
+ {
+  "id": "university_professor_updated_2015",
+  "name": "大学教授",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "信用",
+   "心理学",
+   "説得",
+   "図書館",
+   "値切り",
+   "ほかの言語（英語など）"
+  ],
+  "skillOptions": [
+   {
+    "label": "専門的研究分野として2つ選択",
+    "choose": 2,
+    "options": [
+     "医学",
+     "化学",
+     "考古学",
+     "人類学",
+     "生物学",
+     "地質学",
+     "電子工学",
+     "天文学",
+     "博物学",
+     "物理学",
+     "法律",
+     "歴史"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "信用に＋10%のボーナス。大学の関係者に対しては信用に＋20%のボーナス。"
+ },
+ {
+  "id": "talent_updated_2015",
+  "name": "タレント",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "信用",
+   "心理学",
+   "説得",
+   "芸術（楽器演奏、歌唱、ダンス、演技、司会など）",
+   "変装",
+   "ほかの言語"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "ファンに対して説得に＋20%のボーナス。テレビ局の人間にコネがある。芸能人との交流が広い。",
+  "note": "タレント系職業の項も参照。"
+ },
+ {
+  "id": "parapsychologist_updated_2015",
+  "name": "超心理学者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "オカルト",
+   "人類学",
+   "写真術",
+   "心理学",
+   "精神分析",
+   "図書館",
+   "ほかの言語（英語、ラテン語など）",
+   "歴史"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "オカルトを信じている人に対する言いくるめや説得に＋10%のボーナス。"
+ },
+ {
+  "id": "dilettante_updated_2015",
+  "name": "ディレッタント",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "その他",
+  "skills": [
+   "運転（自動車）",
+   "芸術（音楽、美術、文学、ダンス、スポーツなど）",
+   "信用",
+   "図書館",
+   "法律",
+   "ほかの言語（英語など）"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から2つ選択",
+    "choose": 2,
+    "options": [
+     "乗馬",
+     "写真術",
+     "操縦（航空機）",
+     "操縦（船舶）",
+     "拳銃",
+     "ライフル",
+     "ショットガン",
+     "武道（任意）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20 または EDU×10＋APP×10",
+  "special": "信用に＋10%のボーナス。地元のさまざまな同好会やクラブの会員であり、コネがある。"
+ },
+ {
+  "id": "driver_boat_racer_updated_2015",
+  "name": "ドライバー / ボートレーサー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "交通系",
+  "skills": [
+   "機械修理",
+   "聞き耳",
+   "重機械操作",
+   "電気修理",
+   "ナビゲート",
+   "値切り",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "運転（自動車、二輪車）または操縦（モーターボート）",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "運転（二輪車）",
+     "操縦（モーターボート）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "熟練の「スタント」行為を成功させることができる。衝突や横転を比較的制御しながら安全に行うことも可能。"
+ },
+ {
+  "id": "agriculture_forestry_worker_updated_2015",
+  "name": "農林業作業者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "農業従事者",
+  "skills": [
+   "応急手当",
+   "機械修理",
+   "重機械操作",
+   "製作（農作物、畜産、養蜂など）",
+   "追跡",
+   "電気修理",
+   "博物学"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "杖",
+     "ライフル",
+     "ショットガン",
+     "チェーンソー"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
+  "special": "CON＋1またはSTR＋1。"
+ },
+ {
+  "id": "pilot_updated_2015",
+  "name": "パイロット",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "交通系",
+  "skills": [
+   "機械修理",
+   "重機械操作",
+   "電気修理",
+   "操縦（民間プロペラ機、民間ジェット機、定期旅客機、ジェット戦闘機、ヘリコプター、飛行船）",
+   "天文学",
+   "ナビゲート",
+   "物理学",
+   "ほかの言語（英語、その他）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "異性に対してAPP＋1。"
+ },
+ {
+  "id": "businessperson_updated_2015",
+  "name": "ビジネスマン",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "言いくるめ",
+   "経理",
+   "コンピューター",
+   "信用",
+   "説得",
+   "値切り",
+   "法律",
+   "ほかの言語（英語、その他ビジネス相手の国の言語）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20",
+  "special": "経理に＋10%のボーナス。"
+ },
+ {
+  "id": "lawyer_updated_2015",
+  "name": "法律家",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "言いくるめ",
+   "経理",
+   "信用",
+   "心理学",
+   "説得",
+   "図書館",
+   "値切り",
+   "法律"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20",
+  "special": "信用および法律に＋10%のボーナス。"
+ },
+ {
+  "id": "yakuza_member_updated_2015",
+  "name": "暴力団団員",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "その他",
+  "skills": [
+   "言いくるめ",
+   "隠す",
+   "芸術（刺青彫り、イカサマ）",
+   "心理学",
+   "値切り",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から2つ選択",
+    "choose": 2,
+    "options": [
+     "隠れる",
+     "こぶし（パンチ）",
+     "キック",
+     "組み付き",
+     "武道（任意）",
+     "日本刀",
+     "ナイフ",
+     "拳銃"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
+  "special": "EDU－1、STR＋1。"
+ },
+ {
+  "id": "wanderer_updated_2015",
+  "name": "放浪者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "探索・冒険系",
+  "skills": [
+   "言いくるめ",
+   "隠れる",
+   "聞き耳",
+   "忍び歩き",
+   "心理学",
+   "値切り",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "運転（二輪車）",
+     "芸術（ギャンブル）",
+     "ほかの言語（英語など）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋DEX×10 または EDU×10＋STR×10",
+  "special": "子供に対する言いくるめと心理学に＋10%のボーナス。"
+ },
+ {
+  "id": "musician_updated_2015",
+  "name": "ミュージシャン",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "芸術・創作系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "芸術（歌唱、楽器演奏）",
+   "製作（作詞、作曲）",
+   "説得",
+   "心理学",
+   "値切り",
+   "ほかの言語（英語など）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10",
+  "special": "パフォーマンス成功時、言いくるめと説得に＋10%のボーナス。ファンに対してさらに＋10%のボーナス。"
+ },
+ {
+  "id": "mental_therapist_updated_2015",
+  "name": "メンタルセラピスト",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "言いくるめ",
+   "芸術（絵画、楽器演奏、歌唱、アロマなど）",
+   "信用",
+   "心理学",
+   "精神分析",
+   "説得",
+   "法律",
+   "ほかの言語（英語、ドイツ語など）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20",
+  "special": "自分の患者に対する説得に＋20%のボーナス。"
+ },
+ {
+  "id": "salesperson_playing_guide",
+  "name": "外交販売員／セールスマン",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "運転（自動車）",
+   "聞き耳",
+   "経理",
+   "心理学"
+  ],
+  "skillOptions": [
+   {
+    "label": "隠密 または 手さばき",
+    "choose": 1,
+    "options": [
+     "隠密",
+     "手さばき"
+    ]
+   },
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "9～40％",
+  "description": "多くのビジネスにおいて欠かせない存在であり、雇い主の商品やサービスを宣伝したり販売したりする職業。",
+  "alliesExample": "同じ区域内のビジネス、お気に入りの顧客"
+ },
+ {
+  "id": "scientist_playing_guide",
+  "name": "科学者／サイエンティスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "目星",
+   "ほかの言語",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意の専門分野の〈科学〉を3つ",
+    "choose": 3,
+    "options": [
+     "科学（天文学）",
+     "科学（生物学）",
+     "科学（化学）",
+     "科学（地質学）",
+     "科学（数学）",
+     "科学（物理学）",
+     "科学（薬学）",
+     "科学（植物学）",
+     "科学（動物学）",
+     "科学（専門分野）"
+    ]
+   },
+   {
+    "label": "コンピューター または 図書館",
+    "choose": 1,
+    "options": [
+     "コンピューター",
+     "図書館"
+    ]
+   },
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9〜50%",
+  "description": "企業や大学に雇われ、研究を行なう職業。1つの科学分野を専門にしていても、複数の分野に精通していることがある。",
+  "alliesExample": "ほかの科学者や教員、大学、現在および過去の雇い主。"
+ },
+ {
+  "id": "student_intern_playing_guide",
+  "name": "学生／インターン",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "聞き耳",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "ほかの言語 または 母国語",
+    "choose": 1,
+    "options": [
+     "ほかの言語",
+     "母国語"
+    ]
+   },
+   {
+    "label": "専攻分野として3つの技能",
+    "choose": 3,
+    "options": [
+     "専攻分野に関連する技能"
+    ]
+   },
+   {
+    "label": "個人的な専門または時代に関連する任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5〜10%",
+  "description": "カレッジもしくは大学に在籍する学生、あるいは会社に雇われて実習訓練を受けている人。",
+  "alliesExample": "教員やほかの学生。一方でインターンはビジネス関係者も知っているだろう。"
+ },
+ {
+  "id": "cult_leader_playing_guide",
+  "name": "カルト指導者／Cult Leader",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "オカルト・宗教系",
+  "skills": [
+   "オカルト",
+   "経理",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "個人的な専門に関連する任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "30〜60%",
+  "description": "教義を固く信じている者、あるいは金と権力のために教義を授ける者など、カルトを導く指導者。",
+  "alliesExample": "信徒の大多数はありふれた人々だが、リーダーのカリスマ性が高ければ、映画スターや金持ちの寡婦、有名人といった信徒を得る可能性が高くなる。"
+ },
+ {
+  "id": "book_dealer_playing_guide",
+  "name": "書籍商／Book Dealer",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "運転（自動車）",
+   "鑑定",
+   "経理",
+   "図書館",
+   "歴史",
+   "母国語",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜40％",
+  "description": "小売店のオーナー、あるいは専門書だけを通信販売で扱うなど、本を商う職業。",
+  "alliesExample": "書誌学者、ほかの書籍商、図書館や大学、顧客。"
+ },
+ {
+  "id": "psychologist_psychoanalyst_playing_guide",
+  "name": "心理学者／精神分析学者",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "聞き耳",
+   "経理",
+   "心理学",
+   "精神分析",
+   "説得",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "学術的もしくは個人的な専門または時代に関連する任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜40%",
+  "description": "心理療法やカウンセリング、組織心理学、心理学研究、教育などを担う専門家。",
+  "alliesExample": "心理学分野、患者"
+ },
+ {
+  "id": "stuntman_playing_guide",
+  "name": "スタントマン／Stuntman",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "その他",
+  "skills": [
+   "応急手当",
+   "回避",
+   "近接戦闘",
+   "水泳",
+   "跳躍",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "機械修理 または 電気修理",
+    "choose": 1,
+    "options": [
+     "機械修理",
+     "電気修理"
+    ]
+   },
+   {
+    "label": "以下から1つの技能",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "乗馬",
+     "ダイビング"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "10〜50%",
+  "description": "テレビや映画などで危険なアクションを担当する職業。現代では組合に加入し、資格を証明することも多い。",
+  "alliesExample": "映画・テレビ業界、さまざまな発破屋や花火師、役者や監督。"
+ },
+ {
+  "id": "diver_playing_guide",
+  "name": "ダイバー／Diver",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "探索・冒険系",
+  "skills": [
+   "応急手当",
+   "科学（生物学）",
+   "機械修理",
+   "水泳",
+   "操縦（ボート）",
+   "ダイビング",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門または時代的な専門として任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "9〜30%",
+  "description": "軍組織や法執行機関、民間の潜水漁、サルベージ、自然保護、宝探しなどに従事する潜水の専門家。",
+  "alliesExample": "沿岸警備隊（海上保安庁）、船長、軍人、法執行機関、密輸人。"
+ },
+ {
+  "id": "mountain_climber_playing_guide",
+  "name": "登山家／Mountain Climber",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "競技系",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "サバイバル（山岳）",
+   "跳躍",
+   "追跡",
+   "登攀",
+   "ナビゲート",
+   "ほかの言語"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "30〜60%",
+  "description": "登山指導者、ガイド、アスリート、山岳救助など、山岳環境で活動する職業。",
+  "alliesExample": "ほかの登山家、環境保護団体、後援者、スポンサー、地元の山岳救助員や法執行機関、公園のレンジャー、スポーツクラブ"
+ },
+ {
+  "id": "assassin_playing_guide",
+  "name": "暗殺者",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "隠密",
+   "鍵開け",
+   "機械修理",
+   "近接戦闘",
+   "射撃",
+   "心理学",
+   "電気修理",
+   "変装"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "30〜60％",
+  "description": "裏社会に生き、標的を秘密裏に始末することを専門とする犯罪者職業。",
+  "alliesExample": "ごくわずかで、ほとんどは裏社会の人間。他人は彼らのことを知らない。最高の連中はストリートで身のすくむような名声を勝ち得てしまうかもしれない。"
+ },
+ {
+  "id": "lone_criminal_playing_guide",
+  "name": "一匹狼の犯罪者",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "隠密",
+   "鑑定",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "鍵開け または 機械修理",
+    "choose": 1,
+    "options": [
+     "鍵開け",
+     "機械修理"
+    ]
+   },
+   {
+    "label": "近接戦闘 または 射撃",
+    "choose": 1,
+    "options": [
+     "近接戦闘",
+     "射撃"
+    ]
+   },
+   {
+    "label": "芸術／製作（演技） または 変装",
+    "choose": 1,
+    "options": [
+     "芸術／製作（演技）",
+     "変装"
+    ]
+   },
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋APP×2",
+  "credit": "5〜65％",
+  "description": "組織に強く依存せず、単独または少人数で犯罪行為を行う犯罪者職業。",
+  "alliesExample": "ほかの軽犯罪者、ストリート周りの法執行機関"
+ },
+ {
+  "id": "home_invader_playing_guide",
+  "name": "押し込み強盗",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "隠密",
+   "鑑定",
+   "鍵開け",
+   "聞き耳",
+   "手さばき",
+   "登攀",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "機械修理 または 電気修理",
+    "choose": 1,
+    "options": [
+     "機械修理",
+     "電気修理"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2",
+  "credit": "5〜40％",
+  "description": "住居や建物へ押し入り、盗みや強奪を行う犯罪者職業。",
+  "alliesExample": "故買人、ほかの押し込み強盗"
+ },
+ {
+  "id": "forger_counterfeiter_playing_guide",
+  "name": "偽造犯／偽金造り",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "鑑定",
+   "芸術／製作（文書偽造）",
+   "経理",
+   "手さばき",
+   "図書館",
+   "目星",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門あるいは時代に関連する任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "コンピューター",
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜40％",
+  "description": "文書、金銭、証明書などの偽造を行う犯罪者職業。",
+  "alliesExample": "犯罪組織、ビジネスマン"
+ },
+ {
+  "id": "bank_robber_playing_guide",
+  "name": "銀行強盗",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "威圧",
+   "運転（自動車）",
+   "鍵開け",
+   "近接戦闘",
+   "射撃",
+   "重機械操作"
+  ],
+  "skillOptions": [
+   {
+    "label": "機械修理 または 電気修理",
+    "choose": 1,
+    "options": [
+     "機械修理",
+     "電気修理"
+    ]
+   },
+   {
+    "label": "個人的専門あるいは時代に関連する任意のほかの1つ",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋STR×2 または EDU×2＋DEX×2",
+  "credit": "5〜75％",
+  "description": "銀行や金融機関を襲撃し、金銭を強奪する犯罪者職業。",
+  "alliesExample": "ほかのギャング（現役もしくは引退した）、フリーランスの犯罪者、犯罪組織"
+ },
+ {
+  "id": "fence_playing_guide",
+  "name": "故買人（こかいにん）",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "鑑定",
+   "芸術／製作（偽造）",
+   "経理",
+   "図書館",
+   "目星",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "ほかの1つ",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "20〜40％",
+  "description": "盗品や非合法な品物を売買し、闇市場や合法的な買い手との橋渡しをする犯罪者職業。",
+  "alliesExample": "犯罪組織、商売相手、闇市場および合法的な買い手"
+ },
+ {
+  "id": "con_artist_playing_guide",
+  "name": "詐欺師",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "鑑定",
+   "聞き耳",
+   "芸術／製作（演技）",
+   "心理学",
+   "手さばき"
+  ],
+  "skillOptions": [
+   {
+    "label": "法律 または ほかの言語",
+    "choose": 1,
+    "options": [
+     "法律",
+     "ほかの言語"
+    ]
+   },
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "10〜65％",
+  "description": "言葉や演技、心理操作を用いて相手を欺く犯罪者職業。",
+  "alliesExample": "ほかの詐欺師、フリーランスの犯罪者"
+ },
+ {
+  "id": "bootlegger_gangster_playing_guide",
+  "name": "酒密売人／ギャング",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "運転（自動車）",
+   "隠密",
+   "近接戦闘",
+   "射撃",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2＋STR×2",
+  "credit": "5〜30％",
+  "description": "密造酒や違法な商売、組織犯罪に関わる犯罪者職業。",
+  "alliesExample": "犯罪組織、ストリート周りの法執行機関、地元の商店主"
+ },
+ {
+  "id": "female_criminal_1920s_playing_guide",
+  "name": "女性犯罪者［1920年代］",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "運転（自動車）",
+   "隠密",
+   "聞き耳"
+  ],
+  "skillOptions": [
+   {
+    "label": "近接戦闘（格闘） または 射撃（ピストル）",
+    "choose": 1,
+    "options": [
+     "近接戦闘（格闘）",
+     "射撃（ピストル）"
+    ]
+   },
+   {
+    "label": "芸術／製作（専門分野を選ぶ）",
+    "choose": 1,
+    "options": [
+     "芸術／製作（専門分野）"
+    ]
+   },
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "個人的な専門に関連する任意のほかの1つ",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "10〜80％",
+  "description": "1920年代における犯罪組織や裏社会と関わりを持つ女性犯罪者職業。",
+  "special": "収入はボーイフレンドの収入に依存している。",
+  "alliesExample": "ギャング、法執行機関、地元のビジネスマン"
+ },
+ {
+  "id": "street_punk_playing_guide",
+  "name": "ストリート・パンク",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "隠密",
+   "近接戦闘",
+   "射撃",
+   "跳躍",
+   "手さばき",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "5〜10％",
+  "description": "街頭で活動する若い犯罪者や荒事に慣れた不良の職業。",
+  "alliesExample": "軽犯罪者、ほかのパンク、地元の故売人、そのほか地元のギャングスターにもいるだろうし間違いなく地元の警察にもいる。"
+ },
+ {
+  "id": "smuggler_playing_guide",
+  "name": "密輸人",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "聞き耳",
+   "射撃",
+   "心理学",
+   "手さばき",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "運転（自動車） または 操縦（航空機またはボート）",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "操縦（航空機）",
+     "操縦（ボート）"
+    ]
+   },
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋APP×2 または EDU×2＋DEX×2",
+  "credit": "20〜60％",
+  "description": "品物や人員を秘密裏に運び、税関や法執行機関を避けて活動する犯罪者職業。",
+  "alliesExample": "犯罪組織、沿岸警備隊、税関職員"
+ },
+ {
+  "id": "secretary_playing_guide",
+  "name": "秘書／Secretary",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "労働・サービス系",
+  "skills": [
+   "経理",
+   "図書館",
+   "目星",
+   "心理学",
+   "説得",
+   "魅惑",
+   "聞き耳",
+   "母国語"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+APP×2",
+  "credit": "9〜30%",
+  "description": "企業や事務所において組織を支える中核的な存在。書類整理やスケジュール管理、来客対応や社内外とのやりとりを担う。",
+  "alliesExample": "ほかの事務職、雇われている会社の重役"
+ },
+ {
+  "id": "editor_playing_guide",
+  "name": "編集者／Editor",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "経理",
+   "心理学",
+   "目星",
+   "歴史",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "その他の任意の技能1つ",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜30%",
+  "description": "本や新聞、雑誌の発行に関わり、文章への理解と幅広い人脈を持つ職業。記事のチェックや取材対応など、情報の交通整理を担うこともある。",
+  "alliesExample": "新聞産業、地元の官公庁、専門家、出版者"
+ },
+ {
+  "id": "boxer_wrestler_playing_guide",
+  "name": "ボクサー／レスラー／Boxer / Wrestler",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "威圧",
+   "回避",
+   "近接戦闘（格闘）",
+   "心理学",
+   "跳躍",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門または時代に関連する任意の2技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+STR×2",
+  "credit": "9〜60%",
+  "description": "鍛え抜かれた肉体と精神で観客を魅了する格闘家。犯罪組織やプロモーターとの繋がりを持つこともある。",
+  "alliesExample": "スポーツのプロモーター、ジャーナリスト、犯罪組織、プロのトレーナー"
+ },
+ {
+  "id": "big_game_hunter_playing_guide",
+  "name": "猛獣ハンター／Big Game Hunter",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "探索・冒険系",
+  "skills": [
+   "隠密",
+   "自然",
+   "射撃",
+   "追跡",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "科学分野から1つ",
+    "choose": 1,
+    "options": [
+     "科学（植物学）",
+     "科学（生物学）",
+     "科学（動物学）"
+    ]
+   },
+   {
+    "label": "聞き耳 または 目星",
+    "choose": 1,
+    "options": [
+     "聞き耳",
+     "目星"
+    ]
+   },
+   {
+    "label": "サバイバル または ほかの言語",
+    "choose": 1,
+    "options": [
+     "サバイバル",
+     "ほかの言語"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "20〜50%",
+  "description": "異国の地で猛獣を狩る、サバイバル技術と地理的知識に長けた冒険家。富裕層の依頼や闇市場との関係を持つこともある。",
+  "alliesExample": "外国政府の官吏、猟場の管理人、裕福な顧客、闇市場の売人、動物園のオーナー"
+ },
+ {
+  "id": "unskilled_laborer_playing_guide",
+  "name": "未熟練労働者／Unskilled Laborer",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "運転（自動車）",
+   "応急手当",
+   "機械修理",
+   "近接戦闘",
+   "重機械操作",
+   "電気修理",
+   "投擲"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門あるいは時代に関連する任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9〜30%",
+  "description": "工具、製粉工、紡績工、港湾労働者、道路工事作業者、鉱山労働者、建設作業員などを含む労働者のうち、特別な技能を持たない現場労働者。",
+  "alliesExample": "その産業に従事するほかの労働者や監督。"
+ },
+ {
+  "id": "lumberjack_playing_guide",
+  "name": "木こり／Lumberjack",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "労働・サービス系",
+  "skills": [
+   "応急手当",
+   "回避",
+   "機械修理",
+   "近接戦闘（チェーンソー）",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "科学（生物学または植物学） もしくは 自然",
+    "choose": 1,
+    "options": [
+     "科学（生物学）",
+     "科学（植物学）",
+     "自然"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9〜30%",
+  "description": "林業に従事し、斧やチェーンソーなどを扱いながら森林で働く労働者。",
+  "alliesExample": "林業従事者、野外ガイドや自然保護活動家。"
+ },
+ {
+  "id": "miner_playing_guide",
+  "name": "鉱山労働者／Miner",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "隠密",
+   "科学（地質学）",
+   "機械修理",
+   "重機械操作",
+   "跳躍",
+   "登攀",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門あるいは時代に関連する任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9〜30%",
+  "description": "鉱山で採掘や現場作業に従事し、地質や重機の扱いにも関わる労働者。",
+  "alliesExample": "労働組合員、政治結社。"
+ },
+ {
+  "id": "teacher_coc2020",
+  "name": "教師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.11",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "心理学",
+   "図書館",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "20～50%",
+  "description": "小学校、中学校、高校で教鞭を執る教師。大学教授と比べると児童や生徒と精神的に向き合い、指導する機会が多い。\n任意の技能は教えるのが得意な教科に合わせるとよい。例えば音楽を教えるのが得意な場合は、任意の技能に〈芸術／製作（歌唱または楽器演奏）〉を選ぶとよい。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2026_001",
+  "name": "薬剤師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "応急手当",
+   "科学（化学）",
+   "科学（薬学）",
+   "経理",
+   "心理学",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜60%",
+  "description": "薬の調剤や服薬指導、あるいは新薬の開発などに携わる薬の専門家である。病院や薬局にて医師の処方箋に基づき薬剤を提供するだけでなく、処方内容に疑問があれば医師に照会し、誤薬や重篤な副作用を未然に防ぐ「医療の最終防衛線」としての重責を担う。現代の日本においては、地域の健康相談を広く受け持つ「かかりつけ薬剤師」としての活動も重要視されている。\nまた、製薬会社や研究機関にて新薬の研究開発に携わる薬剤師もいる。\n事件現場においては残留した化学物質の特定や、中毒症状の分析などでその知見を発揮することもあるだろう。",
+  "note": "カテゴリ：医療・保険・福祉系"
+ },
+ {
+  "id": "coc2026_002",
+  "name": "介護事業従事者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "聞き耳",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+STR×2",
+  "credit": "10〜40%",
+  "description": "高齢者施設や訪問介護の現場で、利用者の生活支援や身体介護を行なう専門職である。食事、入浴、排泄などの身体的ケアのみならず、利用者の精神的な安定を図るための精神的ケアも重要な職務となる。\n少子高齢化が進む現代日本において地域コミュニティーと深く関わる立場にあり、住民の生活実態や地域の人間関係について自然と把握することになる。\nまた介護する老人から信じがたい昔話を聞かされることもあるだろう。",
+  "note": "カテゴリ：医療・保険・福祉系"
+ },
+ {
+  "id": "coc2026_003",
+  "name": "理学療法士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（生物学）",
+   "科学（薬学）",
+   "心理学",
+   "精神分析"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4 または EDU×2+STR×2",
+  "credit": "20〜50%",
+  "description": "病気やけが、加齢などによって身体機能が低下した人々に運動療法や物理療法を用いて機能の回復・維持を図るリハビリテーションの専門家。彼らの活躍の場は病院内にとどまらない。在宅介護やスポーツ現場、地域の予防医療など多岐にわたる。患者それぞれのケースに合わせた最適な治療プログラムを立案する能力が求められる。\n患者に寄り添いながら、元気な肉体を取り戻す手伝いをする彼らは、身体のメカニズムと患者の精神面の両方を熟知したスペシャリストと言える。\nしかし、数多の肉体に触れる彼らは、時に不可解な患者と出会うこともあるだろう。肉体的には回復しているにもかかわらず、なぜか機能しない。それは医学の範囲外にある呪いのせいかもしれないのだ。",
+  "note": "カテゴリ：医療・保険・福祉系"
+ },
+ {
+  "id": "coc2026_004",
+  "name": "監察医",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "科学（法医学）",
+   "科学（薬学）",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30〜50%",
+  "description": "伝染病・中毒や災害による遺体のほか、死因が明らかでない死体の検案・解剖を行なう専門の医師を指す。現代日本において監察医制度が導入されている地域は限定的（東京23区や一部の大きな市）であるが、物語の舞台となる土地でも試験的に導入されているとしても支障はないはずだ。\n法医学に関する高度な専門知識を用いて、公衆衛生の向上に資する役割を担っている。\n通常の医師では遭遇しえないような、不可解な遺体に直面することもあるだろう。",
+  "note": "カテゴリ：医療・保険・福祉系"
+ },
+ {
+  "id": "coc2026_005",
+  "name": "ケースワーカー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "聞き耳",
+   "経理",
+   "心理学",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "10〜50%",
+  "description": "福祉事務所や児童相談所などの公的機関、あるいは医療機関において、生活困窮者や障害者、児童などの支援を行なう仕事。家庭訪問などを通じて対象者の生活実態を把握し、法的な手続きの助言や、行政サービスとの調整を行なう役割を担う。\n社会のひずみや複雑な家庭問題、時には劣悪な環境に置かれた人々の現実に直面する。\nそれらの経験によって地域社会の裏側に精通することで、事件の背後に隠されたものを察知する能力に長けた者もいるだろう。",
+  "note": "カテゴリ：医療・保険・福祉系"
+ },
+ {
+  "id": "coc2026_006",
+  "name": "東洋医",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "心理学",
+   "図書館",
+   "歴史",
+   "科学（薬学）",
+   "近接戦闘（格闘）",
+   "精神分析",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "以下から2つの技能",
+    "choose": 2,
+    "options": [
+     "オカルト"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "9〜60%",
+  "description": "鍼灸師、柔道整復師、あるいは漢方薬を専門に扱う医師などを指す。現代日本において東洋医学は、西洋医学と相互に補完し合う関係にある。\nこれらの従事者には、血液や「気」が巡るとされる体内の経絡に関する独自の知見を持つものもいるだろう。また、古くから伝わる伝統的な治療法を継承しているため、特別な歴史の知識を持っていることも少なくない。\nなお、鍼灸師、柔道整復師は投薬行為が行なえないため、〈科学（薬学）〉を選ぶには、何かしらの理由が必要となるだろう。",
+  "note": "カテゴリ：医療・保険・福祉系"
+ },
+ {
+  "id": "coc2026_007",
+  "name": "遺体衛生保全士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "芸術／製作（エンバーミング）",
+   "精神分析",
+   "図書館",
+   "変装",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜50%",
+  "description": "エンバーマーとも呼ばれている。死者の遺体を消毒し、防腐処置や修復を施すことで、生前の面影を取り戻させる職業。多死社会を迎えつつある現代日本においては、葬儀までの待機時間の長期化や感染症対策、さらには遺族の心のケアという観点からその重要性が再認識されている。\n技術のみならず、遺族の悲しみに寄り添う繊細な対人能力が求められるだろう。\n死という厳然たる事実に日々向き合う彼らは、命が失われたあとの「肉体」が語る沈黙の言葉に耳を傾ける者たちである。それはいかなる言葉であろうか？",
+  "note": "カテゴリ：医療・保険・福祉系"
+ },
+ {
+  "id": "coc2026_008",
+  "name": "獣医師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "科学（動物学）",
+   "科学（薬学）",
+   "自然",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜70%",
+  "description": "病気やけがを負った動物の診断と治療を担う専門家。主に、ペットを対象とした「小動物診療」、家畜を対象とした「産業動物診療」、伝染病の予防や食肉の検査をする公務員などに分けられる。\n相手は言葉を発しない患者である。わずかな仕草から状態を読み解く鋭い観察力、そして不安を抱える飼い主への心理的なケアも必要とされる職業だ。\n動物たちは人間よりも怪異に敏感なこともある。獣医師はペットの異常な行動についての相談を受けたかもしれない。もしくは、家畜が邪神の祝福を受けた仔を産み落とす現場に立ち会うこともあるだろう。",
+  "note": "カテゴリ：医療・保険・福祉系"
+ },
+ {
+  "id": "coc2026_009",
+  "name": "樹木医",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "運転（自動車）",
+   "科学（植物学）",
+   "機械修理",
+   "自然",
+   "登攀",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+STR×2",
+  "credit": "20〜50%",
+  "description": "巨樹や古木の診断、治療、および保護を専門とする「木の医者」である。病害虫の防除や土壌改良、病気部位の切除、幹の空洞化の補填など、その仕事は多岐にわたる。超音波を利用した内部腐朽の非破壊検査など新たなテクノロジーも導入されている。\n歴史的な価値を持つ名木や、信仰の対象である御神木を扱う機会も多く、地域の文化遺産を守る番人としての側面もある。\n突然に枯れた御神木、またはこの世ならざる妖光を放ちながら不自然な成長を遂げる街路樹に出会うこともあるだろう。",
+  "note": "カテゴリ：医療・保険・福祉系"
+ },
+ {
+  "id": "coc2026_010",
+  "name": "検察官",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "科学（法医学）",
+   "心理学",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30〜70%",
+  "description": "事件を裁判所に起訴するかどうかを決めたり、裁判に立ち会って犯罪の証明をして求刑などを行なう役割を担う。警察官が「犯人の確保」を主眼に置くのに対し、検察官は「収集された証拠を吟味し、有罪を立証できるか」を判断する。書類上の矛盾解決や起訴判断の最終確認のため、自ら現場に赴き調査を行なうこともある。\n権限は強いが、あくまで論理と証拠に基づき、冷静に真実を追求する姿勢が求められる。\n当然、仕事以外の場面でその権限を無闇に行使することはできない。それは警察官と変わりない。",
+  "note": "カテゴリ：法務・社会・調査系"
+ },
+ {
+  "id": "coc2026_011",
+  "name": "労働基準監督官",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "経理",
+   "心理学",
+   "説得",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜50%",
+  "description": "厚生労働省に所属し、労働基準法などの法令に基づき、事業所への立ち入り検査や改善勧告を行なう国家公務員。悪質な事案については、必要に応じて特別司法警察職員として捜査を行なう権限を持つ。\n法令に関する深い知識はもちろん、現場の危険な環境を見抜く観察眼や、帳簿の不整合を指摘する事務能力、そして一筋縄ではいかない事業主とのタフな交渉にも挑むプロフェッショナルだ。\n現代の日本でもいまだ根強くはびこるブラックな労働環境から、働く人々の権利と命を守る重責を担っている。\nしかし、彼らが調査に赴く企業の中には、単なる労働搾取を超えた異常な現場も存在するだろう。それは人心を操るカルトかもしれないし、恐るべき洗脳技術を持った未知の知性かもしれない。",
+  "note": "カテゴリ：法務・社会・調査系"
+ },
+ {
+  "id": "coc2026_012",
+  "name": "入国審査官・税関職員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "心理学",
+   "図書館",
+   "法律",
+   "ほかの言語（任意）",
+   "目星",
+   "科学（動物学）",
+   "科学（薬学）",
+   "鑑定",
+   "人類学"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "以下から2つの技能",
+    "choose": 2,
+    "options": [
+     "科学（植物学）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜60%",
+  "description": "空港や港において、人や物の出入りを監視する国家公務員である。入国審査官は旅券の審査を行ない、税関職員は貨物の検査や密輸の阻止を担う。共に日本の「水際の番人」と言える。\n高度な偽造書類を見抜く鑑識眼、言葉の裏にある虚偽を察知する鋭い心理的洞察力、多様な言語や諸外国への知識が必要である。\n大勢の旅客に紛れて、何が来訪するかわからない。人間に擬態した何かが放つわずかな違和感、または貨物室に紛れ込んだ異物の気配に気づくこともあるだろう。",
+  "note": "カテゴリ：法務・社会・調査系"
+ },
+ {
+  "id": "coc2026_013",
+  "name": "保険調査員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "運転（自動車）",
+   "経理",
+   "心理学",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+CON×2",
+  "credit": "30〜60%",
+  "description": "保険金の請求が適正であるかを確認するため、事故や火災の現場を調査し、事実を究明する専門家。関係者への聞き取りや資料の精査、現場に残された微細な証拠の発見など、徹底した現場検証と洞察力が求められる。\n警察官や検察官が「事件性」を追うのに対し、彼らは「保険金支払いの正当性」という独自の視点から真実を追うのが特徴だ。\n目を背けたくなる凄惨な現場であっても、そこに秘められた事実を冷静に分析する探究心が、怪事件の真相を解明する鍵となるだろう。",
+  "note": "カテゴリ：法務・社会・調査系"
+ },
+ {
+  "id": "coc2026_014",
+  "name": "評論家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "鑑定",
+   "芸術／製作（任意）",
+   "心理学",
+   "図書館",
+   "母国語",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9〜60%",
+  "description": "文学、映画、美術、あるいは社会現象など、特定の分野を分析して、その価値を広く提示する専門家。優れた批評は文化を成熟させ、また新たな才能を世に広める重要な役割を担う。玉石混交の表現物に、膨大な知識と鋭い感性で立ち向かうのだ。\n一方で、鋭い批評は他者からの批判を受けることもあるだろう。自身の評価軸を見失わず、常に冷静な目で優れたもの、そうでないものをジャッジする胆力も必要となる。\n評論家の名声は、著名作家の世に発表されなかった遺稿や、個人コレクションの鑑定といった依頼を招き寄せることもある。もしかすると、そこに評論家でしか気づかぬような「真実」を見いだし、その深淵に自ら踏み込んでしまうかもしれない。",
+  "note": "カテゴリ：学術・言語系"
+ },
+ {
+  "id": "coc2026_015",
+  "name": "通訳",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "聞き耳",
+   "心理学",
+   "図書館",
+   "ほかの言語",
+   "母国語",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜50%",
+  "description": "異なる言語を用いる者同士の対話を仲介し、意思疎通を支援する仕事。単なる言葉の置き換えではなく、話し手の語気や文脈、文化的背景を正確にくみ取り、即座に適切な表現へと変換する技術が求められる。\n国際会議やビジネスの交渉、あるいは観光ガイドなど、通訳の活躍する場面はさまざまだ。時には国家間の重要な局面を左右することさえあるだろう。\nどんな状態においても冷静に相手の言葉と意図をくみ取り、伝える能力は、未知の存在との接触においても役立つはずだ。",
+  "note": "カテゴリ：学術・言語系"
+ },
+ {
+  "id": "coc2026_016",
+  "name": "家庭教師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "聞き耳",
+   "心理学",
+   "図書館",
+   "母国語",
+   "ほかの言語",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   },
+   {
+    "label": "以下から1つの技能",
+    "choose": 1,
+    "options": [
+     "科学（任意）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "5〜30%",
+  "description": "個人宅を訪問し、児童や学生に対して学習指導を行なう教育者。特定の組織に属さないフリーランス、あるいは大学生の副業であることも多い。対人交渉力や教育技術が必須だ。\nまた、一生の仕事として継続するには、高い専門性や独自のコネクションが必要となる。業務を拡大し、塾の経営者になる者もいるだろう。\n「他人の家」という閉鎖的な空間に深く入り込む仕事である。家庭の不穏な様子にいち早く気づくこともあるだろう。",
+  "note": "カテゴリ：学術・言語系"
+ },
+ {
+  "id": "coc2026_017",
+  "name": "気象予報士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "科学（気象学）",
+   "芸術／製作（アナウンス）",
+   "自然",
+   "図書館",
+   "母国語",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "20〜60%",
+  "description": "気象衛星や各地の観測から得られるデータを解析し、天候の推移を予測する専門家。現代の日本において異常気象はもはや日常となりつつあり、人命を守るための警報や、経済活動の指針を出す彼らの責任は重みを増している。\n最新のデータを素早く読み解く思考力が求められる一方で、時にはテレビなどのメディアに出演して情報を伝えるアナウンスの能力も重要視される。\n科学的な根拠に基づき、空の機嫌を先読みして社会に伝える気象予報士は、現代社会を支える案内人だ。\nただ、そんな天候への鋭敏な感覚は、これから起きる天変地異の兆候をいち早く察してしまうことだろう。野生動物が本能で察するように、観測データからこれから起きる破滅の予兆を読み取ってしまうのだ。",
+  "note": "カテゴリ：学術・言語系"
+ },
+ {
+  "id": "coc2026_018",
+  "name": "修復家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "科学（化学）",
+   "鑑定",
+   "芸術／製作（修復）",
+   "図書館",
+   "目星",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "10〜50%",
+  "description": "博物館や美術館、図書館、あるいは個人の依頼により、傷んだ美術品、古文書、考古資料などの保存・修復を担う専門家。単に「直す」だけでなく、製作当時の意図を尊重して修復するための高度な知識と技術が求められる。歴史への深い造詣に加え、精密な作業を完遂するための集中力と忍耐力が必要となる。分析方法も日々進化しており、最新のデジタル機器を用いた非破壊検査や化学分析によって、これまで気づかれなかった新たな真実を発見することもある。\n必然的に古い品々に触れる修復家は、人々に忘れ去られた禁断の遺物に触れることもある。それどころか、修復家の仕事が遺物に秘められた力をよみがえらせてしまうかもしれない。",
+  "note": "カテゴリ：学術・言語系"
+ },
+ {
+  "id": "coc2026_019",
+  "name": "モデル",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "芸術／製作（ファッション）",
+   "芸術／製作（ポージング）",
+   "心理学",
+   "変装",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+APP×2",
+  "credit": "5〜60%",
+  "description": "自身の身体や表情を使い、衣服や商品、あるいは芸術的なコンセプトを表現する専門職。美しさを維持するための徹底した自己管理能力と、過酷な撮影現場やショーに耐える体力が求められる。\n華やかな社交界やメディアの裏側に接する機会が多く、他者の視線や評価に対して敏感である。カルティストから向けられた不穏な視線にもいち早く気づくことだろう。あるいはモデル自身がよからぬたくらみのターゲット（生け贄）とされることもありうる。\n〈芸術／製作（ポージング）〉は歩き方、しぐさ――って相手に自分が望むような印象を与える技術だ。",
+  "note": "カテゴリ：メディア・表現・創作系"
+ },
+ {
+  "id": "coc2026_020",
+  "name": "声優",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（声の演技）",
+   "心理学",
+   "変装",
+   "ほかの言語",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "5〜60%",
+  "description": "アニメ、ゲーム、そして外国映画や海外ドラマの吹き替え、ナレーションなどを担う声の専門職。\n元の俳優の演技や、監督が求めるキャラクター像を正確に捉え、声のみで魅力を構築する高度な演技力が求められる。\nアイドル的な人気を博す者も多く、高い知名度やファンを引きつけるスター性を備えている場合もある。\nテレビやラジオなどでナレーションを行なうのも重要な職務だ。\n声優にとっての〈変装〉は、声色を自在に操ることを意味する。電話越し、あるいは物陰からの発声によって別人に成り済ます技術として機能するだろう。また声だけで相手に与える自身の印象を操作することも可能かもしれない。",
+  "note": "カテゴリ：メディア・表現・創作系"
+ },
+ {
+  "id": "coc2026_021",
+  "name": "プロモーター",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "経理",
+   "心理学",
+   "図書館",
+   "法律",
+   "ほかの言語（任意）"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "30〜70%",
+  "description": "コンサート、スポーツ興行、展示会などのイベントを企画・運営し、成功へと導く。予算管理、会場の手配、出演者との契約交渉から宣伝活動まで、小規模なイベントではプロモーターが何でもこなさねばならない。多くの関係者をまとめる調整能力と、不測の事態でも即座に処理する対応力が求められる。\n広範な人脈と機材・会場のコネクションを持つプロモーターは、探索において必要な物や場所を迅速に手配してくれるだろう。また業界のうわさ話や興行の裏側で動く不穏な資金の流れから、人知れず進行するカルトの陰謀を察知することもあるはずだ。",
+  "note": "カテゴリ：メディア・表現・創作系"
+ },
+ {
+  "id": "coc2026_022",
+  "name": "動画配信者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "芸術／製作（動画）",
+   "コンピューター",
+   "心理学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "9〜60%",
+  "description": "映像コンテンツの企画から出演、撮影、編集、そしてライブ配信までを一貫して手掛ける。カメラの前で自分を演出する表現力、視聴者の反応を読み解く分析力、そして映像を形にする編集技術という、マルチな才能が必要だ。\n常に情報の最先端にアンテナを張り巡らしており、また視聴者の反応のささいな変化にも敏感なため、異変の予兆にいち早く気づくことだろう。あるいはライブ配信中に予期せぬ「映り込み」を経験するかもしれない。\n任意の技能は、自身の配信内容に合わせた分野に関する技能を選ぶこと。",
+  "note": "カテゴリ：メディア・表現・創作系"
+ },
+ {
+  "id": "coc2026_023",
+  "name": "シナリオライター",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "芸術／製作（執筆）",
+   "心理学",
+   "図書館",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの3つの技能",
+    "choose": 3,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜60%",
+  "description": "クライアントの要望に応じ、ゲーム、映画、舞台などの台本やプロットを作成する。「作家」とは異なり、依頼者のニーズを正確に把握し、ターゲット層に響く構成を組み立てる職人的な性質が強い。\nクライアントからの資料を読み解く能力に加え、ユーザーの心理や嗜好を分析する力も求められる。\n職業技能に任意の技能が多いのは、得意とする分野によって技能が多岐にわたるためであり、自身の得意分野や周辺分野に関する技能を選ぶこと。",
+  "note": "カテゴリ：メディア・表現・創作系"
+ },
+ {
+  "id": "coc2026_024",
+  "name": "ゴーストライター",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "芸術／製作（執筆）",
+   "心理学",
+   "図書館",
+   "変装",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜40%",
+  "description": "著名人、政治家、あるいは多忙な作家などに代わって、その著作やスピーチを執筆する代筆者である。\n文章構成力はもちろん、依頼者の思考や語り口を模倣する共感力とリサーチ能力が求められる。現代の日本においては、SNSの投稿代行から自叙伝の執筆まで幅広く手掛けるが、その存在は決して表に出ることはない。\nクライアントとの信頼関係を維持し、墓場まで秘密を持って行くような強い自制心が必須の職業だ。\n長年代筆をしていた人物は本当にまだ生存しているのだろうか。もしかすると、ゴーストライターの手から発信される言葉によって、世間がまだ生きていると思い込まされているのかもしれない。\nまた、他者の人格をなぞり続けるうちに、自身の精神が侵食されることも珍しくない。依頼者の心と自分自身との境界線があいまいになっていくのだ。",
+  "note": "カテゴリ：メディア・表現・創作系"
+ },
+ {
+  "id": "coc2026_025",
+  "name": "Webライター",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "聞き耳",
+   "心理学",
+   "図書館",
+   "母国語",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9〜50%",
+  "description": "ウェブサイトやブログ、SNSなどのプラットフォーム上に記事を公開し、広告収入や原稿料を得る。扱う内容は趣味、ガジェット、ライフスタイル、ネットの話題の紹介から、芸能ゴシップまで、そのジャンルは無数にある。読者の関心を引きつけるキャッチーな文章と、検索エンジンの癖やSNSの流行を読み解く力が求められる。\n彼らは常にネタを追い求めてネットの海を回遊している。匿名掲示板に書き込まれた都市伝説の現地調査や、真偽不明な告発の裏取りなど、アクセス数を稼ぐための取材が、彼らを怪異へと引きずり込むこともあるだろう。\n任意の技能は自身の得意分野や周辺分野に関する技能を選ぶこと。",
+  "note": "カテゴリ：メディア・表現・創作系"
+ },
+ {
+  "id": "coc2026_026",
+  "name": "パパラッチ",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "運転（自動車またはオートバイ）",
+   "隠密",
+   "芸術／製作（写真）",
+   "追跡",
+   "図書館",
+   "変装",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "5〜40%",
+  "description": "著名人や公人の私生活を執拗に追い、決定的な瞬間を記録してメディアに売却するフリーランスのカメラマン。現代のパパラッチは、高性能な望遠レンズのみならず、ドローン、GPS追跡、ターゲットのSNSの投稿背景から場所を特定するなど、さまざまな技術を駆使してターゲットを監視する。法や倫理の境界線上を歩き、プライバシーを暴くその執念は、業界内でも異端視されることが多い。\n彼らはレンズ越しに、ターゲットを見つめ続けている。深夜に無人の廃墟へと吸い込まれる後ろ姿や、誰にも見せぬ「素顔」をカメラに収めてしまうこともあるだろう。",
+  "note": "カテゴリ：メディア・表現・創作系"
+ },
+ {
+  "id": "coc2026_027",
+  "name": "経営コンサルタント",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "経理",
+   "コンピューター",
+   "心理学",
+   "図書館",
+   "法律",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "40〜80%",
+  "description": "企業の経営課題を分析し、戦略的な助言を行なう。膨大なデータとヒアリングから現状を把握し、組織の最適化や収益向上へと導く。高い論理的思考力に加えて、クライアントを納得させるプレゼン能力と高い説得力が求められる。\n情報の断片から背後の「構造」を読み解く能力に長けており、カルトの資金源や組織体系を解明することもあるだろう。一方で、その能力を利用すべく正体を隠したカルトのほうから接触してくることも考えられる。",
+  "note": "カテゴリ：金融・ビジネス・サービス系"
+ },
+ {
+  "id": "coc2026_028",
+  "name": "デイトレーダー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "科学（数学）",
+   "経理",
+   "コンピューター",
+   "図書館",
+   "法律",
+   "ほかの言語（任意）",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+CON×2",
+  "credit": "5〜80%",
+  "description": "株式や為替などの金融商品を一日の中で売買して、その差益で利益を得る個人投資家だ。常に複数のモニターを監視して市場の変化を読み取る高い集中力と、冷静なリスク管理能力、そして時には大胆な決断が求められる。組織に属さず、己の判断一つですべてが決まる孤独で過酷な職業だ。\n膨大なデータから法則性を見いだす洞察力と直感は、事件の断片的な情報から真実を導き出す際にも応用できるだろう。また市場の不自然な動きから、カルトの大規模な陰謀をいち早く察知することもありうる。",
+  "note": "カテゴリ：金融・ビジネス・サービス系"
+ },
+ {
+  "id": "coc2026_029",
+  "name": "サイバーセキュリティーエンジニア",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "科学（暗号学）",
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館",
+   "法律",
+   "ほかの言語（英語）"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30〜70%",
+  "description": "ネットワークやシステムの脆弱性を特定し、サイバー攻撃から情報を守る専門家。ホワイトハッカーとも呼ばれ、攻撃者の視点からシステムの防御を構築し、未然に被害を防ぐ役割を担う。プログラミングやネットワーク構成などの最新かつ高度な技術は当然として、攻撃者に関する知識も必要だ。\n彼らはデジタル世界を絶え間なく監視している。膨大なデータの海を解析している最中、未知の「意志」を帯びたかのようなコードや、送信元不明の不可解なメッセージに遭遇することもあるだろう。",
+  "note": "カテゴリ：金融・ビジネス・サービス系"
+ },
+ {
+  "id": "coc2026_030",
+  "name": "鍵師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "鍵開け",
+   "機械修理",
+   "聞き耳",
+   "手さばき",
+   "電気修理",
+   "電子工学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "10〜60%",
+  "description": "住宅やオフィス、金庫といったあらゆる「錠前」の取り付け、交換、修理、そして解錠を担う専門技術者である。\n繊細な手先の技術に加え、顧客のプライバシーや財産に直接触れるための厳格な倫理観と、時に警察の捜査に協力するほどの社会的信頼が求められる。\nさらに現代日本においては、物理的なシリンダー錠だけでなく、電子錠や生体認証システム、スマートロックといった高度なデジタル・セキュリティーへの知識と対応も必要となるだろう。\n彼らが業務以外で解錠の技術を使うことはほぼありえないが、状況がクトゥルフ神話に関わる事件であれば……どうだろうか。",
+  "note": "カテゴリ：金融・ビジネス・サービス系"
+ },
+ {
+  "id": "coc2026_031",
+  "name": "民泊運営者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "機械修理",
+   "経理",
+   "心理学",
+   "人類学",
+   "図書館",
+   "ほかの言語（任意）",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+DEX×2",
+  "credit": "10〜50%",
+  "description": "マンションの一室や空き家を宿泊場所として提供・運営する施設が民泊だ。物件を民泊として用いるためには、住宅宿泊事業法に定められた要件を満たす必要がある。\n物件の魅力を高めるためのインテリア、海外客にも情報を届けるサイト運営、そしてトラブルを未然に防ぐための地域住民との良好な関係構築が安定した運営には欠かせない。\nまた、異文化への理解や多言語でのコミュニケーション能力も求められる。\nしかし、時には招かざる客もやって来るかもしれない。チェックアウト後の部屋に残された不可解な粘液や、儀式の痕跡を見つけるのだ。",
+  "note": "カテゴリ：金融・ビジネス・サービス系"
+ },
+ {
+  "id": "coc2026_032",
+  "name": "退職代行",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "言いくるめ",
+   "経理",
+   "心理学",
+   "説得",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "10〜50%",
+  "description": "労働者に代わって企業へ退職の意思を伝え、事務的な手続きを代行する職種である。現代の日本においては、人手不足を背景とした強引な引き止めが横行することもあり、過酷な職場環境から逃れたい労働者の「駆け込み寺」として定着しつつある。利用層は20〜30代が多く、対面ではなくSNSやチャットツールを介した対応も求められる。\n法的には、労働者本人の退職意思が確認できれば、会社は退職を拒むことはできない。しかし、相手がもしも邪悪なカルトであれば、その社員（もしかすると生け贄にふさわしい者）を引き留めるために、何をするかはわからない。",
+  "note": "カテゴリ：金融・ビジネス・サービス系"
+ },
+ {
+  "id": "coc2026_033",
+  "name": "闇金融業者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "威圧",
+   "心理学",
+   "法律",
+   "目星",
+   "近接戦闘（格闘）",
+   "経理",
+   "追跡"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   },
+   {
+    "label": "以下から2つの技能",
+    "choose": 2,
+    "options": [
+     "運転（自動車）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+STR×2",
+  "credit": "9〜50%",
+  "description": "公的な金融機関から融資を受けられない困窮者に対し、法外な利息で貸付けを行なう無登録の貸金業者。債務者の生活実態を把握して、冷酷かつ効率的に債権を回収する。貸付と回収が分業化されている業者もあるだろう。\n彼らは金銭のやりとりを通じて人間の強欲さや弱さに日常的に触れている。人が追い詰められた果てに見せる、常軌を逸した言動や行動にも精通しているだろう。\n時には、借金のカタとして差し出された正体不明の品を手にしたり、禁断の情報に触れることもある。",
+  "note": "カテゴリ：金融・ビジネス・サービス系"
+ },
+ {
+  "id": "coc2026_034",
+  "name": "鉄道運転士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "運転（鉄道車両）",
+   "機械修理",
+   "聞き耳",
+   "電気修理",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+CON×2",
+  "credit": "20〜60%",
+  "description": "鉄道車両を運転し、大勢の乗客の命を預かる国家資格が必要となる専門家。秒単位の定時運行と絶対的な安全を維持するという、非常に重い責務を担う。現代の日本においては自動列車運転装置などの高度な支援システムが導入されているが、天候や路面状況に応じた微妙なブレーキ操作や、信号・計器類への注意、異常時における瞬時の判断力は、運転士の判断と技術に委ねられている。\n過酷な交代制勤務の中でも、高い集中力を保ち続ける精神力も必要とされる仕事だ。\n深夜の運行において、運転士は路線にあるはずのない駅に到着することがあるかもしれない。そんなとき乗客の安全を確保するのもまた運転士の仕事である。",
+  "note": "カテゴリ：交通系"
+ },
+ {
+  "id": "coc2026_035",
+  "name": "駅務員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "芸術／製作（アナウンス）",
+   "心理学",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "20〜50%",
+  "description": "鉄道駅において旅客案内、改札業務、ホーム上の安全管理などを担う。ラッシュ時の過密な人の流れを制御し、急病人の救護やトラブル対応、不審物への警戒、さらにはインバウンドで急増する外国人観光客の案内など、その業務は多岐にわたり、高いコミュニケーション能力が求められる。\n大都市においては国籍を問わずさまざまな利用者に対して複雑な順路や乗り換えの案内、最新の運行情報を提供せねばならない。膨大な数の人間が交差する「駅」の秩序を守るため、彼らは常に鋭い観察眼を働かせている。\n駅務員が預かる「遺失物」の中には、触れるだけで精神をむしばむような冒涜的な品があるかもしれない。それは単なる遺失物ではなく、車内で消失した誰かの遺品かもしれないのだ。",
+  "note": "カテゴリ：交通系"
+ },
+ {
+  "id": "coc2026_036",
+  "name": "キャビンアテンダント",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "心理学",
+   "ほかの言語",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "20〜50%",
+  "description": "航空機に搭乗し、客室における乗客の安全確保と接客サービスの両面を担う専門職。現代日本においてはキャビンアテンダントは徹底した保安訓練を受けており、緊急時における乗客の迅速な誘導や、機内での応急処置、さらにはテロや機内トラブルの抑制といった秩序維持に高い能力を発揮する。\n飛行する閉鎖空間という特異な環境で、老若男女問わず多様な背景を持つ乗客と接するため、相手の心情を察しつつ冷静に対処する洞察力とコミュニケーション能力が求められる。\n飛行中の航空機ではささいな事故が致命的な事態を招く。そんなとき真っ先に対応をするのがキャビンアテンダントである。",
+  "note": "カテゴリ：交通系"
+ },
+ {
+  "id": "coc2026_037",
+  "name": "航空管制官",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "科学（気象学）",
+   "自然",
+   "図書館",
+   "法律",
+   "ほかの言語（英語）",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30〜60%",
+  "description": "航空機の安全な運航を地上から指示し、事故を防ぐ専門職。レーダーや無線を駆使して複雑な情報を処理する特別な能力が求められる。常に大勢の命を預かる緊張感の中にあり、冷静な判断力と、徹底したマニュアル遵守の精神が最大の特徴だ。\n混乱した状況下でも優先順位を見失わず、仲間に的確な指示を飛ばす「司令塔」としての立ちふるまいが期待される。また航空機の通信から、空からの脅威にいち早く気づく立場でもある。",
+  "note": "カテゴリ：交通系"
+ },
+ {
+  "id": "coc2026_038",
+  "name": "一般船員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "機械修理",
+   "自然",
+   "水泳",
+   "操縦（船舶）",
+   "電気修理",
+   "ほかの言語（英語）",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+STR×2",
+  "credit": "9〜40%",
+  "description": "巨大な商船や客船、あるいは石油タンカーなどに乗り組み、船舶の運航を現場で支える作業員。操船の補助や荷役、船体の保守点検、清掃といった肉体労働に従事する。数か月に及ぶ洋上での過酷なシフト勤務に耐えうる強靭な精神力と、日々変化する洋上の環境への適応力が求められる。\n陸地から遠く離れた孤絶した洋上において、何ものかに遭遇することもあるだろう。そして、それは陸地に戻ってからもつきまとい続けるはずだ。例えば、何ものかが窓に見えるかもしれない。",
+  "note": "カテゴリ：交通系"
+ },
+ {
+  "id": "coc2026_039",
+  "name": "船舶職員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "心理学",
+   "水泳",
+   "操縦（船舶）",
+   "ほかの言語（英語）",
+   "機械修理",
+   "電気修理",
+   "重機械操作",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "以下から3つの技能",
+    "choose": 3,
+    "options": [
+     "科学（気象学）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30〜80%",
+  "description": "一般船員に対して、国家資格である海技免許を保持し、船舶の運航管理や機関整備の責任を担う専門家。オフィサーとも呼ぶ。航路を策定し操船を指揮する航海士、巨大なエンジンを管理する機関士が含まれる。地球規模の物流を支えるエキスパートだ。\n船員たちを指揮して、船の異変に対応する役目を持つ。また、もしも海洋上で船員たちに奇妙な変化があれば、いち早く気づく立場にある。",
+  "note": "カテゴリ：交通系"
+ },
+ {
+  "id": "coc2026_040",
+  "name": "水先人",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "科学（気象学）",
+   "聞き耳",
+   "自然",
+   "操縦（船舶）",
+   "ナビゲート",
+   "ほかの言語（英語）",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜50%",
+  "description": "混雑する港や狭い水道において、船長の権限の下、その水域の専門家として直接的な操船の指示を出す、港湾のスペシャリスト。特定の海域における地形、潮流、気象に精通しており、巨大な船舶を安全に導く役割を担う。普通の船員というより、港湾属の特殊技能を持つ専門職と言える。\nその土地の海を知り尽くしているため、普段と変わりなく見える海のわずかな違和感や、異質な存在の気配にいち早く気づくだろう。",
+  "note": "カテゴリ：交通系"
+ },
+ {
+  "id": "coc2026_041",
+  "name": "配送員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "運転（自動車またはオートバイ）",
+   "回避",
+   "聞き耳",
+   "追跡",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9〜40%",
+  "description": "郵便物や宅配便、食品デリバリーなどを通じて荷物や情報を届ける仕事。預かった品を守り抜く責任感が求められる。\n地元の町の隅々までを熟知しており、地図に載らない近道のみならず、変わった住民の知識を持つこともあるだろう。町中の細やかな移動、地理把握において、配送員ほど頼りになる者はいない。\n受取人のいない荷物、ドアの向こうから漂う異臭といったものから、人知れず進行する怪異に巻き込まれることもありうるだろう。",
+  "note": "カテゴリ：物流・現場インフラ系"
+ },
+ {
+  "id": "coc2026_042",
+  "name": "メッセンジャー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "運転（オートバイまたは自転車）",
+   "回避",
+   "聞き耳",
+   "追跡",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "9〜40%",
+  "description": "バイクや自転車を駆使して、都市部において緊急性の高い書類や医療品などを運ぶ。交通渋滞を縫うように走る卓越した運転技術と、最短ルートを瞬時に導き出す判断力が必要な仕事だ。一般的な配送員以上に、一分一秒を争う「速度」への執着と、預かった荷物をいかなる状況下でも時間内に届ける完遂能力が求められる。\n当然、そうした緊急性の高い品は、トラブルの火種が潜んでいる。当たり前の仕事として引き受けた荷物から、思わぬ事件に発展することもあるだろう。\n“ルールブック”では自転車は〈乗馬〉で判定するとなっている。〈運転（自転車）〉は現代の高度に進化した自転車の性能を最大限に生かすための技術である。",
+  "note": "カテゴリ：物流・現場インフラ系"
+ },
+ {
+  "id": "coc2026_043",
+  "name": "重機オペレーター",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "運転（自動車）",
+   "科学（地質学）",
+   "機械修理",
+   "重機械操作",
+   "電気修理",
+   "登攀",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+STR×2 または EDU×2+DEX×2",
+  "credit": "10〜50%",
+  "description": "油圧ショベル、クレーン、ブルドーザーなどの重機を操り、土木・建設・解体の現場で活躍する。エンジンと油圧が生み出す圧倒的パワーを制御する技術に加え、現場の安全を常に確保する集中力と、地形や構造物の性質を見極める判断力が求められる。\n彼らは「地面の下」や「建造物の深部」という、普段は人の目に触れない場所を暴き出す。工事現場で正体不明の遺物や空洞などを最初に発見するのは、重機オペレーターとなるだろう。\nなにより、もしも重機が使える状況であれば、そのパワーは巨大な敵に対する決定打となるかもしれない。",
+  "note": "カテゴリ：物流・現場インフラ系"
+ },
+ {
+  "id": "coc2026_044",
+  "name": "清掃・廃棄物処理業",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "運転（自動車）",
+   "科学（化学）",
+   "機械修理",
+   "重機械操作",
+   "跳躍",
+   "電気修理",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+STR×2 または EDU×2+CON×2",
+  "credit": "9〜50%",
+  "description": "公衆衛生を維持するため、廃棄物の収集・処理や建築物の清掃管理を担う仕事。単なる作業にとどまらず、廃棄物処理法などの知識や、有害物質・薬品を安全に扱う知識、重機を操る技能などが求められる。\n彼らは「街の裏側」や「人々の生活の痕跡」に最も精通している。ゴミの中に紛れた奇妙な品や、清掃中の深夜のビルで起きる不自然な現象に気づく機会も多い。社会が目を逸らすモノを扱う彼らの鋭い観察眼は、街の異変の解明に役立つだろう。",
+  "note": "カテゴリ：物流・現場インフラ系"
+ },
+ {
+  "id": "coc2026_045",
+  "name": "害獣・害虫駆除業者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "隠密",
+   "科学（生物学）",
+   "科学（薬学）",
+   "機械修理",
+   "聞き耳",
+   "登攀",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+DEX×2",
+  "credit": "10〜50%",
+  "description": "住宅や商業施設に侵入した野生動物や危険な昆虫を駆除する専門家。ハチの巣の撤去から、アライグマ、ハクビシン、ネズミといった害獣の捕獲、侵入経路の遮断まで、その業務は対象に応じてさまざまだ。\n対象の習性に関する知識に加え、毒物や劇物を含む薬剤の取り扱い、高所や閉所での作業に必要な身体能力までもが求められる。現代の日本においては、サーモグラフィーを用いた探索や、ドローンによる高所の巣の調査など、最新機器を駆使して対象を追い詰める業者もいるだろう。\n彼らが天井裏や床下で見つけるのは、いかなる生物図鑑にも記載されていない「何か」であることもあるだろう。散布した薬剤が、意図せず異形の存在を覚醒させてしまう可能性も否定できない。",
+  "note": "カテゴリ：物流・現場インフラ系"
+ },
+ {
+  "id": "coc2026_046",
+  "name": "ドローン操縦士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "コンピューター",
+   "自然",
+   "操縦（ドローン）",
+   "電気修理",
+   "電子工学",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "10〜50%",
+  "description": "空撮、測量、インフラ点検などドローンの活用の場は広まっている。ただ、現代日本においてドローンの規制は強く、操縦士は航空法や電波法への理解が必要だ。また精密機器を維持・調整する技術も求められる。単に操縦するだけでなく、収集したデータの解析までを職務とする者も多い。\n上空からの視点を持つ彼らは、地上からは決して気づけない異変をとらえることがある。また緊急対策においては、人が立ち寄れない場所にドローンを向かわせて、貴重な情報を撮影してくれるだろう。\n本来ならば人目に触れるはずのない禁忌の儀式や、異形の存在の兆候を記録してしまう可能性もはらんでいる。",
+  "note": "カテゴリ：物流・現場インフラ系"
+ },
+ {
+  "id": "coc2026_047",
+  "name": "海女・海士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "回避",
+   "聞き耳",
+   "サバイバル（海）",
+   "自然",
+   "水泳",
+   "跳躍",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+CON×2",
+  "credit": "9〜40%",
+  "description": "酸素ボンベを使わず、素潜りでサザエやアワビなどの海産物を採る伝統的な漁師。女性は「海女」と書き、男性は「海士」と書く。環境負荷の少ない持続可能な漁業の担い手として、あるいは地域の文化伝承者として注目されている。\n驚異的な肺活量と潜水技術、そして冷たい海中での過酷な作業に耐えうる強靭な肉体を備える。\n海女の中にはセーマン・ドーマンといった魔よけを身に着ける者もいる。人の世界から離れた海底に身一つで挑むとき、時に「見てはならないもの」を目撃することもあるだろう。",
+  "note": "カテゴリ：物流・現場インフラ系"
+ },
+ {
+  "id": "coc2026_048",
+  "name": "レーサー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "競技系",
+  "skills": [
+   "回避",
+   "自然",
+   "追跡",
+   "目星",
+   "操縦（任意）",
+   "乗馬"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   },
+   {
+    "label": "以下から1つの技能",
+    "choose": 1,
+    "options": [
+     "運転（任意）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "10〜80%",
+  "description": "自動車、オートバイ、自転車、ボート、あるいは馬などの乗り物を操り、速度を競うプロフェッショナルな競技者。コンマ数秒を争う極限状態での判断力と、高度な操縦技術、そして恐怖を克服する強靭な精神力が求められる。スポンサーやファンとの関わりも深く、実力のみならず周囲を引きつけるスター性を備えている者も少なくない。\n競技に応じて得意分野、専門知識は大きく異なる。マシンの整備知識、気象条件の分析、あるいは動物の理解などだ。任意の技能は競技の内容に応じたものを選ぶこと。",
+  "note": "カテゴリ：競技系"
+ },
+ {
+  "id": "coc2026_049",
+  "name": "プロレスラー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "競技系",
+  "skills": [
+   "威圧",
+   "応急手当",
+   "回避",
+   "近接戦闘（格闘）",
+   "芸術／製作（プロレス）",
+   "跳躍",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+STR×2",
+  "credit": "5〜70%",
+  "description": "強靭な肉体と精神力を武器に、リング上で戦いを見せるプロフェッショナルな格闘家である。プロレスラーは単なる競技者ではなく、自身のキャラクターを演じ、観客の感情を揺さぶる表現者でもある。華やかなカリスマ性や、時には威圧的なパフォーマンスでファンを引きつける。\n〈芸術／製作（プロレス）〉は格闘の動作を派手に美しく、そしてより強く「見せる」技術である。そんなプロレスの技術もさることながら、日々の過酷なトレーニングで培われた強靭な肉体は、探索において物理的な障壁を打ち破ってくれるだろう。",
+  "note": "カテゴリ：競技系"
+ },
+ {
+  "id": "coc2026_050",
+  "name": "トレーナー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "競技系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（薬学）",
+   "心理学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "10〜60%",
+  "description": "アスリートの身体能力の向上、負傷の予防、そしてリハビリテーションなどをサポートする。スポーツ医学や栄養学、運動生理学に基づいたトレーニングメニューの作成から、競技者のメンタルケアまで、その職責は幅広いものだ。\n選手のわずかな体調の変化やけがの兆候を見逃さない鋭い観察眼に加え、最新のトレーニング理論を学び続ける探究心が必要とされる。\n探索においては、対面する人物のわずかな違和感にいち早く気づくことだろう。",
+  "note": "カテゴリ：競技系"
+ },
+ {
+  "id": "coc2026_051",
+  "name": "盤上競技者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "競技系",
+  "skills": [
+   "科学（数学）",
+   "芸術／製作（任意の盤上競技）",
+   "コンピューター",
+   "心理学",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5〜70%",
+  "description": "将棋、囲碁、チェス、ブリッジ、ポーカーなどのマインドスポーツにおいて、対局と研究を重ねて賞金や契約金を得る。常人には想像もつかぬ先のまた先まで読み切る論理的思考力と、盤外での心理戦を制する洞察力が不可欠だ。また、対戦相手の過去の棋譜や戦略を徹底的に分析する根気も求められる。\n長時間の極限状態における対局経験により、いかなる状況下でも冷静に最善手を選び抜く。その能力は、探索においても役立つだろう。",
+  "note": "カテゴリ：競技系"
+ },
+ {
+  "id": "coc2026_052",
+  "name": "耕作農家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "農業従事者",
+  "skills": [
+   "運転（自動車）",
+   "機械修理",
+   "芸術／製作（農業）",
+   "自然",
+   "重機械操作",
+   "追跡"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+STR×2 または EDU×2+DEX×2",
+  "credit": "10〜60%",
+  "description": "稲作、畑作、露地栽培などを営む。天候や土壌といった自然環境への深い理解が必要なのは言うまでもないが、現代の日本においては新たな技術導入によるスマート農業も模索されている。\n地元に密着した仕事のため、地域の地理や歴史にも精通していることも多い。",
+  "note": "カテゴリ：農業従事者"
+ },
+ {
+  "id": "coc2026_053",
+  "name": "施設園芸農家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "農業従事者",
+  "skills": [
+   "科学（植物学）",
+   "機械修理",
+   "芸術／製作（農業）",
+   "自然",
+   "電気修理",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "10〜60%",
+  "description": "ビニールハウスなどの施設を用い、温度、湿度、光量を制御して作物を栽培する農家。付加価値の高い作物の生産や、天候に左右されない安定供給を目的としている。\n現代の日本においては、高度な環境制御システムや自動灌水装置が導入されることもあり、土壌や植物の知見はもちろん、ボイラーやセンサーといった機器の保守管理能力も求められる。\n管理された施設に侵入した、動物以外の不可解な痕跡を発見することもあるだろう。",
+  "note": "カテゴリ：農業従事者"
+ },
+ {
+  "id": "coc2026_054",
+  "name": "畜産・酪農家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "農業従事者",
+  "skills": [
+   "科学（動物学）",
+   "機械修理",
+   "聞き耳",
+   "芸術／製作（畜産）",
+   "自然",
+   "重機械操作"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+STR×2 または EDU×2+CON×2",
+  "credit": "10〜60%",
+  "description": "牛、豚、鶏などの家畜を飼育し、乳製品や肉を生産する。大規模なオートメーション化が進む現代でも、一頭ごとの体調を管理する細やかな観察眼と、防疫に関する高度な知識が必要とされる。\n深夜に家畜たちが一斉におびえだしたり、生まれてきた個体に変異が見られたりと、恐ろしい体験をすることもあるだろう。",
+  "note": "カテゴリ：農業従事者"
+ },
+ {
+  "id": "coc2026_055",
+  "name": "養蜂家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "農業従事者",
+  "skills": [
+   "運転（自動車）",
+   "科学（動物学）",
+   "機械修理",
+   "聞き耳",
+   "芸術／製作（養蜂）",
+   "自然",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "10〜60%",
+  "description": "ミツバチを飼育して蜂蜜や蜜蝋を生産するほか、果樹や野菜の花粉交配を担う専門家。気象や植生に対する知識のほかに、現代の日本においては環境変化や農薬の影響といった課題に対応するため知識も必要となる。\nたくさんの巣箱の状態を最善に保つための管理能力や、移動養蜂における土地勘も必要だ。\nミツバチは環境の異変を敏感に察知する生物指標でもある。その土地で静かに進行する異変の兆候にいち早く気づくこともあるだろう。",
+  "note": "カテゴリ：農業従事者"
+ },
+ {
+  "id": "coc2026_056",
+  "name": "金属化学工場エンジニア",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "科学（化学）",
+   "機械修理",
+   "コンピューター",
+   "電気修理",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+CON×2",
+  "credit": "30〜60%",
+  "description": "金属精錬、化学製品などの製造プラントにおいて、生産プロセスの設計・管理・保守を担う専門職。高温・高圧・危険物を取り扱う環境下で安全を確保し、さらに物質の反応を制御するための高度な知識が必要とされる。\nプラント全体の安全稼働を支えるため、設備の不調を見逃さない観察力と、迅速にメンテナンスする行動力が必要だ。",
+  "note": "カテゴリ：専門職エンジニア"
+ },
+ {
+  "id": "coc2026_057",
+  "name": "土木エンジニア",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "科学（地質学）",
+   "機械修理",
+   "重機械操作",
+   "図書館",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+STR×2",
+  "credit": "20〜60%",
+  "description": "道路、橋梁、ダム、鉄道、上下水道といった社会インフラの設計・建設・維持管理を担う専門職。地質学的なデータや測量結果に基づき、土地の性質を読み解き、構造物を安定させるための高度な技術力が必要とされる。\nまた、長期にわたる施工現場の工程管理や安全確保を指揮するための、強い責任感と判断力が求められる。",
+  "note": "カテゴリ：専門職エンジニア"
+ },
+ {
+  "id": "coc2026_058",
+  "name": "情報通信エンジニア",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "機械修理",
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜60%",
+  "description": "光ファイバー網や衛星通信インフラなどの設計・構築・保守を担う専門職。基地局の配置、海底ケーブルの敷設、物理的なデータセンターの運用管理をする。\n電波干渉や物理的な回線切断などのトラブルに対し、迅速に現場に駆けつけ復旧する対応能力が求められる。\n現代社会の神経系とも言える通信インフラを支える彼らは、最新の情報通信の知識を持ちつつ、過酷な現場環境にも対応できるプロフェッショナルだ。",
+  "note": "カテゴリ：専門職エンジニア"
+ },
+ {
+  "id": "coc2026_059",
+  "name": "建築エンジニア",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "科学（物理学または数学）",
+   "機械修理",
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30〜60%",
+  "description": "建築物の構造計算や、電気・空調・給排水といった設備の設計・管理を担う専門技術職。日本において建造物の大きな脅威となる地震や台風に耐えうる「構造」を設計する構造エンジニア、あるいは建物を維持・機能させるための「設備」を設計する設備エンジニアがこれに該当する。\n安全基準への厳格な準拠と、最新のBIM（ビルディング・インフォメーション・モデリング）などの解析技術を使いこなす能力が求められる。",
+  "note": "カテゴリ：専門職エンジニア"
+ },
+ {
+  "id": "coc2026_060",
+  "name": "建築デザイナー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "機械修理",
+   "芸術／製作（建築設計）",
+   "コンピューター",
+   "心理学",
+   "図書館",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜70%",
+  "description": "建築物の設計や空間の構成をデザインするクリエイターであり、施主が希望するイメージを現実の形へと昇華させる専門家。美学と機能性を融合させる創造力に加え、歴史的背景や建築様式への深い造詣、そして自身のコンセプトを形とする表現力が求められる。\n彼らは空間の調和を知り尽くしているがゆえに、空間の違和感には誰よりも敏感だ。その感覚は次元のゆがみにも及ぶかもしれない。まれに施主から非合理で不可解な建築物の設計を依頼されることもあるだろう。",
+  "note": "カテゴリ：専門職エンジニア"
+ },
+ {
+  "id": "coc2026_061",
+  "name": "情報屋",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "言いくるめ",
+   "隠密",
+   "聞き耳",
+   "コンピューター",
+   "心理学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜50%",
+  "description": "手軽にさまざまな情報が入手できる現代の日本において、本当に重要で信憑性の高い情報のみを収集・整理し、顧客へ提供する専門家。座っていても情報は集まらない。足を使った地道な聞き込みや潜入調査、膨大なデジタルデータの解析、時にはダークウェブの探索など、その収集手段は多岐にわたる。\n特定の組織に属さず、情報の価値を見極める鋭い鑑識眼と、多方面に張り巡らされた独自のコネクションを武器に立ち回る。彼らにとって情報は商品であると同時に、複雑で危険な現代社会を生き抜くための最大の盾でもある。\n情報収集の中で「禁断の知識」を入手することもあるだろう。正気とは思えぬ者のざれ言が、真実を語っていることもある。",
+  "note": "カテゴリ：フィクションの職業"
+ },
+ {
+  "id": "coc2026_062",
+  "name": "スパイ",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "隠密",
+   "回避",
+   "近接戦闘（任意）",
+   "心理学",
+   "図書館",
+   "変装",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "20〜60%",
+  "description": "国家機関や民間企業から依頼を受け、標的の機密情報を探り出す諜報のスペシャリスト。現代においては高度なサイバー諜報活動から、古典的な潜入調査までをこなし、自らの正体を隠し通す高い自己管理能力と偽装技術が求められる。\n常に偽りの自分を演じ、周囲を欺きながら目的を遂行する彼らは、極限の緊張下においても冷静さを失わない強靭な精神力を備えている。実在のスパイよりも、時には派手な立ち回りが求められることもあるだろう。\n国家を根底から覆しかねない、人知外の存在の陰謀にほんの数人の仲間と立ち向かうこともあるだろう。",
+  "note": "カテゴリ：フィクションの職業"
+ },
+ {
+  "id": "coc2026_063",
+  "name": "陰陽師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "オカルト",
+   "科学（天文学）",
+   "精神分析",
+   "図書館",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜70%",
+  "description": "古来より伝わる陰陽道の技術を継承し、祭祀や占術によって精神的な救済や助言を行なう専門家。多くは伝統ある家系や寺社に属しているが、現代的なコンサルタントとして人々のお悩み相談の相手をする者もいる。天文学や暦学、歴史に対する深い知識をもって、人々の不安を解きほぐす。\n現代の日本においても、科学が解き明かせぬ理を扱い、人々を救う彼らの存在は、過去に失われた神秘と現代をつなぐ独自の役割を担っている。\n歴史の闇から恐怖がよみがえるとき、陰陽師に伝わる知識だけが頼りとなることもある。日常的に神秘の片りんに触れる彼らは、おぞましい存在が顕現する予兆を誰よりも早く察知するはずだ。",
+  "note": "カテゴリ：フィクションの職業"
+ },
+ {
+  "id": "coc2026_064",
+  "name": "運び屋",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "運転（自動車）",
+   "隠密",
+   "聞き耳",
+   "操縦（任意）",
+   "追跡",
+   "手さばき",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "9〜40%",
+  "description": "依頼主から預かった物品を、事情を問わず目的地まで確実に届ける輸送のスペシャリスト。違法の物品を扱うことも多く、当局の追跡を逃れる高度な操縦技術、運搬ルートの把握、車両のデッドスペースへ荷物を隠す技術も求められる。\n預かった荷物の中身をせんさくしないことが業界の不文律であり、いかなる困難な状況下でも完遂する強い責任感と、不測の事態に対応する冷静な判断力が不可欠だ。表の流通には任せられない危険で貴重な品々を確実に届けることで、彼らはその地位を確立している。\n楽な仕事として受けた荷物の中身が、実は危険なアーティファクトということもあるだろう。または未知の生物の卵ということもある。トラブルには事欠かない仕事だ。",
+  "note": "カテゴリ：フィクションの職業"
+ },
+ {
+  "id": "coc2026_065",
+  "name": "賞金稼ぎ",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "隠密",
+   "聞き耳",
+   "近接戦闘（格闘）",
+   "心理学",
+   "追跡",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9〜40%",
+  "description": "逃亡した犯罪者や行方不明者を追跡し、捕らえることで、賞金や報酬を得る者たち。現代の日本においては、法的な制約の中で警察が追い切れぬ相手が標的となることが多いだろう。\n賞金稼ぎは執念深いハンターである。対象のわずかな足取りをつかむ追跡能力、周囲に溶け込む隠密性、そして相手が危険な犯罪者であれば命がけの荒事にも対応できる身体能力が求められる。\n異様な痕跡を残す標的を追跡して、ようやく追い詰めたところ、それは「人ではない何か」に変貌していることもあるだろう。",
+  "note": "カテゴリ：フィクションの職業"
+ },
+ {
+  "id": "coc2026_066",
+  "name": "殺し屋",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "隠密",
+   "聞き耳",
+   "心理学",
+   "登攀",
+   "目星",
+   "運転（自動車）",
+   "科学（薬学）",
+   "近接戦闘（任意）",
+   "射撃（任意）",
+   "電気修理"
+  ],
+  "skillOptions": [
+   {
+    "label": "以下から3つの技能",
+    "choose": 3,
+    "options": [
+     "医学"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "5〜60%",
+  "description": "標的を確実に排除することをなりわいとする者。\n現代においては正面からの武力行使は少ないかもしれない。事故や病死に見せかけ、殺し屋の関与さえ疑われぬ周到な仕事が必要となるだろう。\nそのためには徹底した事前調査と、標的の行動パターンを読み解く洞察力、痕跡を残さない慎重さ、そして感情を殺して任務を遂行する鉄の意志が求められる。\n冷徹な殺し屋であるが、その仕事を受ける動機については別かもしれない。法で裁けぬ悪党を「必殺」する殺し屋がいてもよいだろう。\nそんな裏の仕事をする殺し屋は、ある仕事で殺害しても死なぬ者と遭遇するかもしれない。その時、この世界には己の仕事よりも深い闇が存在していたことに気づくだろう。",
+  "note": "カテゴリ：フィクションの職業"
+ },
+ {
+  "id": "coc2026_067",
+  "name": "掃除屋",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "医学",
+   "運転（自動車）",
+   "隠密",
+   "科学（化学）",
+   "聞き耳",
+   "手さばき",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+CON×2",
+  "credit": "10〜50%",
+  "description": "殺人現場の証拠隠滅や、表ざたにできない遺体の処理を専門に請け負う裏社会の清掃員。警察よりも先に現場に駆けつけて、徹底的な洗浄により一切の痕跡を残さず「何もなかったこと」にする手腕を持つ。あらゆる痕跡を洗浄するための化学知識、遺体を手際よく運搬する技術、そして現場に潜入する隠密能力は、彼らにとって不可欠だ。また、防犯カメラなどのセキュリティー対策や、周囲に悟られずに資材を運び込む、もしくは持ち出すための機転も必要となる。\n彼らは単なる作業員ではなく、依頼者にとって不都合な出来事を闇に葬り、平穏を守るスペシャリストと言える。\nいや、もしかすると人類が知らぬべきではない存在の痕跡や、日々、彼らが隠滅してくれているのかもしれない。だとすれば、この世の平穏は、彼らの手によって守られていると言えるだろう。",
+  "note": "カテゴリ：フィクションの職業"
+ },
+ {
+  "id": "coc2026_068",
+  "name": "マッドサイエンティスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "科学（任意）",
+   "図書館",
+   "ほかの言語",
+   "目星",
+   "オカルト",
+   "科学（任意）",
+   "考古学",
+   "コンピューター",
+   "人類学",
+   "電気修理",
+   "電子工学",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "以下から4つの技能",
+    "choose": 4,
+    "options": [
+     "医学"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5〜80%",
+  "description": "自分の求める真理を究明するために、大学や企業であれば絶対に認めない異端の研究と実験に没頭する孤高の科学者である。隠された研究所や自宅の地下室で、いまだ人類が理解できぬ未知の物理法則や禁断の生命科学を追い求めている。\n膨大かつ偏った知識と、偏執的なまでの飽くなき探究心を持ち、周囲の理解を必要とせず己の理論のみを信じて突き進む。彼らにとって研究は単なる仕事ではなく、生きる意味そのものなのである。その視線は常に、常識の外側に向けられており、理解者はいないか、ごく少数に限られる。\n言うまでもなく、彼らの飽くなき探究心は、宇宙の深淵に潜むモノにまで手を伸ばす。人知を超えた異界の門を開いてしまうのは、いつだって彼らのような人間なのだ。",
+  "note": "カテゴリ：フィクションの職業"
+ },
+ {
+  "id": "coc2026_069",
+  "name": "夜逃げ屋",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "運転（自動車）",
+   "隠密",
+   "鍵開け",
+   "聞き耳",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9〜40%",
+  "description": "借金、DV、あるいはストーカーなどの深刻な事情を抱える依頼者のために、ひそかに、かつ迅速に住居を引き払う「夜逃げ」を支援する仕事。\n現代においては、スマートフォンの現在地特定機能や、SNSの投稿から居住地を類推するなど、逃亡先を特定する手段が多様化している。そのため単なる荷運び以上に、デジタル・アナログ両面での徹底した「足跡消し」の技術と、依頼者へのアドバイスが必要となる。\n周囲に気づかれることなく家財を搬出する手際の良さと、予期せぬ妨害や不測の事態が起きても、確実に依頼者を逃がさせる対応力が必要だ。\n時には人間ではなく、家そのものにとりついた怪異や呪いから逃れようとする者を手助けして、そんな怪異に目を付けられてしまうこともあるだろう。",
+  "note": "カテゴリ：フィクションの職業"
+ },
+ {
+  "id": "coc2026_070",
+  "name": "怪盗",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "隠密",
+   "鍵開け",
+   "鑑定",
+   "心理学",
+   "手さばき",
+   "変装",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+APP×2",
+  "credit": "10〜70%",
+  "description": "芸術品や歴史的遺物、あるいは厳重に秘匿された機密を、鮮やかな手口で奪い去る神出鬼没の盗賊である。単なる窃盗犯とは一線を画し、独自の美学やポリシーに基づいた犯行を重ねる。\n現代においては、あらゆる所に設置された防犯カメラ、生体認証を突破するための高度な電子機器への知識は欠かせない。そして、いつの時代でも最後に立ちはだかるのは人間だ。高度な変装や心理的な誘導によって、相手の目を欺く知略も必要となる。\n不可能を可能にするその手腕は、一種の都市伝説として語られることもある。大胆不敵な犯行声明や華麗な脱出劇によって、世間を魅了するカリスマ性すら備えることもあるだろう（実力しだいでは）。\n彼らが盗み出したお宝の中には、歴史の闇に葬られるべき危険な遺物が含まれていることもある。輝く財宝を手に取った瞬間、狙う者が狙われる側に立場が一転するのだ。",
+  "note": "カテゴリ：フィクションの職業"
+ },
+ {
+  "id": "coc7_core_01",
+  "name": "アスリート",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "近接戦闘（格闘）",
+   "乗馬",
+   "水泳",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "9～70%"
+ },
+ {
+  "id": "coc7_core_02",
+  "name": "医師［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（生物学）",
+   "科学（薬学）",
+   "心理学",
+   "ほかの言語（ラテン語など）"
+  ],
+  "skillOptions": [
+   {
+    "label": "研究もしくは個人的な専門として任意のほかの2つの技能（例：精神科医なら精神分析）",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4",
+  "credit": "30～80%"
+ },
+ {
+  "id": "coc7_core_03",
+  "name": "エンジニア",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "科学（工学）",
+   "科学（物理）",
+   "機械修理",
+   "芸術／製作（製図）",
+   "重機械操作",
+   "電気修理",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30～60%"
+ },
+ {
+  "id": "coc7_core_04",
+  "name": "エンターテイナー",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（演劇）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "9～70%"
+ },
+ {
+  "id": "coc7_core_05",
+  "name": "活動家",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "隠密",
+   "心理学",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの3つの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋APP×2 または EDU×2＋POW×2",
+  "credit": "0～30%"
+ },
+ {
+  "id": "coc7_core_06",
+  "name": "教授［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "心理学",
+   "図書館",
+   "ほかの言語",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "研究または個人的な専門として任意の4つの技能",
+    "choose": 4,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20～70%"
+ },
+ {
+  "id": "coc7_core_07",
+  "name": "警官",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "応急手当",
+   "近接戦闘（格闘）",
+   "射撃",
+   "心理学",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "個人的な専門として運転（自動車）または乗馬から1つ",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "乗馬"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_08",
+  "name": "刑事［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "聞き耳",
+   "射撃",
+   "心理学",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "芸術／製作（演劇）または変装から1つ",
+    "choose": 1,
+    "options": [
+     "芸術／製作（演劇）",
+     "変装"
+    ]
+   },
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "20～50%"
+ },
+ {
+  "id": "coc7_core_09",
+  "name": "芸術家",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "芸術／製作（任意の分野）",
+   "心理学",
+   "目星",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "自然または歴史から1つ",
+    "choose": 1,
+    "options": [
+     "自然",
+     "歴史"
+    ]
+   },
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2＋POW×2 または EDU×2＋DEX×2",
+  "credit": "9～50%"
+ },
+ {
+  "id": "coc7_core_10",
+  "name": "古物研究家［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "鑑定",
+   "芸術／製作（任意の分野）",
+   "図書館",
+   "目星",
+   "歴史",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30～70%"
+ },
+ {
+  "id": "coc7_core_11",
+  "name": "作家［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "芸術／製作（文学）",
+   "心理学",
+   "図書館",
+   "歴史",
+   "母国語",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "オカルトまたは自然から1つ",
+    "choose": 1,
+    "options": [
+     "オカルト",
+     "自然"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_12",
+  "name": "士官",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "経理",
+   "サバイバル",
+   "射撃",
+   "心理学",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "20～70%"
+ },
+ {
+  "id": "coc7_core_13",
+  "name": "司書［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "経理",
+   "図書館",
+   "ほかの言語",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門または記事を読む専門家として任意の4つの技能",
+    "choose": 4,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～35%"
+ },
+ {
+  "id": "coc7_core_14",
+  "name": "ジャーナリスト［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "芸術／製作（写真術）",
+   "心理学",
+   "図書館",
+   "歴史",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_15",
+  "name": "私立探偵",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "芸術／製作（写真術）",
+   "心理学",
+   "図書館",
+   "変装",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能（例：コンピューター、鍵開け、射撃など）",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_16",
+  "name": "聖職者",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "聞き耳",
+   "経理",
+   "心理学",
+   "図書館",
+   "歴史",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～60%"
+ },
+ {
+  "id": "coc7_core_17",
+  "name": "超心理学者",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "オカルト",
+   "芸術／製作（写真術）",
+   "心理学",
+   "人類学",
+   "図書館",
+   "歴史",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_18",
+  "name": "ディレッタント［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "芸術／製作（任意の分野）",
+   "射撃",
+   "乗馬",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの3つの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "50～99%"
+ },
+ {
+  "id": "coc7_core_19",
+  "name": "伝道者",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "医学",
+   "応急手当",
+   "機械修理",
+   "芸術／製作（任意）",
+   "自然"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4",
+  "credit": "0～30%"
+ },
+ {
+  "id": "coc7_core_20",
+  "name": "トライブ・メンバー",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "オカルト",
+   "聞き耳",
+   "サバイバル（任意の分野）",
+   "自然",
+   "水泳",
+   "登攀",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "近接戦闘または投擲から1つ",
+    "choose": 1,
+    "options": [
+     "近接戦闘",
+     "投擲"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "0～15%"
+ },
+ {
+  "id": "coc7_core_21",
+  "name": "農夫",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "運転（自動車または馬車）",
+   "機械修理",
+   "芸術／製作（農業）",
+   "自然",
+   "重機械操作",
+   "追跡"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_22",
+  "name": "パイロット",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "科学（天文学）",
+   "機械修理",
+   "重機械操作",
+   "操縦（航空機）",
+   "電気修理",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2",
+  "credit": "20～70%"
+ },
+ {
+  "id": "coc7_core_23",
+  "name": "ハッカー［現代］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10～70%"
+ },
+ {
+  "id": "coc7_core_24",
+  "name": "犯罪者",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "隠密",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "以下から専門の4つの技能",
+    "choose": 4,
+    "options": [
+     "鍵開け",
+     "鑑定",
+     "機械修理",
+     "近接戦闘",
+     "射撃",
+     "手さばき",
+     "変装"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "5～65%"
+ },
+ {
+  "id": "coc7_core_25",
+  "name": "兵士",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "隠密",
+   "回避",
+   "近接戦闘",
+   "射撃",
+   "サバイバル"
+  ],
+  "skillOptions": [
+   {
+    "label": "水泳または登攀から1つ",
+    "choose": 1,
+    "options": [
+     "水泳",
+     "登攀"
+    ]
+   },
+   {
+    "label": "以下から2つの技能",
+    "choose": 2,
+    "options": [
+     "応急手当",
+     "機械修理",
+     "ほかの言語"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_26",
+  "name": "法律家",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "経理",
+   "心理学",
+   "図書館",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30～80%"
+ },
+ {
+  "id": "coc7_core_27",
+  "name": "放浪者",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "隠密",
+   "聞き耳",
+   "跳躍",
+   "登攀",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋APP×2 または EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "0～5%"
+ },
+ {
+  "id": "coc7_core_28",
+  "name": "ミュージシャン",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（楽器演奏）",
+   "心理学"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの4つの技能",
+    "choose": 4,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋POW×2",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc2020_001",
+  "name": "医師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.5",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（生物学）",
+   "科学（薬学）",
+   "ほかの言語（英語など）"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4",
+  "credit": "30～80%",
+  "description": "医学・薬学に携わる者。内科・外科・精神科などの専門科医、薬剤師、臨床技師、大学あるいは民間企業の研究者、医学生など。医師は常に、患者の生命の安全を確保することを第一に行動する。温厚で優しいタイプが多いが、中には金儲けのことしか考えていない悪徳医師もいるかもしれない。\n医師は奇妙な症例に直面したり、変死体の検死に立ち会ったり、探検旅行に医師として同行したりするなどして、探索者になるかもしれない。\n職業に獣医師を選びたい場合、職業技能の〈科学（生物学）〉を〈科学（動物学）〉に変え、任意の技能で〈自然〉などを選ぶとよいだろう。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_002",
+  "name": "外科医、歯科医",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.6",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（生物学）",
+   "科学（薬学）",
+   "手さばき",
+   "ほかの言語（英語など）"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "30～80%",
+  "description": "外科的治療を施す医師全般。形成外科医、整形外科医、美容外科も含まれる。\n形成外科医は体の表面のけがや異常を治療するもので、やけど跡やあざを取り除いたり、失われた部位の再建手術などを行なう。美容外科は形成外科の一部である。整形外科医は骨や筋肉の異常や障害を治療する。\nこれらの医師のもとには、不思議な形のあざに悩んでいたり、皮膚がうろこ状になっていたりする患者が訪れるかもしれない。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_003",
+  "name": "精神科医",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.6",
+  "skills": [
+   "医学",
+   "科学（薬学）",
+   "聞き耳",
+   "心理学",
+   "精神分析",
+   "ほかの言語（英語）"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30～80%",
+  "description": "精神に関わる疾患の診療を専門とする医師。アメリカでは専門の免許が必要だが、日本では通常の医師免許を持っていればよい。現代では精神疾患を抱える人々は多く、精神科医の数も増加している。\n精神科医の患者には、神話存在によって正気を失った人々もいるかもしれない。精神科医である探索者は徐々に患者たちの体験の真実を知ることになるだろう。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_004",
+  "name": "闇医者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.6",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（薬学）",
+   "経理",
+   "法律",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "9～70%",
+  "description": "自分の信念あるいは利益のために法や条例に従わずに医術を用いる医師。正規の医師であったものが、何らかの事件（クトゥルフ神話に関係するものだったかもしれない）を経験して闇の世界に身を投じた者もいる。\n裏世界とつながりを持ち、〈近接戦闘〉やメスを〈投擲〉する技能に長じているかもしれない。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_005",
+  "name": "アニマルセラピスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.6",
+  "skills": [
+   "科学（動物学）",
+   "聞き耳",
+   "自然",
+   "心理学",
+   "精神分析"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+POW×2",
+  "credit": "20～50%",
+  "description": "犬や猫などの動物との触れ合いを介して、精神的な障害を負った人々の治療に当たる。高齢者を力づけたり、心を閉ざした子供のセラピーを行なうことが多い。ボランティアに近く、それなりの医療関係の資格を別に所持していることも多い。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_006",
+  "name": "看護師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.6",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（薬学）",
+   "聞き耳",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～40%",
+  "description": "医師を補助し、医師の指示を受けながら患者の治療や世話をする。国家資格が必要で男女を問わない。英語でも男女を問わず「ナース（nurse）」である。看護学生、介護士、ヘルパーなどもここに含まれる。\n看護師は医師以上に患者と接触し、精神的な支えとなりうることから、患者の秘密を知る機会もあるだろう。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_007",
+  "name": "救急救命士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.7",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（化学）",
+   "鍵開け",
+   "機械修理",
+   "電気修理",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "9～40%",
+  "description": "救急車などに搭乗して救命活動を行なう。現場や救急車内で傷病者に対し、人工呼吸や心臓マッサージ、酸素投与などのさまざまな応急処置を施すこともあるが、許される処置は資格によって範囲が異なる（救急課程や救急救命士の資格などがある）。\n119番通報によって事故現場、火災現場、傷病人のいる場所へ真っ先に駆け付けることが多く、ほかの職業の人々よりも超常的な現象に遭遇する機会もあるだろう。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_008",
+  "name": "メンタルセラピスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.7",
+  "skills": [
+   "芸術／製作（専門分野A）",
+   "芸術／製作（専門分野B）",
+   "心理学",
+   "精神分析",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4",
+  "credit": "9～50%",
+  "description": "人の心の傷を癒す人。企業カウンセラー、スクールカウンセラー、院内セラピストなど。心に深い傷を負い、社会生活が送りにくくなった人、あるいはその傾向が強い人を治療する人々。精神科医は投薬治療を施すが、メンタルセラピストは「対話」を重視する。まず患者の側に立って状況を理解し、そこから徐々に患者の考え方やイメージの仕方を修正して、最終的には患者がストレスを抱えにくいようになるようトレーニングを施すのである。メンタルセラピストの行動原理・性格は、医師によく似ている。\n現代の日本では、精神科の病院に勤めるセラピストのほか、都市部の学校や大企業にカウンセラーがいるのは珍しいことではない。彼らは神話的事件が原因で精神を失調した患者を担当したり、カウンセラーとして呼ばれた学校で奇怪なうわさを聞き込むこともあるだろう。\n治療には音楽や絵画、動物飼育、アロマ、ヨガや体操、催眠といった方法がとられることもある。職業技能の〈芸術／製作〉の専門分野としてこれらを習得している。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_009",
+  "name": "警察官",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.7",
+  "skills": [
+   "応急手当",
+   "近接戦闘（格闘）",
+   "射撃",
+   "心理学",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "運転（自動車）または乗馬",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～30%",
+  "description": "ここでは交番や警察署で制服を着て勤務する警察官を扱う。警察官はたいへん責任感と正義感が強く、庶民の安全と町の治安を守ることを使命としている。時折、その意識がいきすぎて、住民に煙たがられることもある。\n所属にもよるが警棒や拳銃といった支給装備があり、また凶悪事件に対しては防刃ベストや防弾ベスト、ヘルメットを使用することもある。ただし、これらの装備はあくまで官給品であり勝手には持ち出せないことに注意。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_010",
+  "name": "刑事",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.7",
+  "skills": [
+   "聞き耳",
+   "心理学",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "芸術／製作（演劇）または変装から1つ",
+    "choose": 1,
+    "options": [
+     "芸術／製作（演劇）",
+     "変装"
+    ]
+   },
+   {
+    "label": "近接戦闘（格闘）または射撃（拳銃）から1つ",
+    "choose": 1,
+    "options": [
+     "近接戦闘（格闘）",
+     "射撃（拳銃）"
+    ]
+   },
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "20～50%",
+  "description": "平服で勤務し犯罪事件を捜査する警察官。証拠を集め、事情聴取を行なう。殺人事件や大規模な盗難事件などの罪の重い犯罪を解決する。彼らは路上で働き制服警官と密接に協力することも多い。刑事は多くの事件を担当していることが多く、事件性の認められない怪事件を探索するだけの時間はなかなかとれないかもしれない。\n公安警察や情報機関のエージェント（スパイ）などもこれをテンプレートとして創造することができるだろう。",
+  "note": "2組の「または」をそれぞれ選択1枠として構造化。固定4枠＋選択4枠。"
+ },
+ {
+  "id": "coc2020_011",
+  "name": "科学捜査研究員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.8",
+  "skills": [
+   "医学",
+   "科学（法医学）",
+   "科学（薬学）",
+   "芸術／製作（写真術）",
+   "コンピューター",
+   "人類学",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "20～50%",
+  "description": "警察などの法執行機関に所属し、科学的な手法で証拠物件を集める。鑑識員、犯罪現場フォトグラファー、法医学関係者もこのテンプレートを使う。事件現場に残された超自然的な物証を目にすることもあるかもしれない。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_012",
+  "name": "私立探偵",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.8",
+  "skills": [
+   "芸術／製作（写真術）",
+   "心理学",
+   "図書館",
+   "変装",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～50%",
+  "description": "私的に雇われて調査する人。探偵社員、興信所職員、保険調査員など。日本では「探偵業の適正化に関する法律」に従い営業の届け出が必要である。同法では探偵に特別な権限は認めていないため、探偵が犯罪捜査に直接関わることはできない。現実の探偵の主な仕事は、素行調査や浮気調査、家出人捜索、ペット探し、裁判にあたっての証拠集め、盗聴器・盗撮器の発見、ストーカー対策、ボディガードなどである。\nしかし、探索者はもっと自由なフィクションの探偵でかまわない。映画や小説のようなハードボイルドを気取るキザな探偵でもいいし、なぜか怪奇事件ばかり持ち込まれる「霊能探偵」になっても面白いだろう。\n任意の技能としては、〈隠密〉〈鍵開け〉〈近接戦闘〉〈コンピューター〉などが考えられる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_013",
+  "name": "海上保安官",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.8",
+  "skills": [
+   "機械修理",
+   "サバイバル（洋上）",
+   "重機械操作",
+   "操縦（船舶）",
+   "登攀",
+   "ナビゲート",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～40%",
+  "description": "領海と排他的経済水域を監視する海上保安庁に所属する国家公務員。日本の領海と排他的経済水域を合わせた面積は447万km²に及び、これは世界第6位の広さとなる。\nこの広大な海を警戒する巡視船に搭乗した探索者はさまざまな海の怪異に遭遇するに違いない。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_014",
+  "name": "山岳救助隊員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.8",
+  "skills": [
+   "応急手当",
+   "サバイバル（山岳）",
+   "跳躍",
+   "追跡",
+   "登攀",
+   "ナビゲート",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～40%",
+  "description": "近づくことが困難な場所に行って遭難者を救助する。遭難現場は接近が困難な険しい場所であることが予想され、おそらく天候も最悪であろう。\n極限状態で探索者が見るものは、人間の目が触れえぬ存在が残した遺構、あるいは存在そのものかもしれない。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_015",
+  "name": "消防士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.8",
+  "skills": [
+   "応急手当",
+   "回避",
+   "機械修理",
+   "重機械操作",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～40%",
+  "description": "消防士は主に火災を鎮めることを任務として自治体に雇われている公務員だ。通常三交代制で、24時間の勤務、24時間の待機、24時間の非番を繰り返す。勤務時には食事、睡眠、休憩も消防署内でとる。\n火災や爆発現場に出動した消防士が、恐るべき事実に触れることもままある。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_016",
+  "name": "警備員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.9",
+  "skills": [
+   "応急手当",
+   "回避",
+   "聞き耳",
+   "近接戦闘（格闘）",
+   "ほかの言語",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～40%",
+  "description": "民間の警備会社などに雇われ、施設や要人の警護、交通や観客の誘導、貴重品の運搬などを行なう。高い職業倫理と責任感が求められる。法執行機関に属していないので銃器を扱うことはないが、人々をあしらう能力に長じている。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_017",
+  "name": "陸上自衛隊員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.9",
+  "skills": [
+   "応急手当",
+   "隠密",
+   "回避",
+   "近接戦闘（専門分野を選ぶ）",
+   "サバイバル（専門分野を選ぶ）",
+   "射撃（専門分野を選ぶ）または砲"
+  ],
+  "skillOptions": [
+   {
+    "label": "機械修理、重機械操作、水泳、電気修理、登攀、爆破、ほかの言語",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～40%",
+  "description": "戦闘兵科には普通科（歩兵）、機甲科（戦車、装甲車）、特科（砲兵）、施設科（工兵）などがある。直接戦闘に参加しない支援兵科には通信科、輸送科、化学科、衛生科、警務科、情報科などがある。\n〈サバイバル〉の専門分野には砂漠や山岳などがあるだろう。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_018",
+  "name": "海上自衛隊員（艦上勤務）",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.9",
+  "skills": [
+   "応急手当",
+   "サバイバル（洋上）",
+   "重機械操作",
+   "水泳",
+   "操縦（ボート）",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "機械修理、電気修理、近接戦闘（専門分野を選ぶ）、射撃（専門分野を選ぶ）または砲",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～40%",
+  "description": "海上自衛隊は大小の各種護衛艦を保有しており、航海、通信、観測、情報、射撃などの職種の隊員が艦上で任務に就いている。海上保安庁と同様、海上自衛隊も海洋の怪異に遭遇するかもしれない。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_019",
+  "name": "自衛隊パイロット（陸海空）",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.9",
+  "skills": [
+   "科学（天文学）",
+   "機械修理",
+   "重機械操作",
+   "操縦（専門分野を選ぶ）",
+   "電気修理",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "15～50%",
+  "description": "陸海空の各自衛隊でさまざまな航空機を操縦するパイロット。〈操縦〉の専門分野には、戦闘機、大型機、ヘリコプター、ティルトローター機（オスプレイ）などがある。専門分野の異なる航空機を操縦する場合、ルールブック52ページ「技能の専門分野」を参照のこと。ただし、練習機などの小型の固定翼機は、どの〈操縦〉技能を用いても操縦できることとする。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_020",
+  "name": "自衛隊幹部（士官）",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.9",
+  "skills": [
+   "経理",
+   "サバイバル（専門分野を選ぶ）",
+   "射撃（専門分野を選ぶ）",
+   "心理学",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "20～70%",
+  "description": "自衛隊では諸外国の軍隊で士官（将校とも）に当たる、部隊を率いるような高い階級の隊員を「幹部」と呼ぶ。幹部には高等教育を受けていることが必要とされるため、防衛大学校や一般の大学を卒業している。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_021",
+  "name": "民間軍事会社メンバー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.10",
+  "skills": [
+   "隠密",
+   "回避",
+   "近接戦闘（専門分野を選ぶ）",
+   "射撃（専門分野を選ぶ）",
+   "水泳",
+   "登攀",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～50%",
+  "description": "金銭で雇われている兵士たちであり、正規の軍隊の代わりに治安維持や戦闘任務を行なう傭兵である。国際法上、戦闘員とは認められておらず、捕虜となる権利もない。リスクが大きいなどの理由で正規の軍隊が嫌がる任務や特殊な任務を引き受けるうちに超常的な事件に遭遇するかもしれない。\nさまざまなタイプのメンバーがいるが、ここではCQB（近接戦闘）を得意とするタイプを例として挙げる。それ以外にも、さまざまな任務を得意とするタイプが考えられる。タイプによって、職業技能を〈応急手当〉〈機械修理〉〈サバイバル（専門分野を選ぶ）〉〈跳躍〉などに変えてもよい。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_022",
+  "name": "アスリート",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.10",
+  "skills": [
+   "近接戦闘（格闘）",
+   "芸術／製作（任意のスポーツ競技）",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 / EDU×2+STR×2 / EDU×2+CON×2（競技種別による）",
+  "credit": "5～80%",
+  "description": "さまざまなプロスポーツ選手など。専門とする競技によって、職業技能ポイントを変更する。肉体系の冒険家もこのテンプレートを使う。\nスポーツによって、あるいは冒険家なら、任意の技能に〈サバイバル（専門分野を選ぶ）〉〈ナビゲート〉を選ぶとよいだろう。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_023",
+  "name": "ダンサー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.10",
+  "skills": [
+   "隠密",
+   "回避",
+   "芸術／製作（ダンス）",
+   "心理学",
+   "跳躍",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+POW×2",
+  "credit": "5～70%",
+  "description": "ダンサー、バックダンサー、バレエダンサー、前衛舞踏家など。もしかしたら、素手の近接戦闘技能にも長じているかもしれない。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_024",
+  "name": "探検家（冒険家教授）",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.11",
+  "skills": [
+   "サバイバル（専門分野を選ぶ）",
+   "自然",
+   "射撃（ライフル／ショットガン）",
+   "ナビゲート",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+DEX×2",
+  "credit": "9～70%",
+  "description": "学術的な目的をもって探検を行なう人。研究室にこもりがちな大学教授の中にあって、遺跡や野生動物などの調査のために野外を駆け回るタイプの学者である。知力と体力を兼ね備えている。インディ・ジョーンズがこの職業の代表。\n任意の技能は、〈科学〉〈人類学〉〈歴史〉など、学術上の研究分野を選ぶこと。学術的な目的を持たない人は「冒険家」となり「アスリート」のテンプレートを使うこと。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_025",
+  "name": "教授",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.11",
+  "skills": [
+   "心理学",
+   "図書館",
+   "ほかの言語",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 4,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20～70%",
+  "description": "大学や企業の研究機関で専門分野の研究に従事する人、あるいはその学生や助手（院生）など。\n大学教授は博士号を持ち、大学で教鞭を執る傍ら、学術調査に乗り出して自分の研究を完成させようと日夜努力を続けている。学術調査の際に尋常ならざるものに遭遇したり、怪しげな物品の鑑定を依頼されたりすることもあるだろう。\n任意の技能が多いのは、教授が研究するテーマによって技能が多岐にわたるためであり、あくまで研究分野やその周辺分野に関する技能を選ぶこと。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_027",
+  "name": "司書／学芸員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.11",
+  "skills": [
+   "経理",
+   "図書館",
+   "ほかの言語",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 4,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～40%",
+  "description": "図書館で働く司書、博物館や美術館で働く学芸員のほか、民間の郷土史家など、主に資料、史料を整理し価値を判断する。学芸員でも品物を扱うのが主であれば、「古物研究家」のテンプレートを使うこと。\n司書として図書館に勤務するには図書館法の「司書になる資格」を持つ必要があるが、資格の有無によらず「司書」と呼ばれる職員も多い。学芸員の場合は国家資格を取得しなければ博物館や美術館の学芸員として認められない。\n職業技能の任意の技能が4つと多いのは、専門がおのおの異なるためで、探索者を創造する際はその専門をよく考えて技能を選ぶ必要がある。例えば自然科学や天文系の博物館の学芸員なら、任意の技能には博物館の専門分野に応じた〈科学〉を選ぶことが必須となる。美術館の学芸員なら〈歴史〉や〈芸術／製作（専門分野を選ぶ）〉が必須となる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_028",
+  "name": "古物研究家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.12",
+  "skills": [
+   "鑑定",
+   "芸術／製作（専門分野を1つ選ぶ）",
+   "図書館",
+   "目星",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～70%",
+  "description": "時代を超えて受け継がれる品物の素晴らしさに引かれる人。値打ちのある珍しい古物を収集・研究・分類する。古美術に対する高い鑑識眼と深い造詣を持ち、真贋を見抜く。また、古物の破損を修復する技術を持つこともある。テレビの鑑定番組、オークション番組に出演することもある。\n骨董品店主、古書店、学芸員、民間の郷土史家などを兼ねることも多い。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_029",
+  "name": "古物ディーラー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.12",
+  "skills": [
+   "運転（自動車）",
+   "鑑定",
+   "経理",
+   "図書館",
+   "ナビゲート",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20～70%",
+  "description": "骨董品店、アンティーク・ショップ、質屋の店主や、そうした店のために古物を探す人。店を持っていることが多く、店には時代に取り残されたようなものもあれば、流行に乗った小ぎれいなものもある。\n商品を仕入れるために旅行することもあり、掘り出し物を求めて全国の神社の縁日などで開かれる骨董市やフリーマーケットをのぞくこともある。海外に出かけることもある。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_030",
+  "name": "作家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.12",
+  "skills": [
+   "芸術／製作（文学）",
+   "心理学",
+   "図書館",
+   "母国語",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5～80%",
+  "description": "物語を創作する人。小説家、翻訳家、ゲーム・映画・演劇などの脚本家、漫画原作者、作詞家なども含まれる。\nさまざまな雑学に通じていたり、膨大な資料を持っていることもある。\n職業技能に任意の技能が多いのは、創作のテーマによって技能が多岐にわたるためであり、あくまでテーマにしている分野やその周辺分野に関する技能を選ぶこと。例えば、〈オカルト〉〈科学（専門分野を選ぶ）〉〈芸術／製作（専門分野を選ぶ）〉〈自然〉〈人類学〉〈伝承〉〈歴史〉などが考えられる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_031",
+  "name": "法律家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.12",
+  "skills": [
+   "経理",
+   "心理学",
+   "図書館",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30～80%",
+  "description": "検察官・裁判官といった公務員以外の、法に携わる人。弁護士、公認会計士、税理士、司法書士、行政書士、弁理士、公証人、法学者、法科の学生など。\n法律家は依頼に応じて、法律上のさまざまな問題において依頼者の便宜を図り、公文書を作成し、訴訟を進め、時には依頼者の代理人として法廷に立つ。依頼者の利益となるよう動くのが仕事なので、時には社会正義に反する依頼をこなさねばならない場合もある。\n怪しげな屋敷の相続手続きを頼まれるのも法律家である。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_032",
+  "name": "イラストレーター／マンガ家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.13",
+  "skills": [
+   "芸術／製作（写真術）",
+   "芸術／製作（専門分野を選ぶ）",
+   "自然または伝承（専門分野を選ぶ）",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+POW×2",
+  "credit": "5～80%",
+  "description": "イラストレーター、画家、マンガ家、アニメーターなど、グラフィック系の作品を制作する人。彫刻家、映画監督などもこのテンプレートを使うことができるだろう。\n職業技能の任意の技能には作品のテーマに関連するものを選ぶこと。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_033",
+  "name": "デザイナー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.13",
+  "skills": [
+   "芸術／製作（専門分野を選ぶ）",
+   "自然または伝承（専門分野を選ぶ）",
+   "心理学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+POW×2",
+  "credit": "5～80%",
+  "description": "商業デザインやインテリア・デザインを手掛ける人。Webデザイナーやクリエイターも含まれる。\n任意の技能は専門とする技法やテーマに合わせて〈科学〉〈機械修理〉〈コンピューター〉〈自然〉などを選ぶこと。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_034",
+  "name": "工匠",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.13",
+  "skills": [
+   "機械修理",
+   "芸術／製作（専門分野を1つ選ぶ）",
+   "経理",
+   "自然",
+   "伝承（専門分野を選ぶ）",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+POW×2",
+  "credit": "5～80%",
+  "description": "工芸品、アクセサリーなどの立体物をデザインし製作する人や陶芸家。\n任意の技能は専門とする技法やテーマに合わせて〈コンピューター〉〈手さばき〉〈自然〉〈人類学〉などを選ぶこと。",
+  "note": "芸術／製作の専門分野はユーザー指定により2つから1つへ修正。固定6枠＋任意2枠。"
+ },
+ {
+  "id": "coc2020_035",
+  "name": "ファッション・デザイナー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.13",
+  "skills": [
+   "芸術／製作（ファッション）",
+   "心理学",
+   "目星",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+POW×2",
+  "credit": "5～80%",
+  "description": "ファッション・デザイナー、ファッション・コーディネーターなど服飾系デザイナー。\n任意の技能は専門とする技法やテーマに合わせて〈コンピューター〉〈自然〉〈人類学〉などを選ぶこと。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_036",
+  "name": "ヘアアーティスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.13",
+  "skills": [
+   "科学（薬学）",
+   "芸術／製作（ヘアメイク）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+DEX×2",
+  "credit": "5～80%",
+  "description": "美容師、ヘアスタイルを創造して美を追求する人。ここではメイクアップ・アーティスト、エステティシャン、ネイルアーティストなどもこのテンプレートを使うものとする。\n任意の技能は専門とする技法やテーマに合わせて〈コンピューター〉〈人類学〉〈手さばき〉〈歴史〉などを選ぶこと。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_037",
+  "name": "カメラマン",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.13",
+  "skills": [
+   "隠密",
+   "科学（化学）",
+   "芸術／製作（写真術）",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5～70%",
+  "description": "スタジオやショーなどで人物や品物を撮影したり、事故や事件現場を撮影して、雑誌や新聞、テレビなどのメディアに写真を提供する。フリーランスで活動する人も多い。著名なカメラマンがジャーナリズムや環境保護に傾倒することもある。フォトグラファーと呼ばれることもある。\n職業技能の任意の技能は、得意なテーマに応じて選ぶこと。〈自然〉〈人類学〉や、カメラマンによっては〈サバイバル（専門分野を選ぶ）〉も考えられる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_038",
+  "name": "園芸家／造園家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.14",
+  "skills": [
+   "科学（植物学）",
+   "芸術／製作（園芸または造園）",
+   "自然"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "科学（気象学）、科学（薬学）、重機械操作、登攀から選択",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+POW×2",
+  "credit": "20～70%",
+  "description": "園芸家は観賞用の植物を育てたり、花壇を造る人。造園家は大規模な和風庭園、洋風庭園を設計し造成したりする人。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_039",
+  "name": "歌手",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.14",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（演劇またはダンス）",
+   "芸術（歌唱）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+POW×2",
+  "credit": "5～80%",
+  "description": "ポピュラーからクラシックまで、さまざまな歌をうたう人。任意の技能は歌唱や活動の方向性で選ぶこと。作詞・作曲も手掛けるなら〈芸術／製作（作曲）〉〈母国語〉、海外でも活動するなら〈ほかの言語〉など。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_040",
+  "name": "アイドル、音楽タレント",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.14",
+  "skills": [
+   "芸術（歌唱）",
+   "芸術（ダンス）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+APP×2",
+  "credit": "5～70%",
+  "description": "歌をうたうことを主としているが、「歌手」と異なり音楽の芸術性よりもダンスなどのパフォーマンスやキャラクターなど、全体のイメージで人気を得るタレント。\n任意の技能は活動の方向性やアイドルとしてのキャラクターで選ぶこと。激しいダンスなら〈回避〉〈跳躍〉が考えられるし、〈伝承（専門分野を選ぶ）〉も面白い。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_041",
+  "name": "ミュージシャン",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.14",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（楽器演奏）",
+   "心理学",
+   "電気修理"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "5～60%",
+  "description": "ここでは楽器を演奏することを主にする人を指す。ロックバンド、ストリート・ミュージシャン、クラシック音楽家など。作曲家もこのテンプレートを使える。\n任意の技能は、音楽の方向性で選ぶこともできるし、作曲家なら〈芸術／製作（作曲）〉があるだろう。無名のミュージシャンの多くは副業を持ちながら音楽活動をすることが多いので、そうした職業を参考にすることもできる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_042",
+  "name": "アナウンサー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "芸術／製作（アナウンス）",
+   "心理学",
+   "図書館",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "20～70%",
+  "description": "テレビ、ラジオ、web、イベントなどでアナウンスを行なう。アナウンス技術のほかにタレント性が必要とされることも多い。\n任意の技能はアナウンサーの得意分野を表現するのに使う。〈科学〉〈伝承〉〈ほかの言語〉〈歴史〉など。〈説得〉術もあるかもしれない。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_043",
+  "name": "エンターテイナー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（専門分野を選ぶ）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+APP×2",
+  "credit": "5～80%",
+  "description": "芸術性より大衆性を重んじる芸能人。さまざまなパフォーマンスで観客を楽しませる。\n〈芸術／製作〉の専門分野は演劇などが考えられる。任意の技能に〈手さばき〉を選択すれば手品師だろう。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_044",
+  "name": "コメディアン",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "聞き耳",
+   "芸術（物語）",
+   "芸術（演劇）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "5～70%",
+  "description": "舞台やテレビで活躍する。演出や台本などをすべて自分で考えなければならないこともある。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_045",
+  "name": "スポーツタレント",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "近接戦闘（格闘）",
+   "芸術（演劇）",
+   "心理学",
+   "跳躍",
+   "登攀",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+STR×2",
+  "credit": "5～70%",
+  "description": "スポーツが得意なタレント、体を張った芸をするコメディアン、元アスリートなど。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_046",
+  "name": "コメンテーター",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（演劇）",
+   "心理学",
+   "図書館",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "30～80%",
+  "description": "テレビ、ラジオ、web、イベントなどのテーマに即した意見や解説を述べる。視聴者や聴衆の受けが良くないと指名されなくなる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_047",
+  "name": "ネットタレント",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "科学または芸術／製作（専門分野A）",
+   "科学または芸術／製作（専門分野B）",
+   "コンピューター",
+   "心理学",
+   "電気修理"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "個人的な関心の技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+DEX×2",
+  "credit": "5～70%",
+  "description": "YouTuber、実況者、Vアイドルの演者など、インターネットに動画や音楽を配信し、視聴者の人気を集める。手法や扱うテーマによって、歌唱、ダンス、プロデュースなどさまざまなタイプのネットタレントがいる。\n任意の技能は制作する動画などに生かしているものを選ぶこと。〈芸術／製作〉なら演劇、歌唱、写真術、ダンス、楽器演奏などのパフォーマンスや料理、工作などの制作関係が考えられるし、〈科学〉でも化学、工学、動物などさまざまなジャンルが考えられる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_048",
+  "name": "俳優",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "芸術／製作（演劇）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+APP×2",
+  "credit": "5～80%",
+  "description": "舞台、テレビ、映画などに出演する人。\n任意の技能は活動の方向性で選ぶこと。アクション俳優なら〈近接戦闘（格闘）〉〈跳躍〉〈登攀〉など、海外でも活動するなら〈ほかの言語〉など。そのほか、〈自然〉〈伝承（専門分野を選ぶ）〉〈歴史〉など、俳優の個性に応じて選ぶこと。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_049",
+  "name": "プロデューサー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（演出）",
+   "心理学",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+POW×2",
+  "credit": "30～70%",
+  "description": "映画、テレビ番組、ショー、舞台などの制作にあたって立案や人事を担う人。制作者、タレントの付き人などのマネージャー、演出家、音楽プロデューサーもこのテンプレートを使う。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_050",
+  "name": "超心理学者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.16",
+  "skills": [
+   "オカルト",
+   "芸術／製作（写真術）",
+   "心理学",
+   "人類学",
+   "図書館",
+   "歴史",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5～30%",
+  "description": "超心理学とは超能力や超常現象、心霊現象などを実験心理学の方法論で解明しようとする学問であり、超心理学者はオカルト現象を科学的に解明しようとする。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_051",
+  "name": "占い師、スピリチュアリスト、霊媒師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.16",
+  "skills": [
+   "オカルト",
+   "芸術／製作（演劇）",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 3,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+POW×2",
+  "credit": "5～80%",
+  "description": "人の運勢や事象の吉凶や未来を予想する。占星術、手相占いなどの知識や、タロットや水晶球などの道具を使うことが多い。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_052",
+  "name": "執事／メイド",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.16",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "芸術／製作（専門分野A）",
+   "芸術／製作（専門分野B）",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～40%",
+  "description": "使用人として働ける人々。さまざまな職種に分かれるが、ここでは同じテンプレートを使う。専業主婦（主夫）も含まれることとする。〈芸術／製作〉の専門分野には、ヘアメイク、洋裁、料理など仕事上の得意分野を選ぶこと。任意の技能も同じで、お抱え運転手なら〈運転（自動車）〉などを選ぶこと。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_053",
+  "name": "ビジネスマン",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.16",
+  "skills": [
+   "経理",
+   "心理学",
+   "法律",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4",
+  "credit": "20～80%",
+  "description": "商社、銀行、証券会社の社員、一般企業のマネージャークラスなど。企業コンサルタント、通訳、秘書なども含まれる。\n任意の技能は仕事と密接な分野のものを選ぶこと。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_054",
+  "name": "サラリーマン",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "運転（自動車）",
+   "隠密もしくは手さばき",
+   "聞き耳",
+   "経理",
+   "心理学"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+POW×2",
+  "credit": "9～40%",
+  "description": "営業マン、セールスマン、事務員など一般企業の平均的社員。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_055",
+  "name": "商店主／店員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "機械修理",
+   "聞き耳",
+   "経理",
+   "心理学",
+   "電気修理"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+DEX×2",
+  "credit": "9～50%",
+  "description": "コンビニや飲食店、販売店など、さまざまな店舗の店主または店員。あるいはネットショップ経営者など。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_056",
+  "name": "ホスト、ホステス",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "隠密",
+   "芸術／製作（専門分野を選ぶ）",
+   "心理学",
+   "手さばき",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+POW×2",
+  "credit": "9～80%",
+  "description": "ここでは、対面で接客し、客の要望を満たすさまざまな職業を含むものとする。ホスト、ホステス、ウェーター、ウェートレス、コンシェルジュ、テーマパーク・スタッフなどがある。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_057",
+  "name": "エンジニア",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "科学（工学）",
+   "科学（物理）",
+   "機械修理",
+   "芸術／製作（製図）",
+   "重機械操作",
+   "電気修理",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30～70%",
+  "description": "自動車・航空機・工業機械や電気部品の設計技術者、機関士、整備士。建物や橋梁の設計建築士など。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_058",
+  "name": "メカニック",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "運転（自動車）",
+   "機械修理",
+   "芸術／製作（専門分野を選ぶ）",
+   "重機械操作",
+   "電気修理",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "9～50%",
+  "description": "職工。「エンジニア」が基礎原理や設計などを扱い、「工匠」がデザイン性を求められるのに対し、この職業は、弟子、徒弟、見習いなどとして働きながら仕事を受け継ぐ機械の職人である。大工、石工、配管工、電気工、機械工、機械修理工など。〈芸術／製作〉の専門分野には、大工、溶接、配管などがあるだろう。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_059",
+  "name": "建築家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "科学（数学）",
+   "芸術／製作（製図）",
+   "経理",
+   "心理学",
+   "説得",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "コンピューターまたは図書館から1つ",
+    "choose": 1,
+    "options": [
+     "コンピューター",
+     "図書館"
+    ]
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4",
+  "credit": "30～70%",
+  "description": "民家や巨大なビルなどの建物を設計する人。建設にあたる人々と緊密に働き、工事を監督することもある。建築基準、衛生基準などの法律にも通じているだろう。",
+  "note": "コンピューター／図書館の二者択一を選択技能へ分離。固定6枠＋選択2枠。"
+ },
+ {
+  "id": "coc2020_060",
+  "name": "料理人",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "科学（化学）",
+   "近接戦闘（格闘）",
+   "芸術／製作（料理）",
+   "自然",
+   "手さばき",
+   "歴史（特に料理関係）",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "9～80%",
+  "description": "コック、板前、パティシエ、ショコラティエ、ソムリエ、料理研究家など。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_061",
+  "name": "漁師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "科学（気象学）",
+   "機械修理",
+   "サバイバル（洋上）",
+   "自然",
+   "水泳",
+   "操縦（ボート）",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+STR×2",
+  "credit": "9～60%",
+  "description": "漁をして生活している人。操船の技術や気象の知識が豊富である。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_062",
+  "name": "猟師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "隠密",
+   "サバイバル（山岳）",
+   "自然",
+   "射撃（ライフル／ショットガン）",
+   "追跡",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+DEX×2",
+  "credit": "9～60%",
+  "description": "狩りをする人。マタギからビッグ・ゲーム・ハンターまで。射撃を除けばアウトドア愛好家になる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_063",
+  "name": "林業従事者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "科学（植物学）",
+   "機械修理",
+   "近接戦闘（チェーンソー）",
+   "サバイバル（山岳）",
+   "自然",
+   "重機械操作",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～60%",
+  "description": "林業に従事する人。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_064",
+  "name": "農夫",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "運転（自動車）",
+   "機械修理",
+   "芸術／製作（農業）",
+   "自然",
+   "重機械操作",
+   "追跡"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～60%",
+  "description": "農家、酪農家、畜産業者、養蜂業者など、農業に従事する人。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_065",
+  "name": "コンピューター技術者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "科学（数学）",
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10～70%",
+  "description": "情報関連のハードウェアやソフトウェアに詳しく、デバッグやソースコードの解析の知識も持つ。プログラマー、システムエンジニア、ネットワーク管理者、ゲームクリエイターなど。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_066",
+  "name": "クラッカー、ネット犯罪者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10～70%",
+  "description": "「コンピューター技術者」と同様だが、不正にネットワークにアクセスしたり、システムやアプリケーションを改ざんするなどしてデータの窃取や書き換えを行なう人。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_067",
+  "name": "犯罪者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "隠密",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "鍵開け、鑑定、機械修理、近接戦闘、射撃、手さばき、変装から選択",
+    "choose": 4,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "3～65%",
+  "description": "泥棒やひったくりなど単純な犯罪者。専門の技能に〈手さばき〉を選べばすりということになる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_068",
+  "name": "暴力団組員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "運転（自動車）",
+   "隠密",
+   "近接戦闘（格闘）",
+   "射撃（拳銃）"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "3～20%",
+  "description": "いわゆるヤクザ、反社会的勢力の構成員。暴力団は、恐喝、売春、ドラッグ流通、ギャンブル、闇金融、詐欺といったさまざまな犯罪行為を資金源（シノギ）とする。法律の規制を逃れるためさまざまな企業を隠れ蓑にしている。\nここに挙げたテンプレートはいわゆる下っ端のものだが、組織のトップクラスになると、身を隠して〈信用〉の値が高い者もいるだろう。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_069",
+  "name": "ギャンブラー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（演劇）",
+   "心理学",
+   "手さばき",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+DEX×2",
+  "credit": "0～50%",
+  "description": "公営ギャンブルだけでなく、犯罪組織が主催する違法なギャンブルに手を染めた人。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_070",
+  "name": "ストリート・パンク",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.19",
+  "skills": [
+   "隠密",
+   "近接戦闘（格闘）",
+   "芸術／製作（ダンス）",
+   "芸術／製作（ファッション）",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "3～20%",
+  "description": "不良、チーマー、カラーギャング、ラッパー、ギャルなど、ファッションや行動様式が普通と異なる一般市民のものから逸脱している人。犯罪に手を染めた者も含まれる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_071",
+  "name": "ジャーナリスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.19",
+  "skills": [
+   "芸術／製作（写真術）",
+   "心理学",
+   "図書館",
+   "歴史",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5～60%",
+  "description": "新聞記者、通信社社員、雑誌記者、雑誌編集者、テレビ・リポーター、報道アナウンサー、ニュースブロガーなど。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_072",
+  "name": "ビデオ・ジャーナリスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.19",
+  "skills": [
+   "運転（自動車）",
+   "隠密",
+   "芸術／製作（写真術）",
+   "心理学",
+   "電気修理",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+DEX×2",
+  "credit": "5～50%",
+  "description": "自分でビデオを回し自分でネットにアップするジャーナリスト。さまざまな事件現場や、時には戦場にまで出掛けて取材を行なう。任意の技能には〈操縦（ドローン）〉なども考えられる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_073",
+  "name": "フォト・ジャーナリスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.19",
+  "skills": [
+   "科学（化学）",
+   "芸術／製作（写真術）",
+   "心理学",
+   "登攀",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4 または EDU×2+CON×2",
+  "credit": "5～50%",
+  "description": "カメラマンであると同時に自分で記事も書くジャーナリスト。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_074",
+  "name": "聖職者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.19",
+  "skills": [
+   "聞き耳",
+   "経理",
+   "心理学",
+   "図書館",
+   "歴史",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～70%",
+  "description": "信仰に生きる人。僧侶、尼僧、神職、巫女、神父、牧師、修道女、山伏、易者など。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_075",
+  "name": "オカルティスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.19",
+  "skills": [
+   "オカルト",
+   "聞き耳",
+   "経理",
+   "心理学",
+   "伝承（専門分野を選ぶ）"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "0～70%",
+  "description": "心霊現象、オカルト、疑似科学、都市伝説などの信奉者、信者やそれを布教する人。一部の新興宗教の関係者や信者もこのテンプレートを使うものとする。\n任意の技能には〈科学（天文学）〉〈人類学〉などが考えられる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_076",
+  "name": "公選職",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.20",
+  "skills": [
+   "心理学",
+   "歴史",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 4,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "30～70%",
+  "description": "国会や地方自治体の議会の議員、地方自治体の長など。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_077",
+  "name": "自宅警備員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.20",
+  "skills": [
+   "隠密",
+   "聞き耳",
+   "コンピューター",
+   "電気修理",
+   "伝承（専門分野を選ぶ）",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "0～80%",
+  "description": "いわゆるニートと呼ばれる人々。デイトレーダーのように自宅にこもってコンピューターに向かって仕事をしている人々もこれに含まれるかもしれない。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_078",
+  "name": "人間山脈／ボディーガード",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.20",
+  "skills": [
+   "応急手当",
+   "隠密",
+   "近接戦闘（格闘）",
+   "投擲",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+SIZ×2",
+  "credit": "20～50%",
+  "description": "体の大きさを武器に体を張った仕事をする人々。ガタイが良く、歓迎されざる人々を威圧できるため、ボディーガード、SP、付き人、黒服などの仕事に就く。危険な仕事を避けたい場合は、フードファイターやタレント業などに就くこともある。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_079",
+  "name": "eスポーツ・プレイヤー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.20",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（ゲーム戦略）",
+   "心理学",
+   "手さばき",
+   "電気修理",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "0～70%",
+  "description": "対戦型デジタルゲームの競技であるeスポーツ（エレクトロニック・スポーツ）のプレイヤー。コンシューマー・ゲームなどのテストプレイヤーも含まれる。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_080",
+  "name": "ディレッタント",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.20",
+  "skills": [
+   "芸術／製作（任意の分野）",
+   "射撃",
+   "乗馬",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+APP×2",
+  "credit": "50～99%",
+  "description": "資産家や有名人で、あくせく労働する必要がなく、ありあまる時間と資産を、読書、芸術鑑賞、スポーツに費やす人。自分自身や親戚が大企業の会長であったり広大な不動産を所有していたり、先祖が華族であったりする。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_081",
+  "name": "ドライバー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.21",
+  "skills": [
+   "運転（自動車またはオートバイ）",
+   "機械修理",
+   "聞き耳",
+   "電気修理",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+DEX×2",
+  "credit": "9～60%",
+  "description": "自動車運転を仕事にする人。タクシー運転士、バス運転士、トラック運転手、バイク便、レーサーなど。大型の車両には特別な運転免許が必要だし、場合によっては〈重機械操作〉も考えられる。\n富豪に仕えるお抱え運転手は「執事／メイド」も参照のこと。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_082",
+  "name": "パイロット",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.21",
+  "skills": [
+   "科学（天文学）",
+   "機械修理",
+   "重機械操作",
+   "操縦（専門分野を選ぶ）",
+   "電気修理",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "30～70%",
+  "description": "飛行機を操縦する人。旅客機操縦士、輸送機操縦士、自家用機操縦士など。\n〈操縦〉の専門分野には、大型機、ヘリコプターなどがある。専門分野の異なる航空機を操縦する場合、ルールブック52ページ「技能の専門分野」を参照のこと。ただし、セスナ機のような小型機はどの〈操縦〉技能を用いても操縦できることとする。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_083",
+  "name": "動物使い／飼育員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.21",
+  "skills": [
+   "科学（動物学）",
+   "聞き耳",
+   "自然",
+   "乗馬もしくは動物使い",
+   "心理学",
+   "跳躍",
+   "追跡"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+POW×2",
+  "credit": "10～40%",
+  "description": "飼いならされた動物を訓練し簡単な仕事を行なわせる人。〈動物使い〉の対象の基本は犬。キーパーと相談して動物の種類を選ばせてもいいが、犬に比べてできる仕事は限定されるだろう。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ },
+ {
+  "id": "coc2020_084",
+  "name": "旅行ガイド",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.21",
+  "skills": [
+   "心理学",
+   "図書館",
+   "歴史",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～60%",
+  "description": "旅行する人を案内する人。旅程の企画、送迎、現地の案内などを行なう。各地の文化、歴史、治安情勢などの知識を持つ。\n任意の技能には〈ナビゲート〉など、旅行ガイドとしての経験を反映したものを選ぶこと。",
+  "note": "画像の職業技能欄を元にした転記。専門分野等の選択条件は原本を確認。"
+ }
+]

@@ -28,7 +28,7 @@
   var COLORS = ["#e9c46a", "#e07a6f", "#6fa8dc", "#8fc18f", "#c39bd3", "#f4a261", "#76c7c0", "#d4a5a5", "#b5b5b5", "#a3c4f3"];
   var STAT_LABELS = { hp: "HP", mp: "MP", san: "正気度", luck: "幸運" };
   var ROLE_LABELS = { PC: "PC", KPC: "KPC", NPC: "NPC", enemy: "敵対者" };
-  var EDITION_LABELS = { "6e": "6版", "7e": "7版", unknown: "版不明" };
+  var EDITION_LABELS = { "6e": "6版", "7e": "7版", pulp: "パルプ", unknown: "版不明" };
 
   var $ = function (id) { return document.getElementById(id); };
   var state;
@@ -949,7 +949,7 @@
   var occJobs = null, occLoading = false, occLimit = 30;
   var occSelId = null;          // 詳細を開いている職業
   var occDetailState = null;    // 詳細を描いたときの state（復元・全消去で入れ替わったら描き直す）
-  var OCC_URL = "../three-skills-occupation-filter/occupations.json?v=20261201-12"; // データを更新したら上げる（force-cache のため）
+  var OCC_URL = "./data/occupations.json?v=20261203-02"; // データを更新したら上げる（force-cache のため）
 
   function loadOccupations() {
     if (occJobs || occLoading) return;
@@ -968,6 +968,12 @@
       jobs.forEach(function (j) { if (j.occupationCategory && cats.indexOf(j.occupationCategory) < 0) cats.push(j.occupationCategory); });
       var sel = $("occCategory");
       cats.forEach(function (c) { sel.appendChild(el("option", { value: c, text: c })); });
+      var names = {};
+      jobs.forEach(function (j) { (j.skills || []).concat(C.occupationOptions ? C.occupationOptions(j) : []).forEach(function (x) { if (!C.occSpecialtySlot(x) && x.length < 20) names[x] = 1; }); });
+      document.body.appendChild(el("datalist", { id: "occSkillNames" }, Object.keys(names).sort().map(function (x) { return el("option", { value: x }); })));
+      var srcs = {};
+      jobs.forEach(function (j) { var k = j.sourceShort || j.source; if (k) srcs[k] = (srcs[k] || 0) + 1; });
+      Object.keys(srcs).forEach(function (k) { $("occSource").appendChild(el("option", { value: k, text: k + "（" + srcs[k] + "）" })); });
       renderOccupations();
     }).catch(function (e) {
       $("occResults").textContent = "職業データを読み込めませんでした（" + e.message + "）。";
@@ -998,8 +1004,8 @@
     if (!occJobs) return;
     var wanted = occSkillList();
     var res = C.searchOccupations(occJobs, {
-      query: $("occQuery").value, edition: $("occEdition").value, category: $("occCategory").value,
-      skills: wanted, includeOptions: $("occOptions").checked
+      query: $("occQuery").value, edition: $("occEdition").value, source: $("occSource").value, category: $("occCategory").value,
+      skills: wanted, includeOptions: $("occOptions").checked, texts: occTexts()
     });
     $("occCount").textContent = res.length + " / " + occJobs.length + "件";
     var box = clear($("occResults"));
@@ -1039,6 +1045,7 @@
   /* ---------- 職業の詳細（右から開くパネル） ---------- */
 
   function occNotes() { return state.occNotes || (state.occNotes = {}); }
+  function occTexts() { return state.occTexts || (state.occTexts = {}); }   // 読み込んだ説明（全卓共通）
   function occJob(id) { return (occJobs || []).find(function (j) { return j.id === id; }) || null; }
 
   function occOpen(id) {
@@ -1062,21 +1069,49 @@
     if (!job) { $("occLayout").classList.remove("open"); return; }
     $("occLayout").classList.add("open");
     var note = occNotes()[job.id] || {};
+    // データに入っている説明などに、読み込んだ説明（あれば）を上書きする
+    var text = Object.assign({ description: job.description, special: job.special, alliesExample: job.alliesExample, note: job.note }, occTexts()[job.id] || {});
     var def = C.occDefaultFormulas(job);
     var pointsF = note.formula || def.points;
     var copyBox = el("textarea", { rows: "6", class: "occ-copy", spellcheck: "false", "aria-label": "コピー用テキスト（自由に直せます。保存はしません）" });
     var dirty = false;
     copyBox.addEventListener("input", function () { dirty = true; });
-    function rebuildCopy() { if (!dirty) copyBox.value = C.occupationText(job, note); }
+    // 選んだ技能・専門分野（この詳細を開いている間だけ）
+    var picks = { spec: {}, groups: (job.skillOptions || []).map(function () { return []; }) };
+    function rebuildCopy() { if (!dirty) copyBox.value = C.occupationText(job, note, picks, text); }
 
-    var skills = (job.skills || []).map(function (sk) {
+    var skills = (job.skills || []).map(function (sk, i) {
       var core = (job.coreSkillsFixed || []).indexOf(sk) >= 0;
+      if (C.occSpecialtySlot(sk)) {
+        var inp = el("input", { type: "text", class: "occ-spec", placeholder: "専門分野", "aria-label": sk + " の専門分野", list: "occSkillNames" });
+        inp.addEventListener("input", function () { picks.spec[i] = inp.value; rebuildCopy(); });
+        return el("span", { class: "chip occ-skill occ-skill-spec" }, [sk.replace(/（[^）]*）$/, ""), "（", inp, "）"]);
+      }
       return el("span", { class: "chip occ-skill" + (core ? " core" : "") }, [sk, core ? el("sup", { class: "occ-core", text: "◆" }) : null]);
     });
-    var optList = (job.skillOptions || []).map(function (o) {
+    // 選択枠：候補があればドロップダウン、無ければ（対人関係技能・任意の技能など）自由に書く欄。choose の数だけ並べる
+    var optList = (job.skillOptions || []).map(function (o, gi) {
       var list = (o.options || []).filter(function (x) { return x && x !== "任意の技能"; });
-      return el("li", null, [el("span", { class: "muted", text: o.label + (list.length ? "：" : "") }), list.join("、")]);
+      // 「対人関係技能」は候補が書かれていなくても、版ごとの対人関係技能から選べるようにする
+      if (!list.length && /対人関係/.test(o.label || "")) list = job.ruleType === "6e" ? ["言いくるめ", "信用", "説得", "値切り"] : ["威圧", "言いくるめ", "信用", "説得", "魅惑"];
+      var n = Math.max(1, Number(o.choose) || 1);
+      var ctrls = [];
+      for (var k = 0; k < n; k++) (function (k) {
+        var c;
+        if (list.length) {
+          c = el("select", { class: "occ-pick", "aria-label": o.label + "（" + (k + 1) + "）" }, [el("option", { value: "", text: "選ぶ" })].concat(list.map(function (x) { return el("option", { value: x, text: x }); })));
+          c.addEventListener("change", function () { picks.groups[gi][k] = c.value; rebuildCopy(); });
+        } else {
+          c = el("input", { type: "text", class: "occ-pick", placeholder: "技能名", list: "occSkillNames", "aria-label": o.label + "（" + (k + 1) + "）" });
+          c.addEventListener("input", function () { picks.groups[gi][k] = c.value; rebuildCopy(); });
+        }
+        ctrls.push(c);
+      })(k);
+      return el("li", { class: "occ-group" }, [el("span", { class: "occ-group-label", text: o.label + (n > 1 ? "（" + n + "つ）" : "") }), el("div", { class: "occ-picks" }, ctrls)]);
     });
+    function paras(t) { return String(t || "").split(/\r?\n/).filter(function (x) { return x.trim(); }).map(function (x) { return el("p", { class: "occ-desc", text: x }); }); }
+    var descText = note.description || text.description;
+    var traitText = [text.special, note.traits].filter(Boolean).join("\n");
 
     // 自分用メモ（全卓共通で保存）
     var fDesc = el("textarea", { rows: "3", placeholder: "職業の説明（自分の言葉で要約）" }); fDesc.value = note.description || "";
@@ -1109,10 +1144,10 @@
         el("span", { class: "muted occ-src", text: (job.sourceShort || job.source || "") + (job.page ? " " + job.page : "") })
       ]),
       el("h4", { text: "説明" }),
-      note.description ? el("p", { class: "occ-desc", text: note.description }) : el("p", { class: "muted occ-desc", text: "説明文はデータにありません。下の「メモを書く」から書けます。" }),
+      descText ? el("div", null, paras(descText)) : el("p", { class: "muted occ-desc", text: "未登録" }),
       el("h4", { text: "職業技能" }),
       el("div", { class: "chips" }, skills),
-      optList.length ? el("ul", { class: "occ-opts" }, optList) : null,
+      optList.length ? el("ul", { class: "occ-opts occ-groups" }, optList) : null,
       el("h4", { text: "職業技能ポイント" }),
       el("div", { class: "occ-points" }, [
         el("div", null, [el("b", { text: pointsF || "式が未登録" }),
@@ -1122,7 +1157,11 @@
       el("h4", { text: "信用" }),
       el("p", { class: job.credit ? "occ-desc" : "muted occ-desc", text: job.credit || "未登録" }),
       el("h4", { text: "特記" }),
-      note.traits ? el("p", { class: "occ-desc", text: note.traits }) : el("p", { class: "muted occ-desc", text: "未登録" }),
+      traitText ? el("div", null, paras(traitText)) : el("p", { class: "muted occ-desc", text: "未登録" }),
+      text.alliesExample ? el("h4", { text: "縁故の例" }) : null,
+      text.alliesExample ? el("div", null, paras(text.alliesExample)) : null,
+      text.note ? el("h4", { text: "備考" }) : null,
+      text.note ? el("div", null, paras(text.note)) : null,
       noteBox,
       el("h4", { text: "コピー用テキスト" }),
       copyBox,
@@ -1137,7 +1176,7 @@
     if (scroll && window.matchMedia && window.matchMedia("(max-width: 1100px)").matches) card.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  /* ---------- サプリ情報（特徴表・経験パッケージ・異才のエントリー） ---------- */
+  /* ---------- サプリ情報（特徴表・経験パッケージ・異才のエントリー・アーキタイプ・パルプ・タレント） ---------- */
 
   var supKind = "trait";
   var supSelId = null;
@@ -1352,7 +1391,18 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && occSelId && !document.querySelector("dialog[open]")) occClose(); });
     $("occDetails").addEventListener("toggle", function () { if ($("occDetails").open) loadOccupations(); });
     ["occQuery", "occSkills"].forEach(function (id) { $(id).addEventListener("input", function () { occLimit = 30; renderOccupations(); }); });
-    ["occEdition", "occCategory", "occOptions"].forEach(function (id) { $(id).addEventListener("change", function () { occLimit = 30; renderOccupations(); }); });
+    ["occEdition", "occSource", "occCategory", "occOptions"].forEach(function (id) { $(id).addEventListener("change", function () { occLimit = 30; renderOccupations(); }); });
+    $("occTextImport").addEventListener("click", function () {
+      pickJsonFile().then(function (text) {
+        if (!text) return;
+        var map;
+        try { map = C.parseOccTexts(text); } catch (e) { toast("読み込めませんでした：" + e.message, "error"); return; }
+        var t = occTexts(), n = 0, known = 0;
+        Object.keys(map).forEach(function (id) { t[id] = map[id]; n++; if (occJob(id)) known++; });
+        Store.save(); renderOccupations(); if (occSelId) renderOccDetail(false);
+        toast("職業の説明を " + n + "件読み込みました" + (known < n ? "（データに無いID " + (n - known) + "件）" : "") + "。");
+      });
+    });
   }
 
   /* ---------- 配色ジェネレーター ---------- */
@@ -1965,6 +2015,19 @@
   }
 
   function bindDice() {
+    var presets = window.GMDicePresets || [];
+    presets.forEach(function (pr, i) { $("dicePreset").appendChild(el("option", { value: String(i), text: pr.name + "（" + pr.items.length + "）" })); });
+    $("dicePreset").addEventListener("change", function () {
+      var pr = presets[Number($("dicePreset").value)];
+      $("dicePreset").value = "";
+      if (!pr) return;
+      var d = T().dice, cur = currentDice();
+      // 空の表を開いているときはそこに入れる。それ以外は新しい表として足す
+      if (cur && !cur.name && !String(cur.text || "").trim()) { cur.name = pr.name; cur.text = pr.items.join("\n"); }
+      else { var nt = { id: C.uid("dt"), name: pr.name, text: pr.items.join("\n") }; d.tables.push(nt); d.current = nt.id; }
+      touch(); renderDice();
+      toast("「" + pr.name + "」を追加しました。");
+    });
     $("diceName").addEventListener("input", function () { currentDice().name = $("diceName").value; Store.save(); updateDiceOut(); });
     $("diceName").addEventListener("change", function () { touch(); renderDice(); });
     $("diceItems").addEventListener("input", function () { currentDice().text = $("diceItems").value; Store.save(); updateDiceOut(); });

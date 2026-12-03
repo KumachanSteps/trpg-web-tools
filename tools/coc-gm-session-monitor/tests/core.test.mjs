@@ -268,12 +268,18 @@ test("V2-05 コマ: 保管所テキストからも作れる（共通スキーマ
   assert.ok(out.data.status.some((s) => s.label === "SAN" && s.value === 1));
 });
 
-const JOBS = JSON.parse(readFileSync(join(HERE, "../../three-skills-occupation-filter/occupations.json"), "utf8"));
+const JOBS = JSON.parse(readFileSync(join(HERE, "../data/occupations.json"), "utf8"));
 
-test("OCC-01 職業検索: 170件、版・カテゴリで絞る", () => {
-  assert.equal(C.searchOccupations(JOBS, {}).length, 170);
+test("OCC-01 職業検索: 283件、版・出典・カテゴリで絞る", () => {
+  assert.equal(C.searchOccupations(JOBS, {}).length, 283);
+  assert.equal(new Set(JOBS.map((j) => j.id)).size, 283);
   assert.equal(C.searchOccupations(JOBS, { edition: "6e" }).length, 73);
-  assert.equal(C.searchOccupations(JOBS, { edition: "7e" }).length, 97);
+  assert.equal(C.searchOccupations(JOBS, { edition: "7e" }).length, 209);
+  assert.equal(C.searchOccupations(JOBS, { edition: "pulp" }).length, 1);
+  assert.equal(C.searchOccupations(JOBS, { source: "クトゥルフ2020" }).length, 84);
+  // 説明もデータに入っている（TKさんの判断 2026-12-03）
+  assert.ok(JOBS.filter((j) => j.description).length >= 180);
+  assert.ok(C.searchOccupations(JOBS, { query: "検死" }).length > 0);
   const cat = C.searchOccupations(JOBS, { category: "医療・保険・福祉系" });
   assert.equal(cat.length, 22);
 });
@@ -695,4 +701,30 @@ test("SUP-04 種類の書いていない配列（特徴表・異才・経験パ�
   assert.equal(e.talents.length, 1); assert.equal(e.traits.length, 0); assert.equal(e.talents[0].code, "1-10");
   const p = C.parseSupImport(JSON.stringify([{ id: "war", name: "戦争", description: "d", notes: ["年齢：a", "正気度：b"], tags: ["戦争"] }]));
   assert.equal(p.packages.length, 1); assert.equal(p.packages[0].effects, "年齢：a\n正気度：b");
+});
+
+test("SUP-05 パルプのアーキタイプ・タレントを読む（英語名の項目・配列もそろえる）", () => {
+  const a = C.parseSupImport(JSON.stringify([{ id: "a1", name: "冒険家", coreCharacteristic: "DEX", bonusSkillPoints: 100, suggestedSkills: ["登攀", "跳躍"], suggestedOccupations: ["探検家"], talentCount: 2, description: "x" }]));
+  assert.equal(a.archetypes.length, 1); assert.equal(a.archetypes[0].core, "DEX"); assert.equal(a.archetypes[0].skills, "登攀、跳躍"); assert.equal(a.archetypes[0].bonus, "100");
+  const t = C.parseSupImport(JSON.stringify([{ id: "t1", category: "身体", name: "頑健", effect: "e" }]));
+  assert.equal(t.pulpTalents.length, 1); assert.equal(t.traits.length, 0);
+  const w = C.parseSupImport(JSON.stringify({ archetypes: [{ name: "A" }], pulpTalents: [{ name: "B", category: "戦闘" }] }));
+  assert.equal(w.archetypes.length, 1); assert.equal(w.pulpTalents.length, 1);
+  // 既存の種類の推測は変わらない
+  assert.equal(C.guessSupKind([{ dice: "1-01", name: "x", effect: "e" }]), "trait");
+});
+
+test("OCC-06 選んだ技能・専門分野・読み込んだ説明をコピー用テキストに反映する", () => {
+  const det = JOBS.find((j) => j.sourceShort === "クトゥルフ2020" && j.name === "刑事");
+  const t = C.occupationText(det, {}, { groups: [["変装"], ["射撃（拳銃）"], ["説得"], [""]] }, { description: "説明A", special: "特記B" });
+  assert.match(t, /職業：刑事（7版・クトゥルフ2020/);
+  assert.match(t, /説明：説明A/); assert.match(t, /選択（芸術／製作（演劇）または変装から1つ）：変装/); assert.match(t, /特記：特記B/);
+  assert.match(t, /選択：任意のほかの技能/);
+  const art = JOBS.find((j) => j.sourceShort === "クトゥルフ2020" && j.name === "工匠");
+  const i = art.skills.findIndex((s) => C.occSpecialtySlot(s));
+  assert.ok(i >= 0);
+  assert.match(C.occupationText(art, {}, { spec: { [i]: "木工" } }), /芸術／製作（木工）/);
+  const tx = C.parseOccTexts(JSON.stringify([{ id: det.id, description: "d", name: "x" }, { id: "none" }]));
+  assert.deepEqual(Object.keys(tx), [det.id]);
+  assert.ok(C.searchOccupations(JOBS, { query: "検索できる説明", texts: { [det.id]: { description: "検索できる説明" } } }).some((r) => r.job.id === det.id));
 });

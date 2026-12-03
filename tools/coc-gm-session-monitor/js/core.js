@@ -499,10 +499,12 @@
     var out = [];
     (jobs || []).forEach(function (job) {
       if (opts.edition && opts.edition !== "all" && job.ruleType !== opts.edition) return;
+      if (opts.source && (job.sourceShort || job.source) !== opts.source) return;
       if (opts.category && job.occupationCategory !== opts.category) return;
       var options = occupationOptions(job);
       if (tokens.length) {
-        var hay = normalizeSearch([job.name, job.occupationCategory, job.source].concat(job.skills || [], options).join("|"));
+        var tx = (opts.texts && opts.texts[job.id]) || {};
+        var hay = normalizeSearch([job.name, job.occupationCategory, job.source, tx.description || job.description, tx.special || job.special, tx.note || job.note].concat(job.skills || [], options, job.keywords || []).join("|"));
         var hayKeys = (job.skills || []).concat(options).map(occSkillKey).join("|");
         if (!tokens.every(function (t) { return hay.indexOf(t) >= 0 || hayKeys.indexOf(occSkillKey(t)) >= 0; })) return;
       }
@@ -548,22 +550,58 @@
   }
 
   // コピー用の職業テキスト（キャラ作成時の貼り付け用）
-  function occupationText(job, note) {
-    note = note || {};
+  var RULE_LABELS = { "6e": "6版", "7e": "7版", pulp: "パルプ" };
+
+  // 「芸術／製作（専門分野を1つ選ぶ）」のように、専門分野を自分で決める固定技能か
+  function occSpecialtySlot(skill) { return /（[^）]*(専門分野|任意の分野)[^）]*）/.test(String(skill || "")); }
+  // 専門分野を書き込んだ技能名（「芸術／製作（写真）」）
+  function occFillSpecialty(skill, value) {
+    var v = String(value || "").trim();
+    return v ? String(skill).replace(/（[^）]*(専門分野|任意の分野)[^）]*）/, "（" + v + "）") : String(skill);
+  }
+
+  /*
+   * コピー用の職業テキスト（キャラ作成時の貼り付け用）
+   * picks: { spec: { 技能のindex: 専門分野 }, groups: [[選んだ技能…], …] }（詳細パネルで選んだもの）
+   * text: 読み込んだ説明（description・special）
+   */
+  function occupationText(job, note, picks, text) {
+    note = note || {}; picks = picks || {}; text = text || {};
     var def = occDefaultFormulas(job);
     var lines = [];
-    lines.push("職業：" + job.name + "（" + (job.ruleType === "7e" ? "7版" : job.ruleType === "6e" ? "6版" : "") + (job.sourceShort || job.source ? "・" + (job.sourceShort || job.source) : "") + (job.page ? " " + job.page : "") + "）");
-    if (note.description) lines.push("説明：" + note.description);
-    lines.push("職業技能：" + (job.skills || []).join("、"));
-    (job.skillOptions || []).forEach(function (o) {
+    lines.push("職業：" + job.name + "（" + (RULE_LABELS[job.ruleType] || "") + (job.sourceShort || job.source ? "・" + (job.sourceShort || job.source) : "") + (job.page ? " " + job.page : "") + "）");
+    var desc = note.description || text.description;
+    if (desc) lines.push("説明：" + desc);
+    var spec = picks.spec || {};
+    lines.push("職業技能：" + (job.skills || []).map(function (sk, i) { return occFillSpecialty(sk, spec[i]); }).join("、"));
+    (job.skillOptions || []).forEach(function (o, gi) {
+      var chosen = ((picks.groups || [])[gi] || []).map(function (x) { return String(x || "").trim(); }).filter(Boolean);
+      if (chosen.length) { lines.push("選択（" + o.label + "）：" + chosen.join("、")); return; }
       var list = (o.options || []).filter(function (x) { return x && x !== "任意の技能"; });
-      lines.push("選択：" + o.label + (list.length ? "（" + list.join("、") + "）" : ""));
+      lines.push("選択：" + o.label + (Number(o.choose) > 1 ? "から" + o.choose + "つ" : "") + (list.length ? "（" + list.join("、") + "）" : ""));
     });
     var formula = note.formula || def.points;
     if (formula) lines.push("職業技能ポイント：" + formula);
     if (job.credit) lines.push("信用：" + job.credit);
-    if (note.traits) lines.push("特記：" + note.traits);
+    var traits = [text.special, note.traits].filter(Boolean).join("\n");
+    if (traits) lines.push("特記：" + traits);
     return lines.join("\n");
+  }
+
+  // 職業の説明ファイル（配列、または { items: [...] }）を { id: { description, special, alliesExample, note } } にする
+  function parseOccTexts(raw) {
+    var data = typeof raw === "string" ? JSON.parse(raw) : raw;
+    var list = Array.isArray(data) ? data : data && (data.items || data.occupations);
+    if (!Array.isArray(list)) throw new Error("職業の配列が見つかりません");
+    var out = {}, n = 0;
+    list.forEach(function (o) {
+      if (!o || typeof o !== "object" || !o.id) return;
+      var t = {};
+      ["description", "special", "alliesExample", "note"].forEach(function (k) { var v = String(o[k] == null ? "" : o[k]).trim(); if (v) t[k] = v.slice(0, 4000); });
+      if (Object.keys(t).length) { out[String(o.id)] = t; n++; }
+    });
+    if (!n) throw new Error("説明の入った職業がありません");
+    return out;
   }
 
   /*
@@ -577,7 +615,11 @@
     { key: "package", list: "packages", label: "経験パッケージ", edition: "7版",
       fields: [["name", "名前"], ["description", "説明"], ["effects", "効果・適用事項（1行に1つ）"], ["tags", "タグ（、区切り）"], ["source", "出典"], ["memo", "メモ"]] },
     { key: "talent", list: "talents", label: "異才のエントリー", edition: "7版", roll: true,
-      fields: [["code", "ダイス（1D6-1D10。例：3-5）"], ["name", "名前"], ["effect", "効果"], ["tags", "タグ（、区切り）"], ["source", "出典"], ["memo", "メモ"]] }
+      fields: [["code", "ダイス（1D6-1D10。例：3-5）"], ["name", "名前"], ["effect", "効果"], ["tags", "タグ（、区切り）"], ["source", "出典"], ["memo", "メモ"]] },
+    { key: "archetype", list: "archetypes", label: "アーキタイプ", edition: "パルプ",
+      fields: [["name", "名前"], ["core", "コア能力値"], ["bonus", "追加技能ポイント"], ["skills", "推奨技能"], ["talents", "タレント"], ["occupations", "推奨職業"], ["effect", "特徴・効果"], ["tags", "タグ（、区切り）"], ["source", "出典"], ["memo", "メモ"]] },
+    { key: "pulpTalent", list: "pulpTalents", label: "パルプ・タレント", edition: "パルプ",
+      fields: [["category", "分類（身体・精神・戦闘・その他）"], ["name", "名前"], ["effect", "効果"], ["tags", "タグ（、区切り）"], ["source", "出典"], ["memo", "メモ"]] }
   ];
   function supKindOf(key) { return SUP_KINDS.find(function (k) { return k.key === key || k.list === key; }) || SUP_KINDS[0]; }
   function emptySupplements() { var o = {}; SUP_KINDS.forEach(function (k) { o[k.list] = []; }); return o; }
@@ -606,15 +648,24 @@
     if (Array.isArray(r.effects)) r.effects = r.effects.join("\n");
     if (Array.isArray(r.tags)) r.tags = r.tags.join("、");
     if (r.page) r.source = (r.source ? r.source : "") + "（" + r.page + "）";
+    // パルプのアーキタイプ（英語名の項目もそのまま読む）
+    if (r.core == null) r.core = r.coreCharacteristic != null ? r.coreCharacteristic : r.coreCharacteristics;
+    if (r.bonus == null) r.bonus = r.bonusSkillPoints != null ? r.bonusSkillPoints : r.bonusPoints;
+    if (r.skills == null && r.suggestedSkills != null) r.skills = r.suggestedSkills;
+    if (r.occupations == null && r.suggestedOccupations != null) r.occupations = r.suggestedOccupations;
+    if (r.talents == null && r.talentCount != null) r.talents = r.talentCount;
+    Object.keys(r).forEach(function (key) { if (Array.isArray(r[key])) r[key] = r[key].join("、"); });
     return r;
   }
 
   // 種類の書いていない配列が、特徴表・経験パッケージ・異才のエントリーのどれかを推測する
   function guessSupKind(arr) {
-    var n = { trait: 0, package: 0, talent: 0 };
+    var n = { trait: 0, package: 0, talent: 0, archetype: 0, pulpTalent: 0 };
     (arr || []).slice(0, 20).forEach(function (o) {
       if (!o || typeof o !== "object") return;
-      if (o.dice1 != null || o.dice10 != null || /異才/.test(String(o.source || ""))) n.talent++;
+      if (o.core != null || o.coreCharacteristic != null || o.coreCharacteristics != null || o.bonusSkillPoints != null || o.suggestedOccupations != null || /アーキタイプ|archetype/i.test(String(o.kind || o.type || ""))) n.archetype++;
+      else if (/^(身体|精神|戦闘|その他|physical|mental|combat|misc)/i.test(String(o.category || "")) || /パルプ|pulp/i.test(String(o.kind || o.type || o.source || ""))) n.pulpTalent++;
+      else if (o.dice1 != null || o.dice10 != null || /異才/.test(String(o.source || ""))) n.talent++;
       else if (o.dice != null || o.code != null || o.effect != null) n.trait++;
       else if (o.description != null || o.notes != null || o.effects != null) n.package++;
     });
@@ -675,6 +726,7 @@
     if (!data || typeof data !== "object") throw new Error("JSON の形が違います");
     if (Array.isArray(data)) { var w = {}; w[supKindOf(guessSupKind(data)).list] = data; data = w; }
     else if (!data.traits && Array.isArray(data.features)) data = Object.assign({}, data, { traits: data.features });
+    if (!data.pulpTalents && Array.isArray(data.pulp_talents)) data = Object.assign({}, data, { pulpTalents: data.pulp_talents });
     if (data.format && data.format !== SUP_FORMAT) throw new Error("サプリ情報の書き出しファイルではありません（" + data.format + "）");
     var out = emptySupplements(), skipped = 0, any = false;
     SUP_KINDS.forEach(function (k) {
@@ -682,7 +734,7 @@
       any = true;
       data[k.list].forEach(function (o) { var n = normalizeSupEntry(k.key, o); if (n) out[k.list].push(n); else skipped++; });
     });
-    if (!any) throw new Error("traits / packages / talents が見つかりません");
+    if (!any) throw new Error("traits / packages / talents / archetypes / pulpTalents が見つかりません");
     out.skipped = skipped;
     return out;
   }
@@ -691,7 +743,9 @@
   var SUP_SAMPLE = {
     traits: [{ id: "sample-trait", code: "1-1", name: "夜更かし上手（サンプル）", effect: "徹夜しても翌日の判定にペナルティがない。", tags: "サンプル", source: "このツールの入力例（架空） p.1", memo: "書き方の例です。消してかまいません。" }],
     packages: [{ id: "sample-package", name: "元・探偵助手（サンプル）", description: "探偵事務所で助手をしていた。", effects: "年齢：20歳以上\n正気度：1D6 減少\n追加技能ポイント：目星・追跡・心理学に 40", tags: "サンプル", source: "このツールの入力例（架空） p.1" }],
-    talents: [{ id: "sample-talent", code: "1-1", name: "地図読み（サンプル）", effect: "迷ったときに一度だけ正しい道を選べる。", tags: "サンプル", source: "このツールの入力例（架空） p.1" }]
+    talents: [{ id: "sample-talent", code: "1-1", name: "地図読み（サンプル）", effect: "迷ったときに一度だけ正しい道を選べる。", tags: "サンプル", source: "このツールの入力例（架空） p.1" }],
+    archetypes: [{ id: "sample-archetype", name: "夜の配達人（サンプル）", core: "DEX", bonus: "100", skills: "運転、隠密、ナビゲート", talents: "2つ", occupations: "運転手、郵便局員", effect: "夜道ではぐれた仲間を一度だけ見つけ出せる。", tags: "サンプル", source: "このツールの入力例（架空） p.1" }],
+    pulpTalents: [{ id: "sample-pulp-talent", category: "その他", name: "早起き（サンプル）", effect: "朝いちばんの判定にボーナス・ダイス1個。", tags: "サンプル", source: "このツールの入力例（架空） p.1" }]
   };
 
   /* ---------- 卓後ログの解析（名前の対応・出目の集計） ---------- */
@@ -2273,6 +2327,10 @@
     occDefaultFormulas: occDefaultFormulas,
     normalizeOccNote: normalizeOccNote,
     occupationText: occupationText,
+    parseOccTexts: parseOccTexts,
+    occSpecialtySlot: occSpecialtySlot,
+    occFillSpecialty: occFillSpecialty,
+    RULE_LABELS: RULE_LABELS,
     occupationOptions: occupationOptions,
     logNameKey: logNameKey,
     matchLogNames: matchLogNames,
