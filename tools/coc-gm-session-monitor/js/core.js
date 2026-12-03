@@ -499,10 +499,12 @@
     var out = [];
     (jobs || []).forEach(function (job) {
       if (opts.edition && opts.edition !== "all" && job.ruleType !== opts.edition) return;
+      if (opts.source && (job.sourceShort || job.source) !== opts.source) return;
       if (opts.category && job.occupationCategory !== opts.category) return;
       var options = occupationOptions(job);
       if (tokens.length) {
-        var hay = normalizeSearch([job.name, job.occupationCategory, job.source].concat(job.skills || [], options).join("|"));
+        var tx = (opts.texts && opts.texts[job.id]) || {};
+        var hay = normalizeSearch([job.name, job.occupationCategory, job.source, tx.description, tx.special, tx.note].concat(job.skills || [], options, job.keywords || []).join("|"));
         var hayKeys = (job.skills || []).concat(options).map(occSkillKey).join("|");
         if (!tokens.every(function (t) { return hay.indexOf(t) >= 0 || hayKeys.indexOf(occSkillKey(t)) >= 0; })) return;
       }
@@ -548,22 +550,58 @@
   }
 
   // コピー用の職業テキスト（キャラ作成時の貼り付け用）
-  function occupationText(job, note) {
-    note = note || {};
+  var RULE_LABELS = { "6e": "6版", "7e": "7版", pulp: "パルプ" };
+
+  // 「芸術／製作（専門分野を1つ選ぶ）」のように、専門分野を自分で決める固定技能か
+  function occSpecialtySlot(skill) { return /（[^）]*(専門分野|任意の分野)[^）]*）/.test(String(skill || "")); }
+  // 専門分野を書き込んだ技能名（「芸術／製作（写真）」）
+  function occFillSpecialty(skill, value) {
+    var v = String(value || "").trim();
+    return v ? String(skill).replace(/（[^）]*(専門分野|任意の分野)[^）]*）/, "（" + v + "）") : String(skill);
+  }
+
+  /*
+   * コピー用の職業テキスト（キャラ作成時の貼り付け用）
+   * picks: { spec: { 技能のindex: 専門分野 }, groups: [[選んだ技能…], …] }（詳細パネルで選んだもの）
+   * text: 読み込んだ説明（description・special）
+   */
+  function occupationText(job, note, picks, text) {
+    note = note || {}; picks = picks || {}; text = text || {};
     var def = occDefaultFormulas(job);
     var lines = [];
-    lines.push("職業：" + job.name + "（" + (job.ruleType === "7e" ? "7版" : job.ruleType === "6e" ? "6版" : "") + (job.sourceShort || job.source ? "・" + (job.sourceShort || job.source) : "") + (job.page ? " " + job.page : "") + "）");
-    if (note.description) lines.push("説明：" + note.description);
-    lines.push("職業技能：" + (job.skills || []).join("、"));
-    (job.skillOptions || []).forEach(function (o) {
+    lines.push("職業：" + job.name + "（" + (RULE_LABELS[job.ruleType] || "") + (job.sourceShort || job.source ? "・" + (job.sourceShort || job.source) : "") + (job.page ? " " + job.page : "") + "）");
+    var desc = note.description || text.description;
+    if (desc) lines.push("説明：" + desc);
+    var spec = picks.spec || {};
+    lines.push("職業技能：" + (job.skills || []).map(function (sk, i) { return occFillSpecialty(sk, spec[i]); }).join("、"));
+    (job.skillOptions || []).forEach(function (o, gi) {
+      var chosen = ((picks.groups || [])[gi] || []).map(function (x) { return String(x || "").trim(); }).filter(Boolean);
+      if (chosen.length) { lines.push("選択（" + o.label + "）：" + chosen.join("、")); return; }
       var list = (o.options || []).filter(function (x) { return x && x !== "任意の技能"; });
-      lines.push("選択：" + o.label + (list.length ? "（" + list.join("、") + "）" : ""));
+      lines.push("選択：" + o.label + (Number(o.choose) > 1 ? "から" + o.choose + "つ" : "") + (list.length ? "（" + list.join("、") + "）" : ""));
     });
     var formula = note.formula || def.points;
     if (formula) lines.push("職業技能ポイント：" + formula);
     if (job.credit) lines.push("信用：" + job.credit);
-    if (note.traits) lines.push("特記：" + note.traits);
+    var traits = [text.special, note.traits].filter(Boolean).join("\n");
+    if (traits) lines.push("特記：" + traits);
     return lines.join("\n");
+  }
+
+  // 職業の説明ファイル（配列、または { items: [...] }）を { id: { description, special, alliesExample, note } } にする
+  function parseOccTexts(raw) {
+    var data = typeof raw === "string" ? JSON.parse(raw) : raw;
+    var list = Array.isArray(data) ? data : data && (data.items || data.occupations);
+    if (!Array.isArray(list)) throw new Error("職業の配列が見つかりません");
+    var out = {}, n = 0;
+    list.forEach(function (o) {
+      if (!o || typeof o !== "object" || !o.id) return;
+      var t = {};
+      ["description", "special", "alliesExample", "note"].forEach(function (k) { var v = String(o[k] == null ? "" : o[k]).trim(); if (v) t[k] = v.slice(0, 4000); });
+      if (Object.keys(t).length) { out[String(o.id)] = t; n++; }
+    });
+    if (!n) throw new Error("説明の入った職業がありません");
+    return out;
   }
 
   /*
@@ -2289,6 +2327,10 @@
     occDefaultFormulas: occDefaultFormulas,
     normalizeOccNote: normalizeOccNote,
     occupationText: occupationText,
+    parseOccTexts: parseOccTexts,
+    occSpecialtySlot: occSpecialtySlot,
+    occFillSpecialty: occFillSpecialty,
+    RULE_LABELS: RULE_LABELS,
     occupationOptions: occupationOptions,
     logNameKey: logNameKey,
     matchLogNames: matchLogNames,

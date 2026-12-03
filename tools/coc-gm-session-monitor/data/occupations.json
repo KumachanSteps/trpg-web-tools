@@ -1,0 +1,9490 @@
+[
+ {
+  "id": "butler_pulp",
+  "name": "執事",
+  "ruleType": "pulp",
+  "source": "パルプクトゥルフ",
+  "sourceShort": "パルプクトゥルフ",
+  "page": "p.x",
+  "occupationCategory": "労働・サービス系",
+  "skills": [
+   "応急手当",
+   "鑑定もしくは経理",
+   "聞き耳",
+   "芸術／製作（任意の分野、例：料理、裁縫、理髪）",
+   "心理学",
+   "目星",
+   "ほかの言語",
+   "個人的な専門または時代に関連する任意のほかの2つの技能"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～40%（雇い主の地位と＜信用＞で変化する）"
+ },
+ {
+  "id": "animal_therapist_2015",
+  "name": "アニマルセラピスト",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "聞き耳",
+   "心理学",
+   "精神分析",
+   "生物学",
+   "跳躍",
+   "追跡",
+   "博物学"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10"
+ },
+ {
+  "id": "nurse_2015",
+  "name": "看護師",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "科学",
+   "生物学",
+   "応急手当",
+   "薬学",
+   "心理学",
+   "聞き耳",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "言いくるめ または 説得",
+    "choose": 1,
+    "options": [
+     "言いくるめ",
+     "説得"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "emergency_medical_technician_2015",
+  "name": "救急救命士",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学",
+   "鍵開け",
+   "機械修理",
+   "電気修理",
+   "登攀"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10"
+ },
+ {
+  "id": "plastic_surgeon_2015",
+  "name": "形成外科医",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "経理",
+   "心理学",
+   "説得",
+   "値切り",
+   "薬学",
+   "ほかの言語（英語）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "surgeon_or_dentist_2015",
+  "name": "外科医 or 歯科医",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "経理",
+   "信用",
+   "生物学",
+   "説得",
+   "薬学",
+   "ほかの言語（英語）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "psychiatrist_2015",
+  "name": "精神科医",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "科学",
+   "心理学",
+   "精神分析",
+   "生物学",
+   "説得",
+   "薬学",
+   "ほかの言語"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20 または EDU×10＋APP×10"
+ },
+ {
+  "id": "underground_doctor_2015",
+  "name": "闇医者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "経理",
+   "説得",
+   "法律",
+   "薬学",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20 または EDU×10＋DEX×10"
+ },
+ {
+  "id": "coast_guard_2015",
+  "name": "海上保安官",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "機械修理",
+   "重機械操作",
+   "信用",
+   "操縦（船舶）",
+   "登攀",
+   "ナビゲート",
+   "法律",
+   "サバイバル（海）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10"
+ },
+ {
+  "id": "forensic_scientist_2015",
+  "name": "科学捜査研究員",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "医学",
+   "科学",
+   "コンピューター",
+   "写真術",
+   "人類学",
+   "生物学",
+   "法律",
+   "薬学"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10"
+ },
+ {
+  "id": "mountain_rescue_worker_2015",
+  "name": "山岳救助隊員",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "軍事・警備系",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "跳躍",
+   "追跡",
+   "登攀",
+   "ナビゲート",
+   "サバイバル（山）",
+   "ほかの言語"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10"
+ },
+ {
+  "id": "firefighter_2015",
+  "name": "消防士",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "運転（自動車）",
+   "応急手当",
+   "回避",
+   "機械修理",
+   "重機械操作",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10"
+ },
+ {
+  "id": "artist_basic_2015",
+  "name": "芸術家（基本）",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "芸術・創作系",
+  "skills": [
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "言いくるめ または 説得",
+    "choose": 1,
+    "options": [
+     "言いくるめ",
+     "説得"
+    ]
+   },
+   {
+    "label": "芸術（任意） または 製作（任意）",
+    "choose": 1,
+    "options": [
+     "芸術（任意）",
+     "製作（任意）"
+    ]
+   },
+   {
+    "label": "歴史 または 博物学",
+    "choose": 1,
+    "options": [
+     "歴史",
+     "博物学"
+    ]
+   },
+   {
+    "label": "次の技能から3つ選択",
+    "choose": 3,
+    "options": [
+     "コンピューター",
+     "写真術",
+     "生物学",
+     "天文学",
+     "芸術（任意）",
+     "製作（任意）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋POW×10"
+ },
+ {
+  "id": "dancer_2015",
+  "name": "ダンサー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "芸術・創作系",
+  "skills": [
+   "回避",
+   "芸術（ダンス）",
+   "忍び歩き",
+   "跳躍",
+   "登攀",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋POW×10"
+ },
+ {
+  "id": "designer_2015",
+  "name": "デザイナー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "芸術・創作系",
+  "skills": [
+   "コンピューター",
+   "心理学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "言いくるめ または 説得",
+    "choose": 1,
+    "options": [
+     "言いくるめ",
+     "説得"
+    ]
+   },
+   {
+    "label": "芸術（任意） または 製作（任意）",
+    "choose": 1,
+    "options": [
+     "芸術（任意）",
+     "製作（任意）"
+    ]
+   },
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20 または EDU×10＋POW×10"
+ },
+ {
+  "id": "fashion_artist_2015",
+  "name": "ファッション系芸術家",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "心理学",
+   "値切り",
+   "変装",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "言いくるめ または 説得",
+    "choose": 1,
+    "options": [
+     "言いくるめ",
+     "説得"
+    ]
+   },
+   {
+    "label": "芸術（任意） または 製作（任意）",
+    "choose": 1,
+    "options": [
+     "芸術（任意）",
+     "製作（任意）"
+    ]
+   },
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋POW×10"
+ },
+ {
+  "id": "jsdf_ground_member_2015",
+  "name": "自衛官（陸上自衛隊員）",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "軍事・警備系",
+  "skills": [
+   "応急手当",
+   "回避",
+   "隠れる"
+  ],
+  "skillOptions": [
+   {
+    "label": "サバイバル（山 または 砂漠）",
+    "choose": 1,
+    "options": [
+     "サバイバル（山）",
+     "サバイバル（砂漠）"
+    ]
+   },
+   {
+    "label": "任意の近接戦技能",
+    "choose": 1,
+    "options": [
+     "こぶし（パンチ）",
+     "キック",
+     "組み付き",
+     "頭突き",
+     "武道（任意）",
+     "日本刀",
+     "ナイフ",
+     "杖"
+    ]
+   },
+   {
+    "label": "任意の火器技能",
+    "choose": 1,
+    "options": [
+     "拳銃",
+     "サブマシンガン",
+     "ショットガン",
+     "マシンガン",
+     "ライフル",
+     "砲"
+    ]
+   },
+   {
+    "label": "次の技能から2つ選択",
+    "choose": 2,
+    "options": [
+     "機械修理",
+     "忍び歩き",
+     "水泳",
+     "登攀",
+     "ほかの言語",
+     "パラシュート",
+     "重機械操作",
+     "砲"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10"
+ },
+ {
+  "id": "jsdf_maritime_member_2015",
+  "name": "自衛官（海上自衛隊員･艦上勤務）",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "軍事・警備系",
+  "skills": [
+   "応急手当",
+   "重機械操作",
+   "水泳",
+   "操縦（ボート）",
+   "ナビゲート",
+   "サバイバル（海）"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から2つ選択",
+    "choose": 2,
+    "options": [
+     "機械修理",
+     "電気修理",
+     "任意の近接戦技能",
+     "任意の火器技能",
+     "砲"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10"
+ },
+ {
+  "id": "jsdf_pilot_2015",
+  "name": "自衛官（自衛隊パイロット･陸海空）",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "交通系",
+  "skills": [
+   "機械修理",
+   "重機械操作",
+   "操縦（戦闘機、大型機、ヘリコプターなど）",
+   "電気修理",
+   "天文学",
+   "ナビゲート",
+   "パラシュート"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "pmc_member_2015",
+  "name": "民間軍事会社メンバー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "軍事・警備系",
+  "skills": [
+   "回避",
+   "隠れる",
+   "忍び歩き"
+  ],
+  "skillOptions": [
+   {
+    "label": "水泳 または 登攀",
+    "choose": 1,
+    "options": [
+     "水泳",
+     "登攀"
+    ]
+   },
+   {
+    "label": "任意の近接戦技能",
+    "choose": 1,
+    "options": [
+     "こぶし（パンチ）",
+     "キック",
+     "組み付き",
+     "頭突き",
+     "武道（任意）",
+     "ナイフ"
+    ]
+   },
+   {
+    "label": "任意の火器技能",
+    "choose": 1,
+    "options": [
+     "拳銃",
+     "サブマシンガン",
+     "ショットガン",
+     "マシンガン",
+     "ライフル"
+    ]
+   },
+   {
+    "label": "次の技能から2つ選択",
+    "choose": 2,
+    "options": [
+     "応急手当",
+     "機械修理",
+     "サバイバル（山）",
+     "サバイバル（砂漠）",
+     "ほかの言語"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10"
+ },
+ {
+  "id": "athlete_dex_2015",
+  "name": "DEX系アスリート",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "競技系",
+  "skills": [
+   "忍び歩き",
+   "回避",
+   "芸術（任意のスポーツ競技）",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から3つ選択",
+    "choose": 3,
+    "options": [
+     "応急手当",
+     "乗馬",
+     "水泳",
+     "こぶし（パンチ）",
+     "キック",
+     "頭突き",
+     "組み付き",
+     "武道（任意）",
+     "日本刀",
+     "薙刀",
+     "杖",
+     "弓",
+     "アーチェリー",
+     "拳銃",
+     "ライフル",
+     "ショットガン"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "athlete_str_2015",
+  "name": "STR系アスリート",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "競技系",
+  "skills": [
+   "回避",
+   "芸術（任意のスポーツ競技）",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から3つ選択",
+    "choose": 3,
+    "options": [
+     "応急手当",
+     "乗馬",
+     "水泳",
+     "こぶし（パンチ）",
+     "キック",
+     "頭突き",
+     "組み付き",
+     "武道（任意）",
+     "日本刀",
+     "薙刀",
+     "杖",
+     "弓",
+     "アーチェリー",
+     "拳銃",
+     "ライフル",
+     "ショットガン"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋STR×10"
+ },
+ {
+  "id": "athlete_con_2015",
+  "name": "CON系アスリート",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "競技系",
+  "skills": [
+   "回避",
+   "芸術（任意のスポーツ競技）",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から3つ選択",
+    "choose": 3,
+    "options": [
+     "応急手当",
+     "乗馬",
+     "水泳",
+     "こぶし（パンチ）",
+     "キック",
+     "頭突き",
+     "組み付き",
+     "武道（任意）",
+     "日本刀",
+     "薙刀",
+     "杖",
+     "弓",
+     "アーチェリー",
+     "拳銃",
+     "ライフル",
+     "ショットガン"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋CON×10"
+ },
+ {
+  "id": "adventurer_professor_2015",
+  "name": "冒険家教授",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "応急手当",
+   "説得",
+   "跳躍",
+   "登攀",
+   "図書館",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "専門の技能として2つ選択",
+    "choose": 2,
+    "options": [
+     "考古学",
+     "地質学",
+     "歴史"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋CON×10"
+ },
+ {
+  "id": "critic_2015",
+  "name": "評論家",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "信用",
+   "心理学",
+   "説得",
+   "図書館",
+   "値切り",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "専門分野として2つ選択",
+    "choose": 2,
+    "options": [
+     "オカルト",
+     "博物学",
+     "歴史"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "idol_music_talent_2015",
+  "name": "アイドル・音楽タレント",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "言いくるめ",
+   "芸術（歌唱）",
+   "芸術（ダンス）",
+   "心理学",
+   "説得",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋APP×10"
+ },
+ {
+  "id": "announcer_2015",
+  "name": "アナウンサー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "言いくるめ",
+   "信用",
+   "心理学",
+   "説得",
+   "芸術（アナウンス）",
+   "図書館",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20 または EDU×10＋APP×10"
+ },
+ {
+  "id": "comedian_2015",
+  "name": "コメディアン",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "心理学",
+   "芸術（物語）",
+   "芸術（演劇）",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "sports_talent_2015",
+  "name": "スポーツタレント",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "競技系",
+  "skills": [
+   "言いくるめ",
+   "心理学",
+   "芸術（演劇）",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "跳躍 または 登攀",
+    "choose": 1,
+    "options": [
+     "跳躍",
+     "登攀"
+    ]
+   },
+   {
+    "label": "任意の素手の近接戦技能",
+    "choose": 1,
+    "options": [
+     "こぶし（パンチ）",
+     "キック",
+     "組み付き",
+     "頭突き"
+    ]
+   },
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋CON×10 または EDU×10＋STR×10"
+ },
+ {
+  "id": "commentator_2015",
+  "name": "コメンテーター",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "信用",
+   "心理学",
+   "説得",
+   "図書館",
+   "値切り"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20 または EDU×10＋APP×10"
+ },
+ {
+  "id": "internet_talent_2015",
+  "name": "ネットタレント",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "コンピューター",
+   "心理学",
+   "説得",
+   "電気修理"
+  ],
+  "skillOptions": [
+   {
+    "label": "芸術（歌唱、演劇、ダンス、楽器演奏など）",
+    "choose": 1,
+    "options": [
+     "芸術（歌唱）",
+     "芸術（演劇）",
+     "芸術（ダンス）",
+     "芸術（楽器演奏）"
+    ]
+   },
+   {
+    "label": "個人的な関心の技能3つ",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "actor_2015",
+  "name": "俳優",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "言いくるめ",
+   "運転（自動車）",
+   "芸術（演劇）",
+   "心理学",
+   "説得",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋APP×10"
+ },
+ {
+  "id": "producer_manager_2015",
+  "name": "プロデューサー・マネージャー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "言いくるめ",
+   "運転（自動車）",
+   "隠れる",
+   "聞き耳",
+   "忍び歩き",
+   "値切り",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋POW×10"
+ },
+ {
+  "id": "ghost_hunter_2015",
+  "name": "ゴーストハンター",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "オカルト",
+   "科学",
+   "機械修理",
+   "写真術",
+   "生物学",
+   "説得",
+   "電気修理",
+   "物理学"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "fortune_teller_spiritualist_medium_2015",
+  "name": "占い師・スピリチュアリスト・霊媒師",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "言いくるめ",
+   "オカルト",
+   "芸術（演劇）",
+   "信用",
+   "心理学",
+   "説得",
+   "値切り"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10"
+ },
+ {
+  "id": "butler_maid_2015",
+  "name": "執事・メイド",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "経理",
+   "心理学",
+   "目星",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "言いくるめ または 説得",
+    "choose": 1,
+    "options": [
+     "言いくるめ",
+     "説得"
+    ]
+   },
+   {
+    "label": "芸術 または 製作（ワイン鑑定、料理、裁縫、掃除など）",
+    "choose": 1,
+    "options": [
+     "芸術（ワイン鑑定）",
+     "製作（料理）",
+     "製作（裁縫）",
+     "製作（掃除）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "salesperson_2015",
+  "name": "セールスマン",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "言いくるめ",
+   "運転（自動車）",
+   "芸術（演技）",
+   "経理",
+   "心理学",
+   "説得",
+   "値切り"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10"
+ },
+ {
+  "id": "customer_service_worker_2015",
+  "name": "対面接客業",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "言いくるめ",
+   "回避",
+   "聞き耳",
+   "経理",
+   "心理学",
+   "説得",
+   "値切り",
+   "目星"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10"
+ },
+ {
+  "id": "mechanic_2015",
+  "name": "メカニック",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "登攀",
+   "運転（自動車）",
+   "電気修理",
+   "機械修理",
+   "重機械操作"
+  ],
+  "skillOptions": [
+   {
+    "label": "芸術 または 製作（大工、溶接、配管など）",
+    "choose": 1,
+    "options": [
+     "芸術（任意）",
+     "製作（大工）",
+     "製作（溶接）",
+     "製作（配管）"
+    ]
+   },
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "cook_2015",
+  "name": "料理人",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "科学",
+   "生物学",
+   "博物学",
+   "目星",
+   "ほかの言語",
+   "歴史（特に料理関係）"
+  ],
+  "skillOptions": [
+   {
+    "label": "芸術 または 製作（料理）",
+    "choose": 1,
+    "options": [
+     "芸術（料理）",
+     "製作（料理）"
+    ]
+   },
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "肉切り包丁",
+     "小型ナイフ",
+     "小さい棍棒"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "gambler_2015",
+  "name": "ギャンブラー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "言いくるめ",
+   "隠す",
+   "聞き耳",
+   "芸術（演劇）",
+   "経理",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋DEX×10"
+ },
+ {
+  "id": "financial_criminal_2015",
+  "name": "経済犯罪者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "言いくるめ",
+   "経理",
+   "コンピューター",
+   "信用",
+   "心理学",
+   "説得",
+   "値切り",
+   "法律"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "street_rogue_2015",
+  "name": "ストリート・ローグ",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "言いくるめ",
+   "隠れる",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から4つ選択",
+    "choose": 4,
+    "options": [
+     "芸術（ダンス）",
+     "芸術（ファッション）",
+     "跳躍",
+     "投擲",
+     "登攀",
+     "変装",
+     "任意の素手の戦闘技能",
+     "ナイフ"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10"
+ },
+ {
+  "id": "cyber_criminal_2015",
+  "name": "ネット犯罪者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "コンピューター",
+   "心理学",
+   "芸術（ハッキング）",
+   "製作（コンピューターウイルス）",
+   "図書館",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "bodyguard_hitman_2015",
+  "name": "用心棒",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "軍事・警備系",
+  "skills": [
+   "鍵開け",
+   "隠れる",
+   "忍び歩き",
+   "心理学",
+   "追跡",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意の近接戦技能",
+    "choose": 1,
+    "options": [
+     "こぶし（パンチ）",
+     "キック",
+     "組み付き",
+     "頭突き",
+     "武道（任意）",
+     "ナイフ",
+     "日本刀",
+     "杖"
+    ]
+   },
+   {
+    "label": "任意の火器技能",
+    "choose": 1,
+    "options": [
+     "拳銃",
+     "サブマシンガン",
+     "ショットガン",
+     "マシンガン",
+     "ライフル"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋STR×10 または EDU×10＋DEX×10"
+ },
+ {
+  "id": "cultist_2015",
+  "name": "狂信者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [],
+  "skillOptions": [],
+  "coreSkillsFixed": []
+ },
+ {
+  "id": "elected_official_2015",
+  "name": "公選職",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "芸術（握手）",
+   "心理学",
+   "説得",
+   "法律",
+   "歴史",
+   "母国語"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋APP×10"
+ },
+ {
+  "id": "human_mountain_2015",
+  "name": "人間山脈",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "軍事・警備系",
+  "skills": [
+   "投擲",
+   "武道"
+  ],
+  "skillOptions": [
+   {
+    "label": "素手の近接戦技能2つ",
+    "choose": 2,
+    "options": [
+     "こぶし（パンチ）",
+     "キック",
+     "組み付き",
+     "頭突き"
+    ]
+   },
+   {
+    "label": "個人的な関心の技能3つ",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋SIZ×10"
+ },
+ {
+  "id": "game_tester_2015",
+  "name": "テストプレイヤー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "その他",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "芸術（ゲーム）",
+   "コンピューター",
+   "電気修理",
+   "値切り"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な関心の技能2つ",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "video_journalist_2015",
+  "name": "ビデオジャーナリスト",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "言いくるめ",
+   "隠す",
+   "写真術",
+   "電気修理",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から2つ選択",
+    "choose": 2,
+    "options": [
+     "運転（自動車）",
+     "隠れる",
+     "ナビゲート"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "doctor_updated_2015",
+  "name": "医師",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "経理",
+   "信用",
+   "生物学",
+   "説得",
+   "薬学",
+   "ほかの言語（英語、ラテン語、ドイツ語）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "engineer_updated_2015",
+  "name": "エンジニア",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "機械修理",
+   "コンピューター",
+   "重機械操作",
+   "電気修理",
+   "図書館",
+   "物理学",
+   "ほかの言語（英語）"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "科学",
+     "地質学",
+     "電子工学"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "police_detective_updated_2015",
+  "name": "警官、刑事",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "心理学",
+   "説得",
+   "追跡",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "運転（二輪車）",
+     "信用",
+     "組み付き",
+     "武道（柔道）",
+     "日本刀",
+     "拳銃",
+     "杖"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×20 または EDU×10＋STR×10"
+ },
+ {
+  "id": "antiquarian_updated_2015",
+  "name": "古物研究家",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "その他",
+  "skills": [
+   "芸術（任意）",
+   "コンピューター",
+   "製作（古書修復、古美術修復など）",
+   "図書館",
+   "値切り",
+   "ほかの言語（英語、漢文、ラテン語など）",
+   "目星",
+   "歴史"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "computer_technician_updated_2015",
+  "name": "コンピューター技術者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "言いくるめ",
+   "経理",
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館",
+   "物理学",
+   "ほかの言語（英語、その他）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "writer_updated_2015",
+  "name": "作家",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "オカルト",
+   "芸術（トリビア知識、詩的表現など）",
+   "心理学",
+   "説得",
+   "図書館",
+   "ほかの言語（英語など）",
+   "母国語",
+   "歴史"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "journalist_updated_2015",
+  "name": "ジャーナリスト",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "言いくるめ",
+   "写真術",
+   "心理学",
+   "説得",
+   "図書館",
+   "母国語",
+   "ほかの言語（英語など）",
+   "歴史"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "religious_worker_updated_2015",
+  "name": "宗教家",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "オカルト・宗教系",
+  "skills": [
+   "オカルト",
+   "聞き耳",
+   "経理",
+   "心理学",
+   "説得",
+   "図書館",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "言いくるめ",
+     "信用",
+     "ほかの言語（漢文、梵語、ラテン語など）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "shopkeeper_clerk_updated_2015",
+  "name": "商店主、店員",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "経理",
+   "心理学",
+   "信用",
+   "値切り"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "運転（二輪車）",
+     "コンピューター"
+    ]
+   },
+   {
+    "label": "商品知識として好きな技能を1つ",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋APP×10"
+ },
+ {
+  "id": "private_detective_updated_2015",
+  "name": "私立探偵",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "言いくるめ",
+   "鍵開け",
+   "心理学",
+   "追跡",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "聞き耳",
+     "写真術",
+     "値切り",
+     "こぶし（パンチ）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10"
+ },
+ {
+  "id": "fisheries_worker_updated_2015",
+  "name": "水産業従事者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "農業従事者",
+  "skills": [
+   "機械修理",
+   "重機械操作",
+   "水泳",
+   "操縦（船舶）",
+   "天文学",
+   "ナビゲート",
+   "博物学",
+   "目星"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "university_professor_updated_2015",
+  "name": "大学教授",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "信用",
+   "心理学",
+   "説得",
+   "図書館",
+   "値切り",
+   "ほかの言語（英語など）"
+  ],
+  "skillOptions": [
+   {
+    "label": "専門的研究分野として2つ選択",
+    "choose": 2,
+    "options": [
+     "医学",
+     "化学",
+     "考古学",
+     "人類学",
+     "生物学",
+     "地質学",
+     "電子工学",
+     "天文学",
+     "博物学",
+     "物理学",
+     "法律",
+     "歴史"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "talent_updated_2015",
+  "name": "タレント",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.5-14",
+  "occupationCategory": "タレント系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "信用",
+   "心理学",
+   "説得",
+   "芸術（楽器演奏、歌唱、ダンス、演技、司会など）",
+   "変装",
+   "ほかの言語"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "parapsychologist_updated_2015",
+  "name": "超心理学者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "オカルト",
+   "人類学",
+   "写真術",
+   "心理学",
+   "精神分析",
+   "図書館",
+   "ほかの言語（英語、ラテン語など）",
+   "歴史"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "dilettante_updated_2015",
+  "name": "ディレッタント",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "その他",
+  "skills": [
+   "運転（自動車）",
+   "芸術（音楽、美術、文学、ダンス、スポーツなど）",
+   "信用",
+   "図書館",
+   "法律",
+   "ほかの言語（英語など）"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から2つ選択",
+    "choose": 2,
+    "options": [
+     "乗馬",
+     "写真術",
+     "操縦（航空機）",
+     "操縦（船舶）",
+     "拳銃",
+     "ライフル",
+     "ショットガン",
+     "武道（任意）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20 または EDU×10＋APP×10"
+ },
+ {
+  "id": "driver_boat_racer_updated_2015",
+  "name": "ドライバー / ボートレーサー",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "交通系",
+  "skills": [
+   "機械修理",
+   "聞き耳",
+   "重機械操作",
+   "電気修理",
+   "ナビゲート",
+   "値切り",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "運転（自動車、二輪車）または操縦（モーターボート）",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "運転（二輪車）",
+     "操縦（モーターボート）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "agriculture_forestry_worker_updated_2015",
+  "name": "農林業作業者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "農業従事者",
+  "skills": [
+   "応急手当",
+   "機械修理",
+   "重機械操作",
+   "製作（農作物、畜産、養蜂など）",
+   "追跡",
+   "電気修理",
+   "博物学"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "杖",
+     "ライフル",
+     "ショットガン",
+     "チェーンソー"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10"
+ },
+ {
+  "id": "pilot_updated_2015",
+  "name": "パイロット",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "交通系",
+  "skills": [
+   "機械修理",
+   "重機械操作",
+   "電気修理",
+   "操縦（民間プロペラ機、民間ジェット機、定期旅客機、ジェット戦闘機、ヘリコプター、飛行船）",
+   "天文学",
+   "ナビゲート",
+   "物理学",
+   "ほかの言語（英語、その他）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "businessperson_updated_2015",
+  "name": "ビジネスマン",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "言いくるめ",
+   "経理",
+   "コンピューター",
+   "信用",
+   "説得",
+   "値切り",
+   "法律",
+   "ほかの言語（英語、その他ビジネス相手の国の言語）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "lawyer_updated_2015",
+  "name": "法律家",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "言いくるめ",
+   "経理",
+   "信用",
+   "心理学",
+   "説得",
+   "図書館",
+   "値切り",
+   "法律"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "yakuza_member_updated_2015",
+  "name": "暴力団団員",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "その他",
+  "skills": [
+   "言いくるめ",
+   "隠す",
+   "芸術（刺青彫り、イカサマ）",
+   "心理学",
+   "値切り",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から2つ選択",
+    "choose": 2,
+    "options": [
+     "隠れる",
+     "こぶし（パンチ）",
+     "キック",
+     "組み付き",
+     "武道（任意）",
+     "日本刀",
+     "ナイフ",
+     "拳銃"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10"
+ },
+ {
+  "id": "wanderer_updated_2015",
+  "name": "放浪者",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "探索・冒険系",
+  "skills": [
+   "言いくるめ",
+   "隠れる",
+   "聞き耳",
+   "忍び歩き",
+   "心理学",
+   "値切り",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "次の技能から1つ選択",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "運転（二輪車）",
+     "芸術（ギャンブル）",
+     "ほかの言語（英語など）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋APP×10 または EDU×10＋DEX×10 または EDU×10＋STR×10"
+ },
+ {
+  "id": "musician_updated_2015",
+  "name": "ミュージシャン",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "芸術・創作系",
+  "skills": [
+   "言いくるめ",
+   "聞き耳",
+   "芸術（歌唱、楽器演奏）",
+   "製作（作詞、作曲）",
+   "説得",
+   "心理学",
+   "値切り",
+   "ほかの言語（英語など）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×10＋DEX×10"
+ },
+ {
+  "id": "mental_therapist_updated_2015",
+  "name": "メンタルセラピスト",
+  "ruleType": "6e",
+  "source": "クトゥルフ2015",
+  "sourceShort": "クトゥルフ2015",
+  "page": "p.15-16",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "言いくるめ",
+   "芸術（絵画、楽器演奏、歌唱、アロマなど）",
+   "信用",
+   "心理学",
+   "精神分析",
+   "説得",
+   "法律",
+   "ほかの言語（英語、ドイツ語など）"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×20"
+ },
+ {
+  "id": "salesperson_playing_guide",
+  "name": "外交販売員／セールスマン",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "運転（自動車）",
+   "聞き耳",
+   "経理",
+   "心理学"
+  ],
+  "skillOptions": [
+   {
+    "label": "隠密 または 手さばき",
+    "choose": 1,
+    "options": [
+     "隠密",
+     "手さばき"
+    ]
+   },
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "9～40％"
+ },
+ {
+  "id": "scientist_playing_guide",
+  "name": "科学者／サイエンティスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "目星",
+   "ほかの言語",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意の専門分野の〈科学〉を3つ",
+    "choose": 3,
+    "options": [
+     "科学（天文学）",
+     "科学（生物学）",
+     "科学（化学）",
+     "科学（地質学）",
+     "科学（数学）",
+     "科学（物理学）",
+     "科学（薬学）",
+     "科学（植物学）",
+     "科学（動物学）",
+     "科学（専門分野）"
+    ]
+   },
+   {
+    "label": "コンピューター または 図書館",
+    "choose": 1,
+    "options": [
+     "コンピューター",
+     "図書館"
+    ]
+   },
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9〜50%"
+ },
+ {
+  "id": "student_intern_playing_guide",
+  "name": "学生／インターン",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "聞き耳",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "ほかの言語 または 母国語",
+    "choose": 1,
+    "options": [
+     "ほかの言語",
+     "母国語"
+    ]
+   },
+   {
+    "label": "専攻分野として3つの技能",
+    "choose": 3,
+    "options": [
+     "専攻分野に関連する技能"
+    ]
+   },
+   {
+    "label": "個人的な専門または時代に関連する任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5〜10%"
+ },
+ {
+  "id": "cult_leader_playing_guide",
+  "name": "カルト指導者／Cult Leader",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "オカルト・宗教系",
+  "skills": [
+   "オカルト",
+   "経理",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "個人的な専門に関連する任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "30〜60%"
+ },
+ {
+  "id": "book_dealer_playing_guide",
+  "name": "書籍商／Book Dealer",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "運転（自動車）",
+   "鑑定",
+   "経理",
+   "図書館",
+   "歴史",
+   "母国語",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜40％"
+ },
+ {
+  "id": "psychologist_psychoanalyst_playing_guide",
+  "name": "心理学者／精神分析学者",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "聞き耳",
+   "経理",
+   "心理学",
+   "精神分析",
+   "説得",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "学術的もしくは個人的な専門または時代に関連する任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜40%"
+ },
+ {
+  "id": "stuntman_playing_guide",
+  "name": "スタントマン／Stuntman",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "その他",
+  "skills": [
+   "応急手当",
+   "回避",
+   "近接戦闘",
+   "水泳",
+   "跳躍",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "機械修理 または 電気修理",
+    "choose": 1,
+    "options": [
+     "機械修理",
+     "電気修理"
+    ]
+   },
+   {
+    "label": "以下から1つの技能",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "乗馬",
+     "ダイビング"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "10〜50%"
+ },
+ {
+  "id": "diver_playing_guide",
+  "name": "ダイバー／Diver",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "探索・冒険系",
+  "skills": [
+   "応急手当",
+   "科学（生物学）",
+   "機械修理",
+   "水泳",
+   "操縦（ボート）",
+   "ダイビング",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門または時代的な専門として任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "9〜30%"
+ },
+ {
+  "id": "mountain_climber_playing_guide",
+  "name": "登山家／Mountain Climber",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "競技系",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "サバイバル（山岳）",
+   "跳躍",
+   "追跡",
+   "登攀",
+   "ナビゲート",
+   "ほかの言語"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "30〜60%"
+ },
+ {
+  "id": "assassin_playing_guide",
+  "name": "暗殺者",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "隠密",
+   "鍵開け",
+   "機械修理",
+   "近接戦闘",
+   "射撃",
+   "心理学",
+   "電気修理",
+   "変装"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "30〜60％"
+ },
+ {
+  "id": "lone_criminal_playing_guide",
+  "name": "一匹狼の犯罪者",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "隠密",
+   "鑑定",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "鍵開け または 機械修理",
+    "choose": 1,
+    "options": [
+     "鍵開け",
+     "機械修理"
+    ]
+   },
+   {
+    "label": "近接戦闘 または 射撃",
+    "choose": 1,
+    "options": [
+     "近接戦闘",
+     "射撃"
+    ]
+   },
+   {
+    "label": "芸術／製作（演技） または 変装",
+    "choose": 1,
+    "options": [
+     "芸術／製作（演技）",
+     "変装"
+    ]
+   },
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋APP×2",
+  "credit": "5〜65％"
+ },
+ {
+  "id": "home_invader_playing_guide",
+  "name": "押し込み強盗",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "隠密",
+   "鑑定",
+   "鍵開け",
+   "聞き耳",
+   "手さばき",
+   "登攀",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "機械修理 または 電気修理",
+    "choose": 1,
+    "options": [
+     "機械修理",
+     "電気修理"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2",
+  "credit": "5〜40％"
+ },
+ {
+  "id": "forger_counterfeiter_playing_guide",
+  "name": "偽造犯／偽金造り",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "鑑定",
+   "芸術／製作（文書偽造）",
+   "経理",
+   "手さばき",
+   "図書館",
+   "目星",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門あるいは時代に関連する任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "コンピューター",
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜40％"
+ },
+ {
+  "id": "bank_robber_playing_guide",
+  "name": "銀行強盗",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "威圧",
+   "運転（自動車）",
+   "鍵開け",
+   "近接戦闘",
+   "射撃",
+   "重機械操作"
+  ],
+  "skillOptions": [
+   {
+    "label": "機械修理 または 電気修理",
+    "choose": 1,
+    "options": [
+     "機械修理",
+     "電気修理"
+    ]
+   },
+   {
+    "label": "個人的専門あるいは時代に関連する任意のほかの1つ",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋STR×2 または EDU×2＋DEX×2",
+  "credit": "5〜75％"
+ },
+ {
+  "id": "fence_playing_guide",
+  "name": "故買人（こかいにん）",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "鑑定",
+   "芸術／製作（偽造）",
+   "経理",
+   "図書館",
+   "目星",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "ほかの1つ",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "20〜40％"
+ },
+ {
+  "id": "con_artist_playing_guide",
+  "name": "詐欺師",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "鑑定",
+   "聞き耳",
+   "芸術／製作（演技）",
+   "心理学",
+   "手さばき"
+  ],
+  "skillOptions": [
+   {
+    "label": "法律 または ほかの言語",
+    "choose": 1,
+    "options": [
+     "法律",
+     "ほかの言語"
+    ]
+   },
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "10〜65％"
+ },
+ {
+  "id": "bootlegger_gangster_playing_guide",
+  "name": "酒密売人／ギャング",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "運転（自動車）",
+   "隠密",
+   "近接戦闘",
+   "射撃",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2＋STR×2",
+  "credit": "5〜30％"
+ },
+ {
+  "id": "female_criminal_1920s_playing_guide",
+  "name": "女性犯罪者［1920年代］",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "運転（自動車）",
+   "隠密",
+   "聞き耳"
+  ],
+  "skillOptions": [
+   {
+    "label": "近接戦闘（格闘） または 射撃（ピストル）",
+    "choose": 1,
+    "options": [
+     "近接戦闘（格闘）",
+     "射撃（ピストル）"
+    ]
+   },
+   {
+    "label": "芸術／製作（専門分野を選ぶ）",
+    "choose": 1,
+    "options": [
+     "芸術／製作（専門分野）"
+    ]
+   },
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "個人的な専門に関連する任意のほかの1つ",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "10〜80％"
+ },
+ {
+  "id": "street_punk_playing_guide",
+  "name": "ストリート・パンク",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "隠密",
+   "近接戦闘",
+   "射撃",
+   "跳躍",
+   "手さばき",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "5〜10％"
+ },
+ {
+  "id": "smuggler_playing_guide",
+  "name": "密輸人",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "犯罪・アウトロー系",
+  "skills": [
+   "聞き耳",
+   "射撃",
+   "心理学",
+   "手さばき",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "運転（自動車） または 操縦（航空機またはボート）",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "操縦（航空機）",
+     "操縦（ボート）"
+    ]
+   },
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋APP×2 または EDU×2＋DEX×2",
+  "credit": "20〜60％"
+ },
+ {
+  "id": "secretary_playing_guide",
+  "name": "秘書／Secretary",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "労働・サービス系",
+  "skills": [
+   "経理",
+   "図書館",
+   "目星",
+   "心理学",
+   "説得",
+   "魅惑",
+   "聞き耳",
+   "母国語"
+  ],
+  "skillOptions": [],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+APP×2",
+  "credit": "9〜30%"
+ },
+ {
+  "id": "editor_playing_guide",
+  "name": "編集者／Editor",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "経理",
+   "心理学",
+   "目星",
+   "歴史",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "その他の任意の技能1つ",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜30%"
+ },
+ {
+  "id": "boxer_wrestler_playing_guide",
+  "name": "ボクサー／レスラー／Boxer / Wrestler",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "威圧",
+   "回避",
+   "近接戦闘（格闘）",
+   "心理学",
+   "跳躍",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門または時代に関連する任意の2技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+STR×2",
+  "credit": "9〜60%"
+ },
+ {
+  "id": "big_game_hunter_playing_guide",
+  "name": "猛獣ハンター／Big Game Hunter",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "探索・冒険系",
+  "skills": [
+   "隠密",
+   "自然",
+   "射撃",
+   "追跡",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "科学分野から1つ",
+    "choose": 1,
+    "options": [
+     "科学（植物学）",
+     "科学（生物学）",
+     "科学（動物学）"
+    ]
+   },
+   {
+    "label": "聞き耳 または 目星",
+    "choose": 1,
+    "options": [
+     "聞き耳",
+     "目星"
+    ]
+   },
+   {
+    "label": "サバイバル または ほかの言語",
+    "choose": 1,
+    "options": [
+     "サバイバル",
+     "ほかの言語"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "20〜50%"
+ },
+ {
+  "id": "unskilled_laborer_playing_guide",
+  "name": "未熟練労働者／Unskilled Laborer",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "運転（自動車）",
+   "応急手当",
+   "機械修理",
+   "近接戦闘",
+   "重機械操作",
+   "電気修理",
+   "投擲"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門あるいは時代に関連する任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9〜30%"
+ },
+ {
+  "id": "lumberjack_playing_guide",
+  "name": "木こり／Lumberjack",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "労働・サービス系",
+  "skills": [
+   "応急手当",
+   "回避",
+   "機械修理",
+   "近接戦闘（チェーンソー）",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "科学（生物学または植物学） もしくは 自然",
+    "choose": 1,
+    "options": [
+     "科学（生物学）",
+     "科学（植物学）",
+     "自然"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9〜30%"
+ },
+ {
+  "id": "miner_playing_guide",
+  "name": "鉱山労働者／Miner",
+  "ruleType": "7e",
+  "source": "クトゥルフ神話TRPGプレイングガイド",
+  "sourceShort": "プレイングガイド",
+  "page": "p.242-255",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "隠密",
+   "科学（地質学）",
+   "機械修理",
+   "重機械操作",
+   "跳躍",
+   "登攀",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門あるいは時代に関連する任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9〜30%"
+ },
+ {
+  "id": "teacher_coc2020",
+  "name": "教師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.11",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "心理学",
+   "図書館",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "20～50%"
+ },
+ {
+  "id": "coc2026_001",
+  "name": "薬剤師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "応急手当",
+   "科学（化学）",
+   "科学（薬学）",
+   "経理",
+   "心理学",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜60%"
+ },
+ {
+  "id": "coc2026_002",
+  "name": "介護事業従事者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "聞き耳",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+STR×2",
+  "credit": "10〜40%"
+ },
+ {
+  "id": "coc2026_003",
+  "name": "理学療法士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（生物学）",
+   "科学（薬学）",
+   "心理学",
+   "精神分析"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4 または EDU×2+STR×2",
+  "credit": "20〜50%"
+ },
+ {
+  "id": "coc2026_004",
+  "name": "監察医",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "科学（法医学）",
+   "科学（薬学）",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30〜50%"
+ },
+ {
+  "id": "coc2026_005",
+  "name": "ケースワーカー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "聞き耳",
+   "経理",
+   "心理学",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "10〜50%"
+ },
+ {
+  "id": "coc2026_006",
+  "name": "東洋医",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "心理学",
+   "図書館",
+   "歴史",
+   "科学（薬学）",
+   "近接戦闘（格闘）",
+   "精神分析",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "以下から2つの技能",
+    "choose": 2,
+    "options": [
+     "オカルト"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "9〜60%"
+ },
+ {
+  "id": "coc2026_007",
+  "name": "遺体衛生保全士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "芸術／製作（エンバーミング）",
+   "精神分析",
+   "図書館",
+   "変装",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜50%"
+ },
+ {
+  "id": "coc2026_008",
+  "name": "獣医師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "医学",
+   "科学（動物学）",
+   "科学（薬学）",
+   "自然",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜70%"
+ },
+ {
+  "id": "coc2026_009",
+  "name": "樹木医",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "医療・保険・福祉系",
+  "skills": [
+   "運転（自動車）",
+   "科学（植物学）",
+   "機械修理",
+   "自然",
+   "登攀",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+STR×2",
+  "credit": "20〜50%"
+ },
+ {
+  "id": "coc2026_010",
+  "name": "検察官",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "科学（法医学）",
+   "心理学",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30〜70%"
+ },
+ {
+  "id": "coc2026_011",
+  "name": "労働基準監督官",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "経理",
+   "心理学",
+   "説得",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜50%"
+ },
+ {
+  "id": "coc2026_012",
+  "name": "入国審査官・税関職員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "心理学",
+   "図書館",
+   "法律",
+   "ほかの言語（任意）",
+   "目星",
+   "科学（動物学）",
+   "科学（薬学）",
+   "鑑定",
+   "人類学"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "以下から2つの技能",
+    "choose": 2,
+    "options": [
+     "科学（植物学）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜60%"
+ },
+ {
+  "id": "coc2026_013",
+  "name": "保険調査員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "法務・社会・調査系",
+  "skills": [
+   "運転（自動車）",
+   "経理",
+   "心理学",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+CON×2",
+  "credit": "30〜60%"
+ },
+ {
+  "id": "coc2026_014",
+  "name": "評論家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "鑑定",
+   "芸術／製作（任意）",
+   "心理学",
+   "図書館",
+   "母国語",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9〜60%"
+ },
+ {
+  "id": "coc2026_015",
+  "name": "通訳",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "聞き耳",
+   "心理学",
+   "図書館",
+   "ほかの言語",
+   "母国語",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜50%"
+ },
+ {
+  "id": "coc2026_016",
+  "name": "家庭教師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "聞き耳",
+   "心理学",
+   "図書館",
+   "母国語",
+   "ほかの言語",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   },
+   {
+    "label": "以下から1つの技能",
+    "choose": 1,
+    "options": [
+     "科学（任意）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "5〜30%"
+ },
+ {
+  "id": "coc2026_017",
+  "name": "気象予報士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "科学（気象学）",
+   "芸術／製作（アナウンス）",
+   "自然",
+   "図書館",
+   "母国語",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "20〜60%"
+ },
+ {
+  "id": "coc2026_018",
+  "name": "修復家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "学術・言語系",
+  "skills": [
+   "科学（化学）",
+   "鑑定",
+   "芸術／製作（修復）",
+   "図書館",
+   "目星",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "10〜50%"
+ },
+ {
+  "id": "coc2026_019",
+  "name": "モデル",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "芸術／製作（ファッション）",
+   "芸術／製作（ポージング）",
+   "心理学",
+   "変装",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+APP×2",
+  "credit": "5〜60%"
+ },
+ {
+  "id": "coc2026_020",
+  "name": "声優",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（声の演技）",
+   "心理学",
+   "変装",
+   "ほかの言語",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "5〜60%"
+ },
+ {
+  "id": "coc2026_021",
+  "name": "プロモーター",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "経理",
+   "心理学",
+   "図書館",
+   "法律",
+   "ほかの言語（任意）"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "30〜70%"
+ },
+ {
+  "id": "coc2026_022",
+  "name": "動画配信者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "芸術／製作（動画）",
+   "コンピューター",
+   "心理学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "9〜60%"
+ },
+ {
+  "id": "coc2026_023",
+  "name": "シナリオライター",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "芸術／製作（執筆）",
+   "心理学",
+   "図書館",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの3つの技能",
+    "choose": 3,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜60%"
+ },
+ {
+  "id": "coc2026_024",
+  "name": "ゴーストライター",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "芸術／製作（執筆）",
+   "心理学",
+   "図書館",
+   "変装",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜40%"
+ },
+ {
+  "id": "coc2026_025",
+  "name": "Webライター",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "聞き耳",
+   "心理学",
+   "図書館",
+   "母国語",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9〜50%"
+ },
+ {
+  "id": "coc2026_026",
+  "name": "パパラッチ",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "メディア・表現・創作系",
+  "skills": [
+   "運転（自動車またはオートバイ）",
+   "隠密",
+   "芸術／製作（写真）",
+   "追跡",
+   "図書館",
+   "変装",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "5〜40%"
+ },
+ {
+  "id": "coc2026_027",
+  "name": "経営コンサルタント",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "経理",
+   "コンピューター",
+   "心理学",
+   "図書館",
+   "法律",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "40〜80%"
+ },
+ {
+  "id": "coc2026_028",
+  "name": "デイトレーダー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "科学（数学）",
+   "経理",
+   "コンピューター",
+   "図書館",
+   "法律",
+   "ほかの言語（任意）",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+CON×2",
+  "credit": "5〜80%"
+ },
+ {
+  "id": "coc2026_029",
+  "name": "サイバーセキュリティーエンジニア",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "科学（暗号学）",
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館",
+   "法律",
+   "ほかの言語（英語）"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30〜70%"
+ },
+ {
+  "id": "coc2026_030",
+  "name": "鍵師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "鍵開け",
+   "機械修理",
+   "聞き耳",
+   "手さばき",
+   "電気修理",
+   "電子工学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "10〜60%"
+ },
+ {
+  "id": "coc2026_031",
+  "name": "民泊運営者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "機械修理",
+   "経理",
+   "心理学",
+   "人類学",
+   "図書館",
+   "ほかの言語（任意）",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+DEX×2",
+  "credit": "10〜50%"
+ },
+ {
+  "id": "coc2026_032",
+  "name": "退職代行",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "言いくるめ",
+   "経理",
+   "心理学",
+   "説得",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "10〜50%"
+ },
+ {
+  "id": "coc2026_033",
+  "name": "闇金融業者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "金融・ビジネス・サービス系",
+  "skills": [
+   "威圧",
+   "心理学",
+   "法律",
+   "目星",
+   "近接戦闘（格闘）",
+   "経理",
+   "追跡"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   },
+   {
+    "label": "以下から2つの技能",
+    "choose": 2,
+    "options": [
+     "運転（自動車）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+STR×2",
+  "credit": "9〜50%"
+ },
+ {
+  "id": "coc2026_034",
+  "name": "鉄道運転士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "運転（鉄道車両）",
+   "機械修理",
+   "聞き耳",
+   "電気修理",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+CON×2",
+  "credit": "20〜60%"
+ },
+ {
+  "id": "coc2026_035",
+  "name": "駅務員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "芸術／製作（アナウンス）",
+   "心理学",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "20〜50%"
+ },
+ {
+  "id": "coc2026_036",
+  "name": "キャビンアテンダント",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "心理学",
+   "ほかの言語",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "20〜50%"
+ },
+ {
+  "id": "coc2026_037",
+  "name": "航空管制官",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "科学（気象学）",
+   "自然",
+   "図書館",
+   "法律",
+   "ほかの言語（英語）",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30〜60%"
+ },
+ {
+  "id": "coc2026_038",
+  "name": "一般船員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "機械修理",
+   "自然",
+   "水泳",
+   "操縦（船舶）",
+   "電気修理",
+   "ほかの言語（英語）",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+STR×2",
+  "credit": "9〜40%"
+ },
+ {
+  "id": "coc2026_039",
+  "name": "船舶職員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "心理学",
+   "水泳",
+   "操縦（船舶）",
+   "ほかの言語（英語）",
+   "機械修理",
+   "電気修理",
+   "重機械操作",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "以下から3つの技能",
+    "choose": 3,
+    "options": [
+     "科学（気象学）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30〜80%"
+ },
+ {
+  "id": "coc2026_040",
+  "name": "水先人",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "交通系",
+  "skills": [
+   "科学（気象学）",
+   "聞き耳",
+   "自然",
+   "操縦（船舶）",
+   "ナビゲート",
+   "ほかの言語（英語）",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜50%"
+ },
+ {
+  "id": "coc2026_041",
+  "name": "配送員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "運転（自動車またはオートバイ）",
+   "回避",
+   "聞き耳",
+   "追跡",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9〜40%"
+ },
+ {
+  "id": "coc2026_042",
+  "name": "メッセンジャー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "運転（オートバイまたは自転車）",
+   "回避",
+   "聞き耳",
+   "追跡",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "9〜40%"
+ },
+ {
+  "id": "coc2026_043",
+  "name": "重機オペレーター",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "運転（自動車）",
+   "科学（地質学）",
+   "機械修理",
+   "重機械操作",
+   "電気修理",
+   "登攀",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+STR×2 または EDU×2+DEX×2",
+  "credit": "10〜50%"
+ },
+ {
+  "id": "coc2026_044",
+  "name": "清掃・廃棄物処理業",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "運転（自動車）",
+   "科学（化学）",
+   "機械修理",
+   "重機械操作",
+   "跳躍",
+   "電気修理",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+STR×2 または EDU×2+CON×2",
+  "credit": "9〜50%"
+ },
+ {
+  "id": "coc2026_045",
+  "name": "害獣・害虫駆除業者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "隠密",
+   "科学（生物学）",
+   "科学（薬学）",
+   "機械修理",
+   "聞き耳",
+   "登攀",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+DEX×2",
+  "credit": "10〜50%"
+ },
+ {
+  "id": "coc2026_046",
+  "name": "ドローン操縦士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "コンピューター",
+   "自然",
+   "操縦（ドローン）",
+   "電気修理",
+   "電子工学",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "10〜50%"
+ },
+ {
+  "id": "coc2026_047",
+  "name": "海女・海士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "物流・現場インフラ系",
+  "skills": [
+   "回避",
+   "聞き耳",
+   "サバイバル（海）",
+   "自然",
+   "水泳",
+   "跳躍",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+CON×2",
+  "credit": "9〜40%"
+ },
+ {
+  "id": "coc2026_048",
+  "name": "レーサー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "競技系",
+  "skills": [
+   "回避",
+   "自然",
+   "追跡",
+   "目星",
+   "操縦（任意）",
+   "乗馬"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   },
+   {
+    "label": "以下から1つの技能",
+    "choose": 1,
+    "options": [
+     "運転（任意）"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "10〜80%"
+ },
+ {
+  "id": "coc2026_049",
+  "name": "プロレスラー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "競技系",
+  "skills": [
+   "威圧",
+   "応急手当",
+   "回避",
+   "近接戦闘（格闘）",
+   "芸術／製作（プロレス）",
+   "跳躍",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+STR×2",
+  "credit": "5〜70%"
+ },
+ {
+  "id": "coc2026_050",
+  "name": "トレーナー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "競技系",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（薬学）",
+   "心理学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "10〜60%"
+ },
+ {
+  "id": "coc2026_051",
+  "name": "盤上競技者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "競技系",
+  "skills": [
+   "科学（数学）",
+   "芸術／製作（任意の盤上競技）",
+   "コンピューター",
+   "心理学",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5〜70%"
+ },
+ {
+  "id": "coc2026_052",
+  "name": "耕作農家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "農業従事者",
+  "skills": [
+   "運転（自動車）",
+   "機械修理",
+   "芸術／製作（農業）",
+   "自然",
+   "重機械操作",
+   "追跡"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+STR×2 または EDU×2+DEX×2",
+  "credit": "10〜60%"
+ },
+ {
+  "id": "coc2026_053",
+  "name": "施設園芸農家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "農業従事者",
+  "skills": [
+   "科学（植物学）",
+   "機械修理",
+   "芸術／製作（農業）",
+   "自然",
+   "電気修理",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "10〜60%"
+ },
+ {
+  "id": "coc2026_054",
+  "name": "畜産・酪農家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "農業従事者",
+  "skills": [
+   "科学（動物学）",
+   "機械修理",
+   "聞き耳",
+   "芸術／製作（畜産）",
+   "自然",
+   "重機械操作"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+STR×2 または EDU×2+CON×2",
+  "credit": "10〜60%"
+ },
+ {
+  "id": "coc2026_055",
+  "name": "養蜂家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "農業従事者",
+  "skills": [
+   "運転（自動車）",
+   "科学（動物学）",
+   "機械修理",
+   "聞き耳",
+   "芸術／製作（養蜂）",
+   "自然",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "10〜60%"
+ },
+ {
+  "id": "coc2026_056",
+  "name": "金属化学工場エンジニア",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "科学（化学）",
+   "機械修理",
+   "コンピューター",
+   "電気修理",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+CON×2",
+  "credit": "30〜60%"
+ },
+ {
+  "id": "coc2026_057",
+  "name": "土木エンジニア",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "科学（地質学）",
+   "機械修理",
+   "重機械操作",
+   "図書館",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+STR×2",
+  "credit": "20〜60%"
+ },
+ {
+  "id": "coc2026_058",
+  "name": "情報通信エンジニア",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "機械修理",
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜60%"
+ },
+ {
+  "id": "coc2026_059",
+  "name": "建築エンジニア",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "科学（物理学または数学）",
+   "機械修理",
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30〜60%"
+ },
+ {
+  "id": "coc2026_060",
+  "name": "建築デザイナー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "専門職エンジニア",
+  "skills": [
+   "機械修理",
+   "芸術／製作（建築設計）",
+   "コンピューター",
+   "心理学",
+   "図書館",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20〜70%"
+ },
+ {
+  "id": "coc2026_061",
+  "name": "情報屋",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "言いくるめ",
+   "隠密",
+   "聞き耳",
+   "コンピューター",
+   "心理学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜50%"
+ },
+ {
+  "id": "coc2026_062",
+  "name": "スパイ",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "隠密",
+   "回避",
+   "近接戦闘（任意）",
+   "心理学",
+   "図書館",
+   "変装",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "20〜60%"
+ },
+ {
+  "id": "coc2026_063",
+  "name": "陰陽師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "オカルト",
+   "科学（天文学）",
+   "精神分析",
+   "図書館",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10〜70%"
+ },
+ {
+  "id": "coc2026_064",
+  "name": "運び屋",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "運転（自動車）",
+   "隠密",
+   "聞き耳",
+   "操縦（任意）",
+   "追跡",
+   "手さばき",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "9〜40%"
+ },
+ {
+  "id": "coc2026_065",
+  "name": "賞金稼ぎ",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "隠密",
+   "聞き耳",
+   "近接戦闘（格闘）",
+   "心理学",
+   "追跡",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9〜40%"
+ },
+ {
+  "id": "coc2026_066",
+  "name": "殺し屋",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "隠密",
+   "聞き耳",
+   "心理学",
+   "登攀",
+   "目星",
+   "運転（自動車）",
+   "科学（薬学）",
+   "近接戦闘（任意）",
+   "射撃（任意）",
+   "電気修理"
+  ],
+  "skillOptions": [
+   {
+    "label": "以下から3つの技能",
+    "choose": 3,
+    "options": [
+     "医学"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "5〜60%"
+ },
+ {
+  "id": "coc2026_067",
+  "name": "掃除屋",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "医学",
+   "運転（自動車）",
+   "隠密",
+   "科学（化学）",
+   "聞き耳",
+   "手さばき",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+CON×2",
+  "credit": "10〜50%"
+ },
+ {
+  "id": "coc2026_068",
+  "name": "マッドサイエンティスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "科学（任意）",
+   "図書館",
+   "ほかの言語",
+   "目星",
+   "オカルト",
+   "科学（任意）",
+   "考古学",
+   "コンピューター",
+   "人類学",
+   "電気修理",
+   "電子工学",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "以下から4つの技能",
+    "choose": 4,
+    "options": [
+     "医学"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5〜80%"
+ },
+ {
+  "id": "coc2026_069",
+  "name": "夜逃げ屋",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "運転（自動車）",
+   "隠密",
+   "鍵開け",
+   "聞き耳",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": [
+     "任意の技能"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9〜40%"
+ },
+ {
+  "id": "coc2026_070",
+  "name": "怪盗",
+  "ruleType": "7e",
+  "source": "クトゥルフ2026",
+  "sourceShort": "クトゥルフ2026",
+  "occupationCategory": "フィクションの職業",
+  "skills": [
+   "隠密",
+   "鍵開け",
+   "鑑定",
+   "心理学",
+   "手さばき",
+   "変装",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+APP×2",
+  "credit": "10〜70%"
+ },
+ {
+  "id": "coc7_core_01",
+  "name": "アスリート",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "近接戦闘（格闘）",
+   "乗馬",
+   "水泳",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "9～70%"
+ },
+ {
+  "id": "coc7_core_02",
+  "name": "医師［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（生物学）",
+   "科学（薬学）",
+   "心理学",
+   "ほかの言語（ラテン語など）"
+  ],
+  "skillOptions": [
+   {
+    "label": "研究もしくは個人的な専門として任意のほかの2つの技能（例：精神科医なら精神分析）",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4",
+  "credit": "30～80%"
+ },
+ {
+  "id": "coc7_core_03",
+  "name": "エンジニア",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "科学（工学）",
+   "科学（物理）",
+   "機械修理",
+   "芸術／製作（製図）",
+   "重機械操作",
+   "電気修理",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30～60%"
+ },
+ {
+  "id": "coc7_core_04",
+  "name": "エンターテイナー",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（演劇）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "9～70%"
+ },
+ {
+  "id": "coc7_core_05",
+  "name": "活動家",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "隠密",
+   "心理学",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの3つの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋APP×2 または EDU×2＋POW×2",
+  "credit": "0～30%"
+ },
+ {
+  "id": "coc7_core_06",
+  "name": "教授［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "心理学",
+   "図書館",
+   "ほかの言語",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "研究または個人的な専門として任意の4つの技能",
+    "choose": 4,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20～70%"
+ },
+ {
+  "id": "coc7_core_07",
+  "name": "警官",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "応急手当",
+   "近接戦闘（格闘）",
+   "射撃",
+   "心理学",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "個人的な専門として運転（自動車）または乗馬から1つ",
+    "choose": 1,
+    "options": [
+     "運転（自動車）",
+     "乗馬"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_08",
+  "name": "刑事［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "聞き耳",
+   "射撃",
+   "心理学",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "芸術／製作（演劇）または変装から1つ",
+    "choose": 1,
+    "options": [
+     "芸術／製作（演劇）",
+     "変装"
+    ]
+   },
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "20～50%"
+ },
+ {
+  "id": "coc7_core_09",
+  "name": "芸術家",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "芸術／製作（任意の分野）",
+   "心理学",
+   "目星",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "自然または歴史から1つ",
+    "choose": 1,
+    "options": [
+     "自然",
+     "歴史"
+    ]
+   },
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2＋POW×2 または EDU×2＋DEX×2",
+  "credit": "9～50%"
+ },
+ {
+  "id": "coc7_core_10",
+  "name": "古物研究家［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "鑑定",
+   "芸術／製作（任意の分野）",
+   "図書館",
+   "目星",
+   "歴史",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30～70%"
+ },
+ {
+  "id": "coc7_core_11",
+  "name": "作家［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "芸術／製作（文学）",
+   "心理学",
+   "図書館",
+   "歴史",
+   "母国語",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "オカルトまたは自然から1つ",
+    "choose": 1,
+    "options": [
+     "オカルト",
+     "自然"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_12",
+  "name": "士官",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "経理",
+   "サバイバル",
+   "射撃",
+   "心理学",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "20～70%"
+ },
+ {
+  "id": "coc7_core_13",
+  "name": "司書［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.38",
+  "skills": [
+   "経理",
+   "図書館",
+   "ほかの言語",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "個人的な専門または記事を読む専門家として任意の4つの技能",
+    "choose": 4,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～35%"
+ },
+ {
+  "id": "coc7_core_14",
+  "name": "ジャーナリスト［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "芸術／製作（写真術）",
+   "心理学",
+   "図書館",
+   "歴史",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_15",
+  "name": "私立探偵",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "芸術／製作（写真術）",
+   "心理学",
+   "図書館",
+   "変装",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能（例：コンピューター、鍵開け、射撃など）",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_16",
+  "name": "聖職者",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "聞き耳",
+   "経理",
+   "心理学",
+   "図書館",
+   "歴史",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～60%"
+ },
+ {
+  "id": "coc7_core_17",
+  "name": "超心理学者",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "オカルト",
+   "芸術／製作（写真術）",
+   "心理学",
+   "人類学",
+   "図書館",
+   "歴史",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_18",
+  "name": "ディレッタント［ラヴクラフト］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "芸術／製作（任意の分野）",
+   "射撃",
+   "乗馬",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの3つの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋APP×2",
+  "credit": "50～99%"
+ },
+ {
+  "id": "coc7_core_19",
+  "name": "伝道者",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "医学",
+   "応急手当",
+   "機械修理",
+   "芸術／製作（任意）",
+   "自然"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4",
+  "credit": "0～30%"
+ },
+ {
+  "id": "coc7_core_20",
+  "name": "トライブ・メンバー",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "オカルト",
+   "聞き耳",
+   "サバイバル（任意の分野）",
+   "自然",
+   "水泳",
+   "登攀",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "近接戦闘または投擲から1つ",
+    "choose": 1,
+    "options": [
+     "近接戦闘",
+     "投擲"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "0～15%"
+ },
+ {
+  "id": "coc7_core_21",
+  "name": "農夫",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "運転（自動車または馬車）",
+   "機械修理",
+   "芸術／製作（農業）",
+   "自然",
+   "重機械操作",
+   "追跡"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの1つの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_22",
+  "name": "パイロット",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "科学（天文学）",
+   "機械修理",
+   "重機械操作",
+   "操縦（航空機）",
+   "電気修理",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2",
+  "credit": "20～70%"
+ },
+ {
+  "id": "coc7_core_23",
+  "name": "ハッカー［現代］",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10～70%"
+ },
+ {
+  "id": "coc7_core_24",
+  "name": "犯罪者",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "隠密",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "以下から専門の4つの技能",
+    "choose": 4,
+    "options": [
+     "鍵開け",
+     "鑑定",
+     "機械修理",
+     "近接戦闘",
+     "射撃",
+     "手さばき",
+     "変装"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "5～65%"
+ },
+ {
+  "id": "coc7_core_25",
+  "name": "兵士",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "隠密",
+   "回避",
+   "近接戦闘",
+   "射撃",
+   "サバイバル"
+  ],
+  "skillOptions": [
+   {
+    "label": "水泳または登攀から1つ",
+    "choose": 1,
+    "options": [
+     "水泳",
+     "登攀"
+    ]
+   },
+   {
+    "label": "以下から2つの技能",
+    "choose": 2,
+    "options": [
+     "応急手当",
+     "機械修理",
+     "ほかの言語"
+    ]
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc7_core_26",
+  "name": "法律家",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "経理",
+   "心理学",
+   "図書館",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から2つ",
+    "choose": 2,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30～80%"
+ },
+ {
+  "id": "coc7_core_27",
+  "name": "放浪者",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "隠密",
+   "聞き耳",
+   "跳躍",
+   "登攀",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの2つの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋APP×2 または EDU×2＋DEX×2 または EDU×2＋STR×2",
+  "credit": "0～5%"
+ },
+ {
+  "id": "coc7_core_28",
+  "name": "ミュージシャン",
+  "ruleType": "7e",
+  "source": "新クトゥルフ神話TRPGルールブック",
+  "sourceShort": "新クトゥルフ神話TRPG",
+  "page": "p.39",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（楽器演奏）",
+   "心理学"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能から1つ",
+    "choose": 1,
+    "options": [
+     "威圧",
+     "言いくるめ",
+     "説得",
+     "魅惑"
+    ]
+   },
+   {
+    "label": "任意のほかの4つの技能",
+    "choose": 4,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2＋DEX×2 または EDU×2＋POW×2",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc2020_001",
+  "name": "医師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.5",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（生物学）",
+   "科学（薬学）",
+   "ほかの言語（英語など）"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4",
+  "credit": "30～80%"
+ },
+ {
+  "id": "coc2020_002",
+  "name": "外科医、歯科医",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.6",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（生物学）",
+   "科学（薬学）",
+   "手さばき",
+   "ほかの言語（英語など）"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "30～80%"
+ },
+ {
+  "id": "coc2020_003",
+  "name": "精神科医",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.6",
+  "skills": [
+   "医学",
+   "科学（薬学）",
+   "聞き耳",
+   "心理学",
+   "精神分析",
+   "ほかの言語（英語）"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30～80%"
+ },
+ {
+  "id": "coc2020_004",
+  "name": "闇医者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.6",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（薬学）",
+   "経理",
+   "法律",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4 または EDU×2+DEX×2",
+  "credit": "9～70%"
+ },
+ {
+  "id": "coc2020_005",
+  "name": "アニマルセラピスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.6",
+  "skills": [
+   "科学（動物学）",
+   "聞き耳",
+   "自然",
+   "心理学",
+   "精神分析"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+POW×2",
+  "credit": "20～50%"
+ },
+ {
+  "id": "coc2020_006",
+  "name": "看護師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.6",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（薬学）",
+   "聞き耳",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～40%"
+ },
+ {
+  "id": "coc2020_007",
+  "name": "救急救命士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.7",
+  "skills": [
+   "医学",
+   "応急手当",
+   "科学（化学）",
+   "鍵開け",
+   "機械修理",
+   "電気修理",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "9～40%"
+ },
+ {
+  "id": "coc2020_008",
+  "name": "メンタルセラピスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.7",
+  "skills": [
+   "芸術／製作（専門分野A）",
+   "芸術／製作（専門分野B）",
+   "心理学",
+   "精神分析",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4",
+  "credit": "9～50%"
+ },
+ {
+  "id": "coc2020_009",
+  "name": "警察官",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.7",
+  "skills": [
+   "応急手当",
+   "近接戦闘（格闘）",
+   "射撃",
+   "心理学",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "運転（自動車）または乗馬",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～30%"
+ },
+ {
+  "id": "coc2020_010",
+  "name": "刑事",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.7",
+  "skills": [
+   "聞き耳",
+   "心理学",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "芸術／製作（演劇）または変装から1つ",
+    "choose": 1,
+    "options": [
+     "芸術／製作（演劇）",
+     "変装"
+    ]
+   },
+   {
+    "label": "近接戦闘（格闘）または射撃（拳銃）から1つ",
+    "choose": 1,
+    "options": [
+     "近接戦闘（格闘）",
+     "射撃（拳銃）"
+    ]
+   },
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "20～50%"
+ },
+ {
+  "id": "coc2020_011",
+  "name": "科学捜査研究員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.8",
+  "skills": [
+   "医学",
+   "科学（法医学）",
+   "科学（薬学）",
+   "芸術／製作（写真術）",
+   "コンピューター",
+   "人類学",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "20～50%"
+ },
+ {
+  "id": "coc2020_012",
+  "name": "私立探偵",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.8",
+  "skills": [
+   "芸術／製作（写真術）",
+   "心理学",
+   "図書館",
+   "変装",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～50%"
+ },
+ {
+  "id": "coc2020_013",
+  "name": "海上保安官",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.8",
+  "skills": [
+   "機械修理",
+   "サバイバル（洋上）",
+   "重機械操作",
+   "操縦（船舶）",
+   "登攀",
+   "ナビゲート",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～40%"
+ },
+ {
+  "id": "coc2020_014",
+  "name": "山岳救助隊員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.8",
+  "skills": [
+   "応急手当",
+   "サバイバル（山岳）",
+   "跳躍",
+   "追跡",
+   "登攀",
+   "ナビゲート",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～40%"
+ },
+ {
+  "id": "coc2020_015",
+  "name": "消防士",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.8",
+  "skills": [
+   "応急手当",
+   "回避",
+   "機械修理",
+   "重機械操作",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～40%"
+ },
+ {
+  "id": "coc2020_016",
+  "name": "警備員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.9",
+  "skills": [
+   "応急手当",
+   "回避",
+   "聞き耳",
+   "近接戦闘（格闘）",
+   "ほかの言語",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～40%"
+ },
+ {
+  "id": "coc2020_017",
+  "name": "陸上自衛隊員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.9",
+  "skills": [
+   "応急手当",
+   "隠密",
+   "回避",
+   "近接戦闘（専門分野を選ぶ）",
+   "サバイバル（専門分野を選ぶ）",
+   "射撃（専門分野を選ぶ）または砲"
+  ],
+  "skillOptions": [
+   {
+    "label": "機械修理、重機械操作、水泳、電気修理、登攀、爆破、ほかの言語",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～40%"
+ },
+ {
+  "id": "coc2020_018",
+  "name": "海上自衛隊員（艦上勤務）",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.9",
+  "skills": [
+   "応急手当",
+   "サバイバル（洋上）",
+   "重機械操作",
+   "水泳",
+   "操縦（ボート）",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "機械修理、電気修理、近接戦闘（専門分野を選ぶ）、射撃（専門分野を選ぶ）または砲",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～40%"
+ },
+ {
+  "id": "coc2020_019",
+  "name": "自衛隊パイロット（陸海空）",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.9",
+  "skills": [
+   "科学（天文学）",
+   "機械修理",
+   "重機械操作",
+   "操縦（専門分野を選ぶ）",
+   "電気修理",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "15～50%"
+ },
+ {
+  "id": "coc2020_020",
+  "name": "自衛隊幹部（士官）",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.9",
+  "skills": [
+   "経理",
+   "サバイバル（専門分野を選ぶ）",
+   "射撃（専門分野を選ぶ）",
+   "心理学",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "20～70%"
+ },
+ {
+  "id": "coc2020_021",
+  "name": "民間軍事会社メンバー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.10",
+  "skills": [
+   "隠密",
+   "回避",
+   "近接戦闘（専門分野を選ぶ）",
+   "射撃（専門分野を選ぶ）",
+   "水泳",
+   "登攀",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～50%"
+ },
+ {
+  "id": "coc2020_022",
+  "name": "アスリート",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.10",
+  "skills": [
+   "近接戦闘（格闘）",
+   "芸術／製作（任意のスポーツ競技）",
+   "跳躍",
+   "投擲",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 / EDU×2+STR×2 / EDU×2+CON×2（競技種別による）",
+  "credit": "5～80%"
+ },
+ {
+  "id": "coc2020_023",
+  "name": "ダンサー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.10",
+  "skills": [
+   "隠密",
+   "回避",
+   "芸術／製作（ダンス）",
+   "心理学",
+   "跳躍",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+POW×2",
+  "credit": "5～70%"
+ },
+ {
+  "id": "coc2020_024",
+  "name": "探検家（冒険家教授）",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.11",
+  "skills": [
+   "サバイバル（専門分野を選ぶ）",
+   "自然",
+   "射撃（ライフル／ショットガン）",
+   "ナビゲート",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+DEX×2",
+  "credit": "9～70%"
+ },
+ {
+  "id": "coc2020_025",
+  "name": "教授",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.11",
+  "skills": [
+   "心理学",
+   "図書館",
+   "ほかの言語",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 4,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20～70%"
+ },
+ {
+  "id": "coc2020_027",
+  "name": "司書／学芸員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.11",
+  "skills": [
+   "経理",
+   "図書館",
+   "ほかの言語",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 4,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～40%"
+ },
+ {
+  "id": "coc2020_028",
+  "name": "古物研究家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.12",
+  "skills": [
+   "鑑定",
+   "芸術／製作（専門分野を1つ選ぶ）",
+   "図書館",
+   "目星",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～70%"
+ },
+ {
+  "id": "coc2020_029",
+  "name": "古物ディーラー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.12",
+  "skills": [
+   "運転（自動車）",
+   "鑑定",
+   "経理",
+   "図書館",
+   "ナビゲート",
+   "歴史"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "20～70%"
+ },
+ {
+  "id": "coc2020_030",
+  "name": "作家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.12",
+  "skills": [
+   "芸術／製作（文学）",
+   "心理学",
+   "図書館",
+   "母国語",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5～80%"
+ },
+ {
+  "id": "coc2020_031",
+  "name": "法律家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.12",
+  "skills": [
+   "経理",
+   "心理学",
+   "図書館",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30～80%"
+ },
+ {
+  "id": "coc2020_032",
+  "name": "イラストレーター／マンガ家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.13",
+  "skills": [
+   "芸術／製作（写真術）",
+   "芸術／製作（専門分野を選ぶ）",
+   "自然または伝承（専門分野を選ぶ）",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+POW×2",
+  "credit": "5～80%"
+ },
+ {
+  "id": "coc2020_033",
+  "name": "デザイナー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.13",
+  "skills": [
+   "芸術／製作（専門分野を選ぶ）",
+   "自然または伝承（専門分野を選ぶ）",
+   "心理学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+POW×2",
+  "credit": "5～80%"
+ },
+ {
+  "id": "coc2020_034",
+  "name": "工匠",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.13",
+  "skills": [
+   "機械修理",
+   "芸術／製作（専門分野を1つ選ぶ）",
+   "経理",
+   "自然",
+   "伝承（専門分野を選ぶ）",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+POW×2",
+  "credit": "5～80%"
+ },
+ {
+  "id": "coc2020_035",
+  "name": "ファッション・デザイナー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.13",
+  "skills": [
+   "芸術／製作（ファッション）",
+   "心理学",
+   "目星",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+POW×2",
+  "credit": "5～80%"
+ },
+ {
+  "id": "coc2020_036",
+  "name": "ヘアアーティスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.13",
+  "skills": [
+   "科学（薬学）",
+   "芸術／製作（ヘアメイク）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+DEX×2",
+  "credit": "5～80%"
+ },
+ {
+  "id": "coc2020_037",
+  "name": "カメラマン",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.13",
+  "skills": [
+   "隠密",
+   "科学（化学）",
+   "芸術／製作（写真術）",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5～70%"
+ },
+ {
+  "id": "coc2020_038",
+  "name": "園芸家／造園家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.14",
+  "skills": [
+   "科学（植物学）",
+   "芸術／製作（園芸または造園）",
+   "自然"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "科学（気象学）、科学（薬学）、重機械操作、登攀から選択",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+POW×2",
+  "credit": "20～70%"
+ },
+ {
+  "id": "coc2020_039",
+  "name": "歌手",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.14",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（演劇またはダンス）",
+   "芸術（歌唱）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+POW×2",
+  "credit": "5～80%"
+ },
+ {
+  "id": "coc2020_040",
+  "name": "アイドル、音楽タレント",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.14",
+  "skills": [
+   "芸術（歌唱）",
+   "芸術（ダンス）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+APP×2",
+  "credit": "5～70%"
+ },
+ {
+  "id": "coc2020_041",
+  "name": "ミュージシャン",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.14",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（楽器演奏）",
+   "心理学",
+   "電気修理"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "5～60%"
+ },
+ {
+  "id": "coc2020_042",
+  "name": "アナウンサー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "芸術／製作（アナウンス）",
+   "心理学",
+   "図書館",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "20～70%"
+ },
+ {
+  "id": "coc2020_043",
+  "name": "エンターテイナー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（専門分野を選ぶ）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+APP×2",
+  "credit": "5～80%"
+ },
+ {
+  "id": "coc2020_044",
+  "name": "コメディアン",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "聞き耳",
+   "芸術（物語）",
+   "芸術（演劇）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "5～70%"
+ },
+ {
+  "id": "coc2020_045",
+  "name": "スポーツタレント",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "近接戦闘（格闘）",
+   "芸術（演劇）",
+   "心理学",
+   "跳躍",
+   "登攀",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+STR×2",
+  "credit": "5～70%"
+ },
+ {
+  "id": "coc2020_046",
+  "name": "コメンテーター",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（演劇）",
+   "心理学",
+   "図書館",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "30～80%"
+ },
+ {
+  "id": "coc2020_047",
+  "name": "ネットタレント",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "科学または芸術／製作（専門分野A）",
+   "科学または芸術／製作（専門分野B）",
+   "コンピューター",
+   "心理学",
+   "電気修理"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "個人的な関心の技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+DEX×2",
+  "credit": "5～70%"
+ },
+ {
+  "id": "coc2020_048",
+  "name": "俳優",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "芸術／製作（演劇）",
+   "心理学",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+APP×2",
+  "credit": "5～80%"
+ },
+ {
+  "id": "coc2020_049",
+  "name": "プロデューサー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.15",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（演出）",
+   "心理学",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+POW×2",
+  "credit": "30～70%"
+ },
+ {
+  "id": "coc2020_050",
+  "name": "超心理学者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.16",
+  "skills": [
+   "オカルト",
+   "芸術／製作（写真術）",
+   "心理学",
+   "人類学",
+   "図書館",
+   "歴史",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5～30%"
+ },
+ {
+  "id": "coc2020_051",
+  "name": "占い師、スピリチュアリスト、霊媒師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.16",
+  "skills": [
+   "オカルト",
+   "芸術／製作（演劇）",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 3,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+POW×2",
+  "credit": "5～80%"
+ },
+ {
+  "id": "coc2020_052",
+  "name": "執事／メイド",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.16",
+  "skills": [
+   "応急手当",
+   "聞き耳",
+   "芸術／製作（専門分野A）",
+   "芸術／製作（専門分野B）",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～40%"
+ },
+ {
+  "id": "coc2020_053",
+  "name": "ビジネスマン",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.16",
+  "skills": [
+   "経理",
+   "心理学",
+   "法律",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4",
+  "credit": "20～80%"
+ },
+ {
+  "id": "coc2020_054",
+  "name": "サラリーマン",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "運転（自動車）",
+   "隠密もしくは手さばき",
+   "聞き耳",
+   "経理",
+   "心理学"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+POW×2",
+  "credit": "9～40%"
+ },
+ {
+  "id": "coc2020_055",
+  "name": "商店主／店員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "機械修理",
+   "聞き耳",
+   "経理",
+   "心理学",
+   "電気修理"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+DEX×2",
+  "credit": "9～50%"
+ },
+ {
+  "id": "coc2020_056",
+  "name": "ホスト、ホステス",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "隠密",
+   "芸術／製作（専門分野を選ぶ）",
+   "心理学",
+   "手さばき",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+POW×2",
+  "credit": "9～80%"
+ },
+ {
+  "id": "coc2020_057",
+  "name": "エンジニア",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "科学（工学）",
+   "科学（物理）",
+   "機械修理",
+   "芸術／製作（製図）",
+   "重機械操作",
+   "電気修理",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "30～70%"
+ },
+ {
+  "id": "coc2020_058",
+  "name": "メカニック",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "運転（自動車）",
+   "機械修理",
+   "芸術／製作（専門分野を選ぶ）",
+   "重機械操作",
+   "電気修理",
+   "登攀"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "9～50%"
+ },
+ {
+  "id": "coc2020_059",
+  "name": "建築家",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "科学（数学）",
+   "芸術／製作（製図）",
+   "経理",
+   "心理学",
+   "説得",
+   "法律"
+  ],
+  "skillOptions": [
+   {
+    "label": "コンピューターまたは図書館から1つ",
+    "choose": 1,
+    "options": [
+     "コンピューター",
+     "図書館"
+    ]
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4",
+  "credit": "30～70%"
+ },
+ {
+  "id": "coc2020_060",
+  "name": "料理人",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "科学（化学）",
+   "近接戦闘（格闘）",
+   "芸術／製作（料理）",
+   "自然",
+   "手さばき",
+   "歴史（特に料理関係）",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "9～80%"
+ },
+ {
+  "id": "coc2020_061",
+  "name": "漁師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "科学（気象学）",
+   "機械修理",
+   "サバイバル（洋上）",
+   "自然",
+   "水泳",
+   "操縦（ボート）",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+STR×2",
+  "credit": "9～60%"
+ },
+ {
+  "id": "coc2020_062",
+  "name": "猟師",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.17",
+  "skills": [
+   "隠密",
+   "サバイバル（山岳）",
+   "自然",
+   "射撃（ライフル／ショットガン）",
+   "追跡",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+DEX×2",
+  "credit": "9～60%"
+ },
+ {
+  "id": "coc2020_063",
+  "name": "林業従事者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "科学（植物学）",
+   "機械修理",
+   "近接戦闘（チェーンソー）",
+   "サバイバル（山岳）",
+   "自然",
+   "重機械操作",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～60%"
+ },
+ {
+  "id": "coc2020_064",
+  "name": "農夫",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "運転（自動車）",
+   "機械修理",
+   "芸術／製作（農業）",
+   "自然",
+   "重機械操作",
+   "追跡"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "9～60%"
+ },
+ {
+  "id": "coc2020_065",
+  "name": "コンピューター技術者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "科学（数学）",
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10～70%"
+ },
+ {
+  "id": "coc2020_066",
+  "name": "クラッカー、ネット犯罪者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "コンピューター",
+   "電気修理",
+   "電子工学",
+   "図書館",
+   "法律",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "10～70%"
+ },
+ {
+  "id": "coc2020_067",
+  "name": "犯罪者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "隠密",
+   "心理学",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "鍵開け、鑑定、機械修理、近接戦闘、射撃、手さばき、変装から選択",
+    "choose": 4,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "3～65%"
+ },
+ {
+  "id": "coc2020_068",
+  "name": "暴力団組員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "運転（自動車）",
+   "隠密",
+   "近接戦闘（格闘）",
+   "射撃（拳銃）"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "3～20%"
+ },
+ {
+  "id": "coc2020_069",
+  "name": "ギャンブラー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.18",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（演劇）",
+   "心理学",
+   "手さばき",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+DEX×2",
+  "credit": "0～50%"
+ },
+ {
+  "id": "coc2020_070",
+  "name": "ストリート・パンク",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.19",
+  "skills": [
+   "隠密",
+   "近接戦闘（格闘）",
+   "芸術／製作（ダンス）",
+   "芸術／製作（ファッション）",
+   "変装"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2 または EDU×2+STR×2",
+  "credit": "3～20%"
+ },
+ {
+  "id": "coc2020_071",
+  "name": "ジャーナリスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.19",
+  "skills": [
+   "芸術／製作（写真術）",
+   "心理学",
+   "図書館",
+   "歴史",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "5～60%"
+ },
+ {
+  "id": "coc2020_072",
+  "name": "ビデオ・ジャーナリスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.19",
+  "skills": [
+   "運転（自動車）",
+   "隠密",
+   "芸術／製作（写真術）",
+   "心理学",
+   "電気修理",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+DEX×2",
+  "credit": "5～50%"
+ },
+ {
+  "id": "coc2020_073",
+  "name": "フォト・ジャーナリスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.19",
+  "skills": [
+   "科学（化学）",
+   "芸術／製作（写真術）",
+   "心理学",
+   "登攀",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4 または EDU×2+CON×2",
+  "credit": "5～50%"
+ },
+ {
+  "id": "coc2020_074",
+  "name": "聖職者",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.19",
+  "skills": [
+   "聞き耳",
+   "経理",
+   "心理学",
+   "図書館",
+   "歴史",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～70%"
+ },
+ {
+  "id": "coc2020_075",
+  "name": "オカルティスト",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.19",
+  "skills": [
+   "オカルト",
+   "聞き耳",
+   "経理",
+   "心理学",
+   "伝承（専門分野を選ぶ）"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "0～70%"
+ },
+ {
+  "id": "coc2020_076",
+  "name": "公選職",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.20",
+  "skills": [
+   "心理学",
+   "歴史",
+   "母国語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 4,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×4 または EDU×2+APP×2",
+  "credit": "30～70%"
+ },
+ {
+  "id": "coc2020_077",
+  "name": "自宅警備員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.20",
+  "skills": [
+   "隠密",
+   "聞き耳",
+   "コンピューター",
+   "電気修理",
+   "伝承（専門分野を選ぶ）",
+   "図書館"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳",
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "0～80%"
+ },
+ {
+  "id": "coc2020_078",
+  "name": "人間山脈／ボディーガード",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.20",
+  "skills": [
+   "応急手当",
+   "隠密",
+   "近接戦闘（格闘）",
+   "投擲",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星"
+  ],
+  "pointsFormula": "EDU×2+SIZ×2",
+  "credit": "20～50%"
+ },
+ {
+  "id": "coc2020_079",
+  "name": "eスポーツ・プレイヤー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.20",
+  "skills": [
+   "聞き耳",
+   "芸術／製作（ゲーム戦略）",
+   "心理学",
+   "手さばき",
+   "電気修理",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "0～70%"
+ },
+ {
+  "id": "coc2020_080",
+  "name": "ディレッタント",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.20",
+  "skills": [
+   "芸術／製作（任意の分野）",
+   "射撃",
+   "乗馬",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 3,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+APP×2",
+  "credit": "50～99%"
+ },
+ {
+  "id": "coc2020_081",
+  "name": "ドライバー",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.21",
+  "skills": [
+   "運転（自動車またはオートバイ）",
+   "機械修理",
+   "聞き耳",
+   "電気修理",
+   "ナビゲート",
+   "目星"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 1,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "目星",
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+CON×2 または EDU×2+DEX×2",
+  "credit": "9～60%"
+ },
+ {
+  "id": "coc2020_082",
+  "name": "パイロット",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.21",
+  "skills": [
+   "科学（天文学）",
+   "機械修理",
+   "重機械操作",
+   "操縦（専門分野を選ぶ）",
+   "電気修理",
+   "ナビゲート"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [],
+  "pointsFormula": "EDU×2+DEX×2",
+  "credit": "30～70%"
+ },
+ {
+  "id": "coc2020_083",
+  "name": "動物使い／飼育員",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.21",
+  "skills": [
+   "科学（動物学）",
+   "聞き耳",
+   "自然",
+   "乗馬もしくは動物使い",
+   "心理学",
+   "跳躍",
+   "追跡"
+  ],
+  "skillOptions": [
+   {
+    "label": "任意のほかの技能",
+    "choose": 1,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "聞き耳"
+  ],
+  "pointsFormula": "EDU×2+APP×2 または EDU×2+POW×2",
+  "credit": "10～40%"
+ },
+ {
+  "id": "coc2020_084",
+  "name": "旅行ガイド",
+  "ruleType": "7e",
+  "source": "クトゥルフ2020",
+  "sourceShort": "クトゥルフ2020",
+  "page": "p.21",
+  "skills": [
+   "心理学",
+   "図書館",
+   "歴史",
+   "ほかの言語"
+  ],
+  "skillOptions": [
+   {
+    "label": "対人関係技能",
+    "choose": 2,
+    "options": []
+   },
+   {
+    "label": "任意のほかの技能",
+    "choose": 2,
+    "options": []
+   }
+  ],
+  "coreSkillsFixed": [
+   "図書館"
+  ],
+  "pointsFormula": "EDU×4",
+  "credit": "9～60%"
+ }
+]

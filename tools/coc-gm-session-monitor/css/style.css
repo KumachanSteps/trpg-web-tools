@@ -612,3 +612,11 @@ textarea.occ-copy { width: 100%; font-size: 13px; line-height: 1.6; resize: vert
 .sup-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .sup-effects { margin: 0; padding-left: 1.2em; font-size: 14px; line-height: 1.6; }
 .dice-preset { width: auto; padding-top: 4px; padding-bottom: 4px; font-size: 13px; }
+.occ-groups { list-style: none; padding-left: 0; display: grid; gap: 8px; margin-top: 8px; }
+.occ-group { display: grid; gap: 4px; }
+.occ-group-label { font-size: 12px; color: var(--sub); }
+.occ-picks { display: flex; flex-wrap: wrap; gap: 6px; }
+.occ-picks .occ-pick { flex: 1 1 140px; min-width: 0; padding-top: 5px; padding-bottom: 5px; font-size: 13px; }
+.occ-skill-spec { display: inline-flex; align-items: center; }
+.occ-spec { width: 7em; padding: 1px 6px; font-size: 13px; min-height: 0; }
+.occ-desc + .occ-desc { margin-top: 6px; }
