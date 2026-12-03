@@ -26,10 +26,10 @@ function noise2(seed) {
 
 /* 石の色（tone）：TK 2026-12-01「ほぼ影絵のように暗く、細部は描かない」。どれも黒に近い色味だけの違い */
 const TONES = {
-  concrete: [30, 30, 31],
-  stone: [34, 29, 24],
-  brick: [40, 22, 18],
-  dark: [17, 16, 16]
+  concrete: [8, 8, 9], // TK 2026-12-03：さらに黒寄りに（2回目）
+  stone: [10, 8, 7],
+  brick: [12, 7, 6],
+  dark: [4, 4, 4]
 };
 export const toneRGB = t => TONES[t] || TONES.concrete;
 
@@ -82,7 +82,7 @@ export function debrisShape(r, kind = 'rock') {
 export function fillDebris(x, P, cx, cy, R, rgb, rim = 0.16) {
   x.beginPath(); P.forEach(([px, py], i) => (i ? x.lineTo : x.moveTo).call(x, cx + px * R, cy + py * R)); x.closePath();
   const g = x.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-  g.addColorStop(0, `rgb(${rgb.map(v => Math.round(v * 1.45 + 6)).join(',')})`); g.addColorStop(0.55, `rgb(${rgb.join(',')})`); g.addColorStop(1, `rgb(${rgb.map(v => Math.round(v * 0.7)).join(',')})`);
+  g.addColorStop(0, `rgb(${rgb.map(v => Math.round(v * 1.2 + 2)).join(',')})`); g.addColorStop(0.55, `rgb(${rgb.join(',')})`); g.addColorStop(1, `rgb(${rgb.map(v => Math.round(v * 0.7)).join(',')})`);
   x.fillStyle = g; x.fill();
   if (rim > 0) { // 左上を向いた辺だけに細い光
     x.lineWidth = Math.max(0.8, R * 0.045); x.lineCap = 'round';
@@ -90,7 +90,7 @@ export function fillDebris(x, P, cx, cy, R, rgb, rim = 0.16) {
       const a = P[i], b = P[(i + 1) % P.length], nx = b[1] - a[1], ny = -(b[0] - a[0]), k = Math.hypot(nx, ny) || 1;
       const lit = -(nx / k) * 0.6 - (ny / k) * 0.8; // 外向き法線が左上ほど明るい
       if (lit < 0.25) continue;
-      x.strokeStyle = `rgba(150,145,138,${(rim * (lit - 0.25) / 0.75).toFixed(3)})`;
+      x.strokeStyle = `rgba(80,77,72,${(rim * (lit - 0.25) / 0.75).toFixed(3)})`;
       x.beginPath(); x.moveTo(cx + a[0] * R, cy + a[1] * R); x.lineTo(cx + b[0] * R, cy + b[1] * R); x.stroke();
     }
   }
@@ -135,7 +135,7 @@ export function drawSandStream(ctx, x0, y0, len, width, seed, alpha = 1, col = '
   for (let i = 0; i < len * 0.6; i++) {
     const t = Math.pow(r(), 0.8), sp = width * (0.6 + t * 2.6);
     const s = 0.7 + r() * 1.3;
-    ctx.fillStyle = `rgba(${r() < 0.45 ? '96,88,78' : col},${(0.25 + r() * 0.4) * (1 - t * 0.8) * alpha})`;
+    ctx.fillStyle = `rgba(${r() < 0.45 ? '36,33,30' : col},${(0.25 + r() * 0.4) * (1 - t * 0.8) * alpha})`;
     ctx.fillRect(x0 + (r() + r() - 1) * sp, y0 + t * len, s, s * (1 + r()));
   }
 }
@@ -318,7 +318,7 @@ export function drawQuake(ctx, sec, st, image = null) {
     const t = lt(g.t0); if (t <= 0) continue;
     const y = g.v0 * t + G * t * t / 2 - 4 * u; if (y > h + 8) continue;
     const v = g.v0 + G * t, len = Math.min(10 * u, v * 0.006);
-    ctx.fillStyle = `rgba(${g.dark ? '50,46,42' : '150,140,126'},${g.a})`;
+    ctx.fillStyle = `rgba(${g.dark ? '18,17,16' : '60,56,50'},${g.a})`;
     ctx.fillRect(g.x, y - len, g.s, g.s + len);
   }
   // 石（回りながら落ちる、速さに合わせて少しぶれる）
@@ -349,7 +349,7 @@ export function drawQuake(ctx, sec, st, image = null) {
   ctx.restore();
   if (st.pile) { // 最後は画面全体を黒でふさぐ（揺れで端がのぞかないように）
     const a = clamp((sec - st.pile.tFull + 0.12) / 0.12);
-    if (a > 0) { const c = st.pile.chunks[0].rgb; ctx.fillStyle = `rgba(${c.map(v => Math.round(v * 0.7)).join(',')},${a})`; ctx.fillRect(0, 0, w, h); }
+    if (a > 0) { ctx.fillStyle = `rgba(0,0,0,${a})`; ctx.fillRect(0, 0, w, h); } // TK 2026-12-03：最後は真っ黒
   }
 }
 

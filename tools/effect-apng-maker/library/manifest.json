@@ -5460,7 +5460,7 @@
   },
   {
    "id": "element.quake",
-   "version": 1,
+   "version": 2,
    "status": "test",
    "added": "2026-12-01",
    "order": 18,
@@ -5643,11 +5643,11 @@
     "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
    },
    "path": "element/quake",
-   "thumb": "thumb.webp?v=1"
+   "thumb": "thumb.webp?v=2"
   },
   {
    "id": "element.ceiling-collapse",
-   "version": 1,
+   "version": 2,
    "status": "test",
    "added": "2026-12-01",
    "order": 19,
@@ -5799,7 +5799,7 @@
     "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
    },
    "path": "element/ceiling-collapse",
-   "thumb": "thumb.webp?v=1"
+   "thumb": "thumb.webp?v=2"
   },
   {
    "id": "horror.heartbeat",
