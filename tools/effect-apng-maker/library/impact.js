@@ -31,9 +31,15 @@ export function prepareImpact({ w, h, seed = 1, style = 'white', cx = 0.5, cy = 
   const r = rng(seed * 97 + 13), size = h * 0.34;
   if (style === 'multi') {
     const pts = [[0.42, 0.42, 0, 0.7], [0.6, 0.55, 0.16, 0.8], [0.47, 0.62, 0.3, 0.65], [0.55, 0.38, 0.44, 1.05]];
-    return { w, h, hits: pts.map(([x, y, t0, k]) => ({ ...burst(r, w, h, w * x, h * y, size * k, 'white'), t0 })) };
+    return withEnd({ w, h, hits: pts.map(([x, y, t0, k]) => ({ ...burst(r, w, h, w * x, h * y, size * k, 'white'), t0 })) });
   }
-  return { w, h, hits: [{ ...burst(r, w, h, w * cx, h * cy, size, style), t0: 0 }] };
+  return withEnd({ w, h, hits: [{ ...burst(r, w, h, w * cx, h * cy, size, style), t0: 0 }] });
+}
+
+/** tEnd：すべての光・輪・火花・砂ぼこりが消えきる時刻（秒）。短い長さのときは render 側で時間を縮めて収める */
+function withEnd(st) {
+  st.tEnd = Math.max(...st.hits.map(b => b.t0 + Math.max(0.55, ...b.sparks.map(p => p.life), ...b.dust.map(p => p.life))));
+  return st;
 }
 
 function drawHit(x, sec, b) {
