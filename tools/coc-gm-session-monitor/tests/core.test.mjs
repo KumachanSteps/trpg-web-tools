@@ -754,3 +754,18 @@ test("SKL-01 技能データ：名前・別名・専門分野つきの名前か�
   const miss = [...names].filter((s) => !C.skillLookup(SK, s));
   assert.ok(miss.length / names.size < 0.15, miss.join(","));
 });
+
+test("LIB-09 収録データ：クトゥルフ2015の日本古来のアーティファクト18件が取り込め、規則の注意が出ない", () => {
+  const text = readFileSync(join(HERE, "../data/library.json"), "utf8");
+  const data = C.parseLibraryImport(text);
+  assert.equal(data.artifacts.length, 18);
+  const ids = new Set(data.artifacts.map(a => a.id));
+  assert.equal(ids.size, 18);
+  data.artifacts.forEach(a => {
+    assert.equal(a.edition, "6e");
+    assert.match(a.source, /^クトゥルフ2015 p\./);
+    assert.deepEqual(C.lintLibraryEntry("artifact", a), [], a.name);
+  });
+  assert.equal(C.searchLibrary(data.artifacts, { query: "草薙剣" })[0].name, "天叢雲剣");
+  assert.equal(C.searchLibrary(data.artifacts, { tag: "天下五剣" }).length, 5);
+});

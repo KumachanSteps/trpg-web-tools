@@ -2867,6 +2867,7 @@
     else if (libKind === "weapon") renderWeaponBody(box, it);
     else if (libKind === "artifact") renderArtifactBody(box, it);
     else renderCreatureBody(box, it);
+    if (it.public && libKind !== "weapon") box.appendChild(libSection("概要・PL向けの描写", [el("p", { class: "lib-text", text: it.public })]));
     if (it.source) box.appendChild(libSection("出典", [el("p", { class: "lib-text", text: it.source })]));
     if (it.memo) box.appendChild(libSection("メモ", [el("p", { class: "lib-text", text: it.memo })]));
     var btns = [
@@ -3316,6 +3317,29 @@
     });
   }
 
+  // ツールに収録した資料（data/library.json）。版ごとに一度だけ、まだ無いIDを足す（消したもの・編集したものは戻さない）
+  var LIB_BUNDLE = "20261204-01";
+  var LIB_URL = "./data/library.json?v=" + LIB_BUNDLE;
+  function loadBundledLibrary() {
+    if (state.libBundle === LIB_BUNDLE) return;
+    fetch(LIB_URL, { cache: "force-cache" }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then(function (text) {
+      var data = C.parseLibraryImport(text), seen = state.libBundleIds || [], added = 0;
+      C.LIB_KINDS.forEach(function (k) {
+        var arr = LIB()[k.list];
+        data[k.list].forEach(function (n) {
+          if (seen.indexOf(n.id) >= 0 || arr.some(function (x) { return x.id === n.id; })) return;
+          arr.push(n); seen.push(n.id); added++;
+        });
+      });
+      state.libBundle = LIB_BUNDLE; state.libBundleIds = seen;
+      libSave(); renderLibrary();
+      if (added) toast("収録データ（クトゥルフ2015の日本古来のアーティファクトなど）を " + added + "件追加しました。");
+    }).catch(function () { /* オフラインなどで読めなければ次回 */ });
+  }
+
   function bindLibrary() {
     bindLibOut();
     $("libQuery").addEventListener("input", renderLibrary);
@@ -3434,6 +3458,7 @@
     bindReport();
     bindLibrary();
     renderAll();
+    loadBundledLibrary();
     if (!T().participants.length) $("importDetails").open = true;
     if (location.hash === "#after") showView("after");
   }
