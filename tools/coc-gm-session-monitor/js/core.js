@@ -588,6 +588,65 @@
     return lines.join("\n");
   }
 
+  /* ---------- 技能の情報（data/skills.json） ---------- */
+
+  // 技能名（「科学（生物学）」「射撃：拳銃」「芸術／製作（演劇）」「こぶし（パンチ）」など）から技能の情報を探す
+  function skillLookup(skills, name) {
+    var list = skills || [];
+    var raw = String(name || "").trim();
+    if (!raw) return null;
+    var n = normalizeSearch(raw);
+    function find(key) {
+      return list.find(function (e) {
+        return normalizeSearch(e.name) === key || (e.aliases || []).some(function (a) { return normalizeSearch(a) === key; });
+      }) || null;
+    }
+    var hit = find(n);
+    if (hit) return hit;
+    // 6版の旧名称（博物学など）は別の項目があるのでそのまま、7版の「科学：薬学」は「薬学」ではなく「科学」に寄せる
+    var base = raw.split(/[（(：:]/)[0].trim();
+    if (/^芸術[／/]製作$/.test(base)) base = "芸術";
+    if (base && base !== raw) return find(normalizeSearch(base));
+    return null;
+  }
+
+  var SKILL_CATEGORY_LABELS = { explore: "探索", combat: "戦闘", action: "行動", social: "交渉", knowledge: "知識", other: "その他" };
+
+  // 初期値の表示（「6版 25%・7版 20%」）
+  function skillBaseText(e) {
+    var b = (e && e.base) || {};
+    var out = [];
+    ["6e", "7e"].forEach(function (ed) {
+      if (b[ed] === undefined || b[ed] === null) return;
+      var v = b[ed];
+      out.push(RULE_LABELS[ed] + " " + (typeof v === "number" ? v + "%" : v));
+    });
+    return out.join("・");
+  }
+
+  // コピー用の技能テキスト
+  function skillText(e) {
+    if (!e) return "";
+    var lines = ["【技能】" + e.name + (skillBaseText(e) ? "（初期値：" + skillBaseText(e) + "）" : "")];
+    if (e.description) lines.push(e.description);
+    (e.notes || []).forEach(function (x) { lines.push("・" + x); });
+    if (e.specializations && e.specializations.length) lines.push("専門分野の例：" + e.specializations.join("、"));
+    if (e.source) lines.push("出典：" + e.source);
+    return lines.join("\n");
+  }
+
+  function searchSkills(skills, opts) {
+    opts = opts || {};
+    var toks = searchTokens(opts.query);
+    return (skills || []).filter(function (e) {
+      if (opts.edition && opts.edition !== "all" && !(e.base && e.base[opts.edition] !== undefined)) return false;
+      if (opts.category && e.category !== opts.category) return false;
+      if (!toks.length) return true;
+      var hay = normalizeSearch([e.name, e.description].concat(e.aliases || [], e.specializations || [], e.notes || []).join("|"));
+      return toks.every(function (t) { return hay.indexOf(t) >= 0; });
+    });
+  }
+
   // 職業の説明ファイル（配列、または { items: [...] }）を { id: { description, special, alliesExample, note } } にする
   function parseOccTexts(raw) {
     var data = typeof raw === "string" ? JSON.parse(raw) : raw;
@@ -2328,6 +2387,11 @@
     normalizeOccNote: normalizeOccNote,
     occupationText: occupationText,
     parseOccTexts: parseOccTexts,
+    skillLookup: skillLookup,
+    skillBaseText: skillBaseText,
+    skillText: skillText,
+    searchSkills: searchSkills,
+    SKILL_CATEGORY_LABELS: SKILL_CATEGORY_LABELS,
     occSpecialtySlot: occSpecialtySlot,
     occFillSpecialty: occFillSpecialty,
     RULE_LABELS: RULE_LABELS,

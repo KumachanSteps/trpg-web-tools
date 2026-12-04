@@ -33,7 +33,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.5",
   "occupationCategory": "医療・保険・福祉系",
   "skills": [
    "聞き耳",
@@ -55,7 +55,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
-  "special": "動物が懐きやすい。"
+  "special": "動物が懐きやすい。",
+  "description": "犬や猫など動物との触れ合いを通じて、心の傷や精神的な障害を抱えた人を支える。子どもや高齢者を対象にすることも多い。"
  },
  {
   "id": "nurse_2015",
@@ -63,7 +64,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.5",
   "occupationCategory": "医療・保険・福祉系",
   "skills": [
    "科学",
@@ -89,7 +90,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×20",
-  "special": "信用に＋10%のボーナス。患者に対する説得に＋10%のボーナス。"
+  "special": "信用に＋10%のボーナス。患者に対する説得に＋10%のボーナス。",
+  "description": "医師を補助し、患者の治療・世話を行う。患者と接する機会が多く、精神的な支えにもなり、秘密を知る可能性もある。"
  },
  {
   "id": "emergency_medical_technician_2015",
@@ -97,7 +99,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.6",
   "occupationCategory": "医療・保険・福祉系",
   "skills": [
    "医学",
@@ -111,7 +113,8 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
-  "special": "人間や自然界の動物の死体を見ても正気度ポイントを失わない。ただし、超自然的な原因で死亡していた場合は通常通り正気度ポイントを失う。"
+  "special": "人間や自然界の動物の死体を見ても正気度ポイントを失わない。ただし、超自然的な原因で死亡していた場合は通常通り正気度ポイントを失う。",
+  "description": "救急車などで救助活動を行い、現場や搬送中に負傷者へ人工呼吸、心臓マッサージ、酸素投与などの応急処置を施す。"
  },
  {
   "id": "plastic_surgeon_2015",
@@ -119,7 +122,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.6",
   "occupationCategory": "医療・保険・福祉系",
   "skills": [
    "医学",
@@ -134,7 +137,8 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "APP＋1。"
+  "special": "APP＋1。",
+  "description": "体表面の傷や異常を治療し、傷跡の除去や部位の再建手術を行う。整形外科とは専門が異なり、美容外科も一部に含まれる。"
  },
  {
   "id": "surgeon_or_dentist_2015",
@@ -142,7 +146,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.6",
   "occupationCategory": "医療・保険・福祉系",
   "skills": [
    "医学",
@@ -157,7 +161,8 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "DEX＋1。"
+  "special": "DEX＋1。",
+  "description": "外科医や歯科医。具体的な医学的専門と診療対象に応じて、医師のテンプレートを使い分ける。"
  },
  {
   "id": "psychiatrist_2015",
@@ -165,7 +170,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.6",
   "occupationCategory": "医療・保険・福祉系",
   "skills": [
    "医学",
@@ -180,7 +185,8 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×20 または EDU×10＋APP×10",
-  "special": "1件の狂気において精神分析ロールに失敗しても、環境を整えたり投薬を行うことで、再度精神分析ロールを試みることができる。"
+  "special": "1件の狂気において精神分析ロールに失敗しても、環境を整えたり投薬を行うことで、再度精神分析ロールを試みることができる。",
+  "description": "精神疾患の診療にあたる医師。現代社会で患者数が増えており、患者を通して常識では説明しにくい出来事に接することもある。"
  },
  {
   "id": "underground_doctor_2015",
@@ -188,7 +194,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.6",
   "occupationCategory": "医療・保険・福祉系",
   "skills": [
    "医学",
@@ -208,7 +214,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×20 または EDU×10＋DEX×10",
-  "special": "不十分な器具や設備でも、有り合わせの道具で十分な応急手当を行える。"
+  "special": "不十分な器具や設備でも、有り合わせの道具で十分な応急手当を行える。",
+  "description": "法律や条例から外れて医療行為を行う医師。非合法な事件や裏社会と関わり、特殊な装備や手段を使う可能性がある。"
  },
  {
   "id": "coast_guard_2015",
@@ -216,7 +223,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.6",
   "occupationCategory": "法務・社会・調査系",
   "skills": [
    "機械修理",
@@ -231,7 +238,8 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
-  "special": "目星に＋10%のボーナス。"
+  "special": "目星に＋10%のボーナス。",
+  "description": "領海・排他的経済水域の監視や海上の保安に携わる国家公務員。巡視船で海の異変や事件に遭遇することもある。"
  },
  {
   "id": "forensic_scientist_2015",
@@ -239,7 +247,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.6",
   "occupationCategory": "法務・社会・調査系",
   "skills": [
    "医学",
@@ -254,7 +262,8 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
-  "special": "人間や自然界の動物の死体を見ても正気度ポイントを失わない。ただし、超自然的な原因で死亡していた場合は通常通り正気度ポイントを失う。"
+  "special": "人間や自然界の動物の死体を見ても正気度ポイントを失わない。ただし、超自然的な原因で死亡していた場合は通常通り正気度ポイントを失う。",
+  "description": "警察などで科学的手法による証拠物件の調査を担う。鑑識、現場写真、法医学などの専門を扱う。"
  },
  {
   "id": "mountain_rescue_worker_2015",
@@ -262,7 +271,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.7",
   "occupationCategory": "軍事・警備系",
   "skills": [
    "応急手当",
@@ -279,7 +288,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
-  "special": "高所恐怖症でない限り、高所で恐怖を感じることはない。"
+  "special": "高所恐怖症でない限り、高所で恐怖を感じることはない。",
+  "description": "接近困難な場所へ向かい遭難者を救助する。危険で天候も厳しい現場に出動し、想定外のものを発見することもある。"
  },
  {
   "id": "firefighter_2015",
@@ -287,7 +297,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.7",
   "occupationCategory": "法務・社会・調査系",
   "skills": [
    "運転（自動車）",
@@ -302,7 +312,8 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
-  "special": "STR＋1またはCON＋1。炎に対する恐怖心を克服している。"
+  "special": "STR＋1またはCON＋1。炎に対する恐怖心を克服している。",
+  "description": "火災や爆発事故の現場で消火や救助活動に当たる公務員。交代制勤務で、災害現場の異様な状況に触れることがある。"
  },
  {
   "id": "artist_basic_2015",
@@ -310,7 +321,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.7",
   "occupationCategory": "芸術・創作系",
   "skills": [
    "心理学",
@@ -358,7 +369,8 @@
    "目星"
   ],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋POW×10",
-  "special": "専門とする分野の芸術または製作技能に＋10%のボーナス。"
+  "special": "専門とする分野の芸術または製作技能に＋10%のボーナス。",
+  "description": "既存の職種に限定せず、絵画、イラスト、漫画、アニメーション、撮影や映画などの制作に従事する芸術家の基本テンプレート。"
  },
  {
   "id": "dancer_2015",
@@ -366,7 +378,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.8",
   "occupationCategory": "芸術・創作系",
   "skills": [
    "回避",
@@ -387,7 +399,8 @@
    "目星"
   ],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋POW×10",
-  "special": "芸術（ダンス）に＋10%のボーナス。回避に＋10%のボーナス。"
+  "special": "芸術（ダンス）に＋10%のボーナス。回避に＋10%のボーナス。",
+  "description": "ダンスやバレエなどを専門にする舞踊家。身体能力や表現力が職業の特徴になる。"
  },
  {
   "id": "designer_2015",
@@ -395,7 +408,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.8",
   "occupationCategory": "芸術・創作系",
   "skills": [
    "コンピューター",
@@ -431,7 +444,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20 または EDU×10＋POW×10",
-  "special": "流行に敏感。感受性が高く、絵画や彫刻などに込められた暗喩に気づきやすい。"
+  "special": "流行に敏感。感受性が高く、絵画や彫刻などに込められた暗喩に気づきやすい。",
+  "description": "商業デザインやインテリア、ウェブなどのデザインを行う。特定の技法や制作テーマに応じた専門性を持つ。"
  },
  {
   "id": "fashion_artist_2015",
@@ -439,7 +453,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.8",
   "occupationCategory": "法務・社会・調査系",
   "skills": [
    "心理学",
@@ -474,7 +488,8 @@
    "目星"
   ],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋POW×10",
-  "special": "流行に敏感。相手の服装を見ただけで、社会的地位や収入などがわかる。さりげないアクセサリーの価値もわかる。"
+  "special": "流行に敏感。相手の服装を見ただけで、社会的地位や収入などがわかる。さりげないアクセサリーの価値もわかる。",
+  "description": "ファッションデザイナー、コーディネーター、メイクアップアーティストなど、服飾や美容に関係する専門家。"
  },
  {
   "id": "jsdf_ground_member_2015",
@@ -482,7 +497,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.8",
   "occupationCategory": "軍事・警備系",
   "skills": [
    "応急手当",
@@ -541,7 +556,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
-  "special": "幹部自衛官（士官）：軍事や戦闘に関する説得に＋10%のボーナス。その他の自衛官（下士官・兵）：STR＋1またはCON＋1。"
+  "special": "幹部自衛官（士官）：軍事や戦闘に関する説得に＋10%のボーナス。その他の自衛官（下士官・兵）：STR＋1またはCON＋1。",
+  "description": "陸上自衛隊の戦闘員や支援要員。職種・専門に応じて運用技術や身体技能が異なる。"
  },
  {
   "id": "jsdf_maritime_member_2015",
@@ -549,7 +565,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.9",
   "occupationCategory": "軍事・警備系",
   "skills": [
    "応急手当",
@@ -574,7 +590,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
-  "special": "幹部自衛官（士官）：軍事や戦闘に関する説得に＋10%のボーナス。その他の自衛官（下士官・兵）：STR＋1またはCON＋1。"
+  "special": "幹部自衛官（士官）：軍事や戦闘に関する説得に＋10%のボーナス。その他の自衛官（下士官・兵）：STR＋1またはCON＋1。",
+  "description": "艦艇に乗り込み航海、通信、監視、射撃などの任務を行う。洋上での未知の出来事にも直面し得る。"
  },
  {
   "id": "jsdf_pilot_2015",
@@ -582,7 +599,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.9",
   "occupationCategory": "交通系",
   "skills": [
    "機械修理",
@@ -602,7 +619,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "幹部自衛官（士官）：軍事や戦闘に関する説得に＋10%のボーナス。その他の自衛官（下士官・兵）：STR＋1またはCON＋1。"
+  "special": "幹部自衛官（士官）：軍事や戦闘に関する説得に＋10%のボーナス。その他の自衛官（下士官・兵）：STR＋1またはCON＋1。",
+  "description": "自衛隊の航空機を操縦する隊員。航空機の種類により操縦技能の専門が異なる。"
  },
  {
   "id": "pmc_member_2015",
@@ -610,7 +628,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.9",
   "occupationCategory": "軍事・警備系",
   "skills": [
    "回避",
@@ -663,7 +681,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
-  "special": "人類学に＋10%のボーナス。"
+  "special": "人類学に＋10%のボーナス。",
+  "description": "正規軍の代わりに警備や戦闘任務を請け負う民間の要員。危険地帯で特殊な業務に従事する。"
  },
  {
   "id": "athlete_dex_2015",
@@ -671,7 +690,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.9",
   "occupationCategory": "競技系",
   "skills": [
    "忍び歩き",
@@ -708,7 +727,8 @@
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10",
   "special": "CON、STR、SIZ、DEXのいずれかに＋1。EDUに－1。",
-  "note": "テニス、野球、サッカー、エアロ、ヨガ、スポーツトレーナーなど。"
+  "note": "テニス、野球、サッカー、エアロ、ヨガ、スポーツトレーナーなど。",
+  "description": "敏捷性を重視する競技の選手やトレーナー。テニス、野球、サッカーなどを想定する。"
  },
  {
   "id": "athlete_str_2015",
@@ -716,7 +736,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.9",
   "occupationCategory": "競技系",
   "skills": [
    "回避",
@@ -752,7 +772,8 @@
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋STR×10",
   "special": "CON、STR、SIZ、DEXのいずれかに＋1。EDUに－1。",
-  "note": "力士、レスラーなど。"
+  "note": "力士、レスラーなど。",
+  "description": "筋力を重視する競技の選手。相撲やレスリングなどを想定する。"
  },
  {
   "id": "athlete_con_2015",
@@ -760,7 +781,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.9",
   "occupationCategory": "競技系",
   "skills": [
    "回避",
@@ -796,7 +817,8 @@
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋CON×10",
   "special": "CON、STR、SIZ、DEXのいずれかに＋1。EDUに－1。",
-  "note": "長距離走選手など。"
+  "note": "長距離走選手など。",
+  "description": "持久力を重視する競技の選手。長距離走などを想定する。"
  },
  {
   "id": "adventurer_professor_2015",
@@ -804,7 +826,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.10",
   "occupationCategory": "学術・言語系",
   "skills": [
    "応急手当",
@@ -829,7 +851,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋CON×10",
-  "special": "研究分野における目星に＋20%のボーナス。"
+  "special": "研究分野における目星に＋20%のボーナス。",
+  "description": "野外に出て遺跡や野生動物などを調査する研究者。学術的な知識に加えて体力や行動力を備える。"
  },
  {
   "id": "critic_2015",
@@ -837,7 +860,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.10",
   "occupationCategory": "学術・言語系",
   "skills": [
    "信用",
@@ -862,7 +885,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20",
-  "special": "専門分野における説得に＋10%のボーナス。"
+  "special": "専門分野における説得に＋10%のボーナス。",
+  "description": "専門分野について意見を述べる批評・評論の専門家。報道機関や雑誌などで活動する。"
  },
  {
   "id": "idol_music_talent_2015",
@@ -870,7 +894,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.10",
   "occupationCategory": "タレント系",
   "skills": [
    "言いくるめ",
@@ -889,7 +913,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋APP×10",
-  "special": "ファンに対する説得に＋20%のボーナス。"
+  "special": "ファンに対する説得に＋20%のボーナス。",
+  "description": "歌やダンス、キャラクター性などのパフォーマンスで人気を得るタレント。"
  },
  {
   "id": "announcer_2015",
@@ -897,7 +922,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.10",
   "occupationCategory": "タレント系",
   "skills": [
    "言いくるめ",
@@ -919,7 +944,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20 または EDU×10＋APP×10",
-  "special": "本心を隠すのが上手い。相手の心理学に－10%のペナルティー。"
+  "special": "本心を隠すのが上手い。相手の心理学に－10%のペナルティー。",
+  "description": "テレビ、ラジオ、ウェブ、イベントなどでアナウンスを行う。専門知識や話術が求められる場合もある。"
  },
  {
   "id": "comedian_2015",
@@ -927,7 +953,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.10",
   "occupationCategory": "メディア・表現・創作系",
   "skills": [
    "言いくるめ",
@@ -948,7 +974,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "言いくるめに＋10%のボーナス。"
+  "special": "言いくるめに＋10%のボーナス。",
+  "description": "舞台やテレビでコメディを演じる。演出、脚本、身振りなど複数の表現技術を使う場合がある。"
  },
  {
   "id": "sports_talent_2015",
@@ -956,7 +983,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.10",
   "occupationCategory": "競技系",
   "skills": [
    "言いくるめ",
@@ -991,7 +1018,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋CON×10 または EDU×10＋STR×10",
-  "special": "CON＋1 または 回避に＋10%のボーナス。EDUに－1。"
+  "special": "CON＋1 または 回避に＋10%のボーナス。EDUに－1。",
+  "description": "スポーツの経験や身体性を前面に出して芸能活動を行うタレント。元アスリートなど。"
  },
  {
   "id": "commentator_2015",
@@ -999,7 +1027,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.11",
   "occupationCategory": "タレント系",
   "skills": [
    "言いくるめ",
@@ -1022,7 +1050,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20 または EDU×10＋APP×10",
-  "special": "本心を隠すのが上手い。相手の心理学に－10%のペナルティー。"
+  "special": "本心を隠すのが上手い。相手の心理学に－10%のペナルティー。",
+  "description": "メディアやイベントでテーマに沿った見解や解説を述べる。視聴者の評価を受ける。"
  },
  {
   "id": "internet_talent_2015",
@@ -1030,7 +1059,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.11",
   "occupationCategory": "タレント系",
   "skills": [
    "コンピューター",
@@ -1057,7 +1086,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "APP＋1 または CON＋1。ネット上のうわさ話に関する図書館に＋10%のボーナス。"
+  "special": "APP＋1 または CON＋1。ネット上のうわさ話に関する図書館に＋10%のボーナス。",
+  "description": "インターネットに動画や音楽を配信し、視聴者の人気を集める配信者など。"
  },
  {
   "id": "actor_2015",
@@ -1065,7 +1095,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.11",
   "occupationCategory": "タレント系",
   "skills": [
    "言いくるめ",
@@ -1084,7 +1114,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋APP×10",
-  "special": "APP＋1。ファンに対する信用に＋10%のボーナス。"
+  "special": "APP＋1。ファンに対する信用に＋10%のボーナス。",
+  "description": "舞台・テレビ・映画などに出演する演技者。役柄や活動範囲に応じて技能を選択する。"
  },
  {
   "id": "producer_manager_2015",
@@ -1092,7 +1123,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.11",
   "occupationCategory": "タレント系",
   "skills": [
    "言いくるめ",
@@ -1114,7 +1145,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×10＋POW×10",
-  "special": "テレビ局にコネを持っており、自由に出入りできる。うまくすれば、有名人にも近づける。"
+  "special": "テレビ局にコネを持っており、自由に出入りできる。うまくすれば、有名人にも近づける。",
+  "description": "番組、映画、舞台などの制作を調整し、演者や関係者のマネジメントに関わる。"
  },
  {
   "id": "ghost_hunter_2015",
@@ -1122,7 +1154,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.11",
   "occupationCategory": "医療・保険・福祉系",
   "skills": [
    "オカルト",
@@ -1137,7 +1169,8 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "超常現象に関する目星に＋10%のボーナス。"
+  "special": "超常現象に関する目星に＋10%のボーナス。",
+  "description": "測定器などを使い超自然現象を調査し、その説明を試みる。装置を改造して調査に使うこともある。"
  },
  {
   "id": "fortune_teller_spiritualist_medium_2015",
@@ -1145,7 +1178,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.11",
   "occupationCategory": "医療・保険・福祉系",
   "skills": [
    "言いくるめ",
@@ -1165,7 +1198,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
-  "special": "オカルトを信じている人に対する言いくるめや説得に＋10%のボーナス。"
+  "special": "オカルトを信じている人に対する言いくるめや説得に＋10%のボーナス。",
+  "description": "占星術、手相、タロット、水晶などを使って人の運勢や未来を占う。"
  },
  {
   "id": "butler_maid_2015",
@@ -1173,7 +1207,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.12",
   "occupationCategory": "金融・ビジネス・サービス系",
   "skills": [
    "応急手当",
@@ -1208,7 +1242,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×20",
-  "special": "主人のそばに控えていれば、主人の言いくるめと信用に＋10%のボーナスを与える。"
+  "special": "主人のそばに控えていれば、主人の言いくるめと信用に＋10%のボーナスを与える。",
+  "description": "使用人として家政・接客などを担う。雇い主や担当業務により専門分野が変わる。"
  },
  {
   "id": "salesperson_2015",
@@ -1216,7 +1251,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.12",
   "occupationCategory": "金融・ビジネス・サービス系",
   "skills": [
    "言いくるめ",
@@ -1236,7 +1271,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
-  "special": "自分の商材に関する言いくるめと説得に＋10%のボーナス。"
+  "special": "自分の商材に関する言いくるめと説得に＋10%のボーナス。",
+  "description": "商品やサービスを販売する営業職。来客への提案や交渉の技術を身につける。"
  },
  {
   "id": "customer_service_worker_2015",
@@ -1244,7 +1280,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.12",
   "occupationCategory": "金融・ビジネス・サービス系",
   "skills": [
    "言いくるめ",
@@ -1262,7 +1298,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
-  "special": "勤務時など完璧な身だしなみを整えている際はAPP＋2の補正が入る（技能ポイントは増えない）。"
+  "special": "勤務時など完璧な身だしなみを整えている際はAPP＋2の補正が入る（技能ポイントは増えない）。",
+  "description": "ホスト、ホステス、ウェーター、コンシェルジュなど、客と直接接し要求を満たす職種。"
  },
  {
   "id": "mechanic_2015",
@@ -1270,7 +1307,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.12",
   "occupationCategory": "金融・ビジネス・サービス系",
   "skills": [
    "登攀",
@@ -1298,7 +1335,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×20",
-  "special": "自分の専門分野の構造物や製品であれば、一通り見れば、その構造や不自然な点に気付くことができる。"
+  "special": "自分の専門分野の構造物や製品であれば、一通り見れば、その構造や不自然な点に気付くことができる。",
+  "description": "機械の整備や修理に従事する技術職。工場、建築、配管、電気設備なども含まれる。"
  },
  {
   "id": "cook_2015",
@@ -1306,7 +1344,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.12",
   "occupationCategory": "金融・ビジネス・サービス系",
   "skills": [
    "科学",
@@ -1339,7 +1377,8 @@
    "目星"
   ],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "専門のサービスを提供し、かつ芸術または製作（料理）に成功すれば、信用や説得などに＋10%のボーナス。"
+  "special": "専門のサービスを提供し、かつ芸術または製作（料理）に成功すれば、信用や説得などに＋10%のボーナス。",
+  "description": "調理や料理の研究に携わる職人。コック、板前、菓子職人、ソムリエなど。"
  },
  {
   "id": "gambler_2015",
@@ -1347,7 +1386,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.12",
   "occupationCategory": "犯罪・アウトロー系",
   "skills": [
    "言いくるめ",
@@ -1370,7 +1409,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×10＋APP×10 または EDU×10＋DEX×10",
-  "special": "ギャンブルの際、幸運に＋10%のボーナス。"
+  "special": "ギャンブルの際、幸運に＋10%のボーナス。",
+  "description": "賭け事を生業とする人。公営競技、遊技、賭博などの世界に関わる。"
  },
  {
   "id": "financial_criminal_2015",
@@ -1378,7 +1418,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.12",
   "occupationCategory": "犯罪・アウトロー系",
   "skills": [
    "言いくるめ",
@@ -1393,7 +1433,8 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×20",
-  "special": "年収が＋50%アップ。"
+  "special": "年収が＋50%アップ。",
+  "description": "詐欺、証券犯罪、偽造など、経済活動を通じて違法行為を行う人。"
  },
  {
   "id": "street_rogue_2015",
@@ -1401,7 +1442,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.12",
   "occupationCategory": "犯罪・アウトロー系",
   "skills": [
    "言いくるめ",
@@ -1429,7 +1470,8 @@
    "目星"
   ],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
-  "special": "地元の道や地元の裏のルールに精通している。"
+  "special": "地元の道や地元の裏のルールに精通している。",
+  "description": "不良やストリートの若者。独特の仲間内の規則や社会との関係を持つ。"
  },
  {
   "id": "cyber_criminal_2015",
@@ -1437,7 +1479,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.12",
   "occupationCategory": "犯罪・アウトロー系",
   "skills": [
    "コンピューター",
@@ -1458,7 +1500,8 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20",
-  "special": "CON－1。ネット上のうわさ話に関する図書館と製作（コンピューターウイルス）に＋10%のボーナス。"
+  "special": "CON－1。ネット上のうわさ話に関する図書館と製作（コンピューターウイルス）に＋10%のボーナス。",
+  "description": "ハッキングや不正アクセス、データの窃取・書き換えを行う犯罪者。"
  },
  {
   "id": "bodyguard_hitman_2015",
@@ -1466,7 +1509,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.14",
   "occupationCategory": "軍事・警備系",
   "skills": [
    "鍵開け",
@@ -1505,7 +1548,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋STR×10 または EDU×10＋DEX×10",
-  "special": "人間や自然界の動物の死体を見ても正気度ポイントを失わない。ただし、超自然的な原因で死亡していた場合は通常通り正気度ポイントを失う。"
+  "special": "人間や自然界の動物の死体を見ても正気度ポイントを失わない。ただし、超自然的な原因で死亡していた場合は通常通り正気度ポイントを失う。",
+  "description": "戦闘能力を買われ、雇用主の護衛や警護をする者。"
  },
  {
   "id": "cultist_2015",
@@ -1513,12 +1557,13 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.14",
   "occupationCategory": "犯罪・アウトロー系",
   "skills": [],
   "skillOptions": [],
   "coreSkillsFixed": [],
-  "note": "宇宙的恐怖に関わる存在を信仰する探索者の敵となる人間のこと。基本非推奨。詳細はクトゥルフ神話TRPG2015 p.58～p.62を参照。"
+  "note": "宇宙的恐怖に関わる存在を信仰する探索者の敵となる人間のこと。基本非推奨。詳細はクトゥルフ神話TRPG2015 p.58～p.62を参照。",
+  "description": "信念や教義に強く心酔した人物。別の職業サンプルを参考に組み立てる。"
  },
  {
   "id": "elected_official_2015",
@@ -1526,7 +1571,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.14",
   "occupationCategory": "法務・社会・調査系",
   "skills": [
    "言いくるめ",
@@ -1544,7 +1589,8 @@
   ],
   "pointsFormula": "EDU×10＋APP×10",
   "special": "信用に＋10%のボーナス。自分の選挙区であれば信用にさらに＋10%のボーナス。",
-  "note": "都道府県や市区町村の長や議員、国会議員など。"
+  "note": "都道府県や市区町村の長や議員、国会議員など。",
+  "description": "選挙で選ばれた政治家や議員、地方自治体の首長など。"
  },
  {
   "id": "human_mountain_2015",
@@ -1552,7 +1598,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.14",
   "occupationCategory": "軍事・警備系",
   "skills": [
    "投擲",
@@ -1577,7 +1623,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋SIZ×10",
-  "special": "SIZ＋1。回避、隠れる、忍び歩きに－20%のペナルティー。"
+  "special": "SIZ＋1。回避、隠れる、忍び歩きに－20%のペナルティー。",
+  "description": "大柄な体格と腕力を生かして働く人物。ボディーガードなどの仕事も想定される。"
  },
  {
   "id": "game_tester_2015",
@@ -1585,7 +1632,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.14",
   "occupationCategory": "その他",
   "skills": [
    "言いくるめ",
@@ -1606,7 +1653,8 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "仕事で携わったゲームのファンに対して言いくるめと信用に＋10%のボーナス。"
+  "special": "仕事で携わったゲームのファンに対して言いくるめと信用に＋10%のボーナス。",
+  "description": "コンピューターゲーム等のテストプレイを行う仕事。ゲームの操作や検証を担う。"
  },
  {
   "id": "video_journalist_2015",
@@ -1614,7 +1662,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.14",
   "occupationCategory": "メディア・表現・創作系",
   "skills": [
    "言いくるめ",
@@ -1636,7 +1684,8 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "自分のビデオの視聴者に対する言いくるめと心理学に＋10%のボーナス。"
+  "special": "自分のビデオの視聴者に対する言いくるめと心理学に＋10%のボーナス。",
+  "description": "自ら映像を撮影・編集し、ネットなどに公開するジャーナリスト。取材現場へ出向くこともある。"
  },
  {
   "id": "doctor_updated_2015",
@@ -1644,7 +1693,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.15",
   "occupationCategory": "医療・保険・福祉系",
   "skills": [
    "医学",
@@ -1659,7 +1708,9 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×20",
-  "special": "信用に＋10%のボーナス。"
+  "special": "信用に＋10%のボーナス。",
+  "description": "医療・薬学を専門とする職業。掲載ページは2010版からの変更技能構成と特記を示す。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "engineer_updated_2015",
@@ -1667,7 +1718,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.15",
   "occupationCategory": "専門職エンジニア",
   "skills": [
    "機械修理",
@@ -1693,7 +1744,9 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20",
-  "special": "自分の専門分野の構造物や製品であれば、歴史上の古いものでも構造や異物や図面などから、その構造や設計思想を理解することができる。"
+  "special": "自分の専門分野の構造物や製品であれば、歴史上の古いものでも構造や異物や図面などから、その構造や設計思想を理解することができる。",
+  "description": "機械・コンピューター・電気設備などを設計・管理する技術者。2010版を基に構成を変更している。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "police_detective_updated_2015",
@@ -1701,7 +1754,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.15",
   "occupationCategory": "法務・社会・調査系",
   "skills": [
    "言いくるめ",
@@ -1733,7 +1786,9 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×20 または EDU×10＋STR×10",
-  "special": "制服を着ているか、警察手帳を提示すれば、信用に＋20%のボーナス。ただし、何らかの理由で警察に敵意を抱いている者に対しては適用されない。"
+  "special": "制服を着ているか、警察手帳を提示すれば、信用に＋20%のボーナス。ただし、何らかの理由で警察に敵意を抱いている者に対しては適用されない。",
+  "description": "事件の捜査や治安維持に従事する警察官。2010版を基に技能選択を調整している。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "antiquarian_updated_2015",
@@ -1741,7 +1796,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.15",
   "occupationCategory": "その他",
   "skills": [
    "芸術（任意）",
@@ -1759,7 +1814,9 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20",
-  "special": "古物に関する言いくるめと説得に＋10%のボーナス。"
+  "special": "古物に関する言いくるめと説得に＋10%のボーナス。",
+  "description": "歴史ある美術品・古書・遺物などを研究、鑑定する人物。2010版の技能構成から変更されている。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "computer_technician_updated_2015",
@@ -1767,7 +1824,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.15",
   "occupationCategory": "専門職エンジニア",
   "skills": [
    "言いくるめ",
@@ -1784,7 +1841,9 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20",
-  "special": "コンピューターに＋10%のボーナス。"
+  "special": "コンピューターに＋10%のボーナス。",
+  "description": "情報処理やハードウェア、ソフトウェアに通じた技術者。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "writer_updated_2015",
@@ -1792,7 +1851,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.15",
   "occupationCategory": "メディア・表現・創作系",
   "skills": [
    "オカルト",
@@ -1809,7 +1868,9 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20",
-  "special": "作品の得意分野（歴史、SF、法廷、心理サスペンスなど）としている技能に＋10%のボーナス。"
+  "special": "作品の得意分野（歴史、SF、法廷、心理サスペンスなど）としている技能に＋10%のボーナス。",
+  "description": "文学作品や文章を創作する人。主題や専門分野に応じて知識や表現能力が異なる。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "journalist_updated_2015",
@@ -1817,7 +1878,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.15",
   "occupationCategory": "メディア・表現・創作系",
   "skills": [
    "言いくるめ",
@@ -1834,7 +1895,9 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20",
-  "special": "真実が隠蔽された報道を目ざとく見分けることができる。"
+  "special": "真実が隠蔽された報道を目ざとく見分けることができる。",
+  "description": "新聞・テレビなどの媒体で取材・報道する人物。真実を見抜く姿勢が求められる。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "religious_worker_updated_2015",
@@ -1842,7 +1905,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.15",
   "occupationCategory": "オカルト・宗教系",
   "skills": [
    "オカルト",
@@ -1869,7 +1932,9 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20",
-  "special": "支援者に対する信用に＋10%のボーナス。"
+  "special": "支援者に対する信用に＋10%のボーナス。",
+  "description": "信仰に基づいて活動する宗教関係者。聖職や布教を担う場合もある。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "shopkeeper_clerk_updated_2015",
@@ -1877,7 +1942,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.15",
   "occupationCategory": "金融・ビジネス・サービス系",
   "skills": [
    "言いくるめ",
@@ -1907,7 +1972,9 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋APP×10",
-  "special": "交渉の際、相手の言いくるめと値切りに－10%のペナルティー。"
+  "special": "交渉の際、相手の言いくるめと値切りに－10%のペナルティー。",
+  "description": "小売店や商店の経営・販売に携わる人物。2010版から商品知識などの選択枠が調整されている。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "private_detective_updated_2015",
@@ -1915,7 +1982,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.15",
   "occupationCategory": "法務・社会・調査系",
   "skills": [
    "言いくるめ",
@@ -1943,7 +2010,9 @@
    "図書館"
   ],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
-  "special": "隠密行動が得意。隠れるに＋10%のボーナス。"
+  "special": "隠密行動が得意。隠れるに＋10%のボーナス。",
+  "description": "依頼を受け、素行調査や行方不明者の捜索などを行う民間の調査員。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "fisheries_worker_updated_2015",
@@ -1951,7 +2020,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.15",
   "occupationCategory": "農業従事者",
   "skills": [
    "機械修理",
@@ -1968,7 +2037,9 @@
    "目星"
   ],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "CON＋1。"
+  "special": "CON＋1。",
+  "description": "漁業など海上での仕事に携わる。船舶操作や海の環境知識を要する。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "university_professor_updated_2015",
@@ -1976,7 +2047,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.15",
   "occupationCategory": "学術・言語系",
   "skills": [
    "信用",
@@ -2010,7 +2081,9 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20",
-  "special": "信用に＋10%のボーナス。大学の関係者に対しては信用に＋20%のボーナス。"
+  "special": "信用に＋10%のボーナス。大学の関係者に対しては信用に＋20%のボーナス。",
+  "description": "大学などで教育や研究を行う学術専門職。研究分野により専門技能が異なる。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "talent_updated_2015",
@@ -2018,7 +2091,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.5-14",
+  "page": "p.16",
   "occupationCategory": "タレント系",
   "skills": [
    "言いくるめ",
@@ -2036,7 +2109,8 @@
   ],
   "pointsFormula": "EDU×20",
   "special": "ファンに対して説得に＋20%のボーナス。テレビ局の人間にコネがある。芸能人との交流が広い。",
-  "note": "タレント系職業の項も参照。"
+  "note": "タレント系職業の項も参照。\n参照元：クトゥルフ2010の同職業",
+  "description": "音楽、演劇、芸能など幅広い分野で活動する人。技能は活動内容に応じる。"
  },
  {
   "id": "parapsychologist_updated_2015",
@@ -2044,7 +2118,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.16",
   "occupationCategory": "医療・保険・福祉系",
   "skills": [
    "オカルト",
@@ -2061,7 +2135,9 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20",
-  "special": "オカルトを信じている人に対する言いくるめや説得に＋10%のボーナス。"
+  "special": "オカルトを信じている人に対する言いくるめや説得に＋10%のボーナス。",
+  "description": "超能力、超常現象、心霊現象などを研究し、科学的な説明を探る研究者。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "dilettante_updated_2015",
@@ -2069,7 +2145,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.16",
   "occupationCategory": "その他",
   "skills": [
    "運転（自動車）",
@@ -2099,7 +2175,9 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20 または EDU×10＋APP×10",
-  "special": "信用に＋10%のボーナス。地元のさまざまな同好会やクラブの会員であり、コネがある。"
+  "special": "信用に＋10%のボーナス。地元のさまざまな同好会やクラブの会員であり、コネがある。",
+  "description": "資産・時間に恵まれ、芸術や社交、趣味、旅行などに取り組む人物。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "driver_boat_racer_updated_2015",
@@ -2107,7 +2185,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.16",
   "occupationCategory": "交通系",
   "skills": [
    "機械修理",
@@ -2134,7 +2212,9 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "熟練の「スタント」行為を成功させることができる。衝突や横転を比較的制御しながら安全に行うことも可能。"
+  "special": "熟練の「スタント」行為を成功させることができる。衝突や横転を比較的制御しながら安全に行うことも可能。",
+  "description": "職業として乗り物を運転する者。2015版ではボートレーサーへの派生案が追加されている。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "agriculture_forestry_worker_updated_2015",
@@ -2142,7 +2222,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.16",
   "occupationCategory": "農業従事者",
   "skills": [
    "応急手当",
@@ -2167,7 +2247,9 @@
   ],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10 または EDU×10＋STR×10",
-  "special": "CON＋1またはSTR＋1。"
+  "special": "CON＋1またはSTR＋1。",
+  "description": "農業・林業・牧畜などに従事し、屋外での作業や機械の運用を行う。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "pilot_updated_2015",
@@ -2175,7 +2257,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.16",
   "occupationCategory": "交通系",
   "skills": [
    "機械修理",
@@ -2190,7 +2272,9 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "異性に対してAPP＋1。"
+  "special": "異性に対してAPP＋1。",
+  "description": "航空機を運航する操縦士。機種ごとの専門知識と操縦技能を使う。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "businessperson_updated_2015",
@@ -2198,7 +2282,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.16",
   "occupationCategory": "金融・ビジネス・サービス系",
   "skills": [
    "言いくるめ",
@@ -2213,7 +2297,9 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×20",
-  "special": "経理に＋10%のボーナス。"
+  "special": "経理に＋10%のボーナス。",
+  "description": "商社や金融機関など企業で働く人物。商取引や管理・交渉を専門とする。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "lawyer_updated_2015",
@@ -2221,7 +2307,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.16",
   "occupationCategory": "法務・社会・調査系",
   "skills": [
    "言いくるめ",
@@ -2238,7 +2324,9 @@
    "図書館"
   ],
   "pointsFormula": "EDU×20",
-  "special": "信用および法律に＋10%のボーナス。"
+  "special": "信用および法律に＋10%のボーナス。",
+  "description": "法律知識を用いて依頼人や社会の法的問題に対応する職業。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "yakuza_member_updated_2015",
@@ -2246,7 +2334,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.16",
   "occupationCategory": "その他",
   "skills": [
    "言いくるめ",
@@ -2276,7 +2364,9 @@
    "目星"
   ],
   "pointsFormula": "EDU×10＋APP×10 または EDU×10＋POW×10",
-  "special": "EDU－1、STR＋1。"
+  "special": "EDU－1、STR＋1。",
+  "description": "反社会的な組織に所属する人物。組織内での役割により戦闘・交渉などの能力を持つ。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "wanderer_updated_2015",
@@ -2284,7 +2374,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.16",
   "occupationCategory": "探索・冒険系",
   "skills": [
    "言いくるめ",
@@ -2312,7 +2402,9 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×10＋APP×10 または EDU×10＋DEX×10 または EDU×10＋STR×10",
-  "special": "子供に対する言いくるめと心理学に＋10%のボーナス。"
+  "special": "子供に対する言いくるめと心理学に＋10%のボーナス。",
+  "description": "定職や定住先を持たず移動しながら生活する人物。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "musician_updated_2015",
@@ -2320,7 +2412,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.16",
   "occupationCategory": "芸術・創作系",
   "skills": [
    "言いくるめ",
@@ -2337,7 +2429,9 @@
    "聞き耳"
   ],
   "pointsFormula": "EDU×10＋DEX×10",
-  "special": "パフォーマンス成功時、言いくるめと説得に＋10%のボーナス。ファンに対してさらに＋10%のボーナス。"
+  "special": "パフォーマンス成功時、言いくるめと説得に＋10%のボーナス。ファンに対してさらに＋10%のボーナス。",
+  "description": "楽器演奏や歌唱、作詞作曲など音楽活動に従事する。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "mental_therapist_updated_2015",
@@ -2345,7 +2439,7 @@
   "ruleType": "6e",
   "source": "クトゥルフ2015",
   "sourceShort": "クトゥルフ2015",
-  "page": "p.15-16",
+  "page": "p.16",
   "occupationCategory": "医療・保険・福祉系",
   "skills": [
    "言いくるめ",
@@ -2360,7 +2454,9 @@
   "skillOptions": [],
   "coreSkillsFixed": [],
   "pointsFormula": "EDU×20",
-  "special": "自分の患者に対する説得に＋20%のボーナス。"
+  "special": "自分の患者に対する説得に＋20%のボーナス。",
+  "description": "相談や芸術活動などを通して心に傷を負った人の心理的回復を支援する専門職。",
+  "note": "参照元：クトゥルフ2010の同職業"
  },
  {
   "id": "salesperson_playing_guide",

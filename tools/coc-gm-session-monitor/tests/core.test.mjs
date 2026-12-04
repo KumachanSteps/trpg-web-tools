@@ -728,3 +728,29 @@ test("OCC-06 選んだ技能・専門分野・読み込んだ説明をコピー�
   assert.deepEqual(Object.keys(tx), [det.id]);
   assert.ok(C.searchOccupations(JOBS, { query: "検索できる説明", texts: { [det.id]: { description: "検索できる説明" } } }).some((r) => r.job.id === det.id));
 });
+
+test("SKL-01 技能データ：名前・別名・専門分野つきの名前から引ける", () => {
+  const SK = JSON.parse(readFileSync(join(HERE, "../data/skills.json"), "utf8")).skills;
+  assert.equal(new Set(SK.map((e) => e.id)).size, SK.length);
+  const name = (n) => (C.skillLookup(SK, n) || {}).name;
+  assert.equal(name("目星"), "目星");
+  assert.equal(name("科学（生物学）"), "生物学");
+  assert.equal(name("科学：薬学"), "薬学");
+  assert.equal(name("射撃：拳銃"), "射撃");
+  assert.equal(name("近接戦闘（格闘）"), "近接戦闘");
+  assert.equal(name("芸術／製作（演劇）"), "芸術");
+  assert.equal(name("こぶし（パンチ）"), "こぶし");
+  assert.equal(name("サバイバル（海）"), "サバイバル");
+  assert.equal(name("ほかの言語（英語）"), "ほかの言語");
+  assert.equal(C.skillLookup(SK, "存在しない技能"), null);
+  const sv = C.skillLookup(SK, "砲");
+  assert.match(C.skillText(sv), /【技能】砲（初期値：6版 1%）/);
+  assert.match(C.skillText(sv), /専門分野の例：カノン砲/);
+  assert.ok(C.searchSkills(SK, { edition: "6e" }).every((e) => e.base["6e"] !== undefined));
+  assert.ok(C.searchSkills(SK, { query: "迫撃砲" }).some((e) => e.name === "砲"));
+  // 職業データの技能名はほぼすべて技能データで引ける
+  const jobs = JSON.parse(readFileSync(join(HERE, "../data/occupations.json"), "utf8"));
+  const names = new Set(); jobs.forEach((j) => j.skills.forEach((s) => names.add(s)));
+  const miss = [...names].filter((s) => !C.skillLookup(SK, s));
+  assert.ok(miss.length / names.size < 0.15, miss.join(","));
+});
