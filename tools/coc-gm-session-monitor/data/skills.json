@@ -1,0 +1,868 @@
+{
+ "format": "trpg-web-tools:gm-session-monitor:skills:v1",
+ "note": "説明はこのツール用の短い要約（クトゥルフ2015 p.13 の4技能はTKさん提供の要約）。",
+ "skills": [
+  {
+   "id": "目星",
+   "name": "目星",
+   "category": "explore",
+   "base": {
+    "6e": 25,
+    "7e": 25
+   },
+   "description": "部屋の中や景色から、隠されたもの・見落としやすい手がかりを見つける。"
+  },
+  {
+   "id": "聞き耳",
+   "name": "聞き耳",
+   "category": "explore",
+   "base": {
+    "6e": 25,
+    "7e": 20
+   },
+   "description": "物音や会話、気配を聞き取る。扉越しの声や遠くの足音に気づく。"
+  },
+  {
+   "id": "図書館",
+   "name": "図書館",
+   "category": "explore",
+   "base": {
+    "6e": 25,
+    "7e": 20
+   },
+   "description": "図書館や資料室、記録の山から目当ての情報を探し出す。"
+  },
+  {
+   "id": "追跡",
+   "name": "追跡",
+   "category": "explore",
+   "base": {
+    "6e": 10,
+    "7e": 10
+   },
+   "description": "足跡や痕跡をたどって、人や動物の行き先を追う。"
+  },
+  {
+   "id": "ナビゲート",
+   "name": "ナビゲート",
+   "category": "explore",
+   "base": {
+    "6e": 10,
+    "7e": 10
+   },
+   "description": "地図・星・地形などから現在地と進む方角を判断する。"
+  },
+  {
+   "id": "鑑定",
+   "name": "鑑定",
+   "category": "explore",
+   "base": {
+    "7e": 5
+   },
+   "description": "美術品・骨董品などの価値や真贋、年代を見極める。"
+  },
+  {
+   "id": "回避",
+   "name": "回避",
+   "category": "combat",
+   "base": {
+    "6e": "DEX×2",
+    "7e": "DEX÷2"
+   },
+   "description": "攻撃をかわす。身をひねる・飛びのくなどして被害を避ける。"
+  },
+  {
+   "id": "こぶし",
+   "name": "こぶし",
+   "category": "combat",
+   "base": {
+    "6e": 50
+   },
+   "description": "素手で殴る。",
+   "aliases": [
+    "こぶし（パンチ）",
+    "パンチ"
+   ]
+  },
+  {
+   "id": "キック",
+   "name": "キック",
+   "category": "combat",
+   "base": {
+    "6e": 25
+   },
+   "description": "蹴りで攻撃する。"
+  },
+  {
+   "id": "組み付き",
+   "name": "組み付き",
+   "category": "combat",
+   "base": {
+    "6e": 25
+   },
+   "description": "相手につかみかかり、押さえ込む・投げる・動きを封じる。"
+  },
+  {
+   "id": "頭突き",
+   "name": "頭突き",
+   "category": "combat",
+   "base": {
+    "6e": 10
+   },
+   "description": "頭をぶつけて攻撃する。"
+  },
+  {
+   "id": "マーシャルアーツ",
+   "name": "マーシャルアーツ",
+   "category": "combat",
+   "base": {
+    "6e": 1
+   },
+   "description": "格闘技の訓練。素手の攻撃の威力を高める。",
+   "aliases": [
+    "武道"
+   ]
+  },
+  {
+   "id": "近接戦闘",
+   "name": "近接戦闘",
+   "category": "combat",
+   "base": {
+    "7e": 25
+   },
+   "description": "素手や手持ちの武器で戦う。専門分野ごとに技能を持つ。",
+   "specializations": [
+    "格闘",
+    "刀剣",
+    "斧",
+    "槍",
+    "フレイル",
+    "チェーンソー",
+    "絞殺具",
+    "鞭"
+   ],
+   "notes": [
+    "格闘の初期値は25%。ほかの専門分野は武器ごとに異なる。"
+   ]
+  },
+  {
+   "id": "投擲",
+   "name": "投擲",
+   "category": "combat",
+   "base": {
+    "6e": 25,
+    "7e": 20
+   },
+   "description": "物を狙ったところへ投げる。石・ナイフ・手榴弾など。"
+  },
+  {
+   "id": "射撃",
+   "name": "射撃",
+   "category": "combat",
+   "base": {
+    "7e": "種類ごと"
+   },
+   "description": "銃や弓で狙い撃つ。専門分野（武器の種類）ごとに技能を持つ。",
+   "specializations": [
+    "拳銃",
+    "ライフル／ショットガン",
+    "サブマシンガン",
+    "マシンガン",
+    "重火器",
+    "弓",
+    "火炎放射器"
+   ],
+   "notes": [
+    "7版の初期値：拳銃20%、ライフル／ショットガン25%、サブマシンガン15%、マシンガン10%、重火器10%、弓15%。"
+   ]
+  },
+  {
+   "id": "拳銃",
+   "name": "拳銃",
+   "category": "combat",
+   "base": {
+    "6e": 20
+   },
+   "description": "拳銃を撃つ。"
+  },
+  {
+   "id": "ライフル",
+   "name": "ライフル",
+   "category": "combat",
+   "base": {
+    "6e": 25
+   },
+   "description": "ライフルを撃つ。"
+  },
+  {
+   "id": "ショットガン",
+   "name": "ショットガン",
+   "category": "combat",
+   "base": {
+    "6e": 30
+   },
+   "description": "散弾銃を撃つ。"
+  },
+  {
+   "id": "サブマシンガン",
+   "name": "サブマシンガン",
+   "category": "combat",
+   "base": {
+    "6e": 15
+   },
+   "description": "サブマシンガンを撃つ。"
+  },
+  {
+   "id": "マシンガン",
+   "name": "マシンガン",
+   "category": "combat",
+   "base": {
+    "6e": 15
+   },
+   "description": "機関銃を撃つ。"
+  },
+  {
+   "id": "coc2015-heavy-weapons",
+   "name": "重火器",
+   "category": "combat",
+   "base": {
+    "6e": 10
+   },
+   "description": "グレネードランチャーや携帯式対戦車ロケット（RPG）など、個人で扱う大型・強力な火器を使用するための技能。",
+   "notes": [
+    "基本成功率10%。",
+    "具体的に使用できる兵器はキーパーと確認する。"
+   ],
+   "source": "クトゥルフ2015 p.13"
+  },
+  {
+   "id": "coc2015-artillery",
+   "name": "砲",
+   "category": "combat",
+   "base": {
+    "6e": 1
+   },
+   "description": "個人用火器より遠距離へ砲弾を発射する火砲・兵器の操作や射撃を扱う技能。砲の操作班員としての訓練や経験も含み、種類によっては複数人による運用が必要となる。",
+   "specializations": [
+    "カノン砲",
+    "榴弾砲",
+    "迫撃砲",
+    "ロケット・ランチャー"
+   ],
+   "notes": [
+    "専門分野を選択する。",
+    "軍事訓練で操作を学ぶ機会があった場合、キーパーの選択によって基本成功率25%で扱うことができる。",
+    "未訓練者の基本成功率は1%。"
+   ],
+   "source": "クトゥルフ2015 p.13"
+  },
+  {
+   "id": "応急手当",
+   "name": "応急手当",
+   "category": "action",
+   "base": {
+    "6e": 30,
+    "7e": 30
+   },
+   "description": "その場で傷の手当てをする。止血・包帯・心肺蘇生など。"
+  },
+  {
+   "id": "鍵開け",
+   "name": "鍵開け",
+   "category": "action",
+   "base": {
+    "6e": 1,
+    "7e": 1
+   },
+   "description": "錠前を道具で開ける。金庫や電子錠は難しくなる。"
+  },
+  {
+   "id": "隠す",
+   "name": "隠す",
+   "category": "action",
+   "base": {
+    "6e": 15
+   },
+   "description": "物を見つからないように隠したり、身につけた物をごまかしたりする。"
+  },
+  {
+   "id": "隠れる",
+   "name": "隠れる",
+   "category": "action",
+   "base": {
+    "6e": 10
+   },
+   "description": "物陰などに身を潜めて見つからないようにする。"
+  },
+  {
+   "id": "忍び歩き",
+   "name": "忍び歩き",
+   "category": "action",
+   "base": {
+    "6e": 10
+   },
+   "description": "音を立てずに移動する。"
+  },
+  {
+   "id": "隠密",
+   "name": "隠密",
+   "category": "action",
+   "base": {
+    "7e": 20
+   },
+   "description": "音を立てずに動く・身を潜めるなど、気づかれずに行動する。",
+   "aliases": [
+    "隠れる",
+    "忍び歩き"
+   ]
+  },
+  {
+   "id": "手さばき",
+   "name": "手さばき",
+   "category": "action",
+   "base": {
+    "7e": 10
+   },
+   "description": "手先の器用さで物をすり取る・隠す・手品のように扱う。"
+  },
+  {
+   "id": "写真術",
+   "name": "写真術",
+   "category": "action",
+   "base": {
+    "6e": 10
+   },
+   "description": "写真を撮り、現像・修整する。写真から情報を読み取る。"
+  },
+  {
+   "id": "登攀",
+   "name": "登攀",
+   "category": "action",
+   "base": {
+    "6e": 40,
+    "7e": 20
+   },
+   "description": "壁・崖・木などをよじ登る。"
+  },
+  {
+   "id": "跳躍",
+   "name": "跳躍",
+   "category": "action",
+   "base": {
+    "6e": 25,
+    "7e": 20
+   },
+   "description": "跳び越える・跳び下りる。"
+  },
+  {
+   "id": "水泳",
+   "name": "水泳",
+   "category": "action",
+   "base": {
+    "6e": 25,
+    "7e": 20
+   },
+   "description": "泳ぐ。溺れそうな状況から抜け出す。"
+  },
+  {
+   "id": "ダイビング",
+   "name": "ダイビング",
+   "category": "action",
+   "base": {
+    "7e": 1
+   },
+   "description": "潜水用具を使って水中で活動する。"
+  },
+  {
+   "id": "運転",
+   "name": "運転",
+   "category": "action",
+   "base": {
+    "6e": 20,
+    "7e": 20
+   },
+   "description": "自動車などを運転する。危険な場面での操作もこの技能。",
+   "aliases": [
+    "運転（自動車）"
+   ],
+   "specializations": [
+    "自動車",
+    "二輪車"
+   ]
+  },
+  {
+   "id": "操縦",
+   "name": "操縦",
+   "category": "action",
+   "base": {
+    "6e": 1,
+    "7e": 1
+   },
+   "description": "航空機・船舶などを操縦する。専門分野ごとに技能を持つ。",
+   "specializations": [
+    "航空機",
+    "船舶",
+    "ボート",
+    "ヘリコプター"
+   ]
+  },
+  {
+   "id": "乗馬",
+   "name": "乗馬",
+   "category": "action",
+   "base": {
+    "6e": 5,
+    "7e": 5
+   },
+   "description": "馬などに乗って移動する。落馬を防ぐ。"
+  },
+  {
+   "id": "重機械操作",
+   "name": "重機械操作",
+   "category": "action",
+   "base": {
+    "6e": 1,
+    "7e": 1
+   },
+   "description": "ブルドーザーやクレーンなどの大型機械を動かす。"
+  },
+  {
+   "id": "機械修理",
+   "name": "機械修理",
+   "category": "action",
+   "base": {
+    "6e": 20,
+    "7e": 10
+   },
+   "description": "機械や道具を修理・調整する。簡単な仕掛けも扱う。"
+  },
+  {
+   "id": "電気修理",
+   "name": "電気修理",
+   "category": "action",
+   "base": {
+    "6e": 10,
+    "7e": 10
+   },
+   "description": "電気器具や配線を修理・改造する。"
+  },
+  {
+   "id": "電子工学",
+   "name": "電子工学",
+   "category": "knowledge",
+   "base": {
+    "6e": 1,
+    "7e": 1
+   },
+   "description": "電子機器の仕組みを理解し、組み立てや修理を行う。"
+  },
+  {
+   "id": "変装",
+   "name": "変装",
+   "category": "action",
+   "base": {
+    "6e": 1,
+    "7e": 5
+   },
+   "description": "身なりや振る舞いを変えて別人に見せかける。"
+  },
+  {
+   "id": "coc2015-parachute",
+   "name": "パラシュート",
+   "category": "action",
+   "base": {
+    "6e": 1
+   },
+   "description": "パラシュートを装着・操作し、安全に降下・着地するための技能。通常の降下だけでなく、現代のパラシュートでの降下速度や移動方向の制御にも関わる。",
+   "notes": [
+    "基本成功率1%。",
+    "着地時の衝撃や障害物への接触など、状況によっては別の技能判定や負傷が生じる。"
+   ],
+   "source": "クトゥルフ2015 p.13"
+  },
+  {
+   "id": "coc2015-survival",
+   "name": "サバイバル",
+   "category": "action",
+   "base": {
+    "6e": 10,
+    "7e": 10
+   },
+   "description": "極限的な生活環境や特定の自然環境で生き延びるために必要な知識と技術。狩猟、避難場所の設営、有害な動植物などの知識を含む。",
+   "specializations": [
+    "砂漠",
+    "海",
+    "極地",
+    "山"
+   ],
+   "notes": [
+    "専門分野として特定の環境を選ぶ。",
+    "選択した専門環境と別の環境へ適用する際は、キーパーが難易度を調整できる。"
+   ],
+   "source": "クトゥルフ2015 p.13"
+  },
+  {
+   "id": "言いくるめ",
+   "name": "言いくるめ",
+   "category": "social",
+   "base": {
+    "6e": 5,
+    "7e": 5
+   },
+   "description": "口先でごまかし、相手をその場で納得させる。効果は長続きしない。"
+  },
+  {
+   "id": "説得",
+   "name": "説得",
+   "category": "social",
+   "base": {
+    "6e": 15,
+    "7e": 10
+   },
+   "description": "筋道を立てて話し、相手の考えを本当に変えさせる。時間がかかる。"
+  },
+  {
+   "id": "信用",
+   "name": "信用",
+   "category": "social",
+   "base": {
+    "6e": 15,
+    "7e": 0
+   },
+   "description": "社会的な地位や財力。相手に信頼され、便宜を図ってもらう。7版では資産の目安にもなる。"
+  },
+  {
+   "id": "値切り",
+   "name": "値切り",
+   "category": "social",
+   "base": {
+    "6e": 5
+   },
+   "description": "交渉して値段や条件を有利にする。"
+  },
+  {
+   "id": "威圧",
+   "name": "威圧",
+   "category": "social",
+   "base": {
+    "7e": 15
+   },
+   "description": "脅しや迫力で相手を従わせる。"
+  },
+  {
+   "id": "魅惑",
+   "name": "魅惑",
+   "category": "social",
+   "base": {
+    "7e": 15
+   },
+   "description": "魅力や好意で相手の心をつかみ、協力させる。"
+  },
+  {
+   "id": "心理学",
+   "name": "心理学",
+   "category": "social",
+   "base": {
+    "6e": 5,
+    "7e": 10
+   },
+   "description": "表情やしぐさから相手の本心・嘘・感情を読み取る。"
+  },
+  {
+   "id": "精神分析",
+   "name": "精神分析",
+   "category": "social",
+   "base": {
+    "6e": 1,
+    "7e": 1
+   },
+   "description": "心の傷を負った人を落ち着かせ、一時的な狂気から立ち直らせる。"
+  },
+  {
+   "id": "母国語",
+   "name": "母国語",
+   "category": "social",
+   "base": {
+    "6e": "EDU×5",
+    "7e": "EDU"
+   },
+   "description": "母語を読み書きし、難しい文章を理解する。",
+   "aliases": [
+    "母国語（日本語）"
+   ]
+  },
+  {
+   "id": "ほかの言語",
+   "name": "ほかの言語",
+   "category": "social",
+   "base": {
+    "6e": 1,
+    "7e": 1
+   },
+   "description": "母語以外の言語を読み書き・会話する。言語ごとに技能を持つ。",
+   "aliases": [
+    "他の言語"
+   ],
+   "specializations": [
+    "英語",
+    "ラテン語",
+    "ドイツ語",
+    "フランス語",
+    "中国語",
+    "漢文"
+   ]
+  },
+  {
+   "id": "医学",
+   "name": "医学",
+   "category": "knowledge",
+   "base": {
+    "6e": 5,
+    "7e": 1
+   },
+   "description": "病気やけがを診断し治療する。死因の推定なども。"
+  },
+  {
+   "id": "オカルト",
+   "name": "オカルト",
+   "category": "knowledge",
+   "base": {
+    "6e": 5,
+    "7e": 5
+   },
+   "description": "魔術・心霊・秘密結社など、世間で語られる神秘の知識。"
+  },
+  {
+   "id": "クトゥルフ神話",
+   "name": "クトゥルフ神話",
+   "category": "knowledge",
+   "base": {
+    "6e": 0,
+    "7e": 0
+   },
+   "description": "人類の知らない宇宙的な存在や魔術についての知識。学ぶほど正気を失う。",
+   "notes": [
+    "探索者作成時にポイントは割り振れない。"
+   ]
+  },
+  {
+   "id": "芸術",
+   "name": "芸術",
+   "category": "knowledge",
+   "base": {
+    "6e": 5,
+    "7e": 5
+   },
+   "description": "絵画・音楽・演技などの表現や、その鑑賞・知識。専門分野ごとに技能を持つ。",
+   "aliases": [
+    "芸術／製作"
+   ],
+   "specializations": [
+    "絵画",
+    "歌唱",
+    "楽器演奏",
+    "演劇",
+    "ダンス",
+    "写真",
+    "文学"
+   ]
+  },
+  {
+   "id": "製作",
+   "name": "製作",
+   "category": "knowledge",
+   "base": {
+    "6e": 5,
+    "7e": 5
+   },
+   "description": "料理・大工・裁縫など、物を作る技術。7版では「芸術／製作」にまとまる。",
+   "specializations": [
+    "料理",
+    "大工",
+    "裁縫",
+    "溶接"
+   ]
+  },
+  {
+   "id": "経理",
+   "name": "経理",
+   "category": "knowledge",
+   "base": {
+    "6e": 10,
+    "7e": 5
+   },
+   "description": "帳簿や財務資料を読み、不正やお金の流れを見抜く。"
+  },
+  {
+   "id": "考古学",
+   "name": "考古学",
+   "category": "knowledge",
+   "base": {
+    "6e": 1,
+    "7e": 1
+   },
+   "description": "遺跡や遺物の年代・由来を調べ、古い文明について知る。"
+  },
+  {
+   "id": "コンピューター",
+   "name": "コンピューター",
+   "category": "knowledge",
+   "base": {
+    "6e": 1,
+    "7e": 5
+   },
+   "description": "コンピューターを操作し、プログラムやデータを扱う。"
+  },
+  {
+   "id": "人類学",
+   "name": "人類学",
+   "category": "knowledge",
+   "base": {
+    "6e": 1,
+    "7e": 1
+   },
+   "description": "さまざまな民族や文化の習慣・考え方を知り、観察から推測する。"
+  },
+  {
+   "id": "法律",
+   "name": "法律",
+   "category": "knowledge",
+   "base": {
+    "6e": 5,
+    "7e": 5
+   },
+   "description": "法律や裁判の知識。法的な手続きや抜け道を知る。"
+  },
+  {
+   "id": "歴史",
+   "name": "歴史",
+   "category": "knowledge",
+   "base": {
+    "6e": 20,
+    "7e": 5
+   },
+   "description": "国や地域、人物や出来事の歴史を知る。"
+  },
+  {
+   "id": "科学",
+   "name": "科学",
+   "category": "knowledge",
+   "base": {
+    "7e": 1
+   },
+   "description": "学問としての科学。専門分野ごとに技能を持つ。",
+   "specializations": [
+    "生物学",
+    "化学",
+    "物理学",
+    "地質学",
+    "天文学",
+    "薬学",
+    "数学",
+    "工学"
+   ]
+  },
+  {
+   "id": "自然",
+   "name": "自然",
+   "category": "knowledge",
+   "base": {
+    "7e": 10
+   },
+   "description": "動植物や自然環境についての実際的な知識。",
+   "aliases": [
+    "博物学"
+   ]
+  },
+  {
+   "id": "伝承",
+   "name": "伝承",
+   "category": "knowledge",
+   "base": {
+    "7e": 1
+   },
+   "description": "特定の分野の言い伝えや民間の知識。専門分野を選ぶ。"
+  },
+  {
+   "id": "化学",
+   "name": "化学",
+   "category": "knowledge",
+   "base": {
+    "6e": 1
+   },
+   "description": "物質の性質や反応を知り、薬品を調合・分析する。",
+   "aliases": [
+    "科学（化学）"
+   ]
+  },
+  {
+   "id": "生物学",
+   "name": "生物学",
+   "category": "knowledge",
+   "base": {
+    "6e": 1
+   },
+   "description": "生物の体や生態について知る。",
+   "aliases": [
+    "科学（生物学）"
+   ]
+  },
+  {
+   "id": "地質学",
+   "name": "地質学",
+   "category": "knowledge",
+   "base": {
+    "6e": 1
+   },
+   "description": "岩石や地層、地形の成り立ちを知る。",
+   "aliases": [
+    "科学（地質学）"
+   ]
+  },
+  {
+   "id": "天文学",
+   "name": "天文学",
+   "category": "knowledge",
+   "base": {
+    "6e": 1
+   },
+   "description": "天体や星の動きについて知る。",
+   "aliases": [
+    "科学（天文学）"
+   ]
+  },
+  {
+   "id": "物理学",
+   "name": "物理学",
+   "category": "knowledge",
+   "base": {
+    "6e": 1
+   },
+   "description": "力・熱・光・電気などの物理現象を理解する。",
+   "aliases": [
+    "科学（物理学）"
+   ]
+  },
+  {
+   "id": "薬学",
+   "name": "薬学",
+   "category": "knowledge",
+   "base": {
+    "6e": 1
+   },
+   "description": "薬や毒物の作用を知り、調合・判別する。",
+   "aliases": [
+    "科学（薬学）"
+   ]
+  },
+  {
+   "id": "博物学",
+   "name": "博物学",
+   "category": "knowledge",
+   "base": {
+    "6e": 10
+   },
+   "description": "動植物や自然についての幅広い知識。"
+  }
+ ]
+}

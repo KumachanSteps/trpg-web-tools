@@ -800,7 +800,7 @@
     function group(label) { body.push(el("tr", { class: "group" }, [el("th", { colspan: String(ps.length + 1), scope: "colgroup", text: label })])); }
     function rowEl(r, isPinned) {
       var label = el("th", { scope: "row", class: "rowhead skill-name" + (isPinned ? " pinned" : "") }, [
-        el("button", { type: "button", class: "link-btn", "aria-pressed": String(!!isPinned), title: "行を固定 / 解除", text: r.key, onclick: function () { togglePin(r.key); } }),
+        el("button", { type: "button", class: "link-btn", "aria-pressed": String(!!isPinned), title: "行を固定 / 解除", text: r.key, "data-skill": r.key, "data-skill-alt": r.note ? r.note.replace(/^6版：/, "") : null, onclick: function () { togglePin(r.key); } }),
         r.note ? el("small", { text: r.note }) : null
       ]);
       return el("tr", { class: isPinned ? "pinned" : "" }, [label].concat(ps.map(function (p, i) {
@@ -949,7 +949,7 @@
   var occJobs = null, occLoading = false, occLimit = 30;
   var occSelId = null;          // 詳細を開いている職業
   var occDetailState = null;    // 詳細を描いたときの state（復元・全消去で入れ替わったら描き直す）
-  var OCC_URL = "./data/occupations.json?v=20261203-03"; // データを更新したら上げる（force-cache のため）
+  var OCC_URL = "./data/occupations.json?v=20261204-01"; // データを更新したら上げる（force-cache のため）
 
   function loadOccupations() {
     if (occJobs || occLoading) return;
@@ -1057,7 +1057,7 @@
     renderOccDetail(true);
   }
   function occClose() {
-    occSelId = null;
+    occSelId = null; skillSel = null;
     $("occLayout").classList.remove("open");
     clear($("occDetail"));
     Array.prototype.forEach.call($("occResults").querySelectorAll(".occ-item.selected"), function (n) { n.classList.remove("selected"); n.setAttribute("aria-pressed", "false"); });
@@ -1174,6 +1174,187 @@
     box.appendChild(card);
     rebuildCopy();
     if (scroll && window.matchMedia && window.matchMedia("(max-width: 1100px)").matches) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ---------- 技能の情報（職業検索の「技能」タブ・技能表のポップアップ） ---------- */
+
+  var skillData = null, skillLoading = null, skillSel = null, occTab = "jobs";
+  var SKILL_URL = "./data/skills.json?v=20261204-01";
+
+  function loadSkills() {
+    if (skillData) return Promise.resolve(skillData);
+    if (skillLoading) return skillLoading;
+    skillLoading = fetch(SKILL_URL, { cache: "force-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (d) {
+      skillData = Array.isArray(d) ? d : (d.skills || []);
+      return skillData;
+    }).catch(function (e) { skillLoading = null; throw e; });
+    return skillLoading;
+  }
+
+  function setOccTab(tab) {
+    occTab = tab;
+    Array.prototype.forEach.call($("occTabs").querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-occ-tab") === tab)); });
+    $("occJobsView").hidden = tab !== "jobs";
+    $("occSkillsView").hidden = tab !== "skills";
+    occClose();
+    if (tab === "skills") loadSkills().then(renderSkillList, function (e) { $("skillResults").textContent = "技能データを読み込めませんでした（" + e.message + "）。"; });
+    else { loadOccupations(); if (occJobs) renderOccupations(); }
+  }
+
+  function renderSkillList() {
+    if (!skillData) return;
+    var sel = $("skillCategory");
+    if (sel.options.length === 1) Object.keys(C.SKILL_CATEGORY_LABELS).forEach(function (k) { if (skillData.some(function (e) { return e.category === k; })) sel.appendChild(el("option", { value: k, text: C.SKILL_CATEGORY_LABELS[k] })); });
+    var res = C.searchSkills(skillData, { query: $("skillQuery").value, edition: $("skillEdition").value, category: sel.value });
+    $("occCount").textContent = occTab === "skills" ? res.length + " / " + skillData.length + "技能" : $("occCount").textContent;
+    var box = clear($("skillResults"));
+    if (!res.length) { box.appendChild(el("p", { class: "muted", text: "条件に合う技能がありません。" })); return; }
+    res.forEach(function (e) {
+      var card = el("article", { class: "occ-item" + (skillSel === e.id ? " selected" : ""), tabindex: "0", role: "button", "aria-pressed": String(skillSel === e.id), "aria-label": e.name + " の詳細を開く", "data-skill-id": e.id }, [
+        el("header", { class: "occ-head" }, [
+          el("b", { class: "occ-name", text: e.name }),
+          el("span", { class: "chip", text: C.SKILL_CATEGORY_LABELS[e.category] || "その他" }),
+          el("span", { class: "muted occ-src", text: C.skillBaseText(e) })
+        ]),
+        e.description ? el("div", { class: "occ-skills sup-sub", text: e.description }) : null
+      ]);
+      function open() { skillOpen(e.id); }
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); } });
+      box.appendChild(card);
+    });
+  }
+
+  function skillOpen(id) {
+    skillSel = id;
+    Array.prototype.forEach.call($("skillResults").querySelectorAll(".occ-item"), function (n) {
+      var on = n.getAttribute("data-skill-id") === id;
+      n.classList.toggle("selected", on); n.setAttribute("aria-pressed", String(on));
+    });
+    var e = (skillData || []).find(function (x) { return x.id === id; });
+    var box = clear($("occDetail"));
+    if (!e) { $("occLayout").classList.remove("open"); return; }
+    $("occLayout").classList.add("open");
+    // この技能を職業技能に持つ職業の数（固定・選択式）
+    var counts = el("p", { class: "muted occ-desc", text: "職業データを読み込んでいます…" });
+    function fillCounts() {
+      if (!occJobs) return;
+      var fixed = C.searchOccupations(occJobs, { skills: [e.name] }).length;
+      var all = C.searchOccupations(occJobs, { skills: [e.name], includeOptions: true }).length;
+      counts.textContent = "固定 " + fixed + "件・選択式も含めると " + all + "件";
+    }
+    if (occJobs) fillCounts(); else { loadOccupations(); var t = setInterval(function () { if (occJobs) { clearInterval(t); fillCounts(); } }, 200); setTimeout(function () { clearInterval(t); }, 8000); }
+    var card = el("div", { class: "occ-detail-card" }, [
+      el("div", { class: "occ-detail-head" }, [
+        el("h3", { text: e.name }),
+        el("button", { type: "button", class: "icon-btn", title: "閉じる", "aria-label": "詳細を閉じる", text: "×", onclick: occClose })
+      ]),
+      el("div", { class: "occ-head" }, [
+        el("span", { class: "chip", text: C.SKILL_CATEGORY_LABELS[e.category] || "その他" }),
+        e.source ? el("span", { class: "muted occ-src", text: e.source }) : null
+      ]),
+      el("h4", { text: "初期値" }),
+      el("p", { class: "occ-desc", text: C.skillBaseText(e) || "—" }),
+      el("h4", { text: "説明" }),
+      el("p", { class: "occ-desc", text: e.description || "未登録" }),
+      e.notes && e.notes.length ? el("ul", { class: "sup-effects" }, e.notes.map(function (x) { return el("li", { text: x }); })) : null,
+      e.specializations && e.specializations.length ? el("h4", { text: "専門分野の例" }) : null,
+      e.specializations && e.specializations.length ? el("div", { class: "chips" }, e.specializations.map(function (x) { return el("span", { class: "chip", text: x }); })) : null,
+      el("h4", { text: "この技能を持つ職業" }),
+      counts,
+      el("div", { class: "lib-links" }, [
+        el("button", { type: "button", class: "btn small", text: "職業を表示", onclick: function () { showJobsWithSkill(e.name); } }),
+        el("button", { type: "button", class: "btn small ghost", text: "技能の説明をコピー", onclick: function () { copyText(C.skillText(e), "技能の説明をコピーしました"); } })
+      ])
+    ]);
+    box.appendChild(card);
+    // 狭い画面では詳細が一覧の上に出るので、見えるところまで動かす
+    if (window.matchMedia && window.matchMedia("(max-width: 1100px)").matches) card.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // 技能から職業へ：職業タブに切り替え、その技能で絞る（選択式も含める）
+  function showJobsWithSkill(name) {
+    setOccTab("jobs");
+    $("occQuery").value = "";
+    $("occSkills").value = name;
+    $("occOptions").checked = true;
+    occLimit = 30;
+    loadOccupations();
+    renderOccupations();
+    var d = $("occDetails"); if (!d.open) d.open = true;
+    jump("occPanel");
+  }
+
+  // 技能表の技能名にマウスを乗せると説明を出す（ポップアップの中のテキストは選択・コピーできる）
+  var skillPop = (function () {
+    var pop = null, timer = 0, hideTimer = 0, current = null, pending = null;   // pending：表示を待っている技能名（離れたら取り消す）
+    function ensure() {
+      if (pop) return pop;
+      pop = el("div", { class: "skill-pop", role: "tooltip", id: "skillPop", hidden: true });
+      pop.addEventListener("mouseenter", function () { clearTimeout(hideTimer); });
+      pop.addEventListener("mouseleave", function () { hideSoon(); });
+      document.body.appendChild(pop);
+      return pop;
+    }
+    function hideSoon() { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 220); }
+    function hide() { if (pop) pop.hidden = true; current = null; pending = null; }
+    function show(target) {
+      var names = [target.getAttribute("data-skill-alt"), target.getAttribute("data-skill")].filter(Boolean);
+      pending = target;
+      loadSkills().then(function (list) {
+        if (pending !== target) return;   // 読み込み中にマウスが離れた・Esc を押した
+        pending = null;
+        var e = null;
+        for (var i = 0; i < names.length && !e; i++) e = C.skillLookup(list, names[i]);
+        var p = ensure();
+        clear(p);
+        p.appendChild(el("div", { class: "skill-pop-head" }, [el("b", { text: e ? e.name : names[names.length - 1] }), e ? el("span", { class: "muted", text: C.skillBaseText(e) }) : null]));
+        p.appendChild(el("p", { text: e ? (e.description || "説明は未登録です。") : "この技能の説明は未登録です。" }));
+        if (e && e.notes && e.notes.length) p.appendChild(el("ul", null, e.notes.map(function (x) { return el("li", { text: x }); })));
+        if (e) p.appendChild(el("div", { class: "skill-pop-act" }, [
+          el("button", { type: "button", class: "btn small ghost", text: "職業を表示", onclick: function () { hide(); showJobsWithSkill(e.name); } }),
+          el("button", { type: "button", class: "btn small", text: "コピー", onclick: function () { copyText(C.skillText(e), "技能の説明をコピーしました"); } })
+        ]));
+        p.hidden = false;
+        var r = target.getBoundingClientRect(), w = Math.min(340, window.innerWidth - 16);
+        p.style.width = w + "px";
+        var left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left));
+        var top = r.bottom + 6;
+        if (top + p.offsetHeight > window.innerHeight - 8) top = Math.max(8, r.top - p.offsetHeight - 6);
+        p.style.left = left + "px"; p.style.top = top + "px";
+        current = target;
+      });
+    }
+    return {
+      bind: function () {
+        document.addEventListener("mouseover", function (ev) {
+          var t = ev.target.closest && ev.target.closest("[data-skill]");
+          if (!t) return;
+          clearTimeout(hideTimer);
+          if (t === current) return;
+          clearTimeout(timer);
+          timer = setTimeout(function () { show(t); }, 280);
+        });
+        document.addEventListener("mouseout", function (ev) {
+          var t = ev.target.closest && ev.target.closest("[data-skill]");
+          if (!t) return;
+          clearTimeout(timer);
+          if (pending === t) pending = null;
+          if (current) hideSoon();
+        });
+        window.addEventListener("scroll", function () { if (current) hide(); }, { passive: true });
+        document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") hide(); });
+      }
+    };
+  })();
+
+  function bindSkills() {
+    Array.prototype.forEach.call($("occTabs").querySelectorAll("button"), function (b) { b.addEventListener("click", function () { setOccTab(b.getAttribute("data-occ-tab")); }); });
+    ["skillQuery", "skillEdition", "skillCategory"].forEach(function (id) { $(id).addEventListener(id === "skillQuery" ? "input" : "change", renderSkillList); });
+    skillPop.bind();
   }
 
   /* ---------- サプリ情報（特徴表・経験パッケージ・異才のエントリー・アーキタイプ・パルプ・タレント） ---------- */
@@ -2686,6 +2867,7 @@
     else if (libKind === "weapon") renderWeaponBody(box, it);
     else if (libKind === "artifact") renderArtifactBody(box, it);
     else renderCreatureBody(box, it);
+    if (it.public && libKind !== "weapon") box.appendChild(libSection("概要・PL向けの描写", [el("p", { class: "lib-text", text: it.public })]));
     if (it.source) box.appendChild(libSection("出典", [el("p", { class: "lib-text", text: it.source })]));
     if (it.memo) box.appendChild(libSection("メモ", [el("p", { class: "lib-text", text: it.memo })]));
     var btns = [
@@ -3135,6 +3317,29 @@
     });
   }
 
+  // ツールに収録した資料（data/library.json）。版ごとに一度だけ、まだ無いIDを足す（消したもの・編集したものは戻さない）
+  var LIB_BUNDLE = "20261204-01";
+  var LIB_URL = "./data/library.json?v=" + LIB_BUNDLE;
+  function loadBundledLibrary() {
+    if (state.libBundle === LIB_BUNDLE) return;
+    fetch(LIB_URL, { cache: "force-cache" }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then(function (text) {
+      var data = C.parseLibraryImport(text), seen = state.libBundleIds || [], added = 0;
+      C.LIB_KINDS.forEach(function (k) {
+        var arr = LIB()[k.list];
+        data[k.list].forEach(function (n) {
+          if (seen.indexOf(n.id) >= 0 || arr.some(function (x) { return x.id === n.id; })) return;
+          arr.push(n); seen.push(n.id); added++;
+        });
+      });
+      state.libBundle = LIB_BUNDLE; state.libBundleIds = seen;
+      libSave(); renderLibrary();
+      if (added) toast("収録データ（クトゥルフ2015の日本古来のアーティファクトなど）を " + added + "件追加しました。");
+    }).catch(function () { /* オフラインなどで読めなければ次回 */ });
+  }
+
   function bindLibrary() {
     bindLibOut();
     $("libQuery").addEventListener("input", renderLibrary);
@@ -3245,6 +3450,7 @@
     sectionLock.bind();
     bindOccupations();
     bindSupplements();
+    bindSkills();
     bindPalette();
     bindColors();
     bindChoice();
@@ -3252,6 +3458,7 @@
     bindReport();
     bindLibrary();
     renderAll();
+    loadBundledLibrary();
     if (!T().participants.length) $("importDetails").open = true;
     if (location.hash === "#after") showView("after");
   }
