@@ -949,7 +949,7 @@
   var occJobs = null, occLoading = false, occLimit = 30;
   var occSelId = null;          // 詳細を開いている職業
   var occDetailState = null;    // 詳細を描いたときの state（復元・全消去で入れ替わったら描き直す）
-  var OCC_URL = "./data/occupations.json?v=20261203-03"; // データを更新したら上げる（force-cache のため）
+  var OCC_URL = "./data/occupations.json?v=20261204-01"; // データを更新したら上げる（force-cache のため）
 
   function loadOccupations() {
     if (occJobs || occLoading) return;
@@ -1271,6 +1271,8 @@
       ])
     ]);
     box.appendChild(card);
+    // 狭い画面では詳細が一覧の上に出るので、見えるところまで動かす
+    if (window.matchMedia && window.matchMedia("(max-width: 1100px)").matches) card.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   // 技能から職業へ：職業タブに切り替え、その技能で絞る（選択式も含める）
@@ -1288,7 +1290,7 @@
 
   // 技能表の技能名にマウスを乗せると説明を出す（ポップアップの中のテキストは選択・コピーできる）
   var skillPop = (function () {
-    var pop = null, timer = 0, hideTimer = 0, current = null;
+    var pop = null, timer = 0, hideTimer = 0, current = null, pending = null;   // pending：表示を待っている技能名（離れたら取り消す）
     function ensure() {
       if (pop) return pop;
       pop = el("div", { class: "skill-pop", role: "tooltip", id: "skillPop", hidden: true });
@@ -1298,10 +1300,13 @@
       return pop;
     }
     function hideSoon() { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 220); }
-    function hide() { if (pop) pop.hidden = true; current = null; }
+    function hide() { if (pop) pop.hidden = true; current = null; pending = null; }
     function show(target) {
       var names = [target.getAttribute("data-skill-alt"), target.getAttribute("data-skill")].filter(Boolean);
+      pending = target;
       loadSkills().then(function (list) {
+        if (pending !== target) return;   // 読み込み中にマウスが離れた・Esc を押した
+        pending = null;
         var e = null;
         for (var i = 0; i < names.length && !e; i++) e = C.skillLookup(list, names[i]);
         var p = ensure();
@@ -1337,6 +1342,7 @@
           var t = ev.target.closest && ev.target.closest("[data-skill]");
           if (!t) return;
           clearTimeout(timer);
+          if (pending === t) pending = null;
           if (current) hideSoon();
         });
         window.addEventListener("scroll", function () { if (current) hide(); }, { passive: true });
