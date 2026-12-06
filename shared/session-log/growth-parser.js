@@ -20,7 +20,9 @@ const SAN_SKILL_PATTERN = /^(?:正気度ロール|正気度|正気度チェッ�
 const SAN_TEXT_PATTERN = /(?:正気度ロール|正気度チェック|正気度|SAN値チェック|SANチェック|(?<![A-Za-z])SANC?(?![A-Za-z]))/i;
 const LUCK_SKILL_PATTERN = /^(?:幸運|〈幸運〉|《幸運》|LUCK)$/i;
 const PARAM_SKILL_PATTERN = /^(?:アイデア|知識|STR|CON|POW|DEX|APP|SIZ|INT|EDU)(?:[×xX*]\d+)?$/i;
-const DICE_COMMAND_PATTERN = /(?:S?CCB\d*|S?CC\d*|S?CBR\d*|S?RESB|RESB|CBR\d*|(?<!\d)1D100|(?<!\d)D100|S1D100|SD100|D%|D％)/i;
+const DICE_COMMAND_PATTERN = /(?<!\w)(?:S?CCB?\d*|S?CBRB?\d*|S?RESB|S?1?D100|D%|D％)(?!\w)/i;
+// 技能名の括弧内にあるコロンは話者の区切りにしない。コマンドの前に x4 などが付くこともある。
+const NAMED_ROLL_PATTERN = new RegExp(`^((?:[^【〈《]|【[^】]*】|〈[^〉]*〉|《[^》]*》)+?)[:：]\\s*(?=(?:[x×]\\s*\\d+\\s+)?${DICE_COMMAND_PATTERN.source})`, "i");
 
 function hasSupportedRollCommand(line){
   const text = String(line || "");
@@ -128,14 +130,14 @@ function parseRolls(raw){
   let currentCharacter = "";
 
   lines.forEach((line, index) => {
-    if (!hasSupportedRollCommand(line)) return;
-    const character = extractCharacterName(line);
+    const { character, rollText } = splitRollLine(line);
+    if (!hasSupportedRollCommand(rollText)) return;
     if (character) currentCharacter = character;
     const parsedCharacter = character || currentCharacter || t("common.unknown", "不明");
-    const skill = normalizeSkillName(extractSkillName(line));
-    const lineTarget = extractTargetNumber(line);
+    const skill = normalizeSkillName(extractSkillName(rollText));
+    const lineTarget = extractTargetNumber(rollText);
     // 「x4 CCB<=… #1 (1D100<=15) > 83 > 失敗 #2 …」のような繰り返しロールは、#n ごとに目標値・出目・結果を読む
-    const segments = splitRepeatSegments(line);
+    const segments = splitRepeatSegments(rollText);
     const parts = [];
     segments.forEach(seg => {
       const segTarget = segments.length > 1 ? (extractTargetNumber(seg) ?? lineTarget) : lineTarget;
@@ -152,7 +154,7 @@ function parseRolls(raw){
         line: normalizeOutputLine(line),
         lineNo: index + 1,
         isMyth: MYTH_SKILL_PATTERN.test(skill),
-        isSan: isSanSkill(skill, line),
+        isSan: isSanSkill(skill, rollText),
         isLuck: LUCK_SKILL_PATTERN.test(skill),
         isParam: isParamSkill(skill),
       });
@@ -166,17 +168,17 @@ function normalizeOutputLine(line){
   return cleanLine(line).replace(/\s*>\s*/g, " > ");
 }
 
-function extractCharacterName(line){
+function splitRollLine(line){
   const noTab = String(line || "").replace(/^\[[^\]]+\]\s*/, "").trim();
-  const diceIndex = findDiceIndex(noTab);
-  if (diceIndex < 0) return "";
-  const before = noTab.slice(0, diceIndex).trim();
-  const colonIndex = Math.max(before.lastIndexOf(":"), before.lastIndexOf("："));
-  if (colonIndex < 0) return "";
-  const name = before.slice(0, colonIndex).replace(/[\[\]【】「」『』]/g, "").trim();
-  if (!name || name.length > 80) return "";
-  if (/^(system|info|ルール|メモ)$/i.test(name)) return "";
-  return name;
+  const prefix = noTab.match(NAMED_ROLL_PATTERN);
+  if (!prefix) return { character: "", rollText: noTab };
+  const name = prefix[1].replace(/[\[\]【】「」『』]/g, "").trim();
+  const character = name.length <= 80 && !/^(system|info|ルール|メモ)$/i.test(name) ? name : "";
+  return { character, rollText: noTab.slice(prefix[0].length) };
+}
+
+function extractCharacterName(line){
+  return splitRollLine(line).character;
 }
 
 function findDiceIndex(text){

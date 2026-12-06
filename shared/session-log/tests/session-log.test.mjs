@@ -63,3 +63,25 @@ test("growth: targeted unnamed rolls stay, bare 1D100 / SAN減少 / 補正込み
   const cands = G.buildGrowthCandidates(rolls, "critFumble", false).map((c) => [c.character, c.skill, c.target, c.value, c.reason]);
   assert.deepEqual(cands, [["A", "技能名不明", 76, 1, "critical"], ["B", "値切り", 5, 3, "initial"]]);
 });
+
+test("growth: a speaker name containing a dice command does not affect attribution", () => {
+  const rebecca = "Rebecca Masih (レベッカ・マシー)";
+  const log = [
+    "[main] A: CCB<=60 【目星】 (1D100<=60) > 12 > 成功",
+    `[main] ${rebecca}: CCB<=55 【目星】 (1D100<=55) > 53 > 成功`,
+    `[main] ${rebecca}: 1D6 (1D6) > 5`,
+    `[main] system: [ ${rebecca} ] HP : 15 → 10`,
+    "[main] CC Research：x2 CCB<=50 【聞き耳】 #1 (1D100<=50) > 70 > 失敗 #2 (1D100<=50) > 3 > 決定的成功",
+    "CCB<=50 【芸術：CC】 (1D100<=50) > 20 > 成功",
+  ].join("\n");
+  const rolls = G.parseRolls(log);
+  assert.deepEqual(rolls.map(({ character, skill, value }) => [character, skill, value]), [
+    ["A", "目星", 12],
+    [rebecca, "目星", 53],
+    ["CC Research", "聞き耳", 70],
+    ["CC Research", "聞き耳", 3],
+    ["CC Research", "芸術：CC", 20],
+  ]);
+  assert.deepEqual(G.buildGrowthCandidates(rolls, "rulebook", false)
+    .filter((roll) => roll.skill === "目星").map((roll) => roll.character), ["A", rebecca]);
+});
