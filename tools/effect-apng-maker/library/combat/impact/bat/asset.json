@@ -1,0 +1,72 @@
+{
+  "id": "combat.impact-bat",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-08",
+  "order": 14,
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.3,
+  "name": {
+    "ja": "振り下ろしの衝撃",
+    "en": "Swing-down impact",
+    "ko": "내려치기 충격",
+    "zh": "下劈冲击"
+  },
+  "desc": {
+    "ja": "バットなどを上から振り下ろし、地面に叩きつけて黄色と橙の火花が大きく広がる。",
+    "en": "A bat or club swings down from above and slams the ground, throwing out a wide yellow and orange burst.",
+    "ko": "배트 등을 위에서 내려쳐 땅에 내리꽂고, 노랑과 주황 불꽃이 크게 퍼진다.",
+    "zh": "球棒等从上方挥下砸向地面，黄色与橙色的火花大幅扩散。"
+  },
+  "tags": [
+    "打撃",
+    "バット",
+    "振り下ろし",
+    "叩きつけ",
+    "衝撃",
+    "火花",
+    "bat",
+    "club",
+    "slam",
+    "impact",
+    "배트",
+    "내려치기",
+    "球棒",
+    "砸"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once",
+      "loop"
+    ]
+  },
+  "duration": {
+    "default": 0.9,
+    "min": 0.6,
+    "max": 2.0
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 30,
+    "colors": 128
+  },
+  "license": {
+    "type": "niconi-commons",
+    "credit": "ニコニ・コモンズ nc142769「【エフェクト素材】叩きつけ2」をもとに加工 / 演出APNGメーカー",
+    "url": "https://commons.nicovideo.jp/works/nc142769",
+    "note": "素材の利用条件：改変・加工自由。使用の際はコンテンツツリーへの登録をお願いします（TK 確認 2026-12-08）"
+  }
+}
