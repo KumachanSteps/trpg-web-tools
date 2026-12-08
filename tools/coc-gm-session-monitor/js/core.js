@@ -1894,14 +1894,52 @@
 
   // チャットパレット用の武器コマンド（技能値はパレット変数 {技能名}、ダメージの DB は {DB} を参照）
   // 例：CCB<={ナイフ} 【ナイフ】 / 1D4+2{DB} 【ナイフダメージ】
+  /*
+   * 武器のダメージ欄を、ダイスで振れる式と注記に分ける。[{ expr, note }]
+   *   「4D6/2D6/1D6」→ 近距離・中距離・遠距離の3本、「4D10/3m」→ 4D10（半径3m）
+   *   「1D8+1/2db」→ 1D8（＋DBの半分）、「2D6+燃えるために〈幸運〉」→ 2D6（燃えるために〈幸運〉）
+   *   式で始まらないもの（スタン・首締め・2D10分間スタン など）は振らない（空配列）
+   * expr の DB は「+DB」のまま残す（呼び出し側で {DB} や実際の値にする）
+   */
+  var DICE_TERM = "(?:\\d+[DdＤｄ]\\d+|\\d+)(?:[×*]\\d+)?";
+  var DMG_EXPR = new RegExp("^" + DICE_TERM + "(?:\\s*[+＋\\-－]\\s*(?:" + DICE_TERM + "|DB|ＤＢ)(?![A-Za-z]))*", "i");
+  function weaponDamageRolls(damage) {
+    var t = String(damage || "").trim();
+    if (t.normalize) t = t.normalize("NFKC");
+    if (!t) return [];
+    var parts = t.split("/");
+    // 「1D8+1/2db」の「1/2db」は割り算ではなく「DBの半分」
+    var half = /[+]\s*1\s*\/\s*2\s*DB\b/i.test(t);
+    if (half) { t = t.replace(/\s*\+\s*1\s*\/\s*2\s*DB\b/ig, ""); parts = t.split("/"); }
+    var radius = parts.length === 2 && /^\s*\d+(?:\.\d+)?\s*m\s*$/i.test(parts[1]);
+    var radiusText = radius ? "半径" + parts[1].trim() : "";
+    if (radius) parts = [parts[0]];
+    var bands = parts.length === 3 ? ["近距離", "中距離", "遠距離"] : parts.length === 2 ? ["近距離", "遠距離"] : [""];
+    var out = [];
+    parts.forEach(function (raw, i) {
+      var p = raw.trim();
+      var m = DMG_EXPR.exec(p);
+      if (!m) return;
+      var rest = p.slice(m[0].length).trim();
+      // 式のすぐ後ろに「+」「または」以外の文字が続く（2D10分間スタン など）ときは、ダメージの式ではない
+      if (rest && !/^(?:[+＋]|または|or\b)/i.test(rest)) return;
+      rest = rest.replace(/^(?:[+＋]|または|or\b)\s*/i, "");
+      var notes = [bands[i] || "", radiusText, half ? "＋DBの半分" : "", rest].filter(Boolean);
+      out.push({ expr: m[0].replace(/\s+/g, ""), note: notes.join("・") });
+    });
+    return out;
+  }
+
   function weaponPalette(w) {
     var dice = w.edition === "7e" ? "CC" : "CCB";
     var skill = String(w.skill || "").trim();
-    var dmg = String(w.damage || "").trim();
-    if (dmg) dmg = dmg.replace(/\s*[+＋]?\s*(DB|ＤＢ)/ig, "{DB}").replace(/×/g, "*").replace(/\s+/g, "");
+    var dmg = weaponDamageRolls(w.damage).map(function (r) {
+      var e = r.expr.replace(/\s*[+＋]?\s*(DB|ＤＢ)/ig, "{DB}").replace(/×/g, "*");
+      return e + " 【" + w.name + "ダメージ" + (r.note ? "（" + r.note + "）" : "") + "】";
+    }).join("\n");
     return {
       skill: skill ? dice + "<={" + skill + "} 【" + w.name + "】" : "",
-      damage: dmg ? dmg + " 【" + w.name + "ダメージ】" : ""
+      damage: dmg
     };
   }
 
@@ -1911,10 +1949,9 @@
       var who = p.name ? "／" + p.name : "";
       var v = w.skill ? findSkillValue(p.skills, w.skill) : null;
       if (isNum(v)) lines.push(rollCommand(p.edition, v, w.name + "（" + w.skill + "）" + who));
-      var dmg = damageCommand(w.damage, p.db, w.name + " ダメージ" + who);
-      if (dmg) lines.push(dmg);
+      weaponDamageRolls(w.damage).forEach(function (r) { lines.push(damageCommand(r.expr, p.db, w.name + " ダメージ" + (r.note ? "（" + r.note + "）" : "") + who)); });
     });
-    if (!lines.length && w.damage) lines.push(damageCommand(w.damage, "", w.name + " ダメージ"));
+    if (!lines.length) weaponDamageRolls(w.damage).forEach(function (r) { lines.push(damageCommand(r.expr, "", w.name + " ダメージ" + (r.note ? "（" + r.note + "）" : ""))); });
     return lines;
   }
 
@@ -2337,6 +2374,7 @@
     sanCheckLines: sanCheckLines,
     sanAnnounce: sanAnnounce,
     weaponPalette: weaponPalette,
+    weaponDamageRolls: weaponDamageRolls,
     weaponStatusText: weaponStatusText,
     creaturePaletteMemo: creaturePaletteMemo,
     joinPalette: joinPalette,
