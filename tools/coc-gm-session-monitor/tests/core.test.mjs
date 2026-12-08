@@ -759,6 +759,9 @@ test("LIB-09 収録データ：クトゥルフ2015の日本古来のアーティ
   const text = readFileSync(join(HERE, "../data/library.json"), "utf8");
   const data = C.parseLibraryImport(text);
   assert.equal(data.artifacts.length, 18);
+  assert.equal(data.weapons.length, 159);
+  assert.equal(data.creatures.length, 0);
+  assert.ok(data.weapons.every(w => w.skill && w.damage && w.edition === "6e"));
   const ids = new Set(data.artifacts.map(a => a.id));
   assert.equal(ids.size, 18);
   data.artifacts.forEach(a => {
@@ -768,4 +771,15 @@ test("LIB-09 収録データ：クトゥルフ2015の日本古来のアーティ
   });
   assert.equal(C.searchLibrary(data.artifacts, { query: "草薙剣" })[0].name, "天叢雲剣");
   assert.equal(C.searchLibrary(data.artifacts, { tag: "天下五剣" }).length, 5);
+});
+
+test("WPN-10 ダメージ欄：射程ごと・半径・DBの半分・注記を分けて、振れる式だけをコピーする", () => {
+  const p = (damage) => C.weaponPalette({ name: "X", damage }).damage;
+  assert.equal(p("2D6/1D6/1D3"), "2D6 【Xダメージ（近距離）】\n1D6 【Xダメージ（中距離）】\n1D3 【Xダメージ（遠距離）】");
+  assert.equal(p("4D10/3m"), "4D10 【Xダメージ（半径3m）】");
+  assert.equal(p("1D2+1/2db"), "1D2 【Xダメージ（＋DBの半分）】");
+  assert.equal(p("2D6+燃えるために〈幸運〉"), "2D6 【Xダメージ（燃えるために〈幸運〉）】");
+  assert.equal(p("1D8+1+db"), "1D8+1{DB} 【Xダメージ】");
+  assert.equal(p("スタン"), "");
+  assert.equal(p("2D10分間スタン"), "");
 });

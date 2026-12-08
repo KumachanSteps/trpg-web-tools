@@ -3318,7 +3318,7 @@
   }
 
   // ツールに収録した資料（data/library.json）。版ごとに一度だけ、まだ無いIDを足す（消したもの・編集したものは戻さない）
-  var LIB_BUNDLE = "20261204-01";
+  var LIB_BUNDLE = "20261208-02";
   var LIB_URL = "./data/library.json?v=" + LIB_BUNDLE;
   function loadBundledLibrary() {
     if (state.libBundle === LIB_BUNDLE) return;
@@ -3326,17 +3326,25 @@
       if (!r.ok) throw new Error(r.status);
       return r.text();
     }).then(function (text) {
-      var data = C.parseLibraryImport(text), seen = state.libBundleIds || [], added = 0;
+      var data = C.parseLibraryImport(text), seen = state.libBundleIds || [], added = 0, moved = 0;
       C.LIB_KINDS.forEach(function (k) {
         var arr = LIB()[k.list];
         data[k.list].forEach(function (n) {
+          // 以前に別の種類（神話生物など）として読み込まれた同じIDは、正しい種類へ移す（中身は収録データで置き換える）
+          var wrong = false;
+          C.LIB_KINDS.forEach(function (o) {
+            if (o.list === k.list) return;
+            var other = LIB()[o.list], j = other.findIndex(function (x) { return x.id === n.id; });
+            if (j >= 0) { other.splice(j, 1); wrong = true; if (libSelected[o.key] === n.id) libSelected[o.key] = null; }
+          });
+          if (wrong) { if (!arr.some(function (x) { return x.id === n.id; })) arr.push(n); if (seen.indexOf(n.id) < 0) seen.push(n.id); moved++; return; }
           if (seen.indexOf(n.id) >= 0 || arr.some(function (x) { return x.id === n.id; })) return;
           arr.push(n); seen.push(n.id); added++;
         });
       });
       state.libBundle = LIB_BUNDLE; state.libBundleIds = seen;
       libSave(); renderLibrary();
-      if (added) toast("収録データ（クトゥルフ2015の日本古来のアーティファクトなど）を " + added + "件追加しました。");
+      if (added || moved) toast("収録データ（武器・アーティファクト）：" + [added ? added + "件を追加" : "", moved ? moved + "件を正しい種類へ移動" : ""].filter(Boolean).join("・") + "しました。");
     }).catch(function () { /* オフラインなどで読めなければ次回 */ });
   }
 
