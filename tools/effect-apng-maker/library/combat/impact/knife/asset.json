@@ -1,0 +1,118 @@
+{
+  "id": "combat.impact-knife",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-08",
+  "order": 15,
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.4,
+  "name": {
+    "ja": "ナイフの斬撃",
+    "en": "Knife slashes",
+    "ko": "나이프 베기",
+    "zh": "匕首斩击"
+  },
+  "desc": {
+    "ja": "赤い斬撃が素早く走り、切り口の線が残ってから消える。本数は 1本・2本（バツ）・3本。",
+    "en": "Quick red knife slashes; the cut lines linger, then fade. 1, 2 (an X) or 3 cuts.",
+    "ko": "붉은 베기가 재빠르게 지나가고, 베인 선이 남았다가 사라진다. 1번·2번(X자)·3번.",
+    "zh": "红色斩击迅速划过，切口线条停留片刻后消失。1刀、2刀（X字）或3刀。"
+  },
+  "tags": [
+    "刺突",
+    "ナイフ",
+    "斬撃",
+    "切る",
+    "赤",
+    "命中",
+    "knife",
+    "slash",
+    "cut",
+    "나이프",
+    "베기",
+    "匕首",
+    "斩击"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once",
+      "loop"
+    ]
+  },
+  "duration": {
+    "default": 0.9,
+    "min": 0.5,
+    "max": 2.0
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "count",
+      "type": "select",
+      "label": {
+        "ja": "本数",
+        "en": "Cuts",
+        "ko": "횟수",
+        "zh": "刀数"
+      },
+      "default": "3",
+      "options": [
+        {
+          "value": "1",
+          "label": {
+            "ja": "1本",
+            "en": "1 cut",
+            "ko": "1번",
+            "zh": "1刀"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "ja": "2本",
+            "en": "2 cuts",
+            "ko": "2번",
+            "zh": "2刀"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "ja": "3本",
+            "en": "3 cuts",
+            "ko": "3번",
+            "zh": "3刀"
+          }
+        }
+      ]
+    }
+  ],
+  "durationBy": {
+    "param": "count",
+    "values": {
+      "1": 0.7,
+      "2": 0.8,
+      "3": 0.9
+    }
+  },
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 30,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
