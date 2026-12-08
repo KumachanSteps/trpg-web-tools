@@ -949,7 +949,7 @@
   var occJobs = null, occLoading = false, occLimit = 30;
   var occSelId = null;          // 詳細を開いている職業
   var occDetailState = null;    // 詳細を描いたときの state（復元・全消去で入れ替わったら描き直す）
-  var OCC_URL = "./data/occupations.json?v=20261204-01"; // データを更新したら上げる（force-cache のため）
+  var OCC_URL = "./data/occupations.json?v=20261208-01"; // データを更新したら上げる（force-cache のため）
 
   function loadOccupations() {
     if (occJobs || occLoading) return;
