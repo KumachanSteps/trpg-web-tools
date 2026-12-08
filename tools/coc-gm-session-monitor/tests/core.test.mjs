@@ -759,6 +759,9 @@ test("LIB-09 収録データ：クトゥルフ2015の日本古来のアーティ
   const text = readFileSync(join(HERE, "../data/library.json"), "utf8");
   const data = C.parseLibraryImport(text);
   assert.equal(data.artifacts.length, 18);
+  assert.equal(data.weapons.length, 159);
+  assert.equal(data.creatures.length, 0);
+  assert.ok(data.weapons.every(w => w.skill && w.damage && w.edition === "6e"));
   const ids = new Set(data.artifacts.map(a => a.id));
   assert.equal(ids.size, 18);
   data.artifacts.forEach(a => {
