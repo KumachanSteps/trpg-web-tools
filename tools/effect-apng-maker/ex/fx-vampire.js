@@ -1015,8 +1015,10 @@
     const fade = 1 - sm((tt - 1.4) / 0.6);
     if (fade <= 0.003 || alphaAll <= 0.003) return;
     const SOFT = 100, CX = 255, CY = 300;
+    // o.quick（演出APNGメーカーの槍の突き用）：2段目の広がりを待たず、両方の層が一気に最大まで広がる
+    const q = !!o.quick, a0 = q ? 0 : 0.30, aD = q ? 0.18 : 0.55, aF = q ? 0.06 : 0.25;
     const layers = [
-      { key: 'all', R: 430 * ease((tt - 0.30) / 0.55), a: sm((tt - 0.30) / 0.25), s: 0.94 + 0.06 * ease((tt - 0.30) / 0.55), blur: 0 },
+      { key: 'all', R: 430 * ease((tt - a0) / aD), a: sm((tt - a0) / aF), s: 0.94 + 0.06 * ease((tt - a0) / aD), blur: 0 },
       { key: 'core', R: 270 * ease(tt / 0.42), a: sm(tt / 0.20), s: 0.72 + 0.28 * ease(tt / 0.42), blur: 6 * (1 - ease(tt / 0.42)) }
     ];
     if (!SPL.tmp) SPL.tmp = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(540, 540) : Object.assign(document.createElement('canvas'), { width: 540, height: 540 });

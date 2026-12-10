@@ -11319,6 +11319,238 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "combat.impact-knife",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-08",
+   "order": 15,
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.4,
+   "name": {
+    "ja": "ナイフの斬撃",
+    "en": "Knife slashes",
+    "ko": "나이프 베기",
+    "zh": "匕首斩击"
+   },
+   "desc": {
+    "ja": "赤い斬撃が素早く走り、切り口の線が残ってから消える。本数は 1本・2本（バツ）・3本。",
+    "en": "Quick red knife slashes; the cut lines linger, then fade. 1, 2 (an X) or 3 cuts.",
+    "ko": "붉은 베기가 재빠르게 지나가고, 베인 선이 남았다가 사라진다. 1번·2번(X자)·3번.",
+    "zh": "红色斩击迅速划过，切口线条停留片刻后消失。1刀、2刀（X字）或3刀。"
+   },
+   "tags": [
+    "刺突",
+    "ナイフ",
+    "斬撃",
+    "切る",
+    "赤",
+    "命中",
+    "knife",
+    "slash",
+    "cut",
+    "나이프",
+    "베기",
+    "匕首",
+    "斩击"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once",
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 0.9,
+    "min": 0.5,
+    "max": 2
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "count",
+     "type": "select",
+     "label": {
+      "ja": "本数",
+      "en": "Cuts",
+      "ko": "횟수",
+      "zh": "刀数"
+     },
+     "default": "3",
+     "options": [
+      {
+       "value": "1",
+       "label": {
+        "ja": "1本",
+        "en": "1 cut",
+        "ko": "1번",
+        "zh": "1刀"
+       }
+      },
+      {
+       "value": "2",
+       "label": {
+        "ja": "2本",
+        "en": "2 cuts",
+        "ko": "2번",
+        "zh": "2刀"
+       }
+      },
+      {
+       "value": "3",
+       "label": {
+        "ja": "3本",
+        "en": "3 cuts",
+        "ko": "3번",
+        "zh": "3刀"
+       }
+      }
+     ]
+    }
+   ],
+   "durationBy": {
+    "param": "count",
+    "values": {
+     "1": 0.7,
+     "2": 0.8,
+     "3": 0.9
+    }
+   },
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 30,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "combat/impact/knife",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "combat.impact-spear",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-08",
+   "order": 16,
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.25,
+   "name": {
+    "ja": "槍の突き",
+    "en": "Spear thrust",
+    "ko": "창 찌르기",
+    "zh": "长枪突刺"
+   },
+   "desc": {
+    "ja": "画面の中央へ正面から槍が突き込み、赤い衝撃が広がる。血しぶき＝あり にすると、一拍おいて血しぶきが一気に広がる。",
+    "en": "A spear thrusts straight at the viewer and a red impact spreads from the centre. With blood on, a blood splatter bursts open after a short pause.",
+    "ko": "창이 화면 중앙으로 정면에서 찔러 들어오고 붉은 충격이 퍼진다. 피 튀김을 켜면 잠깐의 틈 뒤에 피가 단숨에 퍼진다.",
+    "zh": "长枪从正面刺向画面中央，红色冲击扩散开来。开启血花后，稍作停顿，血花会一下子溅开。"
+   },
+   "tags": [
+    "刺突",
+    "槍",
+    "突き",
+    "刺す",
+    "赤",
+    "血しぶき",
+    "命中",
+    "spear",
+    "thrust",
+    "stab",
+    "blood",
+    "창",
+    "찌르기",
+    "长枪",
+    "突刺"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once",
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 0.9,
+    "min": 0.6,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "blood",
+     "type": "select",
+     "label": {
+      "ja": "血しぶき",
+      "en": "Blood",
+      "ko": "피 튀김",
+      "zh": "血花"
+     },
+     "default": "none",
+     "options": [
+      {
+       "value": "none",
+       "label": {
+        "ja": "なし",
+        "en": "Off",
+        "ko": "없음",
+        "zh": "无"
+       }
+      },
+      {
+       "value": "splatter",
+       "label": {
+        "ja": "あり",
+        "en": "On",
+        "ko": "있음",
+        "zh": "有"
+       }
+      }
+     ]
+    }
+   ],
+   "durationBy": {
+    "param": "blood",
+    "values": {
+     "none": 0.9,
+     "splatter": 2.8
+    }
+   },
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 30,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "combat/impact/spear",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "scifi.binary-rain",
    "version": 1,
    "status": "test",
