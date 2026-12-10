@@ -3022,6 +3022,9 @@ state.image = state.images[0] || null;
       previewLayoutSyncPending = false;
       syncPreviewCanvasSize();
       syncPreviewPanelLayout();
+      // v1.10: the wrapper height may follow the export ratio, so re-measure
+      // the canvas bitmap after the layout pass.
+      syncPreviewCanvasSize();
       drawFrame(state.stillFrameTime, ctx, els.previewCanvas.width, els.previewCanvas.height, { preview: true });
     });
   }
