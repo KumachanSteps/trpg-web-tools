@@ -2899,6 +2899,17 @@ state.image = state.images[0] || null;
     els.exportNote.classList.toggle('is-hidden', hideNote);
   }
 
+  // v1.10: preview box height follows the export aspect ratio so no dead
+  // space appears above/below the image. Mirrors getPreviewExportRect's pad.
+  function getIdealPreviewHeight(wrapWidth) {
+    if (!wrapWidth) return 0;
+    const { width, height } = getExportSize();
+    const ratio = width && height ? width / height : 16 / 9;
+    const dpr = window.devicePixelRatio || 1;
+    const pad = 32 / dpr;
+    return Math.round((wrapWidth - pad * 2) / ratio + pad * 2);
+  }
+
   function syncViewportWorkspaceLayout() {
     const workspace = document.querySelector('.workspace');
     const header = document.querySelector('.app-header');
@@ -2929,9 +2940,14 @@ state.image = state.images[0] || null;
       ? Math.max(640, remainingHeight)
       : Math.max(560, viewportHeight);
 
-    const targetCanvasHeight = enoughViewportHeight
+    const roomCanvasHeight = enoughViewportHeight
       ? Math.max(250, Math.min(390, Math.round(targetWorkspaceHeight * 0.36)))
       : Math.max(210, Math.min(320, Math.round(viewportHeight * 0.31)));
+    const previewWrap = els.previewCanvas?.closest('.canvas-wrap');
+    const idealCanvasHeight = getIdealPreviewHeight(previewWrap?.clientWidth || 0);
+    const targetCanvasHeight = idealCanvasHeight
+      ? Math.min(roomCanvasHeight, idealCanvasHeight)
+      : roomCanvasHeight;
 
     root.classList.toggle('viewport-fit-workspace', enoughViewportHeight);
     root.classList.toggle('viewport-short-workspace', !enoughViewportHeight);
@@ -2980,7 +2996,9 @@ state.image = state.images[0] || null;
     if (!Number.isFinite(available) || available <= 0) return;
 
     const controlsMaxHeight = Math.max(210, Math.min(fullControlsHeight, available - minPreviewHeight));
-    const nextHeight = Math.max(minPreviewHeight, available - controlsMaxHeight);
+    const roomHeight = Math.max(minPreviewHeight, available - controlsMaxHeight);
+    const idealHeight = getIdealPreviewHeight(canvasWrap.clientWidth);
+    const nextHeight = idealHeight ? Math.min(roomHeight, idealHeight) : roomHeight;
 
     const nextControlsHeight = `${Math.floor(controlsMaxHeight)}px`;
     const nextCanvasHeight = `${Math.floor(nextHeight)}px`;
@@ -4144,6 +4162,7 @@ state.image = state.images[0] || null;
       updateOutputFileName();
       syncPreviewCanvasSize();
       drawFrame(state.stillFrameTime, ctx, els.previewCanvas.width, els.previewCanvas.height, { preview: true });
+      requestPreviewPanelLayoutSync();
       hideDownload();
     });
   });
