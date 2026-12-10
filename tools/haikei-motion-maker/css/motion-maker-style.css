@@ -3595,4 +3595,14 @@ body {
     flex: 0 0 auto;
     max-height: none;
   }
+
+  /* Keep the preview panel as tall as the upload / effect panels on short
+     screens too (the v0.9x 700px / 660px caps made it end early). */
+  .preview-panel {
+    max-height: none !important;
+    align-self: stretch;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: thin;
+  }
 }

@@ -2996,7 +2996,7 @@ state.image = state.images[0] || null;
     if (!Number.isFinite(available) || available <= 0) return;
 
     const controlsMaxHeight = Math.max(210, Math.min(fullControlsHeight, available - minPreviewHeight));
-    const roomHeight = Math.max(minPreviewHeight, available - controlsMaxHeight);
+    const roomHeight = Math.max(minPreviewHeight, available - controlsMaxHeight - 4);
     const idealHeight = getIdealPreviewHeight(canvasWrap.clientWidth);
     const nextHeight = idealHeight ? Math.min(roomHeight, idealHeight) : roomHeight;
 
