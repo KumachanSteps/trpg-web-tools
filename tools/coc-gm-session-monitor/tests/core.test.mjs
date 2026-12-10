@@ -783,3 +783,16 @@ test("WPN-10 ダメージ欄：射程ごと・半径・DBの半分・注記を�
   assert.equal(p("スタン"), "");
   assert.equal(p("2D10分間スタン"), "");
 });
+
+test("SUP-06 収録データ：パルプのアーキタイプ22件・パルプタレント40件を分類と1D10の順に並べる", () => {
+  const raw = JSON.parse(readFileSync(join(HERE, "../data/library.json"), "utf8")).supplements;
+  const arc = raw.archetypes.map(o => C.normalizeSupEntry("archetype", o)).filter(Boolean);
+  const tal = raw.pulpTalents.map(o => C.normalizeSupEntry("pulpTalent", o)).filter(Boolean);
+  assert.equal(arc.length, 22);
+  assert.equal(tal.length, 40);
+  assert.ok(arc.find(a => a.name === "学者").special);
+  const sorted = C.searchSupplements("pulpTalent", tal, "");
+  assert.deepEqual(sorted.slice(0, 2).map(t => t.name), ["鋭敏な視覚", "高速回復"]);
+  assert.equal(sorted[10].name, "冷淡");
+  assert.equal(sorted[39].name, "臨機応変");
+});
