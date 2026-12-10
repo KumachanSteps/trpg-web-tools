@@ -1397,6 +1397,7 @@
       var card = el("article", { class: "occ-item" + (supSelId === it.id ? " selected" : ""), tabindex: "0", role: "button", "aria-pressed": String(supSelId === it.id), "aria-label": it.name + " の詳細を開く", "data-sup-id": it.id }, [
         el("header", { class: "occ-head" }, [
           kind.roll && it.code ? el("span", { class: "chip ed sup-code", text: it.code }) : null,
+          kind.key === "pulpTalent" && it.category ? el("span", { class: "chip ed sup-code", text: it.category + (it.roll ? " " + it.roll : "") }) : null,
           el("b", { class: "occ-name", text: it.name }),
           it.source ? el("span", { class: "muted occ-src", text: it.source }) : null
         ]),
@@ -3318,7 +3319,7 @@
   }
 
   // ツールに収録した資料（data/library.json）。版ごとに一度だけ、まだ無いIDを足す（消したもの・編集したものは戻さない）
-  var LIB_BUNDLE = "20261208-02";
+  var LIB_BUNDLE = "20261210-01";
   var LIB_URL = "./data/library.json?v=" + LIB_BUNDLE;
   function loadBundledLibrary() {
     if (state.libBundle === LIB_BUNDLE) return;
@@ -3342,9 +3343,22 @@
           arr.push(n); seen.push(n.id); added++;
         });
       });
+      // サプリ（パルプのアーキタイプ・パルプタレント）も同じ決まりで一度だけ足す
+      var supAdded = 0, raw = {};
+      try { raw = JSON.parse(text).supplements || {}; } catch (e) { raw = {}; }
+      C.SUP_KINDS.forEach(function (k) {
+        var arr = SUP()[k.list];
+        (raw[k.list] || []).forEach(function (o) {
+          var n = C.normalizeSupEntry(k.key, o);
+          if (!n || seen.indexOf(n.id) >= 0 || arr.some(function (x) { return x.id === n.id; })) return;
+          arr.push(n); seen.push(n.id); supAdded++;
+        });
+      });
+      added += supAdded;
       state.libBundle = LIB_BUNDLE; state.libBundleIds = seen;
+      if (supAdded) renderSupplements();
       libSave(); renderLibrary();
-      if (added || moved) toast("収録データ（武器・アーティファクト）：" + [added ? added + "件を追加" : "", moved ? moved + "件を正しい種類へ移動" : ""].filter(Boolean).join("・") + "しました。");
+      if (added || moved) toast("収録データ：" + [added ? added + "件を追加" : "", moved ? moved + "件を正しい種類へ移動" : ""].filter(Boolean).join("・") + "しました。");
     }).catch(function () { /* オフラインなどで読めなければ次回 */ });
   }
 

@@ -676,9 +676,9 @@
     { key: "talent", list: "talents", label: "異才のエントリー", edition: "7版", roll: true,
       fields: [["code", "ダイス（1D6-1D10。例：3-5）"], ["name", "名前"], ["effect", "効果"], ["tags", "タグ（、区切り）"], ["source", "出典"], ["memo", "メモ"]] },
     { key: "archetype", list: "archetypes", label: "アーキタイプ", edition: "パルプ",
-      fields: [["name", "名前"], ["core", "コア能力値"], ["bonus", "追加技能ポイント"], ["skills", "推奨技能"], ["talents", "タレント"], ["occupations", "推奨職業"], ["effect", "特徴・効果"], ["tags", "タグ（、区切り）"], ["source", "出典"], ["memo", "メモ"]] },
+      fields: [["name", "名前"], ["core", "主要能力値"], ["bonus", "ボーナス・ポイント"], ["skills", "ボーナス対象技能"], ["occupations", "職業の提案"], ["talents", "タレント"], ["traits", "特徴の提案"], ["special", "特殊条件"], ["effect", "説明"], ["tags", "タグ（、区切り）"], ["source", "出典"], ["memo", "メモ"]] },
     { key: "pulpTalent", list: "pulpTalents", label: "パルプ・タレント", edition: "パルプ",
-      fields: [["category", "分類（身体・精神・戦闘・その他）"], ["name", "名前"], ["effect", "効果"], ["tags", "タグ（、区切り）"], ["source", "出典"], ["memo", "メモ"]] }
+      fields: [["category", "分類（肉体系・精神系・戦闘系・その他）"], ["roll", "1D10"], ["name", "名前"], ["effect", "効果"], ["tags", "タグ（、区切り）"], ["source", "出典"], ["memo", "メモ"]] }
   ];
   function supKindOf(key) { return SUP_KINDS.find(function (k) { return k.key === key || k.list === key; }) || SUP_KINDS[0]; }
   function emptySupplements() { var o = {}; SUP_KINDS.forEach(function (k) { o[k.list] = []; }); return o; }
@@ -723,7 +723,7 @@
     (arr || []).slice(0, 20).forEach(function (o) {
       if (!o || typeof o !== "object") return;
       if (o.core != null || o.coreCharacteristic != null || o.coreCharacteristics != null || o.bonusSkillPoints != null || o.suggestedOccupations != null || /アーキタイプ|archetype/i.test(String(o.kind || o.type || ""))) n.archetype++;
-      else if (/^(身体|精神|戦闘|その他|physical|mental|combat|misc)/i.test(String(o.category || "")) || /パルプ|pulp/i.test(String(o.kind || o.type || o.source || ""))) n.pulpTalent++;
+      else if (/^(身体|肉体|精神|戦闘|その他|physical|mental|combat|misc)/i.test(String(o.category || "")) || /パルプ|pulp/i.test(String(o.kind || o.type || o.source || ""))) n.pulpTalent++;
       else if (o.dice1 != null || o.dice10 != null || /異才/.test(String(o.source || ""))) n.talent++;
       else if (o.dice != null || o.code != null || o.effect != null) n.trait++;
       else if (o.description != null || o.notes != null || o.effects != null) n.package++;
@@ -743,10 +743,17 @@
     return out;
   }
 
+  var PULP_TALENT_ORDER = ["肉体", "身体", "精神", "戦闘", "その他"];
   function supSort(kind, items) {
     var k = supKindOf(kind);
     return (items || []).slice().sort(function (a, b) {
       if (k.roll) { var c = supCodeOrder(a.code) - supCodeOrder(b.code); if (c) return c; }
+      if (k.key === "pulpTalent") {
+        var ca = PULP_TALENT_ORDER.indexOf(String(a.category || "").replace(/系$/, "")), cb = PULP_TALENT_ORDER.indexOf(String(b.category || "").replace(/系$/, ""));
+        if (ca !== cb) return (ca < 0 ? 99 : ca) - (cb < 0 ? 99 : cb);
+        var ra = parseInt(a.roll, 10) || 99, rb = parseInt(b.roll, 10) || 99;
+        if (ra !== rb) return ra - rb;
+      }
       return String(a.name).localeCompare(String(b.name), "ja");
     });
   }
