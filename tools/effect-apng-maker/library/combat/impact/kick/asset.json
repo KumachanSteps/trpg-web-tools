@@ -1,0 +1,71 @@
+{
+  "id": "combat.impact-kick",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-08",
+  "order": 13,
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.3,
+  "name": {
+    "ja": "蹴りの衝撃",
+    "en": "Kick impact",
+    "ko": "발차기 충격",
+    "zh": "踢击冲击"
+  },
+  "desc": {
+    "ja": "左下から青い弧を描いて蹴り上げ、見えない壁に当たって光がはじける。",
+    "en": "A blue arc kicks up from the lower left and bursts against an invisible wall.",
+    "ko": "왼쪽 아래에서 푸른 호를 그리며 차올려, 보이지 않는 벽에 부딪혀 빛이 터진다.",
+    "zh": "从左下方划出蓝色弧线踢起，撞上看不见的墙壁，光芒迸散。"
+  },
+  "tags": [
+    "打撃",
+    "蹴り",
+    "キック",
+    "衝撃",
+    "命中",
+    "青",
+    "kick",
+    "impact",
+    "hit",
+    "발차기",
+    "타격",
+    "踢",
+    "打击"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once",
+      "loop"
+    ]
+  },
+  "duration": {
+    "default": 0.9,
+    "min": 0.6,
+    "max": 2.0
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 30,
+    "colors": 128
+  },
+  "license": {
+    "type": "niconi-commons",
+    "credit": "ニコニ・コモンズ nc142769「【エフェクト素材】叩きつけ2」をもとに加工 / 演出APNGメーカー",
+    "url": "https://commons.nicovideo.jp/works/nc142769",
+    "note": "素材の利用条件：改変・加工自由。使用の際はコンテンツツリーへの登録をお願いします（TK 確認 2026-12-08）"
+  }
+}

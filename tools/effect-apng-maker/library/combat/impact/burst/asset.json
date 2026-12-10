@@ -1,0 +1,131 @@
+{
+  "id": "combat.impact-burst",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-03",
+  "order": 12,
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.08,
+  "name": {
+    "ja": "打撃の衝撃",
+    "en": "Impact burst",
+    "ko": "타격의 충격",
+    "zh": "打击冲击"
+  },
+  "desc": {
+    "ja": "殴る・体当たりなどが命中した瞬間の、閃光と衝撃波の輪。火花が散る。種類は 白い閃光・重い一撃（橙）・衝撃波・魔の一撃（黒と紫）・連打（4発）。",
+    "en": "The moment a punch or tackle lands: a flash, a shock-wave ring and flying sparks. Types: white flash, heavy blow (orange), shock wave, dark strike (black and purple) or a flurry of 4 hits.",
+    "ko": "주먹이나 몸통 박치기가 명중하는 순간의 섬광과 충격파 고리. 불꽃이 튄다. 종류: 흰 섬광·묵직한 일격(주황)·충격파·마의 일격(검정과 보라)·연타(4발).",
+    "zh": "拳击或冲撞命中瞬间的闪光与冲击波圆环，火花四溅。种类：白色闪光、重击（橙）、冲击波、魔之一击（黑与紫）、连击（4发）。"
+  },
+  "tags": [
+    "打撃",
+    "衝撃",
+    "命中",
+    "ヒット",
+    "殴る",
+    "パンチ",
+    "衝撃波",
+    "火花",
+    "impact",
+    "hit",
+    "punch",
+    "shock wave",
+    "타격",
+    "충격",
+    "打击",
+    "冲击"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once",
+      "loop"
+    ]
+  },
+  "duration": {
+    "default": 1.2,
+    "min": 0.8,
+    "max": 3
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "style",
+      "type": "select",
+      "label": {
+        "ja": "種類",
+        "en": "Type",
+        "ko": "종류",
+        "zh": "种类"
+      },
+      "default": "white",
+      "options": [
+        {
+          "value": "white",
+          "label": {
+            "ja": "白い閃光",
+            "en": "White flash",
+            "ko": "흰 섬광",
+            "zh": "白色闪光"
+          }
+        },
+        {
+          "value": "heavy",
+          "label": {
+            "ja": "重い一撃（橙）",
+            "en": "Heavy blow (orange)",
+            "ko": "묵직한 일격 (주황)",
+            "zh": "重击（橙）"
+          }
+        },
+        {
+          "value": "shock",
+          "label": {
+            "ja": "衝撃波",
+            "en": "Shock wave",
+            "ko": "충격파",
+            "zh": "冲击波"
+          }
+        },
+        {
+          "value": "dark",
+          "label": {
+            "ja": "魔の一撃（黒と紫）",
+            "en": "Dark strike (black and purple)",
+            "ko": "마의 일격 (검정과 보라)",
+            "zh": "魔之一击（黑与紫）"
+          }
+        },
+        {
+          "value": "multi",
+          "label": {
+            "ja": "連打（4発）",
+            "en": "Flurry (4 hits)",
+            "ko": "연타 (4발)",
+            "zh": "连击（4发）"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 20,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
