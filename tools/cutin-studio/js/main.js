@@ -3,8 +3,8 @@
  *   型（左上）を選び、調整（左下）で文字・色・書体・速さを変え、プレビュー（右）で立ち絵を動かして書き出す。
  *   設定はこのブラウザの localStorage、立ち絵は IndexedDB にだけ保存する。
  */
-import { TEMPLATES, byId, render, preparePortrait, placeholderPortrait, fontFamily, DURATION, HOLD_END, W, H } from './templates.js?v=20261128-01';
-import { loadImageFile, hasTransparency, looksWhiteBackground, removeWhiteBackground, estimateFace, savePortrait, loadPortrait, deletePortrait, canvasToBlob } from './portrait.js?v=20261128-01';
+import { TEMPLATES, byId, render, preparePortrait, placeholderPortrait, fontFamily, DURATION, HOLD_END, W, H } from './templates.js?v=20261130-01';
+import { loadImageFile, hasTransparency, looksWhiteBackground, removeWhiteBackground, estimateFace, savePortrait, loadPortrait, deletePortrait, canvasToBlob } from './portrait.js?v=20261130-01';
 
 const C = window.TextApngCodec;
 const STORE_KEY = 'cutinStudio.settings';
@@ -17,7 +17,7 @@ const BUDGET_MAX = 5 * MB;    // 5MB を超えるとダウンロードできな�
 const WEBP_QUALITY = 0.9;
 const CREDIT = 'カットイン作成スタジオ / くま。TRPG WEBツール観測所';
 
-const NAMES = { slash: '斜めスラッシュ', pass: '横ながし', eyes: 'まなざし', intro: 'キャラ紹介', stylish: 'スタイリッシュ', versus: '対決', tate: 'たてながし' };
+const NAMES = { slash: '斜めスラッシュ', pass: '横ながし', eyes: 'まなざし', intro: 'キャラ紹介', stylish: 'スタイリッシュ', versus: '対決', tate: 'たてながし', glare: '目ヂカラ' };
 const DESCS = {
   slash: '斜めの帯が割り込み、帯の中で立ち絵が流れます。大きな文字は叩きつけて画面が揺れます。',
   pass: '帯が上下に開き、立ち絵は止まらずに横切ります。名前と番号は逆向きに流れます。',
@@ -25,7 +25,8 @@ const DESCS = {
   intro: '色の帯と立ち絵が下からせり上がり、名札の帯・小見出し・英字が順に出ます。',
   stylish: '赤と黒の斜め分割と網点。白い縁取りの立ち絵と、1字ずつ飛び込む大きな文字。',
   versus: '左右の面がぶつかり、「VS」を叩きつけます。相手は「？？？」のシルエットです。',
-  tate: 'ななめに立てた細い帯が上下から走り込みます。大きな文字と名前は縦書きです。'
+  tate: 'ななめに立てた細い帯が上下から走り込みます。大きな文字と名前は縦書きです。',
+  glare: '光の線が走った瞬間に横長の帯が開き、目元が横から滑り込みます。帯の中を筋が走り、左上に白い「!!」が飛び出します。'
 };
 const FIELD_LABELS = { main: '大きな文字', name: '名前', sub: '小見出し（番号など）', line: 'ひとこと', en: '英字', name2: '相手の名前' };
 const FONT_OPTIONS = [['gothic', 'ゴシック'], ['bold', '太ゴシック'], ['heavy', '極太'], ['mincho', '明朝'], ['maru', '丸ゴシック'], ['brush', '筆文字'], ['local', 'PCのフォント']];
@@ -490,6 +491,9 @@ function refreshEstimate() {
   estimateTimer = setTimeout(runEstimate, 500);
 }
 function frameCount(s, fps) { return Math.max(2, Math.round(durationOf(s) * fps)); }
+// i コマ目の時刻。最後のコマはかならず終わりの時刻にする
+// （速さを上げたり FPS を下げたりしても、退場しきらないまま止まらないように）
+function frameTime(i, n, s) { return i >= n - 1 ? durationOf(s) : i * durationOf(s) / (n - 1); }
 async function runEstimate() {
   if (!C || !C.isCompressionSupported()) return;
   const token = ++app.estimateToken;
@@ -504,7 +508,7 @@ async function runEstimate() {
     for (let i = 0; i < k; i++) {
       await yieldToUi();
       if (token !== app.estimateToken) return;
-      pixels.push(frameAt(Math.floor(i * (n - 1) / Math.max(1, k - 1)) / o.fps));
+      pixels.push(frameAt(frameTime(Math.floor(i * (n - 1) / Math.max(1, k - 1)), n, s)));
     }
     let quantizer = null;
     if (o.colors) {
@@ -585,7 +589,7 @@ async function exportFile(format) {
       const an = new C.FrameAnalyzer(w, h, { quantizer });
       for (let i = 0; i < n; i++) {
         if (job.cancelled) throw Object.assign(new Error('cancel'), { code: 'CANCELLED' });
-        an.add(frameAt(i / o.fps));
+        an.add(frameAt(frameTime(i, n, s)));
         if (i % 3 === 0) { setProgress((i + 1) / n * share, `色を調べています… ${i + 1} / ${n}`); await yieldToUi(); }
       }
       quantizer.build();
@@ -595,7 +599,7 @@ async function exportFile(format) {
       : new C.ApngEncoder({ width: w, height: h, fps: o.fps, loops, quantizer });
     for (let i = 0; i < n; i++) {
       if (job.cancelled) throw Object.assign(new Error('cancel'), { code: 'CANCELLED' });
-      await enc.addFrame(frameAt(i / o.fps));
+      await enc.addFrame(frameAt(frameTime(i, n, s)));
       if (i % 2 === 0 || i === n - 1) { setProgress(share + (i + 1) / n * (1 - share), `書き出しています… ${i + 1} / ${n}`); await yieldToUi(); }
     }
     const blob = await enc.finish();

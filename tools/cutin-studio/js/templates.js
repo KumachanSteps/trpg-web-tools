@@ -1,5 +1,5 @@
 /*
- * カットイン作成スタジオ — 描画エンジン（7つの型）
+ * カットイン作成スタジオ — 描画エンジン（8つの型）
  *   1コマ = 960×540 の座標で描く（書き出しの大きさに合わせて本体が拡大縮小する）。
  *   時刻 t（秒・速さ1倍のとき）を渡すと、いつも同じ絵になる（プレビューと書き出しが一致する）。
  *   乱数は hash() だけを使う。with() は使わない（演出APNGメーカー v0.20 の教訓）。
@@ -45,20 +45,25 @@ function portraitWithFlash(g, fx, fy, fw, t0, t, o = {}) {
   if (k > 0 && k < 1 && !o.noFlash && FL > 0) {
     const a = Math.min(1, Math.pow(1 - k, 1.6) * FL);
     face(g, o.white || P.white, fx, fy, fw, { ...o, alpha: (o.alpha ?? 1) * a });
-    g.save(); g.globalCompositeOperation = 'lighter';
+    // にじむ光も、すでに絵のある所にだけ乗せる（透明な所は透明のまま）
+    g.save(); g.globalCompositeOperation = 'source-atop';
     g.filter = `blur(${10 + 20 * k}px)`;
     face(g, o.white || P.white, fx, fy, fw, { ...o, alpha: (o.alpha ?? 1) * a * 0.8 });
     g.restore();
   }
 }
+// フラッシュはカットインの絵がある所だけを白くする（透明な所は透明のまま）。
+// ココフォリアでは画面の一部に重ねるので、960×540 の四角ごと光ると不自然になるため
 function screenFlash(g, t, t0, dur, amt = 0.9, color = '255,255,255') {
   const k = seg(t, t0, t0 + dur); if (k <= 0 || k >= 1) return;
-  g.fillStyle = `rgba(${color},${Math.min(1, amt * FL) * Math.pow(1 - k, 2)})`; g.fillRect(0, 0, W, H);
+  g.save(); g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = `rgba(${color},${Math.min(1, amt * FL) * Math.pow(1 - k, 2)})`; g.fillRect(-W, -H, W * 3, H * 3);
+  g.restore();
 }
 // 光の筋が斜めに走る（表示の瞬間の閃光）
 function glint(g, t, t0, dur, ang = -0.35) {
   const k = seg(t, t0, t0 + dur); if (k <= 0 || k >= 1) return;
-  g.save(); g.globalCompositeOperation = 'lighter';
+  g.save(); g.globalCompositeOperation = 'source-atop';
   g.translate(-200 + k * 1400, H / 2); g.rotate(ang);
   const gr = g.createLinearGradient(-60, 0, 60, 0);
   gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, `rgba(255,255,255,${0.75 * (1 - k)})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
@@ -386,6 +391,81 @@ function tate(g, t, o) {
 
 /* ---------- 型の一覧 ---------- */
 // fields: 型ごとに入力できる文字。main=大きな文字 name=名前 sub=小見出し line=ひとこと en=英字 name2=相手の名前
+/* ===== 8 目ヂカラ ===== */
+// 光の線が走った瞬間に横長の帯がパッと開き、目元が横から滑り込む。帯の中は横に走る筋。
+// 左上に白い「!!」が弾むように飛び出す。短く鋭い一撃
+function glare(g, t, o) {
+  const acc = o.color, cy = 232, out = inCubic(seg(t, 1.95, 2.3)); // 2.3 秒で退場しきり、最後の数コマは何も映らない
+  const [sx, sy] = shake(t, 0.16, 0.2, 8);
+  g.save(); g.translate(sx, sy);
+  const slide = -out * 1100;
+  // 1：先に走る光の線
+  const lk = seg(t, 0, 0.14);
+  if (lk > 0 && lk < 1) {
+    const x1 = W - W * outCubic(lk);
+    g.fillStyle = '#fff'; g.fillRect(x1, cy - 2, W - x1, 4);
+    g.fillStyle = acc; g.fillRect(x1 + 40, cy + 6, (W - x1) * 0.7, 2);
+  }
+  // 2：帯がパッと開く（少し行き過ぎて戻る）
+  const open = seg(t, 0.1, 0.26), bh = 140 * clamp(outBack(open), 0, 1.25);
+  if (open > 0 && bh > 0.5) {
+    g.save(); g.translate(slide, 0);
+    // 帯の下にずれた色の帯（遅れてついてくる）
+    const lag = outExpo(seg(t, 0.16, 0.5));
+    g.fillStyle = acc; g.globalAlpha = 0.9;
+    g.fillRect(-40, cy - bh / 2 + 10 * lag + 6, W + 80, bh);
+    g.globalAlpha = 1;
+    // 本体の帯
+    g.save(); g.beginPath(); g.rect(-40, cy - bh / 2, W + 80, bh); g.clip();
+    const gr = g.createLinearGradient(0, cy - bh / 2, 0, cy + bh / 2);
+    gr.addColorStop(0, '#07070c'); gr.addColorStop(1, '#17151f');
+    g.fillStyle = gr; g.fillRect(-40, cy - bh / 2, W + 80, bh);
+    // 目元：右から勢いよく滑り込み、そのあとゆっくり流れる
+    const pin = outExpo(seg(t, 0.14, 0.42)), fw = 430 + t * 12, eyeUp = 0.21;
+    portraitWithFlash(g, 500 + (1 - pin) * 520 - t * 24, cy + eyeUp * fw, fw, 0.16, t, { alpha: clamp(pin * 4) });
+    // 横に走る筋（右から左へ、止まらずに流れ続ける）
+    g.save(); g.translate(W / 2, cy);
+    speedLines(g, t, 30, W + 400, bh, acc, 31, -1);
+    // 太めの白い筋（はっきり見える流れ）
+    const LL = W + 600;
+    for (let i = 0; i < 9; i++) {
+      const r = hash(i, 71), r2 = hash(i, 73), y = (r - 0.5) * bh * 0.9, len = 160 + r2 * 320, sp = 1700 + r2 * 1100;
+      const x = ((r * 5000 - t * sp) % (LL + len) + (LL + len)) % (LL + len) - LL / 2;
+      const th = 2 + r2 * 3;
+      const lg = g.createLinearGradient(x, 0, x + len, 0);
+      lg.addColorStop(0, 'rgba(255,255,255,.85)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = lg; g.fillRect(x, y - th / 2, len, th);
+    }
+    g.restore();
+    g.restore();
+    // ふち：上は白、下は色
+    g.fillStyle = '#fff'; g.fillRect(-40, cy - bh / 2 - 5, W + 80, 5);
+    g.fillStyle = acc; g.fillRect(-40, cy + bh / 2, W + 80, 4);
+    g.restore();
+  }
+  // 3：左上の白い「!!」。帯が開いた直後に弾むように飛び出す
+  const mk = seg(t, 0.22, 0.42);
+  if (mk > 0 && o.main && out < 1) {
+    const sc = clamp(outBack(mk), 0, 1.3) * (1 + 0.03 * Math.sin(t * 9));
+    g.save(); g.translate(150 + slide * 1.2, cy - 70); g.rotate(-0.12); g.scale(sc, sc);
+    g.globalAlpha = clamp(mk * 3) * (1 - out);
+    fitFont(g, o.main, 128, o.fontMain, 240); g.textAlign = 'center'; g.textBaseline = 'middle';
+    outlinedText(g, o.main, 6, 7, '#000', '#000', 22);
+    outlinedText(g, o.main, 0, 0, '#fff', '#000', 12);
+    g.restore();
+  }
+  // 4：名前（帯の右下に小さく）
+  const nk = outExpo(seg(t, 0.32, 0.62));
+  if (nk > 0 && o.name && out < 1) {
+    g.save(); g.translate(slide, 0); g.globalAlpha = nk * (1 - out);
+    fitFont(g, o.name, 26, o.fontName, 420); g.textAlign = 'right'; g.textBaseline = 'alphabetic';
+    outlinedText(g, o.name, W - 40 + (1 - nk) * 60, cy + 66 + 32, '#fff', '#000', 7);
+    g.restore();
+  }
+  g.restore();
+  screenFlash(g, t, 0.1, 0.16, 0.85);
+}
+
 export const TEMPLATES = [
   { id: 'slash', draw: slash, fields: ['main', 'name'], color: '#e0303a', texts: { main: '応戦', name: 'キャラクター名' }, fonts: { main: 'heavy', name: 'gothic' } },
   { id: 'pass', draw: pass, fields: ['name', 'sub', 'en'], color: '#ff7a1a', texts: { name: 'キャラクター名', sub: 'ROUND 01', en: 'CHARACTER NAME' }, fonts: { name: 'gothic' } },
@@ -393,7 +473,8 @@ export const TEMPLATES = [
   { id: 'intro', draw: intro, fields: ['name', 'sub', 'en'], color: '#3a7bd5', texts: { name: 'キャラクター名', sub: '探索者 ／ 私立探偵', en: 'CHARACTER NAME' }, fonts: { name: 'bold' }, nameSpacing: 6 },
   { id: 'stylish', draw: stylish, fields: ['main', 'en', 'name'], color: '#d7141e', texts: { main: 'クリティカル', en: 'CRITICAL HIT!!', name: 'キャラクター名' }, fonts: { main: 'heavy', name: 'gothic' } },
   { id: 'versus', draw: versus, fields: ['name', 'name2'], color: '#e0662a', color2: '#3b2a6e', texts: { name: 'キャラクター名', name2: '？？？' }, fonts: { name: 'gothic' } },
-  { id: 'tate', draw: tate, fields: ['main', 'name'], color: '#ff7a1a', texts: { main: '反論', name: 'キャラクター名' }, fonts: { main: 'heavy', name: 'gothic' } }
+  { id: 'tate', draw: tate, fields: ['main', 'name'], color: '#ff7a1a', texts: { main: '反論', name: 'キャラクター名' }, fonts: { main: 'heavy', name: 'gothic' } },
+  { id: 'glare', draw: glare, fields: ['main', 'name'], color: '#e8b21e', texts: { main: '!!', name: 'キャラクター名' }, fonts: { main: 'heavy', name: 'gothic' } }
 ];
 export const byId = Object.fromEntries(TEMPLATES.map(t => [t.id, t]));
 
@@ -415,14 +496,29 @@ export function fontFamily(key, localName) {
  * 1コマ描く。g は w×h のキャンバス。opts は型の文字・色・書体、portrait は立ち絵（prepared）。
  *   t: 速さ1倍のときの秒。exit=false なら HOLD_END で止める。
  */
+// カットインは透明な別のキャンバスに描いてから重ねる。
+// そうしないと、フラッシュがプレビューの背景（部屋やサムネイルの地）まで白くしてしまう
+const layers = new Map();
+function layerFor(w, h) {
+  const key = `${w}x${h}`;
+  let c = layers.get(key);
+  if (!c) { c = mk(w, h); layers.set(key, c); }
+  return c;
+}
 export function render(g, w, h, tpl, t, opts, portrait, rival = null) {
   P = portrait; P2 = rival; FL = opts.flash ?? 1;
+  const layer = layerFor(w, h), L = layer.getContext('2d');
+  L.save();
+  L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, w, h);
+  L.globalAlpha = 1; L.filter = 'none'; L.globalCompositeOperation = 'source-over';
+  L.scale(w / W, h / H);
+  L.textAlign = 'left'; L.textBaseline = 'alphabetic'; L.letterSpacing = '0px';
+  try { tpl.draw(L, t, opts); } finally { L.restore(); P = null; P2 = null; }
   g.save();
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.globalAlpha = 1; g.filter = 'none'; g.globalCompositeOperation = 'source-over';
-  g.scale(w / W, h / H);
-  g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.letterSpacing = '0px';
-  try { tpl.draw(g, t, opts); } finally { g.restore(); P = null; P2 = null; }
+  g.drawImage(layer, 0, 0);
+  g.restore();
 }
 
 /* ---------- 立ち絵の下ごしらえ ---------- */
