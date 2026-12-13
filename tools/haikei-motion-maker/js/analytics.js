@@ -4,7 +4,7 @@
   const TOOL_ANALYTICS = Object.freeze({
     tool_id: 'haikei_motion_maker',
     tool_name: '背景モーションメーカー',
-    tool_version: 'v1.09'
+    tool_version: 'v1.10'
   });
 
   const ANALYTICS_DEBUG = false;

@@ -3573,3 +3573,36 @@ body {
     flex: 0 0 auto;
   }
 }
+
+
+/* v1.10 wider preview column + aspect-locked preview box
+   The preview box no longer stretches to the spare vertical space (which
+   left black bands above/below the image). On wide screens the preview
+   column may grow up to 940px so the 16:9 box itself gets bigger. */
+@media (min-width: 1181px) {
+  .app-header,
+  .workspace,
+  .legal-footer,
+  .drawer {
+    max-width: 1660px;
+  }
+
+  .workspace {
+    grid-template-columns: 220px 460px minmax(420px, 940px);
+  }
+
+  html.viewport-fit-workspace .preview-panel .canvas-wrap {
+    flex: 0 0 auto;
+    max-height: none;
+  }
+
+  /* Keep the preview panel as tall as the upload / effect panels on short
+     screens too (the v0.9x 700px / 660px caps made it end early). */
+  .preview-panel {
+    max-height: none !important;
+    align-self: stretch;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: thin;
+  }
+}
