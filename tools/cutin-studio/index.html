@@ -13,14 +13,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=M+PLUS+1:wght@900&family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@900&family=Zen+Maru+Gothic:wght@900&family=Zen+Old+Mincho:wght@900&display=swap" />
-  <link rel="stylesheet" href="./css/cutin-studio.css?v=20261128-01" />
+  <link rel="stylesheet" href="./css/cutin-studio.css?v=20261213-01" />
 </head>
 <body>
   <div class="studio">
     <header class="studio-header">
       <div class="title-block">
         <p class="eyebrow"><a class="portal-link" id="portalLink" href="../../"><span class="portal-long">←TRPG WEBツール観測所</span><span class="portal-short">← 観測所</span></a></p>
-        <h1><span>カットイン作成スタジオ</span> <span class="version-engrave">v0.10 / 2026.11.28</span></h1>
+        <h1><span>カットイン作成スタジオ</span> <span class="version-engrave">v0.12 / 2026.12.13</span></h1>
       </div>
       <p class="lead">立ち絵を入れて型を選ぶだけで、ココフォリアのカットインで使える動く画像（APNG / WebP）を作れます。</p>
       <div class="header-actions">
@@ -178,7 +178,7 @@
             <div class="char-row">
               <button type="button" class="ghost-button" id="portraitBtn">＋ 立ち絵を選ぶ</button>
               <input type="file" id="portraitFile" accept="image/png,image/webp,image/jpeg" hidden />
-              <span class="hint" id="portraitName">まだ選んでいません（仮の立ち絵で表示中）</span>
+              <span class="hint" id="portraitName">まだ選んでいません（見本の立ち絵で表示中）</span>
               <button type="button" class="link-button danger" id="portraitRemove" hidden>削除</button>
             </div>
             <div class="portrait-edit" id="portraitEdit">
@@ -211,8 +211,8 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- APNG / WebP エンコーダー（文字画像APNGメーカー・演出APNGメーカーと同じもの） -->
-  <script src="./js/apng-encoder.js?v=20261128-01"></script>
-  <script src="./js/webp-encoder.js?v=20261128-01"></script>
-  <script type="module" src="./js/main.js?v=20261128-01"></script>
+  <script src="./js/apng-encoder.js?v=20261213-01"></script>
+  <script src="./js/webp-encoder.js?v=20261213-01"></script>
+  <script type="module" src="./js/main.js?v=20261213-01"></script>
 </body>
 </html>
