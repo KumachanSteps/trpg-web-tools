@@ -654,3 +654,5 @@ textarea.occ-copy { width: 100%; font-size: 13px; line-height: 1.6; resize: vert
 .card-meta .order-tools { flex: none; }
 .stat.warn { border-color: #b8863b; }
 .warn-mark { color: #e0a84a; margin-right: 3px; }
+.stat-foot { display: flex; justify-content: center; gap: 8px; margin-top: 2px; font-size: 11px; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stat-foot .warn-mark { margin-right: 0; }

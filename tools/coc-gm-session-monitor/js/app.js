@@ -392,7 +392,8 @@
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
 
-  function statBox(p, field, warn) {
+  function statBox(p, field, si) {
+    var warn = si && si.reached ? si : null;
     var max = maxOf(p, field);
     var cur = p.state[field];
     var input = numInput(cur, { class: "stat-input", "aria-label": displayName(p) + "の" + STAT_LABELS[field], min: 0 });
@@ -406,7 +407,11 @@
         el("button", { type: "button", class: "stat-step", text: "−", "aria-label": STAT_LABELS[field] + "を1減らす", onclick: function () { changeStat(p, field, (cur || 0) - 1, "−1"); } }),
         input,
         el("button", { type: "button", class: "stat-step", text: "+", "aria-label": STAT_LABELS[field] + "を1増やす", onclick: function () { changeStat(p, field, (cur || 0) + 1, "+1"); } })
-      ])
+      ]),
+      si ? el("div", { class: "stat-foot", title: "基準SAN " + p.state.sanBaseline + " から " + si.threshold + " 減ると不定" }, [
+        el("span", { text: "基準 " + p.state.sanBaseline }),
+        el("span", { class: warn ? "warn-mark" : "", text: "不定 " + si.line })
+      ]) : null
     ]);
   }
   var STAT_SHORT = { hp: "HP", mp: "MP", san: "SAN", luck: "幸運" };
@@ -459,7 +464,7 @@
           el("button", { type: "button", class: "icon-btn", title: "後ろへ", "aria-label": "後ろへ移動", disabled: idx === count - 1, text: "→", onclick: function () { move(p, 1); } })
         ]) : null
       ]),
-      stats.length ? el("div", { class: "stats", style: "grid-template-columns:repeat(" + Math.min(stats.length, 2) + ",minmax(0,1fr))" }, stats.map(function (f) { return statBox(p, f, f === "san" && san && san.reached ? san : null); })) : null,
+      stats.length ? el("div", { class: "stats", style: "grid-template-columns:repeat(" + Math.min(stats.length, 2) + ",minmax(0,1fr))" }, stats.map(function (f) { return statBox(p, f, f === "san" ? san : null); })) : null,
       (function () {
         var mb = C.investigatorMoveBuild(c.abilities, c.edition), boxes = [];
         if (mb.mov !== null) boxes.push(el("div", { class: "stat stat-sub", title: "1ラウンドに MOV×5 m（" + mb.mov * 5 + "m）移動できる" }, [el("span", { class: "stat-label", text: "MOV" }), el("span", { class: "stat-sub-val", text: String(mb.mov) })]));
