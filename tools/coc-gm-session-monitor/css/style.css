@@ -642,3 +642,15 @@ textarea.occ-copy { width: 100%; font-size: 13px; line-height: 1.6; resize: vert
 .stat-sub .stat-label { font-size: 11px; }
 .stat-sub-val { font-size: 14px; font-variant-numeric: tabular-nums; }
 .stat-step { width: 24px; }
+.ho-slot { min-width: 5em; max-width: 12em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ab-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; margin-top: 4px; background: #1a1815; border: 1px solid var(--line); border-radius: 8px; padding: 3px 2px; }
+.ab-cell { display: flex; flex-direction: column; align-items: center; min-width: 0; line-height: 1.2; }
+.ab-k { font-size: 9px; color: var(--sub); letter-spacing: .02em; }
+.ab-v { font-size: 12px; font-variant-numeric: tabular-nums; }
+.card-meta { flex-wrap: nowrap; }
+.card-meta > .chip { flex: none; }
+.card-meta .ho-slot { flex: 0 1 auto; min-width: 3em; }
+.card-meta .pl-slot { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.card-meta .order-tools { flex: none; }
+.stat.warn { border-color: #b8863b; }
+.warn-mark { color: #e0a84a; margin-right: 3px; }

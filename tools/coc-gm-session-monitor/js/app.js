@@ -392,7 +392,7 @@
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
 
-  function statBox(p, field) {
+  function statBox(p, field, warn) {
     var max = maxOf(p, field);
     var cur = p.state[field];
     var input = numInput(cur, { class: "stat-input", "aria-label": displayName(p) + "の" + STAT_LABELS[field], min: 0 });
@@ -400,8 +400,8 @@
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") input.blur(); });
     var low = max && cur !== null && cur <= max / 4;
     var maxText = max === null ? (field === "luck" ? (p.luckStart !== undefined && p.luckStart !== null ? p.luckStart : "—") : "—") : max;
-    return el("div", { class: "stat" + (low ? " low" : "") }, [
-      el("div", { class: "stat-label" }, [STAT_SHORT[field] || STAT_LABELS[field], el("span", { class: "stat-max", text: "/" + maxText })]),
+    return el("div", { class: "stat" + (low ? " low" : "") + (warn ? " warn" : ""), title: warn ? "不定ライン：SAN" + warn.line + "以下（" + warn.threshold + "減少）" : "" }, [
+      el("div", { class: "stat-label" }, [warn ? el("span", { class: "warn-mark", text: "⚠" }) : null, STAT_SHORT[field] || STAT_LABELS[field], el("span", { class: "stat-max", text: "/" + maxText })]),
       el("div", { class: "stat-value" }, [
         el("button", { type: "button", class: "stat-step", text: "−", "aria-label": STAT_LABELS[field] + "を1減らす", onclick: function () { changeStat(p, field, (cur || 0) - 1, "−1"); } }),
         input,
@@ -451,21 +451,28 @@
       ]),
       el("div", { class: "card-meta" }, [
         el("span", { class: "chip ed", text: EDITION_LABELS[c.edition] || "版不明" }),
+        el("span", { class: "ho-slot" + (p.ho ? " chip" : ""), title: p.ho ? "HO" : "", text: p.ho || "" }),
         p.role !== "PC" ? el("span", { class: "chip", text: ROLE_LABELS[p.role] || p.role }) : null,
-        p.ho ? el("span", { class: "chip", text: p.ho }) : null,
-        san && san.reached ? el("span", { class: "chip warn-chip", title: "SAN" + san.line + "以下（" + san.threshold + "減少）で不定", text: "⚠ 不定ライン" }) : null,
-        el("span", { class: "nowrap" }, [el("span", { class: "muted", text: "PL " }), el("span", { class: p.pl ? "" : "muted", text: p.pl || "未入力" })]),
+        el("span", { class: "nowrap pl-slot", title: p.pl ? "PL " + p.pl : "" }, [el("span", { class: "muted", text: "PL " }), el("span", { class: p.pl ? "" : "muted", text: p.pl || "未入力" })]),
         count > 1 ? el("span", { class: "order-tools" }, [
           el("button", { type: "button", class: "icon-btn", title: "前へ", "aria-label": "前へ移動", disabled: idx === 0, text: "←", onclick: function () { move(p, -1); } }),
           el("button", { type: "button", class: "icon-btn", title: "後ろへ", "aria-label": "後ろへ移動", disabled: idx === count - 1, text: "→", onclick: function () { move(p, 1); } })
         ]) : null
       ]),
-      stats.length ? el("div", { class: "stats", style: "grid-template-columns:repeat(" + Math.min(stats.length, 2) + ",minmax(0,1fr))" }, stats.map(function (f) { return statBox(p, f); })) : null,
+      stats.length ? el("div", { class: "stats", style: "grid-template-columns:repeat(" + Math.min(stats.length, 2) + ",minmax(0,1fr))" }, stats.map(function (f) { return statBox(p, f, f === "san" && san && san.reached ? san : null); })) : null,
       (function () {
         var mb = C.investigatorMoveBuild(c.abilities, c.edition), boxes = [];
         if (mb.mov !== null) boxes.push(el("div", { class: "stat stat-sub", title: "1ラウンドに MOV×5 m（" + mb.mov * 5 + "m）移動できる" }, [el("span", { class: "stat-label", text: "MOV" }), el("span", { class: "stat-sub-val", text: String(mb.mov) })]));
         if (mb.build !== null) boxes.push(el("div", { class: "stat stat-sub" }, [el("span", { class: "stat-label", text: "ビルド" }), el("span", { class: "stat-sub-val", text: String(mb.build) })]));
         return boxes.length ? el("div", { class: "stats stats-sub", style: "grid-template-columns:repeat(" + boxes.length + ",minmax(0,1fr))" }, boxes) : null;
+      })(),
+      (function () {
+        var ab = c.abilities || {};
+        var cells = C.ABILITY_KEYS.filter(function (k) { return ab[k] !== undefined && ab[k] !== null && ab[k] !== ""; });
+        return cells.length ? el("div", { class: "ab-row" }, C.ABILITY_KEYS.map(function (k) {
+          var v = ab[k];
+          return el("div", { class: "ab-cell" }, [el("span", { class: "ab-k", text: k }), el("span", { class: "ab-v", text: v === undefined || v === null || v === "" ? "—" : String(v) })]);
+        })) : null;
       })()
     ]);
   }
