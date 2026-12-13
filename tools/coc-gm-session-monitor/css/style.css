@@ -636,3 +636,4 @@ textarea.occ-copy { width: 100%; font-size: 13px; line-height: 1.6; resize: vert
 .stat-step { flex: none; width: 16px; height: 26px; padding: 0; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-3); color: var(--text); font: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
 .stat-step:hover { background: var(--surface-2, #2a2622); }
 .warn-chip { color: var(--warn); border-color: var(--warn); }
+.nowrap{white-space:nowrap}

@@ -1635,6 +1635,22 @@
   }
 
   /*
+   * 探索者の MOV とビルド（7版の表で出す）。6版の能力値は7版の5分の1なので ×5 して表に当てる。
+   * MOV：STR・DEX の両方が SIZ 未満なら7、両方が SIZ より大きければ9、それ以外（どちらかが SIZ 以上・3つ同じ）は8。
+   * 版が不明なら、STR・SIZ がどちらも 18 以下のとき6版の値とみなす。
+   */
+  function investigatorMoveBuild(abilities, edition) {
+    var a = abilities || {};
+    var str = toNum(a.STR), siz = toNum(a.SIZ), dex = toNum(a.DEX);
+    var six = edition === "6e" || (edition !== "7e" && isNum(str) && isNum(siz) && str <= 18 && siz <= 18);
+    var k = six ? 5 : 1;
+    var db = isNum(str) && isNum(siz) ? damageBonus(str * k, siz * k, "7e") : null;
+    var mov = null;
+    if (isNum(str) && isNum(dex) && isNum(siz)) mov = str < siz && dex < siz ? 7 : str > siz && dex > siz ? 9 : 8;
+    return { mov: mov, build: db ? db.build : null };
+  }
+
+  /*
    * creature の能力値を mode（"avg" 平均 / "roll" ロール）で数値にし、HP・MP・DB・ビルドを出す。
    * 個別に書いた HP / MP / DB / ビルド があればそちらを使う（式ならその平均・ロール）。
    */
@@ -2374,6 +2390,7 @@
     LIBRARY_SAMPLE: LIBRARY_SAMPLE,
     parseDiceFormula: parseDiceFormula,
     damageBonus: damageBonus,
+    investigatorMoveBuild: investigatorMoveBuild,
     creatureStats: creatureStats,
     parseAttackLine: parseAttackLine,
     damageCommand: damageCommand,

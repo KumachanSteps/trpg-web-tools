@@ -454,8 +454,13 @@
         p.role !== "PC" ? el("span", { class: "chip", text: ROLE_LABELS[p.role] || p.role }) : null,
         p.ho ? el("span", { class: "chip", text: p.ho }) : null,
         san && san.reached ? el("span", { class: "chip warn-chip", title: "SAN" + san.line + "以下（" + san.threshold + "減少）で不定", text: "⚠ 不定ライン" }) : null,
-        el("span", { class: "muted", text: "PL" }),
-        el("span", { class: p.pl ? "" : "muted", text: p.pl || "未入力" }),
+        (function () {
+          var mb = C.investigatorMoveBuild(c.abilities, c.edition), parts = [];
+          if (mb.mov !== null) parts.push("MOV " + mb.mov);
+          if (mb.build !== null) parts.push("ビルド " + mb.build);
+          return parts.length ? el("span", { class: "chip nowrap", title: mb.mov !== null ? "1ラウンドに MOV×5 m（" + mb.mov * 5 + "m）移動できる" : "", text: parts.join("・") }) : null;
+        })(),
+        el("span", { class: "nowrap" }, [el("span", { class: "muted", text: "PL " }), el("span", { class: p.pl ? "" : "muted", text: p.pl || "未入力" })]),
         count > 1 ? el("span", { class: "order-tools" }, [
           el("button", { type: "button", class: "icon-btn", title: "前へ", "aria-label": "前へ移動", disabled: idx === 0, text: "←", onclick: function () { move(p, -1); } }),
           el("button", { type: "button", class: "icon-btn", title: "後ろへ", "aria-label": "後ろへ移動", disabled: idx === count - 1, text: "→", onclick: function () { move(p, 1); } })
