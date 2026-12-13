@@ -629,3 +629,5 @@ textarea.occ-copy { width: 100%; font-size: 13px; line-height: 1.6; resize: vert
 .skill-pop-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .skill-pop-act { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
 #occTabs { margin-bottom: 10px; }
+
+.card-del:hover { color: var(--danger); }

@@ -368,6 +368,7 @@
     }
     fitNames();
     var pcCount = t.participants.length;
+    $("removeAllBtn").hidden = !pcCount || isArchived();
     $("navImport").textContent = "読込 " + pcCount + "/" + (t.slots || pcCount);
     $("importSummary").textContent = pcCount + "人登録 / 予定" + (t.slots || "—") + "人";
   }
@@ -408,6 +409,24 @@
     ]);
   }
 
+  // 探索者を卓から外す（キャラクターの原本は、他の卓で使っていなければ消す。変動ログは残す）
+  function removeParticipants(list) {
+    var t = T();
+    t.participants = t.participants.filter(function (x) { return list.indexOf(x) < 0; });
+    list.forEach(function (p) {
+      var stillUsed = state.tables.some(function (tb) { return tb.participants.some(function (x) { return x.characterId === p.characterId; }); });
+      if (!stillUsed) delete state.characters[p.characterId];
+    });
+    touch(); renderAll();
+  }
+  function askRemoveParticipants(list) {
+    if (!list.length) return;
+    var msg = list.length === 1
+      ? "「" + displayName(list[0]) + "」をこの卓から外します。変動ログは残ります。キャラクターの原本は他の卓で使っていなければ消えます。"
+      : "この卓の探索者 " + list.length + "人をすべて外します。変動ログは残ります。キャラクターの原本は他の卓で使っていなければ消えます。";
+    confirmDialog(list.length === 1 ? "卓から外す" : "探索者をすべて外す", msg, list.length === 1 ? "外す" : "すべて外す", true).then(function (ok) { if (ok) removeParticipants(list); });
+  }
+
   function card(p, idx, count) {
     var t = T();
     var c = charOf(p);
@@ -439,7 +458,8 @@
         el("div", { class: "card-tools" }, [
           c.sourceUrl && /^https:\/\//.test(c.sourceUrl) ? el("a", { class: "icon-btn", href: c.sourceUrl, target: "_blank", rel: "noopener noreferrer", title: "キャラシを開く", "aria-label": "キャラシを開く", text: "↗" }) : null,
           el("button", { type: "button", class: "icon-btn koma-btn", title: "コマとチャットパレット（ココフォリア用。チャパレ整形ツールと同じ整理つき）", "aria-label": displayName(p) + "のコマを作る", text: "駒", onclick: function () { komaDialog(p); } }),
-          el("button", { type: "button", class: "icon-btn", title: "設定", "aria-label": displayName(p) + "の設定", text: "⚙", onclick: function () { openParticipantSettings(p); } })
+          el("button", { type: "button", class: "icon-btn", title: "設定", "aria-label": displayName(p) + "の設定", text: "⚙", onclick: function () { openParticipantSettings(p); } }),
+          el("button", { type: "button", class: "icon-btn card-del", title: "卓から外す", "aria-label": displayName(p) + "を卓から外す", text: "✕", onclick: function () { askRemoveParticipants([p]); } })
         ])
       ]),
       el("div", { class: "card-meta" }, [
@@ -700,14 +720,7 @@
       return null;
     }).then(function (v) {
       if (v === "remove") {
-        confirmDialog("卓から外す", "「" + displayName(p) + "」をこの卓から外します。変動ログは残ります。キャラクターの原本は他の卓で使っていなければ消えます。", "外す", true).then(function (ok) {
-          if (!ok) return;
-          var t = T();
-          t.participants = t.participants.filter(function (x) { return x !== p; });
-          var stillUsed = state.tables.some(function (tb) { return tb.participants.some(function (x) { return x.characterId === c.id; }); });
-          if (!stillUsed) delete state.characters[c.id];
-          touch(); renderAll();
-        });
+        askRemoveParticipants([p]);
         return;
       }
       if (v !== "ok") return;
@@ -3444,6 +3457,7 @@
     $("manualAddBtn").addEventListener("click", manualAdd);
     $("advanceBtn").addEventListener("click", advanceTime);
     $("undoBtn").addEventListener("click", undoLast);
+    $("removeAllBtn").addEventListener("click", function () { askRemoveParticipants(T().participants.slice()); });
     $("displayBtn").addEventListener("click", displayDialog);
     $("rulesBtn").addEventListener("click", rulesDialog);
     $("checkAddBtn").addEventListener("click", function () { if (addChecklist([$("checkInput").value])) $("checkInput").value = ""; $("checkInput").focus(); });
