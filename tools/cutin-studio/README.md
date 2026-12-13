@@ -1,7 +1,7 @@
 # カットイン作成スタジオ（Cut-in Studio）
 
 ココフォリア用のカットイン（立ち絵 ＋ 文字 ＋ フラッシュなどの演出）を、型を選んで調整し、APNG / WebP で書き出すツール。
-v0.11 は限定テスト版（`noindex`、ポータルのカードなし、直リンクのみ）。
+v0.12 は限定テスト版（`noindex`、ポータルのカードなし、直リンクのみ）。
 
 ## 画面
 
@@ -25,6 +25,7 @@ css/cutin-studio.css     演出APNGメーカーの CSS ＋ このツールの追
 js/templates.js          描画（時刻 t → 1コマ。同じ t なら同じ絵）と8つの型
 js/portrait.js           立ち絵の読み込み、白背景の除去、顔の推定、IndexedDB
 js/main.js               画面、プレビュー、書き出し
+img/default-portrait.webp  立ち絵を選ぶ前の見本の立ち絵（顔の位置は main.js の DEFAULT_PORTRAIT）
 js/apng-encoder.js       文字画像APNGメーカーと同じエンコーダ
 js/webp-encoder.js       同上
 ```

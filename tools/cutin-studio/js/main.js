@@ -3,8 +3,8 @@
  *   型（左上）を選び、調整（左下）で文字・色・書体・速さを変え、プレビュー（右）で立ち絵を動かして書き出す。
  *   設定はこのブラウザの localStorage、立ち絵は IndexedDB にだけ保存する。
  */
-import { TEMPLATES, byId, render, preparePortrait, placeholderPortrait, fontFamily, DURATION, HOLD_END, W, H } from './templates.js?v=20261130-01';
-import { loadImageFile, hasTransparency, looksWhiteBackground, removeWhiteBackground, estimateFace, savePortrait, loadPortrait, deletePortrait, canvasToBlob } from './portrait.js?v=20261130-01';
+import { TEMPLATES, byId, render, preparePortrait, placeholderPortrait, fontFamily, DURATION, HOLD_END, W, H } from './templates.js?v=20261213-01';
+import { loadImageFile, hasTransparency, looksWhiteBackground, removeWhiteBackground, estimateFace, savePortrait, loadPortrait, deletePortrait, canvasToBlob } from './portrait.js?v=20261213-01';
 
 const C = window.TextApngCodec;
 const STORE_KEY = 'cutinStudio.settings';
@@ -102,7 +102,15 @@ const app = {
   exporting: null, estimateToken: 0, resultUrl: null,
   hover: null
 };
-const placeholder = placeholderPortrait();
+// 立ち絵を選ぶ前に使う見本の立ち絵（img/default-portrait.webp）。読めないときは人形の仮の立ち絵
+const DEFAULT_PORTRAIT = { src: './img/default-portrait.webp?v=20261213-01', face: { x: 232, y: 172, w: 110 } };
+let placeholder = placeholderPortrait();
+async function loadDefaultPortrait() {
+  try {
+    const blob = await (await fetch(DEFAULT_PORTRAIT.src)).blob();
+    placeholder = preparePortrait(await loadImageFile(blob), DEFAULT_PORTRAIT.face);
+  } catch (e) { console.warn('loadDefaultPortrait', e); }
+}
 function currentPortrait() {
   const p = app.portrait || placeholder;
   Object.assign(p, store.place);
@@ -429,7 +437,7 @@ async function restorePortrait() {
 function clearPortrait() {
   app.portrait = null; app.raw = null; app.autoFace = null;
   deletePortrait(PORTRAIT_KEY);
-  els.portraitName.textContent = 'まだ選んでいません（仮の立ち絵で表示中）';
+  els.portraitName.textContent = 'まだ選んでいません（見本の立ち絵で表示中）';
   els.portraitRemove.hidden = true;
   drawFaceEditor(); drawThumbs(); drawPreview(); refreshEstimate();
 }
@@ -804,6 +812,7 @@ async function init() {
   renderControls();
   markBg();
   await ensureFonts(settings());
+  await loadDefaultPortrait();
   drawThumbs();
   drawPreview();
   await restorePortrait();
