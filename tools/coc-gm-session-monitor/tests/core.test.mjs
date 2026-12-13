@@ -796,3 +796,17 @@ test("SUP-06 収録データ：パルプのアーキタイプ22件・パルプ�
   assert.equal(sorted[10].name, "冷淡");
   assert.equal(sorted[39].name, "臨機応変");
 });
+
+test("MOV-01 探索者の MOV とビルド：6版は能力値を×5して7版の表に当てる", () => {
+  const f = (a, e) => C.investigatorMoveBuild(a, e);
+  assert.deepEqual(f({ STR: 10, DEX: 12, SIZ: 13 }, "6e"), { mov: 7, build: 0 });   // 115
+  assert.deepEqual(f({ STR: 16, DEX: 12, SIZ: 13 }, "6e"), { mov: 8, build: 1 });   // 145
+  assert.deepEqual(f({ STR: 14, DEX: 15, SIZ: 10 }, "6e"), { mov: 9, build: 0 });   // 120
+  assert.deepEqual(f({ STR: 10, DEX: 10, SIZ: 10 }, "6e"), { mov: 8, build: 0 });
+  assert.deepEqual(f({ STR: 5, DEX: 9, SIZ: 8 }, "6e"), { mov: 8, build: -1 });     // 65、DEX が SIZ 以上
+  assert.deepEqual(f({ STR: 18, DEX: 9, SIZ: 18 }, "6e"), { mov: 8, build: 2 });    // 180
+  assert.deepEqual(f({ STR: 60, DEX: 70, SIZ: 50 }, "7e"), { mov: 9, build: 0 });
+  assert.deepEqual(f({ STR: 90, DEX: 40, SIZ: 90 }, "7e"), { mov: 8, build: 2 });
+  assert.deepEqual(f({ STR: 12, DEX: 12, SIZ: 12 }, "unknown"), { mov: 8, build: 0 });
+  assert.deepEqual(f({ DEX: 12 }, "6e"), { mov: null, build: null });
+});
