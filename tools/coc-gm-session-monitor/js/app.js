@@ -399,15 +399,17 @@
     input.addEventListener("change", function () { changeStat(p, field, input.value, "直接入力"); });
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") input.blur(); });
     var low = max && cur !== null && cur <= max / 4;
+    var maxText = max === null ? (field === "luck" ? (p.luckStart !== undefined && p.luckStart !== null ? p.luckStart : "—") : "—") : max;
     return el("div", { class: "stat" + (low ? " low" : "") }, [
-      el("div", { class: "stat-label", text: STAT_LABELS[field] }),
-      el("div", { class: "stat-value" }, [input, el("span", { class: "stat-max", text: "/ " + (max === null ? (field === "luck" ? (p.luckStart !== undefined && p.luckStart !== null ? p.luckStart : "—") : "—") : max) })]),
-      el("div", { class: "stat-buttons" }, [
-        el("button", { type: "button", class: "btn small", text: "−1", "aria-label": STAT_LABELS[field] + "を1減らす", onclick: function () { changeStat(p, field, (cur || 0) - 1, "−1"); } }),
-        el("button", { type: "button", class: "btn small", text: "+1", "aria-label": STAT_LABELS[field] + "を1増やす", onclick: function () { changeStat(p, field, (cur || 0) + 1, "+1"); } })
+      el("div", { class: "stat-label" }, [STAT_SHORT[field] || STAT_LABELS[field], el("span", { class: "stat-max", text: "/" + maxText })]),
+      el("div", { class: "stat-value" }, [
+        el("button", { type: "button", class: "stat-step", text: "−", "aria-label": STAT_LABELS[field] + "を1減らす", onclick: function () { changeStat(p, field, (cur || 0) - 1, "−1"); } }),
+        input,
+        el("button", { type: "button", class: "stat-step", text: "+", "aria-label": STAT_LABELS[field] + "を1増やす", onclick: function () { changeStat(p, field, (cur || 0) + 1, "+1"); } })
       ])
     ]);
   }
+  var STAT_SHORT = { hp: "HP", mp: "MP", san: "SAN", luck: "幸運" };
 
   // 探索者を卓から外す（キャラクターの原本は、他の卓で使っていなければ消す。変動ログは残す）
   function removeParticipants(list) {
@@ -433,21 +435,6 @@
     var d = t.display;
     var stats = ["hp", "mp", "san", "luck"].filter(function (f) { return d[f]; });
     var san = C.sanInfo(p.state.sanBaseline, p.state.san, t.rules);
-    var pow = c.abilities ? C.toNum(c.abilities.POW) : null;
-    var rate = C.mpRatePerHour(c.edition, pow, t.rules);
-    var baselineInput = numInput(p.state.sanBaseline, { class: "num-sm", "aria-label": "基準SAN" });
-    baselineInput.addEventListener("change", function () { updateBaseline(p, baselineInput.value, "基準SAN 手入力"); });
-
-    var info = [];
-    if (san) {
-      info.push(el("div", { class: san.reached ? "warn-line" : "" }, [
-        "SAN", el("b", { text: String(san.line) }), "以下（" + san.threshold + "減少）で不定",
-        san.reached ? el("span", { class: "warn-badge", text: "⚠ ライン到達・KP判断" }) : null
-      ]));
-    }
-    if (rate !== null) info.push(el("div", null, ["MP回復 ", el("b", { text: String(Math.round(rate * 100) / 100) }), "/時"]));
-    else if (c.edition === "unknown") info.push(el("div", { class: "muted", text: "版が不明のためMP回復を計算しません（設定で版を指定）" }));
-
     return el("article", { class: "card" + (san && san.reached ? " reached" : ""), style: "--pc:" + (p.color || "#888") }, [
       el("header", { class: "card-head" }, [
         el("span", { class: "swatch", "aria-hidden": "true" }),
@@ -466,6 +453,7 @@
         el("span", { class: "chip ed", text: EDITION_LABELS[c.edition] || "版不明" }),
         p.role !== "PC" ? el("span", { class: "chip", text: ROLE_LABELS[p.role] || p.role }) : null,
         p.ho ? el("span", { class: "chip", text: p.ho }) : null,
+        san && san.reached ? el("span", { class: "chip warn-chip", title: "SAN" + san.line + "以下（" + san.threshold + "減少）で不定", text: "⚠ 不定ライン" }) : null,
         el("span", { class: "muted", text: "PL" }),
         el("span", { class: p.pl ? "" : "muted", text: p.pl || "未入力" }),
         count > 1 ? el("span", { class: "order-tools" }, [
@@ -473,12 +461,7 @@
           el("button", { type: "button", class: "icon-btn", title: "後ろへ", "aria-label": "後ろへ移動", disabled: idx === count - 1, text: "→", onclick: function () { move(p, 1); } })
         ]) : null
       ]),
-      el("div", { class: "stats" }, stats.map(function (f) { return statBox(p, f); })),
-      el("div", { class: "card-info" }, info),
-      d.san ? el("div", { class: "baseline" }, [
-        el("span", { text: "基準SAN" }), baselineInput,
-        el("button", { type: "button", class: "btn small ghost", text: "更新", title: "基準SANを現在のSANにする", onclick: function () { updateBaseline(p, p.state.san, "基準SANを現在値に更新"); } })
-      ]) : null
+      stats.length ? el("div", { class: "stats", style: "grid-template-columns:repeat(" + stats.length + ",minmax(0,1fr))" }, stats.map(function (f) { return statBox(p, f); })) : null
     ]);
   }
 
@@ -697,11 +680,27 @@
     var reText = el("textarea", { rows: 3, placeholder: "新しい駒JSON / 保管所テキストを貼ると再取込します" });
     var keep = el("input", { type: "checkbox", checked: true });
     var usedIn = state.tables.filter(function (t) { return t.participants.some(function (x) { return x.characterId === c.id; }); }).length;
+    var tr = T().rules;
+    var baseline = numInput(p.state.sanBaseline, { min: 0, max: 99 });
+    var sanNow = C.sanInfo(p.state.sanBaseline, p.state.san, tr);
+    var mpRate = C.mpRatePerHour(c.edition, c.abilities ? C.toNum(c.abilities.POW) : null, tr);
+    var sanBox = el("div", null, [
+      el("div", { class: "baseline" }, [
+        field("基準SAN", baseline),
+        el("button", { type: "button", class: "btn small ghost", text: "現在のSAN（" + (p.state.san === null || p.state.san === undefined ? "—" : p.state.san) + "）にする", onclick: function () { baseline.value = p.state.san; } })
+      ]),
+      el("p", { class: "hint" + (sanNow && sanNow.reached ? " warn-line" : "") }, [
+        sanNow ? "SAN" + sanNow.line + "以下（" + sanNow.threshold + "減少）で不定" + (sanNow.reached ? "　⚠ ライン到達・KP判断" : "") : "基準SANが未設定です",
+        "　／　",
+        mpRate !== null ? "MP回復 " + Math.round(mpRate * 100) / 100 + "/時" : "版が不明のためMP回復は計算しません"
+      ])
+    ]);
 
     var body = el("div", null, [
       el("div", { class: "grid3" }, [field("名前", name), field("ふりがな", ruby), field("版", ed)]),
       el("div", { class: "grid3" }, [field("PL名", pl), field("HO", ho), field("役割", role)]),
       el("div", { class: "grid3" }, [field("色", color), field("キャラシURL", url), el("label", { class: "check" }, [visible, " カードを表示"])]),
+      el("h3", { class: "sub-title", text: "正気度・MP回復" }), sanBox,
       el("h3", { class: "sub-title", text: "この卓での最大値" }),
       el("div", { class: "grid3" }, [field("HP最大", maxHp), field("MP最大", maxMp), field("SAN最大", maxSan)]),
       el("h3", { class: "sub-title", text: "能力値（シートの値）" }), abGrid,
@@ -733,6 +732,8 @@
       c.updatedAt = Store.nowIso();
       p.pl = pl.value.trim(); p.ho = ho.value.trim(); p.role = role.value; p.color = color.value; p.visible = visible.checked;
       p.max = { hp: C.toNum(maxHp.value), mp: C.toNum(maxMp.value), san: C.toNum(maxSan.value) };
+      var nb = C.toNum(baseline.value);
+      if (nb !== null && Math.round(nb) !== p.state.sanBaseline) record(p, "sanBaseline", p.state.sanBaseline, Math.round(nb), "基準SAN 手入力", C.uid("grp"));
       if (reText.value.trim()) {
         try {
           var b = Schema.buildCharacter(reText.value.trim());

@@ -237,11 +237,11 @@ span.chip { cursor: default; font-size: 12px; padding: 0 8px; }
 .card-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 14px; }
 .card-meta .order-tools { margin-left: auto; display: inline-flex; gap: 4px; }
 .card-meta .order-tools .icon-btn { width: 26px; height: 26px; font-size: 12px; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
-.stat { background: #1a1815; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 4px; }
+.stat { background: #1a1815; border: 1px solid var(--line); border-radius: 8px; padding: 4px 2px 5px; min-width: 0; }
 .stat.low { border-color: #7a3f3a; }
-.stat-label { font-size: 12px; color: var(--sub); }
-.stat-value { display: flex; align-items: baseline; gap: 4px; margin: 2px 0 6px; }
+.stat-label { font-size: 11px; color: var(--sub); text-align: center; white-space: nowrap; }
+.stat-value { display: flex; align-items: center; gap: 2px; margin-top: 1px; }
 .stat-input {
   width: 3.2em; background: transparent; border: 1px solid transparent; border-radius: 6px;
   font-size: 28px; font-weight: 700; padding: 0 4px; color: var(--text);
@@ -249,7 +249,7 @@ span.chip { cursor: default; font-size: 12px; padding: 0 8px; }
 }
 .stat-input::-webkit-inner-spin-button, .stat-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .stat-input:hover, .stat-input:focus { border-color: var(--line-strong); background: #15130f; }
-.stat-max { color: var(--sub); font-size: 14px; }
+.stat-max { color: var(--sub); font-size: 11px; margin-left: 2px; }
 .stat-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .stat-buttons .btn { background: var(--surface-3); border-color: var(--line-strong); }
 .card-info { font-size: 13px; color: var(--sub); border-top: 1px solid var(--line); padding-top: 6px; }
@@ -631,3 +631,8 @@ textarea.occ-copy { width: 100%; font-size: 13px; line-height: 1.6; resize: vert
 #occTabs { margin-bottom: 10px; }
 
 .card-del:hover { color: var(--danger); }
+
+.stat .stat-input { flex: 1 1 auto; min-width: 2.2ch; width: 100%; text-align: center; font-size: 17px; padding: 2px 0; border-color: transparent; }
+.stat-step { flex: none; width: 16px; height: 26px; padding: 0; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-3); color: var(--text); font: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
+.stat-step:hover { background: var(--surface-2, #2a2622); }
+.warn-chip { color: var(--warn); border-color: var(--warn); }

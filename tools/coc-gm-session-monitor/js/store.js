@@ -28,7 +28,7 @@
       updatedAt: t,
       gameMinutes: 0,
       rules: Object.assign({}, C.DEFAULT_RULES),
-      display: { hp: false, mp: true, san: true, luck: false },
+      display: { hp: true, mp: true, san: true, luck: true, v: 2 },
       participants: [],
       events: [],
       checklist: { items: [], perChar: false, openOnly: false },
@@ -68,6 +68,8 @@
       var out = Object.assign(base, t);
       out.rules = Object.assign({}, C.DEFAULT_RULES, t.rules || {});
       out.display = Object.assign({}, base.display, t.display || {});
+      // v1.13 でカードを1行の HP/MP/SAN/幸運 にしたので、それより前の卓は一度だけ4つとも表示にする
+      if (out.display.v !== 2) out.display = { hp: true, mp: true, san: true, luck: true, v: 2 };
       out.checklist = Object.assign({ items: [], perChar: false, openOnly: false }, t.checklist || {});
       out.choice = Object.assign({ selected: [], count: 1, secret: false, comment: "", nameMode: "name" }, t.choice || {});
       out.dice = Object.assign({ tables: [], current: null }, t.dice || {});
