@@ -454,19 +454,19 @@
         p.role !== "PC" ? el("span", { class: "chip", text: ROLE_LABELS[p.role] || p.role }) : null,
         p.ho ? el("span", { class: "chip", text: p.ho }) : null,
         san && san.reached ? el("span", { class: "chip warn-chip", title: "SAN" + san.line + "以下（" + san.threshold + "減少）で不定", text: "⚠ 不定ライン" }) : null,
-        (function () {
-          var mb = C.investigatorMoveBuild(c.abilities, c.edition), parts = [];
-          if (mb.mov !== null) parts.push("MOV " + mb.mov);
-          if (mb.build !== null) parts.push("ビルド " + mb.build);
-          return parts.length ? el("span", { class: "chip nowrap", title: mb.mov !== null ? "1ラウンドに MOV×5 m（" + mb.mov * 5 + "m）移動できる" : "", text: parts.join("・") }) : null;
-        })(),
         el("span", { class: "nowrap" }, [el("span", { class: "muted", text: "PL " }), el("span", { class: p.pl ? "" : "muted", text: p.pl || "未入力" })]),
         count > 1 ? el("span", { class: "order-tools" }, [
           el("button", { type: "button", class: "icon-btn", title: "前へ", "aria-label": "前へ移動", disabled: idx === 0, text: "←", onclick: function () { move(p, -1); } }),
           el("button", { type: "button", class: "icon-btn", title: "後ろへ", "aria-label": "後ろへ移動", disabled: idx === count - 1, text: "→", onclick: function () { move(p, 1); } })
         ]) : null
       ]),
-      stats.length ? el("div", { class: "stats", style: "grid-template-columns:repeat(" + stats.length + ",minmax(0,1fr))" }, stats.map(function (f) { return statBox(p, f); })) : null
+      stats.length ? el("div", { class: "stats", style: "grid-template-columns:repeat(" + Math.min(stats.length, 2) + ",minmax(0,1fr))" }, stats.map(function (f) { return statBox(p, f); })) : null,
+      (function () {
+        var mb = C.investigatorMoveBuild(c.abilities, c.edition), boxes = [];
+        if (mb.mov !== null) boxes.push(el("div", { class: "stat stat-sub", title: "1ラウンドに MOV×5 m（" + mb.mov * 5 + "m）移動できる" }, [el("span", { class: "stat-label", text: "MOV" }), el("span", { class: "stat-sub-val", text: String(mb.mov) })]));
+        if (mb.build !== null) boxes.push(el("div", { class: "stat stat-sub" }, [el("span", { class: "stat-label", text: "ビルド" }), el("span", { class: "stat-sub-val", text: String(mb.build) })]));
+        return boxes.length ? el("div", { class: "stats stats-sub", style: "grid-template-columns:repeat(" + boxes.length + ",minmax(0,1fr))" }, boxes) : null;
+      })()
     ]);
   }
 

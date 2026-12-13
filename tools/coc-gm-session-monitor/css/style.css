@@ -637,3 +637,8 @@ textarea.occ-copy { width: 100%; font-size: 13px; line-height: 1.6; resize: vert
 .stat-step:hover { background: var(--surface-2, #2a2622); }
 .warn-chip { color: var(--warn); border-color: var(--warn); }
 .nowrap{white-space:nowrap}
+.stats-sub { margin-top: 4px; }
+.stat-sub { display: flex; align-items: baseline; justify-content: center; gap: 6px; padding: 3px 6px; }
+.stat-sub .stat-label { font-size: 11px; }
+.stat-sub-val { font-size: 14px; font-variant-numeric: tabular-nums; }
+.stat-step { width: 24px; }
