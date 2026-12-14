@@ -68,3 +68,14 @@ export function drawLockon(ctx, t, st) {
   ctx.save(); ctx.filter = `brightness(0) blur(${2.5 * st.u}px)`; ctx.globalAlpha = 0.75; ctx.drawImage(BUF, 0, 0); ctx.drawImage(BUF, 0, 0); ctx.restore();
   ctx.drawImage(BUF, 0, 0);
 }
+
+// 通常時の HUD 画面（ロックオンなし）のループ素材：loop 秒でつなぎ目なく一周する
+export function drawHudLoop(ctx, t, { hud = 'B', color = 'green', loop = 8 } = {}) {
+  const W = ctx.canvas.width, H = ctx.canvas.height, u = H / 540, col = (COLORS[color] || COLORS.green).hud;
+  if (!BUF || BUF.width !== W || BUF.height !== H) BUF = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(W, H) : Object.assign(document.createElement('canvas'), { width: W, height: H });
+  const b = BUF.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, W, H);
+  drawHud(b, hud, ((t % loop) + loop) % loop, W, H, col, loop);
+  b.save(); b.strokeStyle = rgba(col, 0.75); b.lineWidth = 2 * u; b.shadowColor = rgba(col, 0.8); b.shadowBlur = 8 * u; b.beginPath(); b.arc(W / 2, H / 2, 8 * u, 0, 7); b.stroke(); b.restore();
+  ctx.save(); ctx.filter = `brightness(0) blur(${2.5 * u}px)`; ctx.globalAlpha = 0.75; ctx.drawImage(BUF, 0, 0); ctx.drawImage(BUF, 0, 0); ctx.restore();
+  ctx.drawImage(BUF, 0, 0);
+}

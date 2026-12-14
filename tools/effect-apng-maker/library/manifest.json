@@ -11769,6 +11769,110 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "combat.hud-loop",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-14",
+   "order": 21,
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.3,
+   "name": {
+    "ja": "HUD 画面（ループ）",
+    "en": "HUD screen (loop)",
+    "ko": "HUD 화면(루프)",
+    "zh": "HUD 画面（循环）"
+   },
+   "desc": {
+    "ja": "戦闘機の HUD の画面（ロックオンなし）。枠・高度の目盛り・レーダーや円グラフが動き続け、つなぎ目なくループする。HUD は 標準・簡易。",
+    "en": "A fighter-jet HUD screen without lock-on. The frame, altitude scales, radar and gauges keep moving and loop seamlessly. HUD: standard or simple.",
+    "ko": "록온 없는 전투기 HUD 화면. 프레임·고도 눈금·레이더와 원 그래프가 계속 움직이며 이음매 없이 루프한다. HUD는 표준·간이.",
+    "zh": "不含锁定的战斗机 HUD 画面。框架、高度刻度、雷达和圆形图持续运动，无缝循环。HUD：标准或简易。"
+   },
+   "tags": [
+    "HUD",
+    "戦闘機",
+    "レーダー",
+    "コックピット",
+    "サイバー",
+    "ループ",
+    "fighter jet",
+    "radar",
+    "cockpit",
+    "loop",
+    "전투기",
+    "레이더",
+    "战斗机",
+    "雷达"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 8,
+    "min": 4,
+    "max": 12
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "hud",
+     "type": "select",
+     "label": {
+      "ja": "HUD",
+      "en": "HUD",
+      "ko": "HUD",
+      "zh": "HUD"
+     },
+     "default": "standard",
+     "options": [
+      {
+       "value": "standard",
+       "label": {
+        "ja": "標準",
+        "en": "Standard",
+        "ko": "표준",
+        "zh": "标准"
+       }
+      },
+      {
+       "value": "lite",
+       "label": {
+        "ja": "簡易",
+        "en": "Simple",
+        "ko": "간이",
+        "zh": "简易"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "combat/hud-loop",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "scifi.binary-rain",
    "version": 1,
    "status": "test",
