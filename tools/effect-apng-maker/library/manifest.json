@@ -11664,6 +11664,111 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "combat.lockon",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-14",
+   "order": 20,
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.72,
+   "name": {
+    "ja": "ロックオン",
+    "en": "Lock-on",
+    "ko": "록온",
+    "zh": "锁定"
+   },
+   "desc": {
+    "ja": "戦闘機の HUD の画面で、照準がターゲットを探して動き、画面の中央で赤くロックオンする。HUD は 標準・簡易。",
+    "en": "On a fighter-jet HUD, the sight searches for a target and locks on in red at the centre of the screen. HUD: standard or simple.",
+    "ko": "전투기 HUD 화면에서 조준이 목표를 찾아 움직이다가 화면 중앙에서 붉게 록온한다. HUD는 표준·간이.",
+    "zh": "在战斗机 HUD 画面中，准星移动搜索目标，最后在画面中央以红色锁定。HUD：标准或简易。"
+   },
+   "tags": [
+    "ロックオン",
+    "照準",
+    "HUD",
+    "戦闘機",
+    "ミサイル",
+    "ターゲット",
+    "サイバー",
+    "lock-on",
+    "target",
+    "HUD",
+    "fighter jet",
+    "록온",
+    "조준",
+    "锁定",
+    "瞄准"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once",
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 2.6,
+    "min": 2,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "hud",
+     "type": "select",
+     "label": {
+      "ja": "HUD",
+      "en": "HUD",
+      "ko": "HUD",
+      "zh": "HUD"
+     },
+     "default": "standard",
+     "options": [
+      {
+       "value": "standard",
+       "label": {
+        "ja": "標準",
+        "en": "Standard",
+        "ko": "표준",
+        "zh": "标准"
+       }
+      },
+      {
+       "value": "lite",
+       "label": {
+        "ja": "簡易",
+        "en": "Simple",
+        "ko": "간이",
+        "zh": "简易"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "combat/lockon",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "scifi.binary-rain",
    "version": 1,
    "status": "test",
