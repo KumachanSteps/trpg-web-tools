@@ -418,6 +418,7 @@ function createToolCard(tool, index) {
 
     <div class="tool-badges" aria-label="${escapeHtml(t("categories.badgeLabel"))}">
       ${badges
+        .filter((badge) => !usesOrbitalCards || tool.id !== "text-apng-maker" || badge !== "plSupport")
         .map((badge) => `<span class="tool-badge">${escapeHtml(t(`categories.${badge}`))}</span>`)
         .join("")}
     </div>
@@ -719,6 +720,21 @@ function initPortalView() {
   if (!controls) {
     return;
   }
+
+  const titleRow = controls.parentElement;
+  const filterRow = categoryButtons.parentElement;
+  const mobile = window.matchMedia("(max-width: 680px)");
+  const placeControls = () => {
+    const destination = mobile.matches ? titleRow : filterRow;
+    if (controls.parentElement !== destination) {
+      const focused = controls.contains(document.activeElement) ? document.activeElement : null;
+      destination.append(controls);
+      focused?.focus({ preventScroll: true });
+    }
+  };
+
+  placeControls();
+  mobile.addEventListener("change", placeControls);
 
   const storageKey = "obsOrbitalViewV1";
   const buttons = [...controls.querySelectorAll("button[data-view]")];

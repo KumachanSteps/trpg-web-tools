@@ -344,6 +344,88 @@ body .page .orb-footer-row [data-obs-role] {
   }
 }
 
+@media (width > 680px) {
+  .portal-orbital .hero-copy {
+    max-width: none;
+    container-type: inline-size;
+  }
+
+  .portal-orbital .orb-title-row .obs-hero-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 8px;
+    row-gap: 3px;
+    font-size: clamp(1.5rem, 6.3cqi, 3.5rem);
+    line-height: 1.06;
+  }
+
+  .portal-orbital .obs-home-lead {
+    margin-top: 12px;
+  }
+
+  .portal-orbital .page .hero-action-pills[data-obs-ui="portal"] {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .portal-orbital .page .hero-action-pills[data-obs-ui="portal"] .x-post-pill[data-obs-role] {
+    padding-inline: clamp(8px, 1.6cqi, 14px);
+    font-size: clamp(0.75rem, 2.25cqi, 0.875rem);
+    white-space: nowrap;
+  }
+
+  .portal-orbital .filter-row > .search-box {
+    min-width: 0;
+  }
+
+  .portal-orbital #toolsGrid[data-view="grid"] .tool-card:not(.tool-card-placeholder) {
+    padding-top: 36px;
+  }
+
+  .portal-orbital #toolsGrid[data-view="grid"] .tool-card-top {
+    position: static;
+  }
+
+  .portal-orbital #toolsGrid[data-view="grid"] .status-badge {
+    position: absolute;
+    z-index: 1;
+    top: 9px;
+    left: 10px;
+    padding: 3px 7px;
+    font-size: 0.7rem;
+  }
+
+  .portal-orbital #toolsGrid[data-view="list"] .status-badge {
+    order: -1;
+    align-self: start;
+  }
+}
+
+@media (width > 980px) {
+  .portal-orbital .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 34%);
+    gap: clamp(18px, 2.2vw, 30px);
+  }
+}
+
+@media (680px < width <= 980px) {
+  .portal-orbital .filter-row:has(> .orb-view-buttons) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .portal-orbital .filter-row:has(> .orb-view-buttons) > .search-box {
+    grid-column: 1 / -1;
+  }
+
+  .portal-orbital .filter-row:has(> .orb-view-buttons) > .category-buttons {
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 680px) {
   .portal-orbital #portalTopbar {
     margin-bottom: 20px;
@@ -402,7 +484,7 @@ body .page .orb-footer-row [data-obs-role] {
   }
 }
 
-@media (390px <= width <= 680px) {
+@media (min-width: 390px) {
   .orb-grid-description:has(.orb-grid-detail) .orb-grid-summary {
     display: none;
   }
