@@ -610,3 +610,79 @@ body .page .orb-footer-row [data-obs-role] {
     transform: none;
   }
 }
+
+.tool-example-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--orb-card-line);
+  border-radius: 17px;
+  background: linear-gradient(135deg, var(--orb-card-top), var(--orb-card-base));
+}
+
+.portal-orbital #toolsGrid[data-view] .tool-example-card > .tool-card:not(.tool-card-placeholder) {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 8px;
+  border: 0;
+  background: transparent;
+  transform: none;
+}
+
+.tool-example-actions[data-obs-ui="portal"] {
+  display: flex;
+  justify-content: center;
+  padding: 0 8px 10px;
+  background: transparent;
+}
+
+body .page .tool-example-actions button[data-obs-role] {
+  max-width: 100%;
+  padding-inline: 10px;
+}
+
+.portal-orbital #toolsGrid[data-view="grid"] .tool-example-purpose {
+  min-height: calc(2lh + 9px);
+  white-space: pre-line;
+}
+
+.portal-orbital #toolsGrid[data-view="list"] .tool-example-actions {
+  justify-content: flex-end;
+}
+
+.obs-example-dialog {
+  width: min(44rem, calc(100% - 24px));
+}
+
+.obs-example-dialog .obs-intro-header h2 {
+  margin: 0;
+  color: var(--obs-text);
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+.obs-example-dialog .obs-example-kind {
+  margin: 0 0 2px;
+  color: var(--obs-accent);
+  font-size: 0.8rem;
+}
+
+.obs-example-content {
+  padding: clamp(12px, 2.7vw, 20px);
+}
+
+.obs-example-media:not(:empty) {
+  aspect-ratio: 8 / 5;
+  background: var(--obs-field);
+}
+
+.obs-example-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.obs-example-dialog .obs-intro-footer {
+  justify-content: flex-end;
+}

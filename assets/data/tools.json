@@ -36,6 +36,18 @@
       "ko": "조사 장면에 쓸 실내 평면도를 62종의 템플릿으로 만들고, 말 이동용 격자와 함께 플레이어용·GM용 이미지를 내보낼 수 있습니다."
     },
     "preview": "./assets/img/previews/indoor-map-maker.png",
+    "example": {
+      "purpose": {
+        "ja": "GM用・PL用に\n見取り図を作り分ける",
+        "en": "Create separate GM and player floor plans",
+        "ko": "GM용과 PL용 평면도를 따로 만들기"
+      },
+      "alt": {
+        "ja": "部屋のテンプレート一覧、間取りの編集画面、GMとPLの表示切り替え",
+        "en": "Room templates, the floor plan editor, and GM and player view controls",
+        "ko": "방 템플릿 목록, 평면도 편집기, GM과 PL 보기 전환"
+      }
+    },
     "gridDescription": {
       "ja": "室内の間取りを作成",
       "en": "Create indoor floor plans",
@@ -84,6 +96,18 @@
       "ko": "‘전투 시작’ 같은 컷인, 트레일러 문장 연출, 장소·시간 자막을 투명 배경의 움직이는 APNG 소재로 만들 수 있습니다."
     },
     "preview": "./assets/img/previews/text-apng-maker.png",
+    "example": {
+      "purpose": {
+        "ja": "カットインに使える\n透過の動く文字を作る",
+        "en": "Create animated text with transparency for cut-ins",
+        "ko": "컷인에 쓸 투명 배경의 움직이는 글자 만들기"
+      },
+      "alt": {
+        "ja": "戦闘開始の文字を表示したプレビューと、文字・動きの設定欄",
+        "en": "A Battle Start text preview with text and motion settings",
+        "ko": "전투 시작 글자 미리보기와 텍스트·모션 설정"
+      }
+    },
     "gridDescription": {
       "ja": "動く文字素材を作成",
       "en": "Make animated APNG text",
@@ -127,6 +151,18 @@
       "ko": "TRPG 배경과 장면 연출에 사용할 모션 소재를 만드는 도구입니다."
     },
     "preview": "./assets/img/previews/haikei-motion-maker.png",
+    "example": {
+      "purpose": {
+        "ja": "一枚絵に動きを付けて\nWebPで書き出す",
+        "en": "Animate a still image and export it as WebP",
+        "ko": "정지 이미지에 움직임을 더해 WebP로 내보내기"
+      },
+      "alt": {
+        "ja": "画像の読み込み欄、揺れなどの効果一覧、WebPの出力設定",
+        "en": "Image upload, motion options such as shake, and WebP export controls",
+        "ko": "이미지 업로드, 흔들림 등의 모션 옵션, WebP 내보내기 설정"
+      }
+    },
     "gridDescription": {
       "ja": "動く背景素材を作成",
       "en": "Create animated backgrounds",
@@ -232,6 +268,18 @@
       "ko": "KP, PL, PC 정보를 입력해 X/Twitter용 세션 후기 문구를 생성하고 편집하며 미리 볼 수 있습니다."
     },
     "preview": "./assets/img/previews/session-report-generator.png",
+    "example": {
+      "purpose": {
+        "ja": "卓の記録を整えて\nXで共有できる文章に",
+        "en": "Turn session notes into a report you can share on X",
+        "ko": "세션 기록을 X에서 공유할 보고 글로 정리하기"
+      },
+      "alt": {
+        "ja": "シナリオや参加者の入力欄と、整形された卓報告のプレビュー",
+        "en": "Scenario and participant fields alongside a formatted session report preview",
+        "ko": "시나리오·참가자 입력란과 정리된 세션 보고 미리보기"
+      }
+    },
     "gridDescription": {
       "ja": "卓報告の文章を作成",
       "en": "Draft session reports",

@@ -76,6 +76,12 @@ window.TRPG_PORTAL_I18N = {
         ariaToDeepSpace: "Deep Spaceモードに切り替え",
         current: "現在: {theme}",
       },
+      example: {
+        open: "例を見る",
+        openFor: "{tool}の例を見る",
+        screen: "画面例",
+        unavailable: "画面例を読み込めませんでした。",
+      },
       toolAction: {
         open: "ツールを開く →",
         comingSoon: "Coming Soon",
@@ -228,6 +234,12 @@ window.TRPG_PORTAL_I18N = {
         ariaToDeepSpace: "Switch to deep space mode",
         current: "Now: {theme}",
       },
+      example: {
+        open: "View example",
+        openFor: "View example for {tool}",
+        screen: "Screen example",
+        unavailable: "The screen example could not load.",
+      },
       toolAction: {
         open: "Open Tool →",
         comingSoon: "Coming Soon",
@@ -374,6 +386,12 @@ window.TRPG_PORTAL_I18N = {
         ariaToDawn: "Dawn 모드로 전환",
         ariaToDeepSpace: "Deep Space 모드로 전환",
         current: "현재: {theme}",
+      },
+      example: {
+        open: "예시 보기",
+        openFor: "{tool} 예시 보기",
+        screen: "화면 예시",
+        unavailable: "화면 예시를 불러오지 못했습니다.",
       },
       toolAction: {
         open: "도구 열기 →",

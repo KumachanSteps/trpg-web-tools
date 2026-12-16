@@ -343,6 +343,8 @@ function createToolCard(tool, index) {
   const toolName = getLocalizedValue(tool.name);
   const toolDescription = getLocalizedValue(tool.description);
   const usesOrbitalCards = document.body.classList.contains("portal-orbital");
+  const example = usesOrbitalCards && tagName === "a" && tool.preview ? tool.example : null;
+  const legacyPreview = example ? "" : tool.preview;
   const gridDescription = usesOrbitalCards ? getLocalizedValue(tool.gridDescription) : "";
   const gridDetail = usesOrbitalCards ? tool.gridDetail?.[getLanguage()] : "";
   const badges = Array.isArray(tool.badges) ? tool.badges : [];
@@ -358,7 +360,7 @@ function createToolCard(tool, index) {
     isDisabled ? "is-disabled" : "",
     isDevelopment ? "is-development" : "",
     isDeveloperMode ? "is-dev-editable" : "",
-    tool.preview ? "has-preview" : "",
+    legacyPreview ? "has-preview" : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -401,9 +403,9 @@ function createToolCard(tool, index) {
 
   card.innerHTML = `
     ${
-      tool.preview
+      legacyPreview
         ? `<div class="tool-preview-popup" aria-hidden="true">
-            <img src="${escapeHtml(tool.preview)}" alt="" loading="lazy" />
+            <img src="${escapeHtml(legacyPreview)}" alt="" loading="lazy" />
           </div>`
         : ""
     }
@@ -423,11 +425,13 @@ function createToolCard(tool, index) {
         .join("")}
     </div>
     <h2>${escapeHtml(toolName)}</h2>
-    ${gridDescription ? `<p class="tool-description orb-grid-description">
-      <span class="orb-grid-summary">${escapeHtml(gridDescription)}</span>
-      ${gridDetail ? `<span class="orb-grid-detail">${escapeHtml(gridDetail)}</span>` : ""}
-    </p>` : ""}
-    <p class="tool-description">${escapeHtml(toolDescription)}</p>
+    ${example ? `<p class="tool-description tool-example-purpose">${escapeHtml(getLocalizedValue(example.purpose))}</p>` : `
+      ${gridDescription ? `<p class="tool-description orb-grid-description">
+        <span class="orb-grid-summary">${escapeHtml(gridDescription)}</span>
+        ${gridDetail ? `<span class="orb-grid-detail">${escapeHtml(gridDetail)}</span>` : ""}
+      </p>` : ""}
+      <p class="tool-description">${escapeHtml(toolDescription)}</p>
+    `}
 
     ${
       isDeveloperMode && (devStageLabel || devNote)
@@ -453,7 +457,26 @@ function createToolCard(tool, index) {
     }
   `;
 
-  return card;
+  if (!example) {
+    return card;
+  }
+
+  const item = document.createElement("div");
+  item.className = "tool-example-card";
+  const actions = document.createElement("div");
+  actions.className = "tool-example-actions";
+  actions.dataset.obsUi = "portal";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.obsRole = "link";
+  button.dataset.toolExample = tool.id;
+  button.textContent = t("example.open");
+  button.setAttribute("aria-label", t("example.openFor").replace("{tool}", toolName));
+  button.setAttribute("aria-haspopup", "dialog");
+  button.setAttribute("aria-controls", "toolExampleDialog");
+  actions.append(button);
+  item.append(card, actions);
+  return item;
 }
 
 function renderTools() {
@@ -729,6 +752,60 @@ function initPortalIntro() {
   }
 }
 
+function initToolExamples() {
+  const dialog = document.getElementById("toolExampleDialog");
+  if (!dialog) {
+    return;
+  }
+
+  const title = document.getElementById("toolExampleTitle");
+  const media = document.getElementById("toolExampleMedia");
+  const error = document.getElementById("toolExampleError");
+  const toolLink = document.getElementById("toolExampleLink");
+  let opener;
+
+  toolsGrid.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-tool-example]");
+    if (!button || dialog.open) {
+      return;
+    }
+
+    const tool = tools.find((entry) => entry.id === button.dataset.toolExample);
+    if (!tool?.example || !tool.preview) {
+      return;
+    }
+
+    opener = button;
+    title.textContent = getLocalizedValue(tool.name);
+    toolLink.href = getToolHref(tool);
+    error.hidden = true;
+    const image = new Image(640, 400);
+    image.alt = getLocalizedValue(tool.example.alt);
+    image.addEventListener("error", () => {
+      if (image.isConnected) {
+        image.remove();
+        error.hidden = false;
+      }
+    }, { once: true });
+    media.replaceChildren(image);
+    image.src = tool.preview;
+    dialog.showModal();
+  });
+
+  dialog.addEventListener("close", () => {
+    if (dialog.open) {
+      return;
+    }
+    media.replaceChildren();
+    error.hidden = true;
+    if (opener?.isConnected) {
+      opener.focus({ preventScroll: true });
+    } else {
+      searchInput.focus({ preventScroll: true });
+    }
+  });
+}
+
 function initMobileHeader() {
   const header = document.getElementById("portalTopbar");
   if (!header) {
@@ -812,6 +889,7 @@ function initPortalView() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initPortalIntro();
+  initToolExamples();
   initMobileHeader();
   initPortalView();
 });
