@@ -43,7 +43,7 @@ export default {
     // 当たった数ごとの絵を先に作っておく
     const layers = holes.map((_, i) => drawSketchLayer(S.w, S.h, holes.slice(0, i + 1), look));
     const last = holes[holes.length - 1].t;
-    return { holes, layers, last, tEnd: last + HOLD + FADE };
+    return { holes, layers, last, tEnd: last + HOLD + FADE, dark: P.color === 'black' };
   },
   draw(ctx, t, P, st, S) {
     const sec = t * S.duration * Math.max(1, st.tEnd / (S.duration * 0.99)), W = S.w, H = S.h, u = H / 540;
@@ -56,24 +56,27 @@ export default {
     sh = Math.min(1.3, sh) * 4 * u;
     ctx.save(); ctx.globalAlpha = fade; ctx.drawImage(st.layers[k], Math.sin(sec * 170) * sh, Math.cos(sec * 130) * sh); ctx.restore();
     // 火花：当たった瞬間の閃光と、四方へ飛んで少し落ちる細い火花
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    // 黒い線（明るい背景）のときは、光を足す重ね方では見えないので、濃い橙を普通に重ねる
+    const D = st.dark;
+    ctx.save(); ctx.globalCompositeOperation = D ? 'source-over' : 'lighter'; ctx.lineCap = 'round';
     for (const h of st.holes) {
       const a = sec - h.t; if (a < 0 || a > SPARK) continue;
       const x = h.x * W, y = h.y * H, R = h.r * H * 0.75;
       if (a < 0.09) {
         const q = 1 - a / 0.09, G = R * 3.2;
         const g = ctx.createRadialGradient(x, y, 0, x, y, G);
-        g.addColorStop(0, `rgba(255,252,235,${q})`); g.addColorStop(0.3, `rgba(255,205,120,${0.6 * q})`); g.addColorStop(1, 'rgba(255,150,60,0)');
+        if (D) { g.addColorStop(0, `rgba(255,200,90,${q})`); g.addColorStop(0.3, `rgba(240,120,25,${0.7 * q})`); g.addColorStop(1, 'rgba(220,90,10,0)'); }
+        else { g.addColorStop(0, `rgba(255,252,235,${q})`); g.addColorStop(0.3, `rgba(255,205,120,${0.6 * q})`); g.addColorStop(1, 'rgba(255,150,60,0)'); }
         ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, G, 0, TAU); ctx.fill();
         // 十字の短い光
-        ctx.strokeStyle = `rgba(255,245,210,${0.85 * q})`; ctx.lineWidth = 2 * u;
+        ctx.strokeStyle = D ? `rgba(235,105,15,${0.9 * q})` : `rgba(255,245,210,${0.85 * q})`; ctx.lineWidth = 2 * u;
         const L = R * 3.4 * (0.6 + 0.4 * q), a0 = h.sp[0][0];
         for (let j = 0; j < 4; j++) { const th = a0 + j * Math.PI / 2; ctx.beginPath(); ctx.moveTo(x + Math.cos(th) * R * 0.6, y + Math.sin(th) * R * 0.6); ctx.lineTo(x + Math.cos(th) * L, y + Math.sin(th) * L); ctx.stroke(); }
       }
       const q = 1 - a / SPARK;
       for (const [th, sp, w] of h.sp) {
         const d0 = R * 0.8 + a * 420 * u * sp, d1 = d0 + (10 + 14 * q) * u * sp, gy = a * a * 600 * u;
-        ctx.strokeStyle = `rgba(255,${190 + 50 * w | 0},${110 + 80 * w | 0},${q})`; ctx.lineWidth = (1.2 + 1.2 * w) * u;
+        ctx.strokeStyle = D ? `rgba(${225 + 25 * w | 0},${95 + 50 * w | 0},${10 + 20 * w | 0},${q})` : `rgba(255,${190 + 50 * w | 0},${110 + 80 * w | 0},${q})`; ctx.lineWidth = (1.2 + 1.2 * w) * u;
         ctx.beginPath(); ctx.moveTo(x + Math.cos(th) * d0, y + Math.sin(th) * d0 + gy * 0.6); ctx.lineTo(x + Math.cos(th) * d1, y + Math.sin(th) * d1 + gy); ctx.stroke();
       }
     }
