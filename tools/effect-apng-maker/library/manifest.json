@@ -11873,6 +11873,216 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "combat.jet-guns",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-16",
+   "order": 22,
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.45,
+   "name": {
+    "ja": "機銃（戦闘機）",
+    "en": "Jet machine guns",
+    "ko": "기관총(전투기)",
+    "zh": "机炮（战斗机）"
+   },
+   "desc": {
+    "ja": "戦闘機の左右の機銃から曳光弾が画面の中央へ飛び、着弾の火花が散る。",
+    "en": "Tracers from a fighter jet's wing guns fly into the centre of the screen and spark on impact.",
+    "ko": "전투기 좌우 기관총의 예광탄이 화면 중앙으로 날아가 착탄 불꽃이 튄다.",
+    "zh": "战斗机左右机炮的曳光弹飞向画面中央，命中处火花四溅。"
+   },
+   "tags": [
+    "機銃",
+    "機関砲",
+    "戦闘機",
+    "曳光弾",
+    "射撃",
+    "machine gun",
+    "fighter jet",
+    "tracer",
+    "기관총",
+    "전투기",
+    "机炮",
+    "战斗机"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once",
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 1.6,
+    "min": 1,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "burst",
+     "type": "select",
+     "label": {
+      "ja": "撃つ長さ",
+      "en": "Burst",
+      "ko": "사격 길이",
+      "zh": "射击时长"
+     },
+     "default": "short",
+     "options": [
+      {
+       "value": "short",
+       "label": {
+        "ja": "短い",
+        "en": "Short",
+        "ko": "짧게",
+        "zh": "短"
+       }
+      },
+      {
+       "value": "long",
+       "label": {
+        "ja": "長い",
+        "en": "Long",
+        "ko": "길게",
+        "zh": "长"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 24,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "durationBy": {
+    "param": "burst",
+    "values": {
+     "short": 1.6,
+     "long": 2.4
+    }
+   },
+   "path": "combat/jet-guns",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "combat.jet-missile",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-16",
+   "order": 23,
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.36,
+   "name": {
+    "ja": "ミサイル（戦闘機）",
+    "en": "Jet missile",
+    "ko": "미사일(전투기)",
+    "zh": "导弹（战斗机）"
+   },
+   "desc": {
+    "ja": "戦闘機からミサイルが煙を引いて画面の中央へ飛び、命中して爆発する。",
+    "en": "A missile streaks from the fighter jet into the centre of the screen, trailing smoke, and explodes.",
+    "ko": "전투기에서 미사일이 연기를 끌며 화면 중앙으로 날아가 명중해 폭발한다.",
+    "zh": "导弹拖着烟雾从战斗机飞向画面中央，命中爆炸。"
+   },
+   "tags": [
+    "ミサイル",
+    "爆発",
+    "戦闘機",
+    "発射",
+    "missile",
+    "explosion",
+    "fighter jet",
+    "미사일",
+    "폭발",
+    "导弹",
+    "爆炸"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2.9,
+    "min": 2.9,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "side",
+     "type": "select",
+     "label": {
+      "ja": "発射する側",
+      "en": "Launch side",
+      "ko": "발사 쪽",
+      "zh": "发射方向"
+     },
+     "default": "right",
+     "options": [
+      {
+       "value": "right",
+       "label": {
+        "ja": "右下から",
+        "en": "From lower right",
+        "ko": "오른쪽 아래에서",
+        "zh": "从右下"
+       }
+      },
+      {
+       "value": "left",
+       "label": {
+        "ja": "左下から",
+        "en": "From lower left",
+        "ko": "왼쪽 아래에서",
+        "zh": "从左下"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "heavy": true,
+   "path": "combat/jet-missile",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "scifi.binary-rain",
    "version": 1,
    "status": "test",
