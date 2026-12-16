@@ -35,7 +35,15 @@
       "en": "Make indoor floor plans for investigation scenes from 62 templates, and export player and GM images with an optional token grid.",
       "ko": "조사 장면에 쓸 실내 평면도를 62종의 템플릿으로 만들고, 말 이동용 격자와 함께 플레이어용·GM용 이미지를 내보낼 수 있습니다."
     },
-    "preview": "./assets/img/previews/indoor-map-maker.png"
+    "preview": "./assets/img/previews/indoor-map-maker.png",
+    "gridDescription": {
+      "ja": "室内の間取りを作成",
+      "en": "Create indoor floor plans",
+      "ko": "실내 평면도 만들기"
+    },
+    "gridDetail": {
+      "ja": "室内図を型から作成\nPL用・GM用に画像出力"
+    }
   },
   {
     "id": "text-apng-maker",
@@ -75,7 +83,15 @@
       "en": "Create animated APNG text assets with transparent backgrounds — cut-ins like “Battle Start”, trailer text, and location/time captions.",
       "ko": "‘전투 시작’ 같은 컷인, 트레일러 문장 연출, 장소·시간 자막을 투명 배경의 움직이는 APNG 소재로 만들 수 있습니다."
     },
-    "preview": "./assets/img/previews/text-apng-maker.png"
+    "preview": "./assets/img/previews/text-apng-maker.png",
+    "gridDescription": {
+      "ja": "動く文字素材を作成",
+      "en": "Make animated APNG text",
+      "ko": "움직이는 APNG 글자 만들기"
+    },
+    "gridDetail": {
+      "ja": "文字やテロップを演出\n透過の動くAPNGに"
+    }
   },
   {
     "id": "haikei-motion-maker",
@@ -110,7 +126,15 @@
       "en": "A tool for creating motion background assets for TRPG scenes and visual direction.",
       "ko": "TRPG 배경과 장면 연출에 사용할 모션 소재를 만드는 도구입니다."
     },
-    "preview": "./assets/img/previews/haikei-motion-maker.png"
+    "preview": "./assets/img/previews/haikei-motion-maker.png",
+    "gridDescription": {
+      "ja": "動く背景素材を作成",
+      "en": "Create animated backgrounds",
+      "ko": "움직이는 배경 만들기"
+    },
+    "gridDetail": {
+      "ja": "背景画像に動きを追加\n卓のシーン素材に"
+    }
   },
   {
     "id": "coc-growth-checker",
@@ -124,11 +148,12 @@
     ],
     "legacyKeywords": [
       "ログ解析",
-      "成長"
+      "成長",
+      "CoC 6版/7版 成長チェッカー"
     ],
     "href": "./tools/coc-growth-checker/",
     "name": {
-      "ja": "CoC 6版/7版 成長チェッカー",
+      "ja": "CoC 成長チェッカー",
       "en": "CoC 6e/7e Growth Checker",
       "ko": "CoC 6판/7판 성장 체크 도구"
     },
@@ -137,7 +162,15 @@
       "en": "Extract and organize CoC 6e/7e growth check candidates from session logs according to selected house rules.",
       "ko": "세션 로그에서 CoC 6판·7판의 성장 체크 대상 기능을 하우스 룰별로 추출하고 정리합니다."
     },
-    "preview": "./assets/img/previews/coc-growth-checker.png"
+    "preview": "./assets/img/previews/coc-growth-checker.png",
+    "gridDescription": {
+      "ja": "ログから成長技能を抽出",
+      "en": "Find skills eligible for growth",
+      "ko": "로그에서 성장 기능 찾기"
+    },
+    "gridDetail": {
+      "ja": "ログから対象技能を抽出\n6版・7版の成長を確認"
+    }
   },
   {
     "id": "dice-stat-analyst",
@@ -164,7 +197,15 @@
       "en": "Analyze session logs and review each character’s success rate, criticals, fumbles, and dice roll distribution.",
       "ko": "세션 로그 HTML 또는 텍스트에서 탐사자별 성공률, 크리티컬, 펌블, 주사위 결과 분포를 분석합니다."
     },
-    "preview": "./assets/img/previews/dice-stat-analyst.png"
+    "preview": "./assets/img/previews/dice-stat-analyst.png",
+    "gridDescription": {
+      "ja": "成功率と出目を分析",
+      "en": "Analyze rolls and success rates",
+      "ko": "주사위와 성공률 분석"
+    },
+    "gridDetail": {
+      "ja": "ログから出目を解析\n探索者ごとの成功率も"
+    }
   },
   {
     "id": "session-report-generator",
@@ -190,7 +231,15 @@
       "en": "Generate, edit, and preview session report posts for X/Twitter by entering KP, PL, and PC information.",
       "ko": "KP, PL, PC 정보를 입력해 X/Twitter용 세션 후기 문구를 생성하고 편집하며 미리 볼 수 있습니다."
     },
-    "preview": "./assets/img/previews/session-report-generator.png"
+    "preview": "./assets/img/previews/session-report-generator.png",
+    "gridDescription": {
+      "ja": "卓報告の文章を作成",
+      "en": "Draft session reports",
+      "ko": "세션 후기 작성"
+    },
+    "gridDetail": {
+      "ja": "KP・PL・PC情報を入力\nSNS向けの卓報告に整形"
+    }
   },
   {
     "id": "chat-palette-formatter",
@@ -204,11 +253,12 @@
     ],
     "legacyKeywords": [
       "キャラクター支援",
-      "チャパレ"
+      "チャパレ",
+      "チャットパレット整形ツール"
     ],
     "href": "./tools/chat-palette-formatter/",
     "name": {
-      "ja": "チャットパレット整形ツール",
+      "ja": "チャパレ整形ツール",
       "en": "Chat Palette Formatter",
       "ko": "채팅 팔레트 정리 도구"
     },
@@ -217,7 +267,15 @@
       "en": "A tool for formatting CoC 6e/7e chat palettes into a cleaner and more readable structure.",
       "ko": "CoC 6판·7판 채팅 팔레트를 판별해 읽기 쉬운 형식으로 정리하는 도구입니다."
     },
-    "preview": "./assets/img/previews/chat-palette-formatter.png"
+    "preview": "./assets/img/previews/chat-palette-formatter.png",
+    "gridDescription": {
+      "ja": "チャパレを読みやすく整形",
+      "en": "Format CoC chat palettes",
+      "ko": "CoC 채팅 팔레트 정리"
+    },
+    "gridDetail": {
+      "ja": "6版・7版を自動判定\nチャパレを読みやすく"
+    }
   },
   {
     "id": "chara-sabun-kanri-tool",
@@ -243,7 +301,15 @@
       "en": "A tool for organizing character expression and portrait variations for TRPG sessions and streaming use.",
       "ko": "캐릭터 스탠딩 이미지의 표정과 이미지 차분을 정리해 TRPG 세션이나 방송에서 관리하기 쉽게 만드는 도구입니다."
     },
-    "preview": "./assets/img/previews/chara-sabun-kanri-tool.png"
+    "preview": "./assets/img/previews/chara-sabun-kanri-tool.png",
+    "gridDescription": {
+      "ja": "立ち絵の差分を管理",
+      "en": "Organize portrait variants",
+      "ko": "캐릭터 이미지 차분 관리"
+    },
+    "gridDetail": {
+      "ja": "立ち絵の表情差分を\nセッションや配信用に整理"
+    }
   },
   {
     "id": "gm-charashi-viewer",
@@ -269,7 +335,15 @@
       "en": "A GM/KP support tool for viewing and managing multiple character sheets on one screen.",
       "ko": "KP/GM이 여러 캐릭터 시트를 한 화면에서 확인하고 관리할 수 있는 뷰어입니다."
     },
-    "preview": "./assets/img/previews/gm-charashi-viewer.png"
+    "preview": "./assets/img/previews/gm-charashi-viewer.png",
+    "gridDescription": {
+      "ja": "複数のキャラシを確認",
+      "en": "View multiple character sheets",
+      "ko": "여러 캐릭터 시트 보기"
+    },
+    "gridDetail": {
+      "ja": "複数のキャラシを\nGMが一画面で確認"
+    }
   },
   {
     "id": "npc-data-reader",
@@ -296,7 +370,15 @@
       "en": "A GM/KP support tool for reading NPC data and organizing stats into an easier-to-reference format during sessions.",
       "ko": "NPC 데이터와 능력치 정보를 읽어 세션 중 확인하기 쉬운 형식으로 정리하는 GM/KP용 보조 도구입니다."
     },
-    "preview": "./assets/img/previews/npc-data-reader.png"
+    "preview": "./assets/img/previews/npc-data-reader.png",
+    "gridDescription": {
+      "ja": "NPCの情報を読み取り",
+      "en": "Read and organize NPC data",
+      "ko": "NPC 데이터 읽고 정리"
+    },
+    "gridDetail": {
+      "ja": "NPCのデータを読み取り\n卓中に見やすく整理"
+    }
   },
   {
     "id": "session-log-tool",
@@ -324,7 +406,15 @@
       "ko": "플레이한 세션을 기록하고 감상, 세션 후기, 플레이 완료 목록으로 연결하는 로그 관리 도구입니다."
     },
     "devStage": "testing",
-    "preview": "./assets/img/previews/session-log-tool.png"
+    "preview": "./assets/img/previews/session-log-tool.png",
+    "gridDescription": {
+      "ja": "遊んだ卓を記録・整理",
+      "en": "Track played sessions",
+      "ko": "플레이한 세션 기록"
+    },
+    "gridDetail": {
+      "ja": "遊んだ卓を記録・整理\n履歴から卓報告へ連携"
+    }
   },
   {
     "id": "charamemo-generator",
@@ -351,7 +441,15 @@
       "ko": "Iachara의 캐릭터 정보로 캐릭터 메모와 토큰용 데이터를 생성하는 도구입니다."
     },
     "devStage": "testing",
-    "preview": "./assets/img/previews/charamemo-generator.png"
+    "preview": "./assets/img/previews/charamemo-generator.png",
+    "gridDescription": {
+      "ja": "いあきゃらからメモ作成",
+      "en": "Make notes from Iachara data",
+      "ko": "이아캐라 데이터로 메모 만들기"
+    },
+    "gridDetail": {
+      "ja": "いあきゃらの情報から\nキャラメモやコマを作成"
+    }
   },
   {
     "id": "trpg-hashtag-searcher",
@@ -380,7 +478,15 @@
       "en": "A hashtag search support tool for finding usable hashtags for TRPG livestreams, session reports, scenarios, and related keywords.",
       "ko": "시나리오명, 방송명, 관련 키워드로 TRPG 방송이나 세션 후기에 활용할 해시태그를 찾기 쉽게 도와주는 검색 도구입니다."
     },
-    "preview": "./assets/img/previews/trpg-hashtag-searcher.png"
+    "preview": "./assets/img/previews/trpg-hashtag-searcher.png",
+    "gridDescription": {
+      "ja": "卓報告や配信のタグ検索",
+      "en": "Find TRPG hashtags",
+      "ko": "TRPG 해시태그 찾기"
+    },
+    "gridDetail": {
+      "ja": "シナリオ名や配信名から\n使えるタグを探す"
+    }
   },
   {
     "id": "trpg-three-skills-calculator",
@@ -400,11 +506,12 @@
       "聞き耳",
       "図書館",
       "技能ポイント",
-      "ポイント配分"
+      "ポイント配分",
+      "三大探索技能｜ポイント配分"
     ],
     "href": "./tools/trpg-three-skills-calculator/",
     "name": {
-      "ja": "三大探索技能｜ポイント配分",
+      "ja": "三大探索｜ポイント配分",
       "en": "Three Investigation Skills Point Calculator",
       "ko": "3대 탐사 기능 포인트 계산기"
     },
@@ -413,7 +520,15 @@
       "en": "Calculate the points needed for Spot Hidden, Listen, and Library Use, and their share of occupational and personal interest points in CoC 6e/7e.",
       "ko": "CoC 6판·7판의 관찰력·듣기·자료 조사 목표치에 필요한 기능 포인트와 직업·관심 포인트 사용률을 계산합니다."
     },
-    "preview": "./assets/img/previews/trpg-three-skills-calculator.png"
+    "preview": "./assets/img/previews/trpg-three-skills-calculator.png",
+    "gridDescription": {
+      "ja": "三大探索の必要点を計算",
+      "en": "Calculate skill point costs",
+      "ko": "탐사 기능의 포인트 계산"
+    },
+    "gridDetail": {
+      "ja": "目星・聞き耳・図書館の\n目標値から必要点を計算"
+    }
   },
   {
     "id": "three-skills-occupation-filter",
@@ -432,11 +547,12 @@
       "聞き耳",
       "図書館",
       "三大探索技能",
-      "推奨技能"
+      "推奨技能",
+      "三大探索技能｜職業の選択肢"
     ],
     "href": "./tools/three-skills-occupation-filter/",
     "name": {
-      "ja": "三大探索技能｜職業の選択肢",
+      "ja": "三大探索｜職業の選択",
       "en": "Investigation Skills & Occupation Choices",
       "ko": "3대 탐사 기능과 직업 선택지"
     },
@@ -445,7 +561,15 @@
       "en": "Filter 170 occupation entries by fixed investigation skills and see how requiring more skills narrows the matching choices. Optional skills are excluded.",
       "ko": "170개 직업에서 고정 탐사 기능으로 필터링하고 요구 기능이 늘수록 일치하는 선택지가 어떻게 줄어드는지 비교합니다."
     },
-    "preview": "./assets/img/previews/three-skills-occupation-filter.png"
+    "preview": "./assets/img/previews/three-skills-occupation-filter.png",
+    "gridDescription": {
+      "ja": "三大探索から職業を検索",
+      "en": "Find jobs by three key skills",
+      "ko": "탐사 기능으로 직업 찾기"
+    },
+    "gridDetail": {
+      "ja": "三大探索技能を指定し\n条件に合う職業を探す"
+    }
   },
   {
     "id": "scenario-info-snippet-builder",
@@ -473,7 +597,15 @@
       "ko": "시나리오 정보, 조사 장소, 자료, 기능 성공 정보 등을 CCFOLIA 또는 Discord용으로 정리합니다."
     },
     "devStage": "testing",
-    "preview": "./assets/img/previews/scenario-info-snippet-builder.png"
+    "preview": "./assets/img/previews/scenario-info-snippet-builder.png",
+    "gridDescription": {
+      "ja": "シナリオ情報をカード化",
+      "en": "Format scenario info cards",
+      "ko": "시나리오 정보 카드 만들기"
+    },
+    "gridDetail": {
+      "ja": "シナリオや探索情報を\n卓で使うカードに整形"
+    }
   },
   {
     "id": "kantan-icon-maker",
@@ -500,7 +632,15 @@
       "ko": "캐릭터 스탠딩 PNG 이미지로 TRPG용 1:1 아이콘을 간편하게 만드는 도구입니다."
     },
     "devStage": "mockup",
-    "preview": "./assets/img/previews/kantan-icon-maker.png"
+    "preview": "./assets/img/previews/kantan-icon-maker.png",
+    "gridDescription": {
+      "ja": "立ち絵からアイコン作成",
+      "en": "Turn portraits into icons",
+      "ko": "캐릭터 이미지로 아이콘 만들기"
+    },
+    "gridDetail": {
+      "ja": "キャラの立ち絵PNGから\n正方形のアイコンを作成"
+    }
   },
   {
     "id": "dice-table-tool",
@@ -528,7 +668,15 @@
       "en": "A tool for creating and managing original TRPG dice tables, such as food, drinks, NPC traits, and random events.",
       "ko": "음식, 음료, NPC 특징, 이벤트 등 TRPG에서 사용할 오리지널 주사위 표를 만들고 관리하는 도구입니다."
     },
-    "devStage": "prototype"
+    "devStage": "prototype",
+    "gridDescription": {
+      "ja": "オリジナルのダイス表作成",
+      "en": "Build custom dice tables",
+      "ko": "나만의 주사위 표 만들기"
+    },
+    "gridDetail": {
+      "ja": "イベントやNPC特徴の\nオリジナルダイス表を作る"
+    }
   },
   {
     "id": "chara-libra-tool",
@@ -558,7 +706,15 @@
       "ko": "TRPG 캐릭터의 스탠딩 이미지, 프로필, 기능, 메모 등을 목록으로 정리하고 관리하는 캐릭터 아카이브 도구입니다."
     },
     "devStage": "mockup",
-    "preview": "./assets/img/previews/chara-libra-tool.png"
+    "preview": "./assets/img/previews/chara-libra-tool.png",
+    "gridDescription": {
+      "ja": "キャラの立ち絵と情報を整理",
+      "en": "Organize character profiles",
+      "ko": "캐릭터 프로필 정리"
+    },
+    "gridDetail": {
+      "ja": "立ち絵・プロフィールを\nキャラクター単位で管理"
+    }
   },
   {
     "id": "scenario-dtp-designer",
@@ -583,7 +739,15 @@
       "en": "A DTP support tool for arranging scenario text into a readable layout and preparing it for PDF or distribution-ready formatting.",
       "ko": "시나리오 본문을 읽기 쉬운 레이아웃으로 정리하고 PDF 또는 배포용 텍스트 준비를 돕는 DTP 보조 도구입니다."
     },
-    "devStage": "mockup"
+    "devStage": "mockup",
+    "gridDescription": {
+      "ja": "シナリオ本文の体裁を整える",
+      "en": "Lay out scenario text",
+      "ko": "시나리오 본문 편집"
+    },
+    "gridDetail": {
+      "ja": "シナリオ本文を整えて\n配布・PDF化の下準備"
+    }
   },
   {
     "id": "scenario-pdf-parser",
@@ -608,7 +772,15 @@
       "en": "A tool for parsing scenario PDFs into TXT format for easier copying and pasting.",
       "ko": "시나리오 PDF를 TXT 형식으로 변환해 복사하고 붙여넣기 쉬운 텍스트로 정리하는 도구입니다."
     },
-    "devStage": "mockup"
+    "devStage": "mockup",
+    "gridDescription": {
+      "ja": "シナリオPDFをテキスト化",
+      "en": "Convert scenario PDFs to text",
+      "ko": "시나리오 PDF를 텍스트로 변환"
+    },
+    "gridDetail": {
+      "ja": "シナリオPDFを読み込み\nコピーしやすいTXTに"
+    }
   },
   {
     "id": "obs-trpg-supporter",
@@ -646,6 +818,14 @@
       "ja": "TRPGの録画・配信で使うOBSのブラウザソースを、ルームやPCが変わるたびにまとめて切り替えます。枠・タイトル・名札・休憩画面のオーバーレイも作れます。",
       "en": "Switch the OBS browser sources for TRPG recordings and streams in one go whenever the room or PCs change, and make overlays with frames, titles, name plates and a break screen.",
       "ko": "TRPG 녹화·방송에 쓰는 OBS 브라우저 소스를 룸이나 PC가 바뀔 때마다 한 번에 바꿉니다. 테두리·타이틀·이름표·휴식 화면 오버레이도 만들 수 있습니다."
+    },
+    "gridDescription": {
+      "ja": "OBSの卓配信画面を作成",
+      "en": "Build OBS stream overlays",
+      "ko": "OBS 방송 오버레이 만들기"
+    },
+    "gridDetail": {
+      "ja": "OBSの卓用素材を作成\n配信の表示を一括切替"
     }
   },
   {
@@ -679,6 +859,14 @@
       "ja": "YouTubeのTRPG配信予定を整理し、シナリオ・チャンネル・GM/KP/PL・ハッシュタグから検索、Fav管理する観測ツール構想です。",
       "en": "A future observatory tool for tracking TRPG livestream schedules and filtering by scenario, channel, GM/KP/PL, hashtag, and favorites.",
       "ko": "YouTube TRPG 방송 일정을 정리하고 시나리오, 채널, GM/KP/PL, 해시태그, 즐겨찾기로 검색하는 관측 도구 구상입니다."
+    },
+    "gridDescription": {
+      "ja": "TRPG配信予定を探す",
+      "en": "Find scheduled TRPG streams",
+      "ko": "TRPG 방송 일정 검색"
+    },
+    "gridDetail": {
+      "ja": "TRPG配信予定を検索\n気になる配信を整理"
     }
   },
   {
@@ -711,6 +899,14 @@
       "ja": "BOOTHやPixivなどで見つけたTRPGシナリオを、システム・人数・時間・秘匿有無・テーマなどで整理、検索するデータベース構想です。",
       "en": "A future database concept for organizing TRPG scenarios by system, player count, playtime, hidden handouts, themes, and favorites.",
       "ko": "BOOTH나 Pixiv 등에서 찾은 TRPG 시나리오를 시스템, 인원, 시간, 비공개 핸드아웃, 테마 등으로 정리하고 검색하는 데이터베이스 구상입니다."
+    },
+    "gridDescription": {
+      "ja": "TRPGシナリオを整理",
+      "en": "Organize TRPG scenarios",
+      "ko": "TRPG 시나리오 정리"
+    },
+    "gridDetail": {
+      "ja": "見つけたシナリオを整理\n人数や時間から検索"
     }
   },
   {
@@ -744,6 +940,14 @@
       "ja": "セッション日程、準備タスク、PL連絡、素材確認をまとめる卓準備カレンダー構想です。",
       "en": "A concept for managing session dates, prep tasks, player reminders, and material checks.",
       "ko": "세션 일정, 준비 작업, 플레이어 연락, 소재 확인을 한곳에서 관리하는 세션 준비 캘린더 구상입니다."
+    },
+    "gridDescription": {
+      "ja": "卓の日程と準備を管理",
+      "en": "Track schedules and tasks",
+      "ko": "세션 일정과 준비 관리"
+    },
+    "gridDetail": {
+      "ja": "卓の日程・準備タスクと\n連絡や素材確認を整理"
     }
   },
   {
@@ -780,7 +984,15 @@
       "en": "Pick the house rules your Call of Cthulhu 6th/7th edition table uses from common ones and export them as an image or text for Discord or recruitment posts.",
       "ko": "크툴루의 부름 TRPG 6판·7판에서 사용할 하우스 룰을 자주 쓰는 규칙 중에서 골라 표로 정리하고 Discord나 모집 글에 붙일 이미지·텍스트로 내보낼 수 있습니다."
     },
-    "preview": "./assets/img/previews/house-rule-table.png"
+    "preview": "./assets/img/previews/house-rule-table.png",
+    "gridDescription": {
+      "ja": "卓のハウスルールを表に",
+      "en": "Make a house-rule table",
+      "ko": "하우스 룰 표 만들기"
+    },
+    "gridDetail": {
+      "ja": "6版・7版の卓ルールを\n画像やテキストの表に"
+    }
   },
   {
     "id": "ccfolia-jukebox-maker",
@@ -820,7 +1032,15 @@
       "en": "Build a CCFOLIA jukebox room that works without a GM: click a record to switch to its BGM scene. See how every marker panel links to every scene at a glance.",
       "ko": "레코드를 클릭하면 BGM 장면으로 바뀌는, KP 없이도 쓸 수 있는 코코포리아 주크박스 방을 만들 수 있습니다. 장면과 마커 패널의 연결을 선으로 한눈에 볼 수 있습니다."
     },
-    "preview": "./assets/img/previews/ccfolia-jukebox-maker.png"
+    "preview": "./assets/img/previews/ccfolia-jukebox-maker.png",
+    "gridDescription": {
+      "ja": "ココフォリアのBGM部屋作成",
+      "en": "Build a CCFOLIA jukebox",
+      "ko": "CCFOLIA 주크박스 만들기"
+    },
+    "gridDetail": {
+      "ja": "ココフォリアの曲を整理\nクリックでBGMを切替"
+    }
   },
   {
     "id": "bgm-organizer",
@@ -853,6 +1073,14 @@
       "ja": "TRPGシーンごとにBGM、SE、URL、メモを整理するプランナー構想です。",
       "en": "A planner concept for organizing BGM, sound effects, URLs, and notes by TRPG scene.",
       "ko": "TRPG 장면별로 BGM, 효과음, URL, 메모를 정리하는 플래너 구상입니다."
+    },
+    "gridDescription": {
+      "ja": "場面ごとのBGM・SE整理",
+      "en": "Organize BGM and SFX by scene",
+      "ko": "장면별 BGM·효과음 정리"
+    },
+    "gridDetail": {
+      "ja": "場面ごとのBGM・SEを\nURLやメモと一緒に管理"
     }
   },
   {
@@ -886,6 +1114,14 @@
       "ja": "CCFOLIA上で画面・マーカーパネルの縦横比計算を補助するブックマークレット構想です。",
       "en": "A bookmarklet concept for helping calculate screen and marker-panel aspect ratios in CCFOLIA.",
       "ko": "CCFOLIA에서 화면과 마커 패널의 가로세로 비율 계산을 돕는 북마클릿 구상입니다."
+    },
+    "gridDescription": {
+      "ja": "ココフォリアの縦横比計算",
+      "en": "Calculate CCFOLIA aspect ratios",
+      "ko": "CCFOLIA 가로세로 비율 계산"
+    },
+    "gridDetail": {
+      "ja": "画面・マーカーの\n縦横比をココフォリアで計算"
     }
   }
 ]

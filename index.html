@@ -11,14 +11,13 @@
   <link rel="icon" href="./assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="./assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="stylesheet" href="./assets/css/portal.css?v=20261002-01" />
+  <link rel="stylesheet" href="./assets/css/observatory-ui.css?v=20261214-06" />
+  <link rel="stylesheet" href="./assets/css/orbital-glass.css?v=20261215-14" />
   <script async src="assets/js/analytics.js"></script>
 </head>
 
-<body class="theme-dawn" data-default-theme="dawn">
+<body class="theme-dawn portal-orbital" data-default-theme="dawn">
   <div class="background-space" aria-hidden="true">
-    <div class="stars"></div>
-    <div id="twinkleStars" class="twinkle-stars"></div>
-
     <img
       class="floating-kuma-ufo floating-kuma-ufo-a"
       src="./assets/img/kuma_ufo.png"
@@ -31,54 +30,71 @@
       alt=""
     />
 
-    <div class="nebula nebula-a"></div>
-    <div class="nebula nebula-b"></div>
-    <div class="nebula nebula-c"></div>
-    <div class="orbit-line"></div>
   </div>
 
   <main class="page">
-    <header class="topbar">
+    <header class="topbar" id="portalTopbar">
       <a class="brand-row brand-link" href="./" aria-label="TRPG WEBツール観測所 ホーム">
-        <div class="brand-mark" aria-hidden="true">✦</div>
+        <span class="obs-brand-icon" aria-hidden="true">
+          <img class="obs-brand-dawn" src="./assets/img/observatory-dawn.png" alt="" width="40" height="40" />
+          <img class="obs-brand-deep-space" src="./assets/img/observatory-deep-space.png" alt="" width="40" height="40" />
+        </span>
 
         <div>
           <p class="eyebrow" data-i18n="header.eyebrow">TRPG セッション支援ツール</p>
           <p class="topbar-subtitle" data-i18n="header.subtitle">TRPG WEBツール観測所</p>
+          <p class="obs-mobile-brand" aria-hidden="true">
+            <span>TRPG WEB</span>
+            <strong data-i18n="header.mobileSubtitle">ツール観測所</strong>
+          </p>
         </div>
       </a>
 
-      <div class="topbar-actions">
-        <a class="header-link-button" href="./contact.html" data-i18n="nav.qa">Q&amp;A</a>
+      <div class="topbar-actions" data-obs-ui="portal">
+        <button class="header-link-button obs-info" id="portalInfoToggle" type="button" data-obs-role="link"
+          aria-label="INFORMATIONを開く" data-i18n-aria-label="nav.info"
+          aria-haspopup="dialog" aria-controls="portalIntro">
+          <svg viewBox="1 1 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 10.5v6m0-10h.01" />
+          </svg>
+        </button>
 
-        <a
-          class="header-link-button"
-          href="https://x.com/KumachanSteps"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-i18n="nav.x"
-        >X</a>
-
-        <div id="languageButtons" class="language-buttons" aria-label="Language selection">
-          <button class="language-button is-active" type="button" data-lang="ja" aria-pressed="true">JP</button>
+        <button id="languageButtons" class="language-buttons" type="button"
+          data-obs-role="language-group" data-cycle-language
+          aria-label="表示言語 JP。ENに切り替え">
+          <span class="obs-language-option is-active" data-lang="ja" aria-hidden="true">JP</span>
           <span class="language-divider" aria-hidden="true">|</span>
-          <button class="language-button" type="button" data-lang="en" aria-pressed="false">EN</button>
+          <span class="obs-language-option" data-lang="en" aria-hidden="true">EN</span>
           <span class="language-divider" aria-hidden="true">|</span>
-          <button class="language-button" type="button" data-lang="ko" aria-pressed="false">KR</button>
-        </div>
+          <span class="obs-language-option" data-lang="ko" aria-hidden="true">KR</span>
+        </button>
 
-        <button id="modeToggle" class="mode-button" type="button" aria-label="Deep Spaceモードに切り替え">
-          <span id="modeIcon" aria-hidden="true">☾</span>
-          <span id="modeText">Deep Space</span>
+        <button id="modeToggle" class="mode-button" data-obs-role="primary" type="button" aria-label="Deep Spaceモードに切り替え" aria-describedby="modeCurrent">
+          <span id="modeIcon" aria-hidden="true">
+            <svg class="obs-mode-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.3 14.2A8.5 8.5 0 0 1 9.8 3.7 8.5 8.5 0 1 0 20.3 14.2Z" />
+              <path d="M17.5 4v4m-2-2h4" />
+            </svg>
+            <svg class="obs-mode-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3" />
+            </svg>
+          </span>
+          <span class="obs-visually-hidden">
+            <span id="modeText">Deep Space</span>
+            <span id="modeCurrent">現在: Dawn</span>
+          </span>
         </button>
       </div>
     </header>
 
     <section class="hero-grid">
       <div class="hero-copy">
-        <div class="hero-action-pills">
+        <div class="hero-action-pills" data-obs-ui="portal">
           <a
             class="x-post-pill"
+            data-obs-role="link"
             href="https://twitter.com/intent/tweet?text=TRPG%20WEB%E3%83%84%E3%83%BC%E3%83%AB%E8%A6%B3%E6%B8%AC%E6%89%80%20%E3%82%92%20Post%20%E3%81%99%E3%82%8B&url=https%3A%2F%2Fkumachansteps.github.io%2Ftrpg-web-tools%2F"
             target="_blank"
             rel="noopener noreferrer"
@@ -89,6 +105,7 @@
 
           <a
             class="x-post-pill x-follow-pill"
+            data-obs-role="link"
             href="https://x.com/KumachanSteps"
             target="_blank"
             rel="noopener noreferrer"
@@ -98,12 +115,32 @@
           </a>
         </div>
 
-        <h1 class="hero-title">
-          <span data-i18n="hero.title">TRPG WEBツール観測所</span>
-          <span class="portal-version">v1.03 2026.09.14</span>
-        </h1>
+        <div class="orb-title-row">
+          <h1 class="hero-title obs-hero-title">
+            <span data-i18n="hero.title">TRPG WEBツール観測所</span>
+            <span class="portal-version">v1.03</span>
+          </h1>
+          <div id="portalViewButtons" class="orb-view-buttons" data-obs-ui="portal" role="group"
+            aria-label="ツールの表示形式" data-i18n-aria-label="view.label">
+            <button type="button" data-view="grid" data-obs-role="choice" aria-pressed="true"
+              aria-label="グリッド表示" data-i18n-aria-label="view.grid" aria-controls="toolsGrid">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="4" y="4" width="6" height="6" rx="1" />
+                <rect x="14" y="4" width="6" height="6" rx="1" />
+                <rect x="4" y="14" width="6" height="6" rx="1" />
+                <rect x="14" y="14" width="6" height="6" rx="1" />
+              </svg>
+            </button>
+            <button type="button" data-view="list" data-obs-role="choice" aria-pressed="false"
+              aria-label="リスト表示" data-i18n-aria-label="view.list" aria-controls="toolsGrid">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11" />
+              </svg>
+            </button>
+          </div>
+        </div>
 
-        <p class="lead" data-i18n="hero.lead">ここはTRPGをもっと楽しく手軽に！セッション準備・ログ解析・卓報告・シナリオ整理を支援するツールサイトです。星図のように並ぶツールの中から、ぜひ目的に合うものをお使いください✨</p>
+        <p class="lead obs-home-lead" data-i18n="hero.lead">ここはTRPGをもっと楽しく手軽に！セッション準備・ログ解析・卓報告・シナリオ整理を支援するツールサイトです。星図のように並ぶツールの中から、ぜひ目的に合うものをお使いください✨</p>
       </div>
 
       <aside class="status-summary" aria-label="Tool status summary">
@@ -126,33 +163,38 @@
       </aside>
     </section>
 
-    <section class="filter-panel" aria-label="Tool filters">
+    <section class="filter-panel" data-obs-ui="portal" aria-label="ツールの絞り込み" data-i18n-aria-label="search.filters">
       <div class="filter-row">
         <div class="search-box">
-          <span class="search-mark" aria-hidden="true">⌕</span>
-          <input
-            id="searchInput"
-            class="search-input"
-            type="search"
-            placeholder="ツールを検索..."
-            data-i18n-placeholder="search.placeholder"
-            aria-label="Search tools"
-            autocomplete="off"
-          />
+          <div class="obs-search-field">
+            <span class="search-mark" aria-hidden="true">⌕</span>
+            <input
+              id="searchInput"
+              class="search-input"
+              data-obs-role="field"
+              type="search"
+              placeholder="ツールを検索..."
+              data-i18n-placeholder="search.placeholder"
+              aria-label="ツール検索"
+              data-i18n-aria-label="search.label"
+              autocomplete="off"
+            />
+          </div>
         </div>
 
-        <div id="categoryButtons" class="category-buttons" aria-label="Tool categories">
-          <button class="category-button is-active" type="button" data-category="all" data-i18n="categories.all" aria-pressed="true">すべて</button>
-          <button class="category-button" type="button" data-category="preSession" data-i18n="categories.preSession" aria-pressed="false">卓前</button>
-          <button class="category-button" type="button" data-category="duringSession" data-i18n="categories.duringSession" aria-pressed="false">卓中</button>
-          <button class="category-button" type="button" data-category="postSession" data-i18n="categories.postSession" aria-pressed="false">卓後</button>
-          <button class="category-button" type="button" data-category="gmSupport" data-i18n="categories.gmSupport" aria-pressed="false">GM支援</button>
-          <button class="category-button" type="button" data-category="plSupport" data-i18n="categories.plSupport" aria-pressed="false">PL支援</button>
+        <div id="categoryButtons" class="category-buttons" role="group" aria-label="ツールのカテゴリ" data-i18n-aria-label="categories.label">
+          <button class="category-button is-active" type="button" data-category="all" data-obs-role="choice" aria-pressed="true">ALL</button>
+          <button class="category-button" type="button" data-category="preSession" data-obs-role="choice" data-i18n="filterLabels.preSession" data-i18n-aria-label="categories.preSession" aria-pressed="false">卓前</button>
+          <button class="category-button" type="button" data-category="duringSession" data-obs-role="choice" data-i18n="filterLabels.duringSession" data-i18n-aria-label="categories.duringSession" aria-pressed="false">卓中</button>
+          <button class="category-button" type="button" data-category="postSession" data-obs-role="choice" data-i18n="filterLabels.postSession" data-i18n-aria-label="categories.postSession" aria-pressed="false">卓後</button>
+          <button class="category-button" type="button" data-category="gmSupport" data-obs-role="choice" data-i18n="filterLabels.gmSupport" data-i18n-aria-label="categories.gmSupport" aria-pressed="false">GM支援</button>
+          <button class="category-button" type="button" data-category="plSupport" data-obs-role="choice" data-i18n="filterLabels.plSupport" data-i18n-aria-label="categories.plSupport" aria-pressed="false">PL支援</button>
         </div>
       </div>
+      <p id="portalResults" class="obs-results" role="status"></p>
     </section>
 
-    <section id="toolsGrid" class="tools-grid" aria-label="Tool list"></section>
+    <section id="toolsGrid" class="tools-grid" data-view="grid" aria-label="Tool list"></section>
 
     <section class="portal-info-section" aria-label="Portal information">
       <details class="portal-info-card" open>
@@ -230,12 +272,17 @@
       </details>
     </section>
 
-    <section class="site-links-section" aria-label="Site links">
-      <a href="./changelog.html" data-i18n="siteLinks.changelog">更新履歴</a>
-      <a href="./contact.html" data-i18n="siteLinks.contact">Q&amp;A・不具合報告・要望</a>
-      <a href="./privacy.html" data-i18n="siteLinks.privacy">プライバシー</a>
-      <a href="./terms.html" data-i18n="siteLinks.terms">利用規約・免責事項</a>
-    </section>
+    <nav class="site-links-section orb-footer-links" data-obs-ui="portal" aria-label="サイト案内" data-i18n-aria-label="siteLinks.label">
+      <div class="orb-footer-row">
+        <a href="./faq.html" data-obs-role="link" data-i18n="nav.qa">Q&amp;A</a>
+        <a href="./contact.html" data-obs-role="link" data-i18n="siteLinks.feedback">不具合報告・要望</a>
+        <a href="./changelog.html" data-obs-role="link" data-i18n="siteLinks.changelog">更新履歴</a>
+      </div>
+      <div class="orb-footer-row">
+        <a href="./privacy.html" data-obs-role="link" data-i18n="siteLinks.privacy">プライバシー</a>
+        <a href="./terms.html" data-obs-role="link" data-i18n="siteLinks.terms">利用規約・免責事項</a>
+      </div>
+    </nav>
 
     <footer>
       <p data-i18n="footer.copy">© TRPG WEBツール観測所 / Created for TRPG Session Support</p>
@@ -243,8 +290,43 @@
     </footer>
   </main>
 
-  <script src="./assets/js/i18n.js?v=20261001-01"></script>
-  <script src="./assets/js/language.js?v=20261001-01"></script>
-  <script src="./assets/js/portal.js?v=20261002-01"></script>
+  <dialog id="portalIntro" class="obs-intro" data-obs-ui="portal" aria-labelledby="portalIntroTitle">
+    <form method="dialog" class="obs-intro-layout">
+      <header class="obs-intro-header">
+        <div>
+          <h2 id="portalIntroTitle">INFORMATION</h2>
+          <p data-i18n="hero.title">TRPG WEBツール観測所</p>
+        </div>
+        <button class="obs-intro-close" type="submit" data-obs-role="link"
+          aria-label="閉じる" data-i18n-aria-label="intro.close" autofocus>×</button>
+      </header>
+      <div class="obs-intro-content">
+        <p class="obs-intro-lead" data-i18n="hero.lead">ここはTRPGをもっと楽しく手軽に！セッション準備・ログ解析・卓報告・シナリオ整理を支援するツールサイトです。星図のように並ぶツールの中から、ぜひ目的に合うものをお使いください✨</p>
+        <dl class="obs-intro-uses">
+          <div>
+            <dt data-i18n="intro.prepare">卓の準備</dt>
+            <dd data-i18n="intro.prepareDetail">室内図や、動く背景・文字素材を作れます。</dd>
+          </div>
+          <div>
+            <dt data-i18n="intro.play">セッション中</dt>
+            <dd data-i18n="intro.playDetail">チャットパレットを整えたり、ダイスの結果を集計したりできます。</dd>
+          </div>
+          <div>
+            <dt data-i18n="intro.after">卓が終わったら</dt>
+            <dd data-i18n="intro.afterDetail">セッションログを整理し、卓報告の文章を作れます。</dd>
+          </div>
+        </dl>
+        <p class="obs-intro-hint" data-i18n="intro.find">一覧では、作りたいものを検索するか「卓前」「卓中」「卓後」などで絞り込めます。</p>
+      </div>
+      <footer class="obs-intro-footer">
+        <a href="./faq.html" data-obs-role="link" data-i18n="nav.qa">Q&amp;A</a>
+        <button type="submit" data-obs-role="primary" data-i18n="intro.browse">ツール一覧を見る</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="./assets/js/i18n.js?v=20261215-14"></script>
+  <script src="./assets/js/language.js?v=20261214-05"></script>
+  <script src="./assets/js/portal.js?v=20261215-10"></script>
 </body>
 </html>

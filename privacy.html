@@ -14,208 +14,46 @@
 
   <link rel="icon" href="./assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="./assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./assets/css/portal.css?v=20260513-12" />
+  <link rel="stylesheet" href="./assets/css/portal.css?v=20261002-01" />
 
-  <style>
-    .subpage {
-      position: relative;
-      z-index: 1;
-      width: min(980px, calc(100% - 48px));
-      margin: 0 auto;
-      padding: 24px 0 56px;
-    }
-
-    .subpage-header,
-    .subpage-card {
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      background: var(--card);
-      box-shadow: var(--shadow-soft);
-      backdrop-filter: blur(22px);
-    }
-
-    .subpage-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-      padding: 18px 22px;
-    }
-
-    .subpage-brand {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .subpage-brand-title {
-      margin: 0;
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 950;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .subpage-brand-subtitle {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .subpage-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .subpage-nav a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 38px;
-      padding: 8px 13px;
-      border: 1px solid var(--border-bright);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 900;
-      text-decoration: none;
-    }
-
-    .subpage-hero {
-      margin: 30px 0 24px;
-    }
-
-    .subpage-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding: 8px 15px;
-      border: 1px solid rgba(139, 211, 255, 0.24);
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.88rem;
-      font-weight: 900;
-    }
-
-    .subpage h1 {
-      margin: 0;
-      color: var(--text);
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      line-height: 1.05;
-      letter-spacing: -0.055em;
-    }
-
-    .subpage-lead {
-      max-width: 780px;
-      margin: 16px 0 0;
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.8;
-    }
-
-    .subpage-card {
-      padding: 24px;
-    }
-
-    .policy-section + .policy-section {
-      margin-top: 24px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(226, 232, 240, 0.12);
-    }
-
-    .policy-section h2 {
-      margin: 0 0 10px;
-      color: var(--text);
-      font-size: 1.15rem;
-    }
-
-    .policy-section p,
-    .policy-section li {
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .policy-section p {
-      margin: 0;
-    }
-
-    .policy-section p + p {
-      margin-top: 10px;
-    }
-
-    .policy-section ul {
-      margin: 10px 0 0;
-      padding-left: 1.2em;
-    }
-
-    .subpage-footer {
-      margin-top: 28px;
-      color: var(--muted-2);
-      text-align: center;
-      font-size: 0.86rem;
-    }
-
-    @media (max-width: 680px) {
-      .subpage {
-        width: min(100% - 24px, 980px);
-      }
-
-      .subpage-header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .subpage-nav {
-        width: 100%;
-      }
-
-      .subpage-nav a {
-        flex: 1;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/css/observatory-ui.css?v=20261214-06" />
+  <link rel="stylesheet" href="./assets/css/orbital-glass.css?v=20261215-14" />
+  <link rel="stylesheet" href="./assets/css/portal-support.css?v=20261215-18" />
+  <script defer src="./assets/js/portal-support.js?v=20261215-16"></script>
 </head>
 
-<body class="theme-dawn">
-  <div class="background-space" aria-hidden="true">
-    <div class="stars"></div>
-    <div class="nebula nebula-a"></div>
-    <div class="nebula nebula-b"></div>
-    <div class="nebula nebula-c"></div>
-    <div class="orbit-line"></div>
-  </div>
-
-  <main class="subpage">
-    <header class="subpage-header">
-      <a class="subpage-brand" href="./">
-        <p class="subpage-brand-title">TRPG WEBツール観測所</p>
-        <p class="subpage-brand-subtitle">プライバシー・localStorage・データ保存方針</p>
+<body class="theme-dawn portal-orbital portal-support">
+  <div class="background-space" aria-hidden="true"></div>
+  <main class="page support-split">
+    <header class="support-header" data-obs-ui="portal">
+      <a class="support-brand" href="./" aria-label="TRPG WEBツール観測所 ホーム">
+        <span class="obs-brand-icon" aria-hidden="true">
+          <img class="obs-brand-dawn" src="./assets/img/observatory-dawn.png" alt="" width="40" height="40" />
+          <img class="obs-brand-deep-space" src="./assets/img/observatory-deep-space.png" alt="" width="40" height="40" />
+        </span>
+        <span><span class="support-brand-prefix">TRPG WEB</span><strong>ツール観測所</strong></span>
       </a>
-
-      <nav class="subpage-nav" aria-label="Subpage navigation">
-        <a href="./">Home</a>
-        <a href="./changelog.html">Changelog</a>
-        <a href="./contact.html">Q&amp;A</a>
-        <a href="./terms.html">Terms</a>
-      </nav>
+      <a class="support-home" href="./" data-obs-role="link">トップへ</a>
     </header>
 
-    <section class="subpage-hero">
-      <div class="subpage-label">✦ Privacy</div>
+    <section class="support-intro">
       <h1>プライバシー</h1>
       <p class="subpage-lead">
         本ページでは、TRPG WEBツール観測所におけるデータの扱い、localStorageの利用、アクセス解析について説明します。
       </p>
     </section>
 
+    <nav class="support-contents" aria-labelledby="privacy-contents-title">
+      <h2 id="privacy-contents-title">このページの項目</h2>
+      <a href="#basic">基本方針</a>
+      <a href="#browser-storage">ブラウザ内の保存</a>
+      <a href="#analytics">アクセス解析</a>
+      <a href="#private-data">入力データと秘匿情報</a>
+      <a href="#external-links">外部サービス</a>
+    </nav>
+
     <section class="subpage-card">
-      <section class="policy-section">
+      <section class="policy-section" id="basic">
         <h2>基本方針</h2>
         <p>
           TRPG WEBツール観測所は、TRPGセッション準備やログ整理を補助するための個人制作Webツール集です。
@@ -227,10 +65,11 @@
         </p>
       </section>
 
-      <section class="policy-section">
+      <section class="policy-section" id="browser-storage">
         <h2>localStorage について</h2>
         <p>
-          一部のツールでは、入力内容、表示設定、お気に入り、履歴などをブラウザの localStorage に保存する場合があります。
+          観測所では、テーマ、表示言語、グリッド／リスト、初回案内の表示状態をブラウザに保存します。
+          一部のツールでは、入力内容、お気に入り、履歴などもブラウザの localStorage に保存する場合があります。
         </p>
         <ul>
           <li>保存内容は、利用中のブラウザ内に保存されます。</li>
@@ -240,7 +79,7 @@
         </ul>
       </section>
 
-      <section class="policy-section">
+      <section class="policy-section" id="analytics">
         <h2>アクセス解析について</h2>
         <p>
           本サイトでは、利用状況の把握や改善のために Google Analytics などのアクセス解析を使用する場合があります。
@@ -251,7 +90,7 @@
         </p>
       </section>
 
-      <section class="policy-section">
+      <section class="policy-section" id="private-data">
         <h2>入力データ・秘匿情報について</h2>
         <p>
           TRPGのセッションログ、キャラクター情報、シナリオ情報、秘匿HO、ネタバレを含む情報を扱う場合は、利用者自身の判断で入力してください。
@@ -259,7 +98,7 @@
         </p>
       </section>
 
-      <section class="policy-section">
+      <section class="policy-section" id="external-links">
         <h2>外部サービスへのリンク</h2>
         <p>
           本サイトには、X、YouTube、Google Sheets、いあきゃら、CCFOLIA、BOOTH、Pixivなど外部サービスへのリンクや連携を想定したツールが含まれる場合があります。
@@ -268,8 +107,14 @@
       </section>
     </section>
 
-    <footer class="subpage-footer">
-      © TRPG WEBツール観測所 / Created for TRPG Session Support
+    <footer class="support-footer">
+      <nav class="support-links" data-obs-ui="portal" aria-label="ほかの案内ページ">
+        <a href="./faq.html" data-obs-role="link">Q&amp;A</a>
+        <a href="./contact.html" data-obs-role="link">不具合報告・要望</a>
+        <a href="./changelog.html" data-obs-role="link">更新履歴</a>
+        <a href="./terms.html" data-obs-role="link">利用規約・免責事項</a>
+      </nav>
+      <p>© TRPG WEBツール観測所 / Created for TRPG Session Support</p>
     </footer>
   </main>
 </body>

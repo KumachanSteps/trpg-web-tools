@@ -1,0 +1,436 @@
+.portal-orbital {
+  --orb-sky-mobile: url("../sky/DeepSpace_Background.svg");
+  --orb-sky-wide: url("../sky/DeepSpace_Header.svg");
+  --orb-card-top: #192e48;
+  --orb-card-base: #0d172c;
+  --orb-card-line: #607da8;
+  --orb-card-muted: #b6c4d9;
+  --orb-card-accent: #92beff;
+  --orb-card-focus: #ffe5a8;
+}
+
+.portal-orbital.theme-dawn {
+  --orb-sky-mobile: url("../sky/Dawn_Background.svg");
+  --orb-sky-wide: url("../sky/Dawn_Header.svg");
+  --orb-card-top: #2a3555;
+  --orb-card-base: #1b223c;
+  --orb-card-line: #8079ad;
+  --orb-card-muted: #c3cde6;
+  --orb-card-accent: #ffe2a1;
+  --orb-card-focus: #97deff;
+}
+
+.portal-orbital .background-space {
+  background:
+    linear-gradient(to bottom, transparent 32%, var(--space-bg)) center top / 100% max(436px, 38.9vw) no-repeat,
+    var(--orb-sky-wide) center top / max(100%, 1120px) auto no-repeat,
+    var(--space-bg);
+}
+
+.portal-orbital .background-space::before,
+.portal-orbital .background-space::after {
+  right: auto;
+  width: clamp(105px, 31vw, 223px);
+  height: 7px;
+  background:
+    radial-gradient(ellipse 6px 3.5px at 6px 50%, #fff 44%, var(--orb-card-accent) 73%, transparent),
+    linear-gradient(90deg, #fff 7%, var(--orb-card-accent) 32%, transparent 100%) left center / 100% 1.8px no-repeat;
+  filter: drop-shadow(0 0 2px #fff8) drop-shadow(0 0 5px var(--orb-card-accent));
+  transform-origin: 6px 50%;
+  animation-name: orbital-meteor-flight;
+  animation-timing-function: linear;
+}
+
+.portal-orbital .background-space::before {
+  --orb-meteor-travel: clamp(260px, 75vw, 980px);
+  top: 35px;
+  left: 94%;
+  animation-duration: 13s;
+  animation-delay: 1.2s;
+}
+
+.portal-orbital .background-space::after {
+  --orb-meteor-travel: clamp(190px, 56vw, 730px);
+  top: 30px;
+  left: 72%;
+  width: clamp(72px, 22vw, 156px);
+  animation-duration: 21s;
+  animation-delay: 6.4s;
+}
+
+@keyframes orbital-meteor-flight {
+  0% {
+    opacity: 0;
+    transform: rotate(-25deg) scaleX(0.25);
+  }
+
+  2% {
+    opacity: 1;
+    transform: translate3d(calc(var(--orb-meteor-travel) * -0.21), calc(var(--orb-meteor-travel) * 0.098), 0)
+      rotate(-25deg) scaleX(0.85);
+  }
+
+  6% {
+    opacity: 0.85;
+    transform: translate3d(calc(var(--orb-meteor-travel) * -0.63), calc(var(--orb-meteor-travel) * 0.294), 0)
+      rotate(-25deg);
+  }
+
+  9.5%, 100% {
+    opacity: 0;
+    transform: translate3d(calc(-1 * var(--orb-meteor-travel)), calc(var(--orb-meteor-travel) * 0.466), 0)
+      rotate(-25deg) scaleX(1.08);
+  }
+}
+
+.orb-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.orb-title-row .obs-hero-title {
+  display: block;
+  min-width: 0;
+  white-space: normal;
+}
+
+.page .orb-view-buttons[data-obs-ui="portal"] {
+  display: flex;
+  flex: none;
+  gap: 7px;
+  padding: 5px;
+  border: 1px solid var(--obs-line);
+  border-radius: 13px;
+}
+
+body .page .orb-view-buttons[data-obs-ui="portal"] button[data-obs-role] {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+.orb-view-buttons svg {
+  width: 20px;
+  height: 20px;
+}
+
+.page .orb-footer-links[data-obs-ui="portal"] {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.orb-footer-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+body .page .orb-footer-row [data-obs-role] {
+  padding-inline: clamp(8px, 2.6vw, 16px);
+  font-size: clamp(0.75rem, 3.1vw, 0.875rem);
+}
+
+.portal-orbital #toolsGrid .tool-card:not(.tool-card-placeholder) {
+  gap: 8px;
+  align-items: center;
+  padding: 18px 14px 16px;
+  border: 1px solid var(--orb-card-line);
+  border-radius: 17px;
+  background: linear-gradient(135deg, var(--orb-card-top), var(--orb-card-base));
+  box-shadow: none;
+  backdrop-filter: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.portal-orbital #toolsGrid .tool-card::before,
+.portal-orbital #toolsGrid .tool-card::after {
+  content: none;
+}
+
+.portal-orbital #toolsGrid .tool-card.is-disabled {
+  opacity: 1;
+  filter: none;
+}
+
+.portal-orbital #toolsGrid .tool-card-top {
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+
+.portal-orbital #toolsGrid[data-view="grid"] .tool-card-top {
+  flex-direction: row;
+  justify-content: center;
+}
+
+.portal-orbital #toolsGrid[data-view="grid"] .status-badge {
+  order: -1;
+  min-width: 0;
+  padding-inline: 6px;
+  line-height: 1.3;
+}
+
+.portal-orbital #toolsGrid .orbital-tool-icon {
+  position: relative;
+  width: clamp(54px, 17vw, 76px);
+  height: auto;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 0;
+  background: var(--orb-icon-deep) center / contain no-repeat;
+  box-shadow: none;
+}
+
+.portal-orbital.theme-dawn #toolsGrid .orbital-tool-icon {
+  background-image: var(--orb-icon-dawn);
+}
+
+.orbital-tool-icon::after {
+  content: "";
+  position: absolute;
+  top: -3.5%;
+  right: 3.5%;
+  width: 39%;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(ellipse 50% 10% at center, #fff 13%, var(--orb-card-accent) 42%, transparent 100%),
+    radial-gradient(ellipse 9% 50% at center, #fff 13%, var(--orb-card-accent) 42%, transparent 100%),
+    radial-gradient(circle at center, #fff 6%, var(--orb-card-accent) 22%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  animation: orbital-icon-sparkle var(--orb-sparkle-period, 18s) ease-in-out var(--orb-sparkle-offset, 0s) infinite;
+}
+
+@keyframes orbital-icon-sparkle {
+  0%, 69%, 85%, 100% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+
+  73% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+
+  78% {
+    opacity: 0.2;
+    transform: scale(0.65);
+  }
+
+  80% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+}
+
+.portal-orbital #toolsGrid .tool-card h2 {
+  font-size: clamp(0.91rem, 2.9vw, 1.13rem);
+  line-height: 1.4;
+}
+
+.portal-orbital #toolsGrid .tool-badges {
+  justify-content: center;
+  margin-bottom: 0;
+}
+
+.portal-orbital #toolsGrid .tool-description {
+  align-self: stretch;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--orb-card-line) 60%, transparent);
+  color: var(--orb-card-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.portal-orbital #toolsGrid[data-view="grid"] .orb-grid-description {
+  min-height: calc(2lh + 9px);
+  flex: none;
+  text-wrap: balance;
+}
+
+.orb-grid-detail {
+  display: none;
+}
+
+.portal-orbital #toolsGrid[data-view="grid"] .orb-grid-description + .tool-description,
+.portal-orbital #toolsGrid[data-view="list"] .orb-grid-description {
+  display: none;
+}
+
+.portal-orbital #toolsGrid[data-view="list"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.portal-orbital #toolsGrid[data-view="list"] .tool-card:not(.tool-card-placeholder) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "icon title"
+    "icon tags"
+    "icon description"
+    "icon link";
+  align-items: start;
+  min-height: 0;
+  gap: 4px 12px;
+  text-align: start;
+}
+
+.portal-orbital #toolsGrid[data-view="list"] .tool-card-top { grid-area: icon; }
+.portal-orbital #toolsGrid[data-view="list"] .tool-card h2 { grid-area: title; }
+.portal-orbital #toolsGrid[data-view="list"] .tool-badges { grid-area: tags; justify-content: flex-start; }
+
+.portal-orbital #toolsGrid[data-view="list"] .tool-description {
+  grid-area: description;
+  padding-top: 0;
+  border: 0;
+}
+
+.portal-orbital #toolsGrid[data-view="list"] .open-text { grid-area: link; }
+
+@media (min-width: 980px) {
+  .portal-orbital #toolsGrid[data-view="list"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.portal-orbital #toolsGrid .open-text {
+  margin-top: 0;
+  color: var(--orb-card-accent);
+  text-shadow: none;
+}
+
+.portal-orbital #toolsGrid a.tool-card:focus-visible {
+  outline: 3px solid var(--orb-card-focus);
+  outline-offset: 3px;
+}
+
+.portal-orbital #toolsGrid .tool-card:not(.is-disabled):is(:hover, :active) {
+  transform: none;
+}
+
+.portal-orbital #toolsGrid .tool-card:not(.is-disabled) .tool-icon {
+  transform: none;
+}
+
+.portal-orbital #toolsGrid .tool-preview-popup {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portal-orbital #toolsGrid .tool-card:not(.is-disabled):hover {
+    border-color: var(--orb-card-accent);
+    transform: translateY(-2px);
+  }
+}
+
+@media (min-width: 681px) and (hover: hover) and (pointer: fine) {
+  .portal-orbital #toolsGrid .tool-card:not(.is-disabled):hover .tool-preview-popup {
+    display: block;
+  }
+}
+
+@media (max-width: 680px) {
+  .portal-orbital #portalTopbar {
+    margin-bottom: 20px;
+  }
+
+  .portal-orbital .page .filter-panel[data-obs-ui="portal"],
+  .portal-orbital #toolsGrid {
+    margin-top: 10px;
+  }
+
+  .orb-title-row .obs-hero-title {
+    font-size: clamp(1.15rem, 5.6vw, 1.8rem);
+  }
+
+  .orb-title-row .portal-version {
+    display: none;
+  }
+
+  .portal-orbital .background-space {
+    background-image:
+      linear-gradient(to bottom, transparent 32%, var(--space-bg)),
+      var(--orb-sky-mobile);
+    background-size: 100% 71vw, 100% auto;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-color: var(--space-bg);
+  }
+
+  .portal-orbital #toolsGrid .tool-card:not(.tool-card-placeholder) {
+    padding: 12px 9px;
+  }
+
+  .portal-orbital #toolsGrid[data-view="grid"] .tool-card:not(.tool-card-placeholder) {
+    padding-block: 26px 5px;
+  }
+
+  .portal-orbital #toolsGrid[data-view="grid"] .tool-card-top {
+    position: static;
+    justify-content: center;
+  }
+
+  .portal-orbital #toolsGrid[data-view="grid"] .status-badge {
+    position: absolute;
+    z-index: 1;
+    top: 7px;
+    left: 8px;
+    padding: 2px 5px;
+    font-size: 0.56rem;
+    line-height: 1.2;
+  }
+
+  .portal-orbital #toolsGrid .tool-description {
+    display: block;
+    flex: none;
+    font-size: 0.75rem;
+  }
+}
+
+@media (390px <= width <= 680px) {
+  .orb-grid-description:has(.orb-grid-detail) .orb-grid-summary {
+    display: none;
+  }
+
+  .orb-grid-description .orb-grid-detail {
+    display: block;
+    white-space: pre-line;
+    text-wrap: wrap;
+  }
+}
+
+@media (max-width: 309px) {
+  .portal-orbital #toolsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-orbital .background-space::before,
+  .portal-orbital .background-space::after,
+  .portal-orbital .floating-kuma-ufo,
+  .orbital-tool-icon::after,
+  .portal-orbital #toolsGrid .tool-card:not(.tool-card-placeholder) {
+    animation: none;
+    transition: none;
+  }
+
+  .portal-orbital #toolsGrid .tool-card:not(.is-disabled):hover {
+    transform: none;
+  }
+}

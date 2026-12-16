@@ -11,6 +11,7 @@ window.TRPG_PORTAL_I18N = {
       header: {
         eyebrow: "TRPG セッション支援ツール",
         subtitle: "TRPG WEBツール観測所",
+        mobileSubtitle: "ツール観測所",
       },
       hero: {
         label: "自作TRPG Webツール集",
@@ -23,9 +24,26 @@ window.TRPG_PORTAL_I18N = {
       nav: {
         qa: "Q&A",
         x: "X",
+        info: "INFORMATIONを開く",
+        cycleLanguage: "表示言語 {current}。{next}に切り替え",
       },
+      intro: {
+        close: "閉じる",
+        prepare: "卓の準備",
+        prepareDetail: "室内図や、動く背景・文字素材を作れます。",
+        play: "セッション中",
+        playDetail: "チャットパレットを整えたり、ダイスの結果を集計したりできます。",
+        after: "卓が終わったら",
+        afterDetail: "セッションログを整理し、卓報告の文章を作れます。",
+        find: "一覧では、作りたいものを検索するか「卓前」「卓中」「卓後」などで絞り込めます。",
+        browse: "ツール一覧を見る",
+      },
+      view: { label: "ツールの表示形式", grid: "グリッド表示", list: "リスト表示" },
       search: {
         placeholder: "ツールを検索...",
+        label: "ツール検索",
+        filters: "ツールの絞り込み",
+        results: "検索結果 {count}件",
       },
       status: {
         available: "使用可能",
@@ -33,8 +51,10 @@ window.TRPG_PORTAL_I18N = {
         preparing: "公開準備中",
         idea: "アイデア",
       },
+      filterLabels: { preSession: "卓前", duringSession: "卓中", postSession: "卓後", gmSupport: "GM支援", plSupport: "PL支援" },
       categories: {
         all: "すべて",
+        label: "ツールのカテゴリ",
         preSession: "卓前",
         duringSession: "卓中",
         postSession: "卓後",
@@ -47,6 +67,7 @@ window.TRPG_PORTAL_I18N = {
         switchToDeepSpace: "Deep Space",
         ariaToDawn: "Dawnモードに切り替え",
         ariaToDeepSpace: "Deep Spaceモードに切り替え",
+        current: "現在: {theme}",
       },
       toolAction: {
         open: "ツールを開く →",
@@ -56,6 +77,7 @@ window.TRPG_PORTAL_I18N = {
       empty: {
         title: "該当するツールがありません",
         text: "検索キーワードまたはカテゴリ条件に一致するツールが見つかりませんでした。",
+        resetHint: "検索欄を空にするか、カテゴリの「ALL」を選んでください。",
       },
       dev: {
         filter: "DEVのみ",
@@ -110,6 +132,8 @@ window.TRPG_PORTAL_I18N = {
         },
       },
       siteLinks: {
+        label: "サイト案内",
+        feedback: "不具合報告・要望",
         changelog: "更新履歴",
         contact: "Q&A・不具合報告・要望",
         privacy: "プライバシー",
@@ -130,6 +154,7 @@ window.TRPG_PORTAL_I18N = {
       header: {
         eyebrow: "TRPG SESSION SUPPORT TOOLS",
         subtitle: "TRPG Web Tools Observatory",
+        mobileSubtitle: "Tools Observatory",
       },
       hero: {
         label: "Custom TRPG Web Tool Suite",
@@ -142,9 +167,26 @@ window.TRPG_PORTAL_I18N = {
       nav: {
         qa: "Q&A",
         x: "X",
+        info: "Open information",
+        cycleLanguage: "Display language {current}. Switch to {next}",
       },
+      intro: {
+        close: "Close",
+        prepare: "Prepare for a session",
+        prepareDetail: "Make indoor maps, animated backgrounds, and animated text assets.",
+        play: "During a session",
+        playDetail: "Format chat palettes or tally dice results.",
+        after: "After a session",
+        afterDetail: "Organize session logs and draft a session report.",
+        find: "Search for what you want to make, or filter the list by when you need it.",
+        browse: "Browse tools",
+      },
+      view: { label: "Tool view", grid: "Grid view", list: "List view" },
       search: {
         placeholder: "Search tools...",
+        label: "Search tools",
+        filters: "Tool filters",
+        results: "Results: {count}",
       },
       status: {
         available: "Available",
@@ -152,8 +194,10 @@ window.TRPG_PORTAL_I18N = {
         preparing: "Preparing",
         idea: "Idea",
       },
+      filterLabels: { preSession: "Before", duringSession: "During", postSession: "After", gmSupport: "GM", plSupport: "PL" },
       categories: {
         all: "All",
+        label: "Tool categories",
         preSession: "Before Session",
         duringSession: "During Session",
         postSession: "After Session",
@@ -166,6 +210,7 @@ window.TRPG_PORTAL_I18N = {
         switchToDeepSpace: "Deep Space",
         ariaToDawn: "Switch to dawn mode",
         ariaToDeepSpace: "Switch to deep space mode",
+        current: "Now: {theme}",
       },
       toolAction: {
         open: "Open Tool →",
@@ -175,6 +220,7 @@ window.TRPG_PORTAL_I18N = {
       empty: {
         title: "No tools found",
         text: "Search keyword or category filter did not match any tool.",
+        resetHint: "Clear the search field or select the ALL category.",
       },
       dev: {
         filter: "DEV only",
@@ -229,6 +275,8 @@ window.TRPG_PORTAL_I18N = {
         },
       },
       siteLinks: {
+        label: "Site information",
+        feedback: "Feedback",
         changelog: "Changelog",
         contact: "Q&A / Bug Reports / Requests",
         privacy: "Privacy",
@@ -249,6 +297,7 @@ window.TRPG_PORTAL_I18N = {
       header: {
         eyebrow: "TRPG 세션 지원 도구",
         subtitle: "TRPG 웹 도구 관측소",
+        mobileSubtitle: "도구 관측소",
       },
       hero: {
         label: "직접 만든 TRPG 웹 도구 모음",
@@ -258,16 +307,35 @@ window.TRPG_PORTAL_I18N = {
         lead:
           "TRPG를 더 즐겁고 간편하게! 세션 준비, 로그 분석, 세션 후기 작성, 시나리오 정리를 지원하는 도구 사이트입니다. 별자리처럼 펼쳐진 도구 중 목적에 맞는 도구를 이용해 보세요 ✨",
       },
-      nav: { qa: "Q&A", x: "X" },
-      search: { placeholder: "도구 검색..." },
+      nav: { qa: "Q&A", x: "X", info: "이용 안내 열기", cycleLanguage: "표시 언어 {current}. {next}(으)로 전환" },
+      intro: {
+        close: "닫기",
+        prepare: "세션 준비",
+        prepareDetail: "실내 지도와 움직이는 배경 및 글자 소재를 만들 수 있어요.",
+        play: "세션 중",
+        playDetail: "채팅 팔레트를 정리하거나 주사위 결과를 집계할 수 있어요.",
+        after: "세션 후",
+        afterDetail: "세션 로그를 정리하고 후기에 쓸 글을 만들 수 있어요.",
+        find: "만들고 싶은 것을 검색하거나 세션 전·중·후 등의 조건으로 도구를 찾아보세요.",
+        browse: "도구 목록 보기",
+      },
+      view: { label: "도구 표시 방식", grid: "그리드 보기", list: "목록 보기" },
+      search: {
+        placeholder: "도구 검색...",
+        label: "도구 검색",
+        filters: "도구 필터",
+        results: "검색 결과 {count}개",
+      },
       status: {
         available: "사용 가능",
         production: "개발 중",
         preparing: "공개 준비 중",
         idea: "아이디어",
       },
+      filterLabels: { preSession: "세션 전", duringSession: "세션 중", postSession: "세션 후", gmSupport: "GM 지원", plSupport: "PL 지원" },
       categories: {
         all: "전체",
+        label: "도구 카테고리",
         preSession: "세션 전",
         duringSession: "세션 중",
         postSession: "세션 후",
@@ -280,6 +348,7 @@ window.TRPG_PORTAL_I18N = {
         switchToDeepSpace: "Deep Space",
         ariaToDawn: "Dawn 모드로 전환",
         ariaToDeepSpace: "Deep Space 모드로 전환",
+        current: "현재: {theme}",
       },
       toolAction: {
         open: "도구 열기 →",
@@ -289,6 +358,7 @@ window.TRPG_PORTAL_I18N = {
       empty: {
         title: "해당하는 도구가 없습니다",
         text: "검색어나 카테고리 조건과 일치하는 도구를 찾지 못했습니다.",
+        resetHint: "검색창을 비우거나 카테고리에서 ‘ALL’을 선택하세요.",
       },
       dev: {
         filter: "DEV만 보기",
@@ -333,6 +403,8 @@ window.TRPG_PORTAL_I18N = {
         },
       },
       siteLinks: {
+        label: "사이트 안내",
+        feedback: "오류 신고·요청",
         changelog: "업데이트 내역",
         contact: "Q&A / 오류 신고 / 요청",
         privacy: "개인정보 처리방침",

@@ -1,329 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <script async src="assets/js/analytics.js"></script>
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Q&A・不具合報告・要望 | TRPG WEBツール観測所</title>
-  <meta
-    name="description"
-    content="TRPG WEBツール観測所のQ&A、不具合報告、要望フォーム案内ページです。"
-  />
-
+  <title>不具合報告・要望 | TRPG WEBツール観測所</title>
+  <meta name="description" content="不具合や改善案を開発者に伝えるときの連絡先と手順です。" />
   <link rel="icon" href="./assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="shortcut icon" href="./assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./assets/css/portal.css?v=20260513-13" />
-
-  <style>
-    .subpage {
-      position: relative;
-      z-index: 1;
-      width: min(980px, calc(100% - 48px));
-      margin: 0 auto;
-      padding: 24px 0 56px;
-    }
-
-    .subpage-header,
-    .subpage-card {
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      background: var(--card);
-      box-shadow: var(--shadow-soft);
-      backdrop-filter: blur(22px);
-    }
-
-    .subpage-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-      padding: 18px 22px;
-    }
-
-    .subpage-brand {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .subpage-brand-title {
-      margin: 0;
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 950;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .subpage-brand-subtitle {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .subpage-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .subpage-nav a,
-    .contact-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 38px;
-      padding: 8px 13px;
-      border: 1px solid var(--border-bright);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 900;
-      text-decoration: none;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .subpage-nav a:hover,
-    .contact-button:hover {
-      transform: translateY(-2px);
-      border-color: rgba(139, 211, 255, 0.72);
-      box-shadow:
-        0 0 28px rgba(139, 211, 255, 0.14),
-        var(--shadow-soft);
-    }
-
-    .subpage-hero {
-      margin: 30px 0 24px;
-    }
-
-    .subpage-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding: 8px 15px;
-      border: 1px solid rgba(139, 211, 255, 0.24);
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.88rem;
-      font-weight: 900;
-    }
-
-    .subpage h1 {
-      margin: 0;
-      color: var(--text);
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      line-height: 1.05;
-      letter-spacing: -0.055em;
-    }
-
-    .subpage-lead {
-      max-width: 780px;
-      margin: 16px 0 0;
-      color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.8;
-    }
-
-    .subpage-card {
-      padding: 24px;
-    }
-
-    .content-grid {
-      display: grid;
-      gap: 18px;
-    }
-
-    .info-block {
-      padding: 18px;
-      border: 1px solid rgba(226, 232, 240, 0.12);
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .info-block h2 {
-      margin: 0 0 10px;
-      color: var(--text);
-      font-size: 1.1rem;
-    }
-
-    .info-block p,
-    .info-block li {
-      color: var(--muted);
-      line-height: 1.75;
-    }
-
-    .info-block p {
-      margin: 0;
-    }
-
-    .info-block p + p {
-      margin-top: 10px;
-    }
-
-    .info-block ul {
-      margin: 0;
-      padding-left: 1.2em;
-    }
-
-    .info-block p + ul {
-      margin-top: 10px;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .contact-button.primary {
-      background: #000;
-      border-color: rgba(255, 255, 255, 0.28);
-      color: #fff;
-    }
-
-    .contact-button.primary:hover {
-      border-color: rgba(139, 211, 255, 0.72);
-      box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.34),
-        0 0 34px rgba(139, 211, 255, 0.16);
-    }
-
-    .note-text {
-      color: var(--muted-2);
-      font-size: 0.88rem;
-    }
-
-    .subpage-footer {
-      margin-top: 28px;
-      color: var(--muted-2);
-      text-align: center;
-      font-size: 0.86rem;
-    }
-
-    @media (max-width: 680px) {
-      .subpage {
-        width: min(100% - 24px, 980px);
-      }
-
-      .subpage-header {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .subpage-nav,
-      .contact-actions {
-        width: 100%;
-      }
-
-      .subpage-nav a,
-      .contact-button {
-        flex: 1;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./assets/css/portal.css?v=20261002-01" />
+  <link rel="stylesheet" href="./assets/css/observatory-ui.css?v=20261214-06" />
+  <link rel="stylesheet" href="./assets/css/orbital-glass.css?v=20261215-14" />
+  <link rel="stylesheet" href="./assets/css/portal-support.css?v=20261215-18" />
+  <script async src="./assets/js/analytics.js"></script>
+  <script defer src="./assets/js/portal-support.js?v=20261215-16"></script>
 </head>
-
-<body class="theme-dawn">
-  <div class="background-space" aria-hidden="true">
-    <div class="stars"></div>
-    <div class="nebula nebula-a"></div>
-    <div class="nebula nebula-b"></div>
-    <div class="nebula nebula-c"></div>
-    <div class="orbit-line"></div>
-  </div>
-
-  <main class="subpage">
-    <header class="subpage-header">
-      <a class="subpage-brand" href="./">
-        <p class="subpage-brand-title">TRPG WEBツール観測所</p>
-        <p class="subpage-brand-subtitle">Q&A / 不具合報告 / 要望フォーム案内</p>
+<body class="theme-dawn portal-orbital portal-support portal-contact">
+  <div class="background-space" aria-hidden="true"></div>
+  <main class="page support-split">
+    <header class="support-header" data-obs-ui="portal">
+      <a class="support-brand" href="./" aria-label="TRPG WEBツール観測所 ホーム">
+        <span class="obs-brand-icon" aria-hidden="true">
+          <img class="obs-brand-dawn" src="./assets/img/observatory-dawn.png" alt="" width="40" height="40" />
+          <img class="obs-brand-deep-space" src="./assets/img/observatory-deep-space.png" alt="" width="40" height="40" />
+        </span>
+        <span><span class="support-brand-prefix">TRPG WEB</span><strong>ツール観測所</strong></span>
       </a>
-
-      <nav class="subpage-nav" aria-label="Subpage navigation">
-        <a href="./">Home</a>
-        <a href="./changelog.html">Changelog</a>
-        <a href="./privacy.html">Privacy</a>
-        <a href="./terms.html">Terms</a>
-      </nav>
+      <a class="support-home" href="./" data-obs-role="link">トップへ</a>
     </header>
 
-    <section class="subpage-hero">
-      <div class="subpage-label">✦ Contact</div>
-      <h1>Q&amp;A・不具合報告・要望</h1>
-      <p class="subpage-lead">
-        ツールの使い方に関する質問、不具合報告、追加してほしい機能の要望などはこちらをご確認ください。
-        開発者は <strong>@KumachanSteps</strong> です。
-      </p>
-    </section>
-
-    <section class="subpage-card">
-      <div class="content-grid">
-        <article class="info-block">
-          <h2>よくある質問</h2>
-          <ul>
-            <li>ツールがうまく動かない場合は、まずページの再読み込み、ブラウザキャッシュの削除、最新版ブラウザでの確認をお試しください。</li>
-            <li>一部のツールはPCブラウザでの利用を前提にしています。スマートフォンでは表示や操作が崩れる場合があります。</li>
-            <li>開発中・アイデア段階のツールは、仕様や画面構成が変更される場合があります。</li>
-            <li>保存機能があるツールでは、データがブラウザの localStorage に保存される場合があります。別端末や別ブラウザには自動で引き継がれません。</li>
-          </ul>
-        </article>
-
-        <article class="info-block">
-          <h2>不具合報告について</h2>
-          <p>
-            不具合報告や要望は、Xの <strong>@KumachanSteps</strong> 宛のDMにてお送りください。
-            ただし、個人制作・個人運用のため、すべての報告や要望に返信・対応できるとは限りません。
-          </p>
-          <p>
-            不具合を報告する際は、できるだけ以下の情報を添えてください。
-          </p>
-          <ul>
-            <li>利用したツール名</li>
-            <li>発生した問題の内容</li>
-            <li>使用ブラウザと端末環境</li>
-            <li>可能であればスクリーンショット</li>
-            <li>入力内容にネタバレや秘匿情報が含まれる場合は、必要に応じて伏せてください。</li>
-          </ul>
-        </article>
-
-        <article class="info-block">
-          <h2>要望・アイデアについて</h2>
-          <p>
-            追加してほしい機能、改善案、新しいTRPG支援ツールのアイデアなども歓迎しています。
-            ご連絡はXの <strong>@KumachanSteps</strong> 宛のDMをご利用ください。
-          </p>
-          <p>
-            ただし、いただいた内容すべてに返信・対応できるとは限りません。
-            今後の改善や制作方針の参考として確認します。
-          </p>
-
-          <div class="contact-actions">
-            <a
-              class="contact-button primary"
-              href="https://x.com/KumachanSteps"
-              target="_blank"
-              rel="noopener noreferrer"
-            >@KumachanSteps を開く</a>
-
-            <a class="contact-button" href="./changelog.html">更新履歴を見る</a>
-          </div>
-
-          <p class="note-text">
-            DM送信時は、シナリオのネタバレ、秘匿HO、個人情報などが含まれないようご注意ください。
-          </p>
-        </article>
+    <section class="support-intro">
+      <h1>不具合報告・要望</h1>
+      <p class="subpage-lead">不具合や改善案は、開発者 <strong>@KumachanSteps</strong> へXのDMでお知らせください。</p>
+      <div class="support-actions" data-obs-ui="portal">
+        <a data-obs-role="primary" href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">
+          <span>Xで @KumachanSteps を開く</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M13 5h6v6m0-6-8 8m7 0v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>
+          </svg>
+        </a>
       </div>
     </section>
 
-    <footer class="subpage-footer">
-      © TRPG WEBツール観測所 / Created for TRPG Session Support
+    <section class="subpage-card" id="feedback" aria-labelledby="bug-report-title">
+      <h2 id="bug-report-title">不具合を報告する</h2>
+      <p>同じ状況を再現できるよう、分かる範囲で次の情報を添えてください。</p>
+      <ul>
+        <li>ツール名と、使っていた端末・ブラウザ</li>
+        <li>不具合が起きるまでの操作</li>
+        <li>期待した結果と、実際に起きたこと</li>
+        <li>可能であれば、エラーや問題の箇所が分かるスクリーンショット</li>
+      </ul>
+      <p class="support-note">画像やログを添える場合は、ネタバレ、秘匿情報、個人名などを伏せてください。</p>
+    </section>
+
+    <section class="subpage-card" id="requests" aria-labelledby="requests-title">
+      <h2 id="requests-title">改善や新しい機能を提案する</h2>
+      <p>どのツールの、どの作業で困っているかと、どんな操作ができると助かるかを教えてください。</p>
+      <p class="support-note">個人運用のため、返信や対応の可否は内容や状況により異なります。</p>
+    </section>
+
+    <footer class="support-footer">
+      <nav class="support-links" data-obs-ui="portal" aria-label="ほかの案内ページ">
+        <a href="./faq.html" data-obs-role="link">Q&amp;A</a>
+        <a href="./changelog.html" data-obs-role="link">更新履歴</a>
+        <a href="./privacy.html" data-obs-role="link">プライバシー</a>
+        <a href="./terms.html" data-obs-role="link">利用規約・免責事項</a>
+      </nav>
+      <p>© TRPG WEBツール観測所 / Created for TRPG Session Support</p>
     </footer>
   </main>
 </body>

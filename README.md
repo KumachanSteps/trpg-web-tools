@@ -97,7 +97,7 @@ KP／GM・PLが行う繰り返し作業や情報整理の負担を軽くし、TR
 
 ## 不具合報告・要望
 
-[Q&A・不具合報告・要望](https://kumachansteps.github.io/trpg-web-tools/contact.html)からお知らせください。
+[Q&A](https://kumachansteps.github.io/trpg-web-tools/faq.html)でよくある質問を確認できます。不具合や改善案は[不具合報告・要望](https://kumachansteps.github.io/trpg-web-tools/contact.html)からお知らせください。
 
 ## 開発について
 

@@ -1,6 +1,8 @@
 (function () {
   const storageKey = "trpgPortalLanguage";
   const listeners = [];
+  let activeLanguage;
+  let languageWriteFailed = false;
 
   function getI18n() {
     return window.TRPG_PORTAL_I18N || null;
@@ -13,17 +15,19 @@
 
   function isSupportedLanguage(language) {
     const i18n = getI18n();
-    return Boolean(i18n?.ui?.[language]);
+    return Boolean(i18n?.ui && Object.hasOwn(i18n.ui, language));
   }
 
   function getLanguage() {
-    const savedLanguage = localStorage.getItem(storageKey);
-
-    if (savedLanguage && isSupportedLanguage(savedLanguage)) {
-      return savedLanguage;
+    if (!languageWriteFailed) {
+      try {
+        const savedLanguage = localStorage.getItem(storageKey);
+        activeLanguage = isSupportedLanguage(savedLanguage) ? savedLanguage : getDefaultLanguage();
+      } catch {
+        // Keep the language selected on this page if reading is unavailable.
+      }
     }
-
-    return getDefaultLanguage();
+    return activeLanguage || getDefaultLanguage();
   }
 
   function getSupportedLanguages() {
@@ -120,6 +124,16 @@
 
     document.querySelectorAll(".language-buttons").forEach((switchElement) => {
       switchElement.dataset.currentLang = language;
+      if (switchElement.hasAttribute("data-cycle-language")) {
+        const options = [...switchElement.querySelectorAll("[data-lang]")];
+        const nextLanguage = getNextLanguage();
+        options.forEach((option) => option.classList.toggle("is-active", option.dataset.lang === language));
+        const current = options.find((option) => option.dataset.lang === language).textContent;
+        const next = options.find((option) => option.dataset.lang === nextLanguage).textContent;
+        switchElement.setAttribute("aria-label", t("nav.cycleLanguage").replace("{current}", current).replace("{next}", next));
+        return;
+      }
+
       const labels = {
         ja: "表示言語を選択",
         en: "Select display language",
@@ -142,7 +156,13 @@
       return;
     }
 
-    localStorage.setItem(storageKey, language);
+    activeLanguage = language;
+    try {
+      localStorage.setItem(storageKey, language);
+      languageWriteFailed = false;
+    } catch {
+      languageWriteFailed = true;
+    }
     applyLanguage();
 
     listeners.forEach((listener) => {
@@ -171,16 +191,23 @@
 
   function initLanguageButtons() {
     document.querySelectorAll(".language-buttons").forEach((switchElement) => {
-      switchElement.setAttribute("role", "group");
-      switchElement.setAttribute("tabindex", "0");
+      const cycles = switchElement.hasAttribute("data-cycle-language");
+      if (!cycles) {
+        switchElement.setAttribute("role", "group");
+        switchElement.setAttribute("tabindex", "0");
+      }
 
       switchElement.addEventListener(
         "click", (event) => {
-        handleLanguageSwitchClick(event, switchElement);
+        if (cycles) {
+          setLanguage(getNextLanguage());
+        } else {
+          handleLanguageSwitchClick(event, switchElement);
+        }
       });
 
       switchElement.addEventListener("keydown", (event) => {
-        if ((event.key === "Enter" || event.key === " ") && event.target === switchElement) {
+        if (!cycles && (event.key === "Enter" || event.key === " ") && event.target === switchElement) {
           event.preventDefault();
           setLanguage(getNextLanguage());
         }

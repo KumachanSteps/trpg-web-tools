@@ -7,6 +7,7 @@ let currentQuery = "";
 
 const toolsGrid = document.getElementById("toolsGrid");
 const searchInput = document.getElementById("searchInput");
+const portalResults = document.getElementById("portalResults");
 const categoryButtons = document.getElementById("categoryButtons");
 const availableCount = document.getElementById("availableCount");
 const productionCount = document.getElementById("productionCount");
@@ -14,6 +15,7 @@ const ideaCount = document.getElementById("ideaCount");
 const modeToggle = document.getElementById("modeToggle");
 const modeIcon = document.getElementById("modeIcon");
 const modeText = document.getElementById("modeText");
+const modeCurrent = document.getElementById("modeCurrent");
 const twinkleStarsContainer = document.getElementById("twinkleStars");
 
 const themeStorageKey = "trpgPortalThemeV2";
@@ -129,13 +131,13 @@ function mergeDeveloperDraft(baseTools, draftTools) {
 }
 
 function loadDeveloperDraft() {
-  const savedDraft = localStorage.getItem(devToolsStorageKey);
-
-  if (!savedDraft) {
-    return;
-  }
-
   try {
+    const savedDraft = localStorage.getItem(devToolsStorageKey);
+
+    if (!savedDraft) {
+      return;
+    }
+
     const draftTools = JSON.parse(savedDraft);
 
     if (Array.isArray(draftTools)) {
@@ -235,6 +237,8 @@ function getFilteredTools() {
     const searchableText = [
       getLocalizedValue(tool.name),
       getLocalizedValue(tool.description),
+      getLocalizedValue(tool.gridDescription),
+      tool.gridDetail?.[getLanguage()],
       getLocalizedValue(tool.devNote),
       getDevStageLabel(tool.devStage),
       ...badges.map((badge) => t(`categories.${badge}`)),
@@ -303,6 +307,24 @@ function createDeveloperEditor(tool) {
   `;
 }
 
+const orbitalToolIconIds = new Set([
+  "indoor-map-maker",
+  "text-apng-maker",
+  "haikei-motion-maker",
+  "coc-growth-checker",
+  "dice-stat-analyst",
+  "session-report-generator",
+  "chat-palette-formatter",
+  "chara-sabun-kanri-tool",
+  "gm-charashi-viewer",
+  "npc-data-reader",
+  "session-log-tool",
+  "charamemo-generator",
+  "trpg-hashtag-searcher",
+  "trpg-three-skills-calculator",
+  "three-skills-occupation-filter",
+]);
+
 function createToolCard(tool, index) {
   if (tool.isPlaceholder) {
     const placeholderCard = document.createElement("div");
@@ -320,6 +342,9 @@ function createToolCard(tool, index) {
 
   const toolName = getLocalizedValue(tool.name);
   const toolDescription = getLocalizedValue(tool.description);
+  const usesOrbitalCards = document.body.classList.contains("portal-orbital");
+  const gridDescription = usesOrbitalCards ? getLocalizedValue(tool.gridDescription) : "";
+  const gridDetail = usesOrbitalCards ? tool.gridDetail?.[getLanguage()] : "";
   const badges = Array.isArray(tool.badges) ? tool.badges : [];
   const statusLabel = t(`status.${tool.status}`);
   const developmentPreviewText = t("toolAction.developmentPreview");
@@ -340,6 +365,20 @@ function createToolCard(tool, index) {
 
   card.style.animationDelay = `${index * 0.045}s`;
   card.dataset.toolId = tool.id;
+
+  const hasOrbitalIcon = usesOrbitalCards && orbitalToolIconIds.has(tool.id);
+  if (hasOrbitalIcon) {
+    const dawnIcon = new URL(`./assets/icons/Dawn/${tool.id}.svg`, document.baseURI);
+    const deepIcon = new URL(`./assets/icons/DeepSpace/${tool.id}.svg`, document.baseURI);
+    card.style.setProperty("--orb-icon-dawn", `url("${dawnIcon.href}")`);
+    card.style.setProperty("--orb-icon-deep", `url("${deepIcon.href}")`);
+
+    const seed = [...tool.id].reduce((hash, character) => (hash * 31 + character.charCodeAt(0)) >>> 0, 0);
+    const sparklePeriod = 12 + (seed % 121) / 10;
+    const sparklePhase = ((seed >>> 10) % 100) / 100;
+    card.style.setProperty("--orb-sparkle-period", `${sparklePeriod}s`);
+    card.style.setProperty("--orb-sparkle-offset", `${-sparklePeriod * sparklePhase}s`);
+  }
 
   if (isDeveloperMode) {
     card.draggable = true;
@@ -370,7 +409,7 @@ function createToolCard(tool, index) {
     }
 
     <div class="tool-card-top">
-      <div class="tool-icon" aria-hidden="true">${escapeHtml(tool.icon)}</div>
+      <div class="tool-icon${hasOrbitalIcon ? " orbital-tool-icon" : ""}" aria-hidden="true">${hasOrbitalIcon ? "" : escapeHtml(tool.icon)}</div>
       <span class="status-badge ${escapeHtml(meta.className)}">
         <span aria-hidden="true">${escapeHtml(meta.icon)}</span>
         ${escapeHtml(statusLabel)}
@@ -383,6 +422,10 @@ function createToolCard(tool, index) {
         .join("")}
     </div>
     <h2>${escapeHtml(toolName)}</h2>
+    ${gridDescription ? `<p class="tool-description orb-grid-description">
+      <span class="orb-grid-summary">${escapeHtml(gridDescription)}</span>
+      ${gridDetail ? `<span class="orb-grid-detail">${escapeHtml(gridDetail)}</span>` : ""}
+    </p>` : ""}
     <p class="tool-description">${escapeHtml(toolDescription)}</p>
 
     ${
@@ -414,6 +457,15 @@ function createToolCard(tool, index) {
 
 function renderTools() {
   const filteredTools = getFilteredTools();
+  if (portalResults) {
+    const hasFilter = currentQuery.trim() || currentCategory !== "all";
+    const resultsLabel = hasFilter
+      ? t("search.results").replace("{count}", filteredTools.length)
+      : "";
+    if (portalResults.textContent !== resultsLabel) {
+      portalResults.textContent = resultsLabel;
+    }
+  }
   toolsGrid.innerHTML = "";
 
   if (filteredTools.length === 0) {
@@ -421,6 +473,7 @@ function renderTools() {
       <div class="empty-state">
         <p class="empty-title">${escapeHtml(t("empty.title"))}</p>
         <p class="empty-text">${escapeHtml(t("empty.text"))}</p>
+        ${portalResults ? `<p class="empty-text">${escapeHtml(t("empty.resetHint"))}</p>` : ""}
       </div>
     `;
     return;
@@ -561,12 +614,14 @@ function updateCategoryButtons() {
   });
 }
 
-function setMode(mode) {
+function applyMode(mode) {
   const isDawnMode = mode === "dawn";
 
   document.body.classList.toggle("theme-dawn", isDawnMode);
 
-  modeIcon.textContent = isDawnMode ? "☾" : "☀";
+  if (!modeIcon.firstElementChild) {
+    modeIcon.textContent = isDawnMode ? "☾" : "☀";
+  }
   modeText.textContent = isDawnMode
     ? t("mode.switchToDeepSpace")
     : t("mode.switchToDawn");
@@ -576,7 +631,10 @@ function setMode(mode) {
     isDawnMode ? t("mode.ariaToDeepSpace") : t("mode.ariaToDawn")
   );
 
-  localStorage.setItem(themeStorageKey, isDawnMode ? "dawn" : "deep-space");
+  if (modeCurrent) {
+    const themeName = t(isDawnMode ? "mode.switchToDawn" : "mode.switchToDeepSpace");
+    modeCurrent.textContent = t("mode.current").replace("{theme}", themeName);
+  }
 }
 
 function getCurrentMode() {
@@ -584,15 +642,118 @@ function getCurrentMode() {
 }
 
 function initMode() {
-  const savedMode = localStorage.getItem(themeStorageKey);
+  let savedMode;
+  try {
+    savedMode = localStorage.getItem(themeStorageKey);
+  } catch {
+    // The portal can use its default until a theme is chosen on this page.
+  }
+  applyMode(savedMode === "deep-space" ? "deep-space" : "dawn");
+}
 
-  if (savedMode === "deep-space") {
-    setMode("deep-space");
+function initPortalIntro() {
+  const intro = document.getElementById("portalIntro");
+  const infoButton = document.getElementById("portalInfoToggle");
+  if (!intro || !infoButton) {
     return;
   }
 
-  setMode("dawn");
+  const seenKey = "trpgPortalIntroSeen";
+  infoButton.addEventListener("click", () => intro.showModal());
+  intro.addEventListener("close", () => infoButton.focus({ preventScroll: true }));
+
+  for (const storageName of ["localStorage", "sessionStorage"]) {
+    try {
+      if (window[storageName].getItem(seenKey) === "1") {
+        return;
+      }
+    } catch {
+      // Storage is optional for the first-visit guide.
+    }
+  }
+
+  intro.showModal();
+  for (const storageName of ["localStorage", "sessionStorage"]) {
+    try {
+      window[storageName].setItem(seenKey, "1");
+      break;
+    } catch {
+      // Session storage can still prevent repeated prompts in this tab.
+    }
+  }
 }
+
+function initMobileHeader() {
+  const header = document.getElementById("portalTopbar");
+  if (!header) {
+    return;
+  }
+
+  const mobile = window.matchMedia("(max-width: 680px)");
+  const scrollThreshold = 8;
+  let lastPosition = Math.max(0, window.scrollY);
+
+  mobile.addEventListener("change", () => {
+    lastPosition = Math.max(0, window.scrollY);
+    header.classList.remove("is-scroll-hidden");
+  });
+
+  window.addEventListener("scroll", () => {
+    if (!mobile.matches) {
+      return;
+    }
+
+    const position = Math.max(0, window.scrollY);
+    const difference = position - lastPosition;
+    if (position > scrollThreshold && Math.abs(difference) < scrollThreshold) {
+      return;
+    }
+
+    header.classList.toggle("is-scroll-hidden", position > scrollThreshold && difference > 0);
+    lastPosition = position;
+  }, { passive: true });
+}
+
+function initPortalView() {
+  const controls = document.getElementById("portalViewButtons");
+  if (!controls) {
+    return;
+  }
+
+  const storageKey = "obsOrbitalViewV1";
+  const buttons = [...controls.querySelectorAll("button[data-view]")];
+  const applyView = (view) => {
+    toolsGrid.dataset.view = view;
+    buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.view === view)));
+  };
+
+  let savedView;
+  try {
+    savedView = localStorage.getItem(storageKey);
+  } catch {
+    // The current page can still switch views without storage.
+  }
+  applyView(savedView === "list" ? "list" : "grid");
+
+  buttons.forEach((button) => button.addEventListener("click", () => {
+    const view = button.dataset.view;
+    if (view === toolsGrid.dataset.view) {
+      return;
+    }
+    applyView(view);
+    try {
+      localStorage.setItem(storageKey, view);
+    } catch {
+      // Keep the selected view on this page.
+    }
+  }));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initPortalIntro();
+  initMobileHeader();
+  initPortalView();
+});
 
 searchInput.addEventListener("input", (event) => {
   currentQuery = event.target.value;
@@ -634,8 +795,13 @@ if (devResetButton) {
 }
 
 modeToggle.addEventListener("click", () => {
-  const currentMode = getCurrentMode();
-  setMode(currentMode === "dawn" ? "deep-space" : "dawn");
+  const nextMode = getCurrentMode() === "dawn" ? "deep-space" : "dawn";
+  applyMode(nextMode);
+  try {
+    localStorage.setItem(themeStorageKey, nextMode);
+  } catch {
+    // The body class retains the choice for this page even without storage.
+  }
 });
 
 if (window.TRPGLanguage && typeof window.TRPGLanguage.onChange === "function") {
@@ -643,18 +809,18 @@ if (window.TRPGLanguage && typeof window.TRPGLanguage.onChange === "function") {
     updateDeveloperChrome();
     updateStatusCounts();
     updateCategoryButtons();
-    setMode(getCurrentMode());
+    applyMode(getCurrentMode());
     renderTools();
   });
 }
 
 async function initPortal() {
+  initMode();
   createTwinkleStars();
   await loadToolsData();
   updateDeveloperChrome();
   updateStatusCounts();
   updateCategoryButtons();
-  initMode();
   renderTools();
 }
 

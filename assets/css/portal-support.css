@@ -1,0 +1,413 @@
+.portal-support h1 {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.portal-support :is(.subpage-card, .release-item) {
+  overflow-wrap: anywhere;
+}
+
+.portal-support :is(a, summary):focus-visible {
+  outline: 3px solid #ffe5a8;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+.portal-support.theme-dawn :is(a, summary):focus-visible {
+  outline-color: #97deff;
+}
+
+.support-contents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 10px;
+  border: 1px solid var(--border-bright);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.support-contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--space-bg);
+  color: var(--orb-card-accent);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.portal-support :is(.subpage-card, .policy-section, .terms-section)[id] {
+  scroll-margin-block-start: 16px;
+}
+
+.support-faq details {
+  border-top: 1px solid var(--border);
+}
+
+.support-faq summary {
+  min-height: 44px;
+  padding: 12px 0;
+  color: var(--text);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.support-faq details p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.support-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.portal-support.portal-orbital .background-space::before,
+.portal-support.portal-orbital .background-space::after {
+  content: none;
+}
+
+.portal-support .support-split {
+  max-width: 760px;
+  padding-top: 16px;
+}
+
+.page .support-header[data-obs-ui="portal"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--orb-card-line);
+  border-radius: 20px;
+  background: var(--card);
+  backdrop-filter: blur(16px);
+}
+
+.support-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--text);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.support-brand-prefix {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+body .page .support-home[data-obs-role],
+body .page .support-actions [data-obs-role],
+body .page .support-links [data-obs-role] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 12px;
+  text-decoration: none;
+}
+
+body .page .support-home[data-obs-role] {
+  flex: none;
+}
+
+.support-intro {
+  margin: 24px 0 16px;
+}
+
+.support-split .subpage-lead {
+  margin: 8px 0 0;
+  color: var(--orb-card-muted);
+  line-height: 1.65;
+}
+
+.support-split :is(.subpage-card, .release-item) {
+  padding: 16px 20px;
+  border: 1px solid var(--orb-card-line);
+  border-radius: 17px;
+  background: linear-gradient(135deg, var(--orb-card-top), var(--orb-card-base));
+}
+
+.support-split :is(.policy-section, .terms-section) + :is(.policy-section, .terms-section) {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.support-split :is(.policy-section, .terms-section) h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.support-split :is(.policy-section, .terms-section) :is(p, li) {
+  color: var(--orb-card-muted);
+  line-height: 1.7;
+}
+
+.support-split :is(.policy-section, .terms-section) p {
+  margin: 0;
+}
+
+.support-split :is(.policy-section, .terms-section) ul {
+  margin: 8px 0 0;
+  padding-inline-start: 1.25em;
+}
+
+.support-split :is(.policy-section, .terms-section) p + p {
+  margin-top: 8px;
+}
+
+.portal-changelog .release-item :is(h2, h3) {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.portal-changelog .release-item ul {
+  margin-top: 8px;
+  color: var(--orb-card-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.portal-changelog .release-item li + li {
+  margin-top: 4px;
+}
+
+body.portal-changelog .release-item .release-date {
+  margin: 0 0 4px;
+  color: var(--orb-card-accent);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+.portal-changelog .release-item a {
+  color: var(--orb-card-accent);
+}
+
+.portal-changelog .release-latest {
+  border-inline-start: 3px solid var(--orb-card-accent);
+}
+
+.release-archive {
+  margin: 18px 0;
+}
+
+.release-archive > h2 {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+}
+
+.support-split .release-month {
+  margin: 0 0 6px;
+  padding: 0;
+}
+
+.release-month summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: inherit;
+  color: var(--text);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.release-month summary::-webkit-details-marker {
+  display: none;
+}
+
+.release-month summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-inline: 2px;
+  border: solid var(--orb-card-accent);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.release-month[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.release-count {
+  color: var(--orb-card-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.release-entries {
+  padding: 0 14px 4px;
+}
+
+.release-entries .release-item {
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+}
+
+.support-changelog-summary {
+  margin-bottom: 12px;
+}
+
+.support-changelog-summary .summary-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.support-changelog-summary .summary-item {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.support-changelog-summary .summary-item + .summary-item {
+  border-inline-start: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.support-changelog-summary .summary-number {
+  font-size: 1.25rem;
+}
+
+.support-changelog-summary .summary-label {
+  margin: 2px 0 0;
+  color: var(--orb-card-muted);
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.support-split .support-faq details:first-child {
+  border-top: 0;
+}
+
+.portal-contact .subpage-card + .subpage-card {
+  margin-top: 12px;
+}
+
+.portal-contact .subpage-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.portal-contact .subpage-card :is(p, li) {
+  color: var(--orb-card-muted);
+  line-height: 1.65;
+}
+
+.portal-contact .subpage-card h2 + p {
+  margin: 0;
+}
+
+.portal-contact .subpage-card ul {
+  margin: 8px 0 0;
+  padding-inline-start: 1.25em;
+}
+
+.page .support-actions[data-obs-ui="portal"] {
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 14px;
+  background: transparent;
+}
+
+.support-actions a {
+  gap: 8px;
+  text-align: center;
+}
+
+.support-actions svg {
+  flex: none;
+}
+
+.portal-support .support-footer {
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+.support-footer > p {
+  margin: 14px 0 0;
+}
+
+.page .support-links[data-obs-ui="portal"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--obs-line);
+}
+
+.support-links a {
+  text-align: center;
+}
+
+.support-contents h2 {
+  grid-column: 1 / -1;
+  margin: 0 4px 2px;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.support-contents a:hover {
+  border-color: var(--orb-card-accent);
+  text-decoration: underline;
+}
+
+.support-contents a:last-child:nth-of-type(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 680px) {
+  .page .support-header[data-obs-ui="portal"] {
+    --obs-header-logo: 36px;
+    padding: 10px 12px;
+  }
+
+  .support-split .subpage-card:not(.release-month) {
+    padding: 12px 14px;
+  }
+
+  .portal-support .page {
+    width: calc(100% - 24px);
+    padding-top: 12px;
+  }
+
+  .portal-support h1 {
+    font-size: clamp(1.5rem, 6.5vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+  }
+
+  .portal-support .subpage-lead {
+    font-size: 0.95rem;
+  }
+
+  .page .support-actions[data-obs-ui="portal"] {
+    width: 100%;
+  }
+}
