@@ -1,0 +1,111 @@
+{
+  "id": "combat.impact-axe",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-14",
+  "order": 17,
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.2,
+  "name": {
+    "ja": "斧の振り下ろし",
+    "en": "Axe swing-down",
+    "ko": "도끼 내려찍기",
+    "zh": "斧头劈砍"
+  },
+  "desc": {
+    "ja": "重い刃が上から振り下ろされ、赤い衝撃と切り口の線が走る。血しぶき＝あり にすると、一拍おいて命中点から上へ扇状に血が飛び散る。",
+    "en": "A heavy blade chops down with a red impact and a sharp cut line. With blood on, blood sprays upward in a fan from the impact point after a short pause.",
+    "ko": "무거운 칼날이 위에서 내려찍히며 붉은 충격과 베인 선이 지나간다. 피 튀김을 켜면 잠깐의 틈 뒤에 명중점에서 위로 부채꼴로 피가 튄다.",
+    "zh": "沉重的刀刃自上劈下，红色冲击与切口线条掠过。开启血花后，稍作停顿，鲜血会从命中点向上呈扇形飞溅。"
+  },
+  "tags": [
+    "重い刃",
+    "斧",
+    "斬撃",
+    "振り下ろし",
+    "赤",
+    "血しぶき",
+    "命中",
+    "axe",
+    "chop",
+    "slash",
+    "blood",
+    "도끼",
+    "斧头",
+    "劈砍"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once",
+      "loop"
+    ]
+  },
+  "duration": {
+    "default": 0.9,
+    "min": 0.6,
+    "max": 4.0
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "blood",
+      "type": "select",
+      "label": {
+        "ja": "血しぶき",
+        "en": "Blood",
+        "ko": "피 튀김",
+        "zh": "血花"
+      },
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": {
+            "ja": "なし",
+            "en": "Off",
+            "ko": "없음",
+            "zh": "无"
+          }
+        },
+        {
+          "value": "splatter",
+          "label": {
+            "ja": "あり",
+            "en": "On",
+            "ko": "있음",
+            "zh": "有"
+          }
+        }
+      ]
+    }
+  ],
+  "durationBy": {
+    "param": "blood",
+    "values": {
+      "none": 0.9,
+      "splatter": 2.8
+    }
+  },
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "colors": 128
+  },
+  "license": {
+    "type": "niconi-commons",
+    "credit": "ニコニ・コモンズ nc142769「【エフェクト素材】叩きつけ2」をもとに加工 / 演出APNGメーカー",
+    "url": "https://commons.nicovideo.jp/works/nc142769",
+    "note": "素材の利用条件：改変・加工自由。使用の際はコンテンツツリーへの登録をお願いします（TK 確認 2026-12-08）"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "combat.smg",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-16",
+  "order": 25,
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.8,
+  "name": {
+    "ja": "サブマシンガン",
+    "en": "Submachine gun",
+    "ko": "기관단총",
+    "zh": "冲锋枪"
+  },
+  "desc": {
+    "ja": "当たるたびに火花が散り、手描きふうの弾痕が1つずつ空間に残る。3点バーストか約10発の連射。",
+    "en": "Each hit throws sparks and leaves a hand-inked bullet hole in the scene. 3-round burst or about 10 rounds of rapid fire.",
+    "ko": "맞을 때마다 불꽃이 튀고 손그림풍 탄흔이 하나씩 공간에 남는다. 3점사 또는 약 10발 연사.",
+    "zh": "每次命中火花四溅，在画面中逐个留下手绘风格的弹孔。三连发或约10发连射。"
+  },
+  "tags": [
+    "サブマシンガン",
+    "SMG",
+    "機関銃",
+    "連射",
+    "銃",
+    "弾痕",
+    "火花",
+    "submachine gun",
+    "burst",
+    "rapid fire",
+    "bullet hole",
+    "기관단총",
+    "연사",
+    "탄흔",
+    "冲锋枪",
+    "连射",
+    "弹孔"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 1.9,
+    "min": 1,
+    "max": 4
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "mode",
+      "type": "select",
+      "label": {
+        "ja": "撃ち方",
+        "en": "Fire mode",
+        "ko": "사격 방식",
+        "zh": "射击方式"
+      },
+      "default": "burst",
+      "options": [
+        {
+          "value": "burst",
+          "label": {
+            "ja": "3点バースト",
+            "en": "3-round burst",
+            "ko": "3점사",
+            "zh": "三连发"
+          }
+        },
+        {
+          "value": "auto",
+          "label": {
+            "ja": "連射（約10発）",
+            "en": "Rapid fire (~10 rounds)",
+            "ko": "연사(약 10발)",
+            "zh": "连射（约10发）"
+          }
+        }
+      ]
+    },
+    {
+      "key": "color",
+      "type": "select",
+      "label": {
+        "ja": "線の色",
+        "en": "Line colour",
+        "ko": "선 색",
+        "zh": "线条颜色"
+      },
+      "default": "white",
+      "options": [
+        {
+          "value": "white",
+          "label": {
+            "ja": "白（暗い背景向け）",
+            "en": "White (dark scenes)",
+            "ko": "흰색(어두운 배경용)",
+            "zh": "白色（适合暗背景）"
+          }
+        },
+        {
+          "value": "black",
+          "label": {
+            "ja": "黒（明るい背景向け）",
+            "en": "Black (bright scenes)",
+            "ko": "검정(밝은 배경용)",
+            "zh": "黑色（适合亮背景）"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  },
+  "durationBy": {
+    "param": "mode",
+    "values": {
+      "burst": 1.9,
+      "auto": 2.4
+    }
+  }
+}

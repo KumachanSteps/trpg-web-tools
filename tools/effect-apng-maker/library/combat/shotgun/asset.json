@@ -1,0 +1,132 @@
+{
+  "id": "combat.shotgun",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-16",
+  "order": 24,
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.5,
+  "name": {
+    "ja": "ショットガン",
+    "en": "Shotgun",
+    "ko": "샷건",
+    "zh": "霰弹枪"
+  },
+  "desc": {
+    "ja": "BANG の一瞬で、散弾の穴がまとめて空間に打ちこまれる。2連は二連銃身で同時に2発。",
+    "en": "With one BANG, a spread of buckshot holes is punched into the scene. Double fires both barrels at once.",
+    "ko": "BANG 한 번에 산탄 구멍이 한꺼번에 공간에 박힌다. 2연발은 쌍열 총신으로 동시에 2발.",
+    "zh": "一声 BANG，霰弹的弹孔一齐打进画面。两连发为双管同时发射。"
+  },
+  "tags": [
+    "ショットガン",
+    "散弾",
+    "銃",
+    "弾痕",
+    "射撃",
+    "shotgun",
+    "buckshot",
+    "gun",
+    "bullet hole",
+    "샷건",
+    "산탄",
+    "총",
+    "霰弹枪",
+    "弹孔"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 1.95,
+    "min": 1,
+    "max": 4
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "shots",
+      "type": "select",
+      "label": {
+        "ja": "発数",
+        "en": "Shots",
+        "ko": "발 수",
+        "zh": "发数"
+      },
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": {
+            "ja": "1発",
+            "en": "1 shot",
+            "ko": "1발",
+            "zh": "1发"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "ja": "2連（同時）",
+            "en": "Double (both barrels)",
+            "ko": "2연발(동시)",
+            "zh": "两连发（同时）"
+          }
+        }
+      ]
+    },
+    {
+      "key": "color",
+      "type": "select",
+      "label": {
+        "ja": "線の色",
+        "en": "Line colour",
+        "ko": "선 색",
+        "zh": "线条颜色"
+      },
+      "default": "white",
+      "options": [
+        {
+          "value": "white",
+          "label": {
+            "ja": "白（暗い背景向け）",
+            "en": "White (dark scenes)",
+            "ko": "흰색(어두운 배경용)",
+            "zh": "白色（适合暗背景）"
+          }
+        },
+        {
+          "value": "black",
+          "label": {
+            "ja": "黒（明るい背景向け）",
+            "en": "Black (bright scenes)",
+            "ko": "검정(밝은 배경용)",
+            "zh": "黑色（适合亮背景）"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 20,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

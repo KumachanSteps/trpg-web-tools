@@ -6,7 +6,7 @@
  * EX 側は「時刻（秒）を渡すと必ず同じ絵」になるので、プレビューと書き出しの絵がそろう。
  */
 
-const EX_VERSION = '20261110-f3baa73';
+const EX_VERSION = '20261208-splq';
 // 読み込む順番が大事：吸血鬼・夢・ハロウィンは星の部品を使い、エンジンは炎・灰・煙・星・吸血鬼を使う
 const FILES = ['fx-star', 'fx-vampire-blood-data', 'fx-vampire', 'fx-halloween', 'fx-dream', 'fx-fire', 'fx-ash', 'fx-smoke', 'engine', 'presets'];
 
