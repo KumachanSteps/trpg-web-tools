@@ -51,6 +51,7 @@ window.TRPG_PORTAL_I18N = {
         label: "ツール検索",
         filters: "ツールの絞り込み",
         results: "検索結果 {count}件",
+        groupCount: "{count}件",
       },
       status: {
         available: "使用可能",
@@ -209,6 +210,7 @@ window.TRPG_PORTAL_I18N = {
         label: "Search tools",
         filters: "Tool filters",
         results: "Results: {count}",
+        groupCount: "{count} tools",
       },
       status: {
         available: "Available",
@@ -362,6 +364,7 @@ window.TRPG_PORTAL_I18N = {
         label: "도구 검색",
         filters: "도구 필터",
         results: "검색 결과 {count}개",
+        groupCount: "{count}개",
       },
       status: {
         available: "사용 가능",

@@ -479,10 +479,42 @@ function createToolCard(tool, index) {
   return item;
 }
 
+const expandedToolGroups = new Set();
+
+function createToolStatusGroup(status, count, hasFilter) {
+  const group = document.createElement("details");
+  group.className = "tool-status-group";
+  group.dataset.toolStatus = status;
+  group.open = hasFilter || expandedToolGroups.has(status);
+
+  const summary = document.createElement("summary");
+  const label = document.createElement("span");
+  label.textContent = t(`status.${status}`);
+  const total = document.createElement("span");
+  total.className = "tool-status-count";
+  total.textContent = t("search.groupCount").replace("{count}", count);
+  summary.append(label, total);
+
+  const cards = document.createElement("div");
+  cards.className = "tool-status-cards";
+  group.append(summary, cards);
+  if (!hasFilter) {
+    group.addEventListener("toggle", () => {
+      if (group.open) {
+        expandedToolGroups.add(status);
+      } else {
+        expandedToolGroups.delete(status);
+      }
+    });
+  }
+  toolsGrid.append(group);
+  return cards;
+}
+
 function renderTools() {
   const filteredTools = getFilteredTools();
+  const hasFilter = Boolean(currentQuery.trim()) || currentCategory !== "all";
   if (portalResults) {
-    const hasFilter = currentQuery.trim() || currentCategory !== "all";
     const resultsLabel = hasFilter
       ? t("search.results").replace("{count}", filteredTools.length)
       : "";
@@ -493,14 +525,13 @@ function renderTools() {
   toolsGrid.innerHTML = "";
 
   if (filteredTools.length === 0) {
-    const hasFilters = currentCategory !== "all" || currentQuery.trim();
     const categoryLabel = t(`categories.${currentCategory}`);
     const clearCategory = t("empty.clearCategory").replace("{category}", categoryLabel);
     toolsGrid.innerHTML = `
       <div class="empty-state">
         <p class="empty-title">${escapeHtml(t("empty.title"))}</p>
         <p class="empty-text">${escapeHtml(t("empty.text"))}</p>
-        ${portalResults && hasFilters ? `
+        ${portalResults && hasFilter ? `
           <div class="obs-empty-actions" data-obs-ui="portal">
             ${currentCategory !== "all" ? `<button type="button" data-obs-role="primary" data-reset-search="category">${escapeHtml(clearCategory)}</button>` : ""}
             <button type="button" data-obs-role="link" data-reset-search="all">${escapeHtml(t("empty.clearAll"))}</button>
@@ -523,16 +554,23 @@ function renderTools() {
     .map(({ tool }) => tool);
 
   let previousRank = null;
+  let cardList = toolsGrid;
   sortedTools.forEach((tool, index) => {
     const currentRank = rank(tool);
-    if (previousRank !== null && currentRank !== previousRank) {
-      const rowBreak = document.createElement("div");
-      rowBreak.className = "tools-grid-break";
-      rowBreak.setAttribute("aria-hidden", "true");
-      toolsGrid.appendChild(rowBreak);
+    if (currentRank !== previousRank) {
+      cardList = toolsGrid;
+      if (portalResults && (tool.status === "production" || tool.status === "idea")) {
+        const count = filteredTools.filter((entry) => entry.status === tool.status && !entry.isPlaceholder).length;
+        cardList = createToolStatusGroup(tool.status, count, hasFilter);
+      } else if (previousRank !== null) {
+        const rowBreak = document.createElement("div");
+        rowBreak.className = "tools-grid-break";
+        rowBreak.setAttribute("aria-hidden", "true");
+        toolsGrid.appendChild(rowBreak);
+      }
     }
     previousRank = currentRank;
-    toolsGrid.appendChild(createToolCard(tool, index));
+    cardList.appendChild(createToolCard(tool, index));
   });
 
   bindDeveloperEditors();
