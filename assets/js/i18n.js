@@ -18,7 +18,8 @@ window.TRPG_PORTAL_I18N = {
         label: "自作TRPG Webツール集",
         title: "TRPG WEBツール観測所",
         postButton: "TRPG WEBツール観測所 を Post する",
-        followButton: "@KumachanSteps を フォローする",
+        followButton: "Xで@KumachanSteps をフォロー",
+        gift: "ギフト",
         lead:
           "ここはTRPGをもっと楽しく手軽に！セッション準備・ログ解析・卓報告・シナリオ整理を支援するツールサイトです。星図のように並ぶツールの中から、ぜひ目的に合うものをお使いください✨",
       },
@@ -177,7 +178,8 @@ window.TRPG_PORTAL_I18N = {
         label: "Custom TRPG Web Tool Suite",
         title: "TRPG Web Tools Observatory",
         postButton: "Post TRPG Web Tools Observatory",
-        followButton: "Follow @KumachanSteps",
+        followButton: "Follow @KumachanSteps on X",
+        gift: "Gifts",
         lead:
           "Make TRPG sessions more fun and easier to prepare. This tool site supports session prep, log analysis, session reports, and scenario organization. Choose the tool that fits your purpose from the constellation below ✨",
       },
@@ -336,7 +338,8 @@ window.TRPG_PORTAL_I18N = {
         label: "직접 만든 TRPG 웹 도구 모음",
         title: "TRPG 웹 도구 관측소",
         postButton: "TRPG 웹 도구 관측소 공유하기",
-        followButton: "@KumachanSteps 팔로우하기",
+        followButton: "X에서 @KumachanSteps 팔로우",
+        gift: "선물",
         lead:
           "TRPG를 더 즐겁고 간편하게! 세션 준비, 로그 분석, 세션 후기 작성, 시나리오 정리를 지원하는 도구 사이트입니다. 별자리처럼 펼쳐진 도구 중 목적에 맞는 도구를 이용해 보세요 ✨",
       },

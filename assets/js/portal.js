@@ -721,6 +721,32 @@ function initMode() {
   applyMode(savedMode === "deep-space" ? "deep-space" : "dawn");
 }
 
+function dismissOnBackdrop(dialog) {
+  let pointerStartedOutside = false;
+  const isBackdrop = (event) => {
+    if (event.target !== dialog) {
+      return false;
+    }
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    return event.clientX < left || event.clientX >= right ||
+      event.clientY < top || event.clientY >= bottom;
+  };
+
+  dialog.addEventListener("pointerdown", (event) => {
+    pointerStartedOutside = event.isPrimary && event.button === 0 && isBackdrop(event);
+  });
+  dialog.addEventListener("pointercancel", () => {
+    pointerStartedOutside = false;
+  });
+  dialog.addEventListener("click", (event) => {
+    const shouldClose = pointerStartedOutside && isBackdrop(event);
+    pointerStartedOutside = false;
+    if (shouldClose && dialog.open) {
+      dialog.close();
+    }
+  });
+}
+
 function initPortalIntro() {
   const intro = document.getElementById("portalIntro");
   const infoButton = document.getElementById("portalInfoToggle");
@@ -732,17 +758,12 @@ function initPortalIntro() {
   const shareButton = document.getElementById("portalShareButton");
   const shareUrl = document.getElementById("portalShareUrl");
   const shareStatus = document.getElementById("portalShareStatus");
-  let pointerStartedOutside = false;
-
+  dismissOnBackdrop(intro);
   infoButton.addEventListener("click", () => intro.showModal());
-  intro.addEventListener("pointerdown", (event) => {
-    pointerStartedOutside = event.target === intro;
-  });
   intro.addEventListener("click", (event) => {
-    if ((pointerStartedOutside && event.target === intro) || event.target.closest(".obs-intro-links a")) {
+    if (event.target.closest(".obs-intro-links a")) {
       intro.close();
     }
-    pointerStartedOutside = false;
   });
   intro.addEventListener("close", () => {
     infoButton.focus({ preventScroll: true });
@@ -801,6 +822,7 @@ function initToolExamples() {
   const error = document.getElementById("toolExampleError");
   const toolLink = document.getElementById("toolExampleLink");
   let opener;
+  dismissOnBackdrop(dialog);
 
   toolsGrid.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-tool-example]");

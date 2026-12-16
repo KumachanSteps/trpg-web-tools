@@ -667,6 +667,7 @@ body .page .orb-footer-row [data-obs-role] {
   }
 }
 
+.page .hero-external-links[data-obs-ui="portal"],
 .hero-ufo-lane {
   display: none;
 }
@@ -678,14 +679,38 @@ body .page .orb-footer-row [data-obs-role] {
     column-gap: 16px;
   }
 
-  .hero-copy > :is(.orb-title-row, .obs-home-lead) {
+  .hero-copy > :is(.hero-external-links, .orb-title-row, .obs-home-lead) {
     grid-column: 1;
+  }
+
+  .page .hero-external-links[data-obs-ui="portal"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    grid-row: 1;
+    margin-bottom: 14px;
+    background: transparent;
+  }
+
+  .hero-external-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .hero-x-icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
   }
 
   .hero-ufo-lane {
     display: block;
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 2 / span 2;
     position: relative;
     container: hero-ufo / inline-size;
     overflow: clip;
@@ -804,6 +829,74 @@ body .page .tool-example-actions button[data-obs-role] {
 
 .portal-orbital #toolsGrid[data-view="list"] .tool-example-actions {
   justify-content: flex-end;
+}
+
+@media (max-width: 680px) {
+  .portal-orbital #toolsGrid[data-view="list"] .tool-card:not(.tool-card-placeholder) {
+    grid-template-areas:
+      "icon title"
+      "icon description";
+    align-content: center;
+    align-items: center;
+    gap: 3px 8px;
+    padding: 8px;
+  }
+
+  .portal-orbital #toolsGrid[data-view="list"] .tool-card-top {
+    gap: 4px;
+  }
+
+  .portal-orbital #toolsGrid[data-view="list"] .tool-icon {
+    width: 42px;
+  }
+
+  .portal-orbital #toolsGrid[data-view="list"] .status-badge {
+    padding: 2px 4px;
+    font-size: 0.56rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .portal-orbital #toolsGrid[data-view="list"] .tool-card h2 {
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .portal-orbital #toolsGrid[data-view="list"] .tool-description {
+    line-height: 1.4;
+  }
+
+  .portal-orbital #toolsGrid[data-view="list"] .tool-example-purpose {
+    white-space: pre-line;
+  }
+
+  .portal-orbital #toolsGrid[data-view="list"] .orb-grid-description,
+  .portal-orbital #toolsGrid[data-view="list"] .orb-grid-summary {
+    display: block;
+  }
+
+  .portal-orbital #toolsGrid[data-view="list"] .orb-grid-detail,
+  .portal-orbital #toolsGrid[data-view="list"] .orb-grid-description + .tool-description {
+    display: none;
+  }
+
+  .portal-orbital #toolsGrid[data-view="list"] .tool-example-card {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .portal-orbital #toolsGrid[data-view="list"] .tool-example-actions {
+    flex: none;
+    align-items: center;
+    max-width: 28%;
+    padding: 0 8px 0 0;
+  }
+
+  body .page #toolsGrid[data-view="list"] .tool-example-actions button[data-obs-role] {
+    padding-inline: 7px;
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
 }
 
 .obs-example-dialog {
