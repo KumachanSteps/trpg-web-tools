@@ -470,11 +470,19 @@ function renderTools() {
   toolsGrid.innerHTML = "";
 
   if (filteredTools.length === 0) {
+    const hasFilters = currentCategory !== "all" || currentQuery.trim();
+    const categoryLabel = t(`categories.${currentCategory}`);
+    const clearCategory = t("empty.clearCategory").replace("{category}", categoryLabel);
     toolsGrid.innerHTML = `
       <div class="empty-state">
         <p class="empty-title">${escapeHtml(t("empty.title"))}</p>
         <p class="empty-text">${escapeHtml(t("empty.text"))}</p>
-        ${portalResults ? `<p class="empty-text">${escapeHtml(t("empty.resetHint"))}</p>` : ""}
+        ${portalResults && hasFilters ? `
+          <div class="obs-empty-actions" data-obs-ui="portal">
+            ${currentCategory !== "all" ? `<button type="button" data-obs-role="primary" data-reset-search="category">${escapeHtml(clearCategory)}</button>` : ""}
+            <button type="button" data-obs-role="link" data-reset-search="all">${escapeHtml(t("empty.clearAll"))}</button>
+          </div>
+        ` : ""}
       </div>
     `;
     return;
@@ -660,8 +668,45 @@ function initPortalIntro() {
   }
 
   const seenKey = "trpgPortalIntroSeen";
+  const shareButton = document.getElementById("portalShareButton");
+  const shareUrl = document.getElementById("portalShareUrl");
+  const shareStatus = document.getElementById("portalShareStatus");
+  let pointerStartedOutside = false;
+
   infoButton.addEventListener("click", () => intro.showModal());
-  intro.addEventListener("close", () => infoButton.focus({ preventScroll: true }));
+  intro.addEventListener("pointerdown", (event) => {
+    pointerStartedOutside = event.target === intro;
+  });
+  intro.addEventListener("click", (event) => {
+    if ((pointerStartedOutside && event.target === intro) || event.target.closest(".obs-intro-links a")) {
+      intro.close();
+    }
+    pointerStartedOutside = false;
+  });
+  intro.addEventListener("close", () => {
+    infoButton.focus({ preventScroll: true });
+    shareUrl.hidden = true;
+    shareStatus.textContent = "";
+  });
+
+  shareButton.addEventListener("click", async () => {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(shareUrl.value);
+      copied = true;
+    } catch {
+      // Offer a selectable URL when the clipboard is unavailable.
+    }
+    if (!intro.open) {
+      return;
+    }
+    shareUrl.hidden = copied;
+    shareStatus.textContent = t(copied ? "intro.copied" : "intro.copyManual");
+    if (!copied) {
+      shareUrl.focus();
+      shareUrl.select();
+    }
+  });
 
   for (const storageName of ["localStorage", "sessionStorage"]) {
     try {
@@ -771,10 +816,47 @@ document.addEventListener("DOMContentLoaded", () => {
   initPortalView();
 });
 
-searchInput.addEventListener("input", (event) => {
-  currentQuery = event.target.value;
-  renderTools();
+let composingSearch = false;
+
+function updateSearchQuery() {
+  if (searchInput.value !== currentQuery) {
+    currentQuery = searchInput.value;
+    renderTools();
+  }
+}
+
+searchInput.addEventListener("compositionstart", () => {
+  composingSearch = true;
 });
+searchInput.addEventListener("compositionend", () => {
+  composingSearch = false;
+  updateSearchQuery();
+});
+searchInput.addEventListener("input", (event) => {
+  if (!composingSearch && !event.isComposing) {
+    updateSearchQuery();
+  }
+});
+
+if (portalResults) {
+  toolsGrid.addEventListener("click", (event) => {
+    const action = event.target.closest("button[data-reset-search]");
+    if (!action) {
+      return;
+    }
+
+    currentCategory = "all";
+    const resetAll = action.dataset.resetSearch === "all";
+    if (resetAll) {
+      currentQuery = "";
+      searchInput.value = "";
+    }
+    updateCategoryButtons();
+    const focusTarget = resetAll ? searchInput : categoryButtons.querySelector('[data-category="all"]');
+    focusTarget.focus();
+    renderTools();
+  });
+}
 
 categoryButtons.addEventListener("click", (event) => {
   const button = event.target.closest(".category-button");

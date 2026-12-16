@@ -14,6 +14,7 @@ window.TRPG_PORTAL_I18N = {
         mobileSubtitle: "ツール観測所",
       },
       hero: {
+        purpose: "セッション準備からログ整理・卓報告まで使えるTRPGツール集。",
         label: "自作TRPG Webツール集",
         title: "TRPG WEBツール観測所",
         postButton: "TRPG WEBツール観測所 を Post する",
@@ -28,6 +29,12 @@ window.TRPG_PORTAL_I18N = {
         cycleLanguage: "表示言語 {current}。{next}に切り替え",
       },
       intro: {
+        author: "作者のXプロフィール",
+        post: "Xの投稿画面を開く",
+        share: "サイトURLをコピー",
+        shareUrl: "共有用サイトURL",
+        copied: "サイトURLをコピーしました。",
+        copyManual: "表示されたURLを選んでコピーしてください。",
         close: "閉じる",
         prepare: "卓の準備",
         prepareDetail: "室内図や、動く背景・文字素材を作れます。",
@@ -75,6 +82,8 @@ window.TRPG_PORTAL_I18N = {
         developmentPreview: "デザインだけ先に見る",
       },
       empty: {
+        clearCategory: "{category}を解除",
+        clearAll: "すべてリセット",
         title: "該当するツールがありません",
         text: "検索キーワードまたはカテゴリ条件に一致するツールが見つかりませんでした。",
         resetHint: "検索欄を空にするか、カテゴリの「ALL」を選んでください。",
@@ -157,6 +166,7 @@ window.TRPG_PORTAL_I18N = {
         mobileSubtitle: "Tools Observatory",
       },
       hero: {
+        purpose: "TRPG tools for session prep, log management, and session reports.",
         label: "Custom TRPG Web Tool Suite",
         title: "TRPG Web Tools Observatory",
         postButton: "Post TRPG Web Tools Observatory",
@@ -171,6 +181,12 @@ window.TRPG_PORTAL_I18N = {
         cycleLanguage: "Display language {current}. Switch to {next}",
       },
       intro: {
+        author: "Creator’s X profile",
+        post: "Open the X post composer",
+        share: "Copy site URL",
+        shareUrl: "Site URL for sharing",
+        copied: "Site URL copied.",
+        copyManual: "Select and copy the URL shown here.",
         close: "Close",
         prepare: "Prepare for a session",
         prepareDetail: "Make indoor maps, animated backgrounds, and animated text assets.",
@@ -218,6 +234,8 @@ window.TRPG_PORTAL_I18N = {
         developmentPreview: "Preview the design first",
       },
       empty: {
+        clearCategory: "Clear {category}",
+        clearAll: "Reset all",
         title: "No tools found",
         text: "Search keyword or category filter did not match any tool.",
         resetHint: "Clear the search field or select the ALL category.",
@@ -300,6 +318,7 @@ window.TRPG_PORTAL_I18N = {
         mobileSubtitle: "도구 관측소",
       },
       hero: {
+        purpose: "세션 준비부터 로그 정리, 세션 보고까지 돕는 TRPG 도구 모음입니다.",
         label: "직접 만든 TRPG 웹 도구 모음",
         title: "TRPG 웹 도구 관측소",
         postButton: "TRPG 웹 도구 관측소 공유하기",
@@ -309,6 +328,12 @@ window.TRPG_PORTAL_I18N = {
       },
       nav: { qa: "Q&A", x: "X", info: "이용 안내 열기", cycleLanguage: "표시 언어 {current}. {next}(으)로 전환" },
       intro: {
+        author: "제작자 X 프로필",
+        post: "X 게시 화면 열기",
+        share: "사이트 URL 복사",
+        shareUrl: "공유용 사이트 URL",
+        copied: "사이트 URL을 복사했습니다.",
+        copyManual: "표시된 URL을 선택해 복사하세요.",
         close: "닫기",
         prepare: "세션 준비",
         prepareDetail: "실내 지도와 움직이는 배경 및 글자 소재를 만들 수 있어요.",
@@ -356,6 +381,8 @@ window.TRPG_PORTAL_I18N = {
         developmentPreview: "디자인 미리 보기",
       },
       empty: {
+        clearCategory: "{category} 해제",
+        clearAll: "모두 초기화",
         title: "해당하는 도구가 없습니다",
         text: "검색어나 카테고리 조건과 일치하는 도구를 찾지 못했습니다.",
         resetHint: "검색창을 비우거나 카테고리에서 ‘ALL’을 선택하세요.",
