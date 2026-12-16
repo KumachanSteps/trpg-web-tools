@@ -667,18 +667,95 @@ body .page .orb-footer-row [data-obs-role] {
   }
 }
 
-.portal-orbital .floating-kuma-ufo-a {
-  animation-delay: 1s;
+.hero-ufo-lane {
+  display: none;
 }
 
-.portal-orbital .floating-kuma-ufo-b {
-  animation-delay: 12s;
+@media (width > 680px) {
+  .portal-orbital .hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .hero-copy > :is(.orb-title-row, .obs-home-lead) {
+    grid-column: 1;
+  }
+
+  .hero-ufo-lane {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: relative;
+    container: hero-ufo / inline-size;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  @container hero-ufo (min-width: 120px) {
+    .hero-ufo-lane .floating-kuma-ufo {
+      top: 50%;
+      width: clamp(46px, 5vw, 70px);
+      animation-name: kuma-ufo-hero-drift;
+      animation-duration: 28s;
+    }
+
+    .hero-ufo-lane .floating-kuma-ufo-a {
+      left: 100%;
+      right: auto;
+      --ufo-travel: calc(-100cqi - 100%);
+      animation-delay: 1s;
+    }
+
+    .hero-ufo-lane .floating-kuma-ufo-b {
+      right: 100%;
+      left: auto;
+      --ufo-travel: calc(100cqi + 100%);
+      width: clamp(42px, 4.5vw, 64px);
+      animation-delay: 14s;
+    }
+  }
+
+  @container hero-ufo (width < 120px) {
+    .hero-ufo-lane .floating-kuma-ufo {
+      display: none;
+    }
+  }
+}
+
+/* Both UFOs share a 28s cycle, with less than 12s of visibility per pass. */
+@keyframes kuma-ufo-hero-drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, -50%) rotate(-5deg);
+  }
+
+  6% {
+    opacity: 0.85;
+  }
+
+  16% {
+    transform: translate(calc(var(--ufo-travel) * 0.35), calc(-50% - 6px)) rotate(4deg);
+  }
+
+  32% {
+    opacity: 0.85;
+    transform: translate(calc(var(--ufo-travel) * 0.7), calc(-50% + 6px)) rotate(-4deg);
+  }
+
+  42%, 100% {
+    opacity: 0;
+  }
+
+  46%, 100% {
+    transform: translate(var(--ufo-travel), -50%) rotate(4deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .portal-orbital .background-space::before,
   .portal-orbital .background-space::after,
-  .portal-orbital .floating-kuma-ufo,
+  .portal-orbital .hero-ufo-lane .floating-kuma-ufo,
   .orbital-tool-icon::after,
   .portal-orbital #toolsGrid .tool-card:not(.tool-card-placeholder) {
     animation: none;
