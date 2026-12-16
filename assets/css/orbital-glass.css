@@ -345,6 +345,21 @@ body .page .orb-footer-row [data-obs-role] {
 }
 
 @media (width > 680px) {
+  .page .orb-footer-links[data-obs-ui="portal"] {
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .orb-footer-row {
+    display: contents;
+  }
+
+  body .page .orb-footer-links[data-obs-ui="portal"] a {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+
   .portal-orbital .hero-copy {
     max-width: none;
     container-type: inline-size;
