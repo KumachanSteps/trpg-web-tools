@@ -37,6 +37,9 @@
     },
     "preview": "./assets/img/previews/indoor-map-maker.png",
     "example": {
+      "kind": "screen",
+      "width": 640,
+      "height": 400,
       "purpose": {
         "ja": "GM用・PL用に\n見取り図を作り分ける",
         "en": "Create separate GM and player floor plans",
@@ -97,6 +100,9 @@
     },
     "preview": "./assets/img/previews/text-apng-maker.png",
     "example": {
+      "kind": "screen",
+      "width": 640,
+      "height": 400,
       "purpose": {
         "ja": "カットインに使える\n透過の動く文字を作る",
         "en": "Create animated text with transparency for cut-ins",
@@ -152,6 +158,9 @@
     },
     "preview": "./assets/img/previews/haikei-motion-maker.png",
     "example": {
+      "kind": "screen",
+      "width": 640,
+      "height": 400,
       "purpose": {
         "ja": "一枚絵に動きを付けて\nWebPで書き出す",
         "en": "Animate a still image and export it as WebP",
@@ -269,6 +278,9 @@
     },
     "preview": "./assets/img/previews/session-report-generator.png",
     "example": {
+      "kind": "screen",
+      "width": 640,
+      "height": 400,
       "purpose": {
         "ja": "卓の記録を整えて\nXで共有できる文章に",
         "en": "Turn session notes into a report you can share on X",
@@ -419,6 +431,16 @@
       "ko": "NPC 데이터와 능력치 정보를 읽어 세션 중 확인하기 쉬운 형식으로 정리하는 GM/KP용 보조 도구입니다."
     },
     "preview": "./assets/img/previews/npc-data-reader.png",
+    "example": {
+      "kind": "screen",
+      "width": 640,
+      "height": 400,
+      "alt": {
+        "ja": "NPC情報の入力欄、編集欄、チャットパレットとCCFOLIA用データの出力欄",
+        "en": "NPC input and editing fields, with chat palette and CCFOLIA data output",
+        "ko": "NPC 정보 입력·편집과 채팅 팔레트·CCFOLIA 데이터 출력"
+      }
+    },
     "gridDescription": {
       "ja": "NPCの情報を読み取り",
       "en": "Read and organize NPC data",
@@ -455,6 +477,16 @@
     },
     "devStage": "testing",
     "preview": "./assets/img/previews/session-log-tool.png",
+    "example": {
+      "kind": "screen",
+      "width": 640,
+      "height": 400,
+      "alt": {
+        "ja": "日付・参加者・システムを含むサンプルの卓ログ一覧と検索欄",
+        "en": "Search field and sample session logs showing dates, participants, and systems",
+        "ko": "날짜·참가자·시스템이 표시된 샘플 세션 기록 목록과 검색창"
+      }
+    },
     "gridDescription": {
       "ja": "遊んだ卓を記録・整理",
       "en": "Track played sessions",
@@ -527,6 +559,16 @@
       "ko": "시나리오명, 방송명, 관련 키워드로 TRPG 방송이나 세션 후기에 활용할 해시태그를 찾기 쉽게 도와주는 검색 도구입니다."
     },
     "preview": "./assets/img/previews/trpg-hashtag-searcher.png",
+    "example": {
+      "kind": "screen",
+      "width": 640,
+      "height": 400,
+      "alt": {
+        "ja": "タグの選択とX検索クエリの作成欄、お気に入りとシナリオ名検索",
+        "en": "Tag selection, the X search query builder, favorites, and scenario search",
+        "ko": "태그 선택과 X 검색식 만들기, 즐겨찾기와 시나리오 이름 검색"
+      }
+    },
     "gridDescription": {
       "ja": "卓報告や配信のタグ検索",
       "en": "Find TRPG hashtags",
@@ -569,6 +611,16 @@
       "ko": "CoC 6판·7판의 관찰력·듣기·자료 조사 목표치에 필요한 기능 포인트와 직업·관심 포인트 사용률을 계산합니다."
     },
     "preview": "./assets/img/previews/trpg-three-skills-calculator.png",
+    "example": {
+      "kind": "screen",
+      "width": 1080,
+      "height": 820,
+      "alt": {
+        "ja": "目標技能値を70%に設定し、職業と興味ポイントの使用率と残りを表示した画面",
+        "en": "A 70% skill target with used and remaining occupation and interest points",
+        "ko": "목표 기능값 70%에서 직업·관심 기능 점수의 사용량과 잔여량을 표시한 화면"
+      }
+    },
     "gridDescription": {
       "ja": "三大探索の必要点を計算",
       "en": "Calculate skill point costs",
@@ -610,6 +662,16 @@
       "ko": "170개 직업에서 고정 탐사 기능으로 필터링하고 요구 기능이 늘수록 일치하는 선택지가 어떻게 줄어드는지 비교합니다."
     },
     "preview": "./assets/img/previews/three-skills-occupation-filter.png",
+    "example": {
+      "kind": "screen",
+      "width": 1366,
+      "height": 768,
+      "alt": {
+        "ja": "目星・聞き耳・図書館の選択と、条件に合った職業の一覧",
+        "en": "Spot Hidden, Listen, and Library Use filters with matching occupations",
+        "ko": "관찰력·듣기·자료조사 필터와 조건에 맞는 직업 목록"
+      }
+    },
     "gridDescription": {
       "ja": "三大探索から職業を検索",
       "en": "Find jobs by three key skills",
@@ -681,6 +743,16 @@
     },
     "devStage": "mockup",
     "preview": "./assets/img/previews/kantan-icon-maker.png",
+    "example": {
+      "kind": "screen",
+      "width": 640,
+      "height": 400,
+      "alt": {
+        "ja": "画像の読み込み欄、フレームの選択、名前付きのアイコンプレビュー",
+        "en": "Image upload, frame selection, and a character icon preview with a name",
+        "ko": "이미지 불러오기, 프레임 선택과 이름이 표시된 캐릭터 아이콘 미리보기"
+      }
+    },
     "gridDescription": {
       "ja": "立ち絵からアイコン作成",
       "en": "Turn portraits into icons",
@@ -1033,6 +1105,16 @@
       "ko": "크툴루의 부름 TRPG 6판·7판에서 사용할 하우스 룰을 자주 쓰는 규칙 중에서 골라 표로 정리하고 Discord나 모집 글에 붙일 이미지·텍스트로 내보낼 수 있습니다."
     },
     "preview": "./assets/img/previews/house-rule-table.png",
+    "example": {
+      "kind": "output",
+      "width": 640,
+      "height": 400,
+      "alt": {
+        "ja": "週末CoC卓のハウスルール表。基本判定、正気度・狂気、戦闘の取り決めを掲載",
+        "en": "A CoC house-rule table showing basic checks, sanity, and combat rules",
+        "ko": "기본 판정, 이성·광기, 전투 규칙이 담긴 CoC 하우스룰 표"
+      }
+    },
     "gridDescription": {
       "ja": "卓のハウスルールを表に",
       "en": "Make a house-rule table",

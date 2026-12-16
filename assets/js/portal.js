@@ -344,6 +344,7 @@ function createToolCard(tool, index) {
   const toolDescription = getLocalizedValue(tool.description);
   const usesOrbitalCards = document.body.classList.contains("portal-orbital");
   const example = usesOrbitalCards && tagName === "a" && tool.preview ? tool.example : null;
+  const examplePurpose = getLocalizedValue(example?.purpose);
   const legacyPreview = example ? "" : tool.preview;
   const gridDescription = usesOrbitalCards ? getLocalizedValue(tool.gridDescription) : "";
   const gridDetail = usesOrbitalCards ? tool.gridDetail?.[getLanguage()] : "";
@@ -425,7 +426,7 @@ function createToolCard(tool, index) {
         .join("")}
     </div>
     <h2>${escapeHtml(toolName)}</h2>
-    ${example ? `<p class="tool-description tool-example-purpose">${escapeHtml(getLocalizedValue(example.purpose))}</p>` : `
+    ${examplePurpose ? `<p class="tool-description tool-example-purpose">${escapeHtml(examplePurpose)}</p>` : `
       ${gridDescription ? `<p class="tool-description orb-grid-description">
         <span class="orb-grid-summary">${escapeHtml(gridDescription)}</span>
         ${gridDetail ? `<span class="orb-grid-detail">${escapeHtml(gridDetail)}</span>` : ""}
@@ -818,6 +819,7 @@ function initToolExamples() {
   }
 
   const title = document.getElementById("toolExampleTitle");
+  const kind = document.getElementById("toolExampleKind");
   const media = document.getElementById("toolExampleMedia");
   const error = document.getElementById("toolExampleError");
   const toolLink = document.getElementById("toolExampleLink");
@@ -837,9 +839,10 @@ function initToolExamples() {
 
     opener = button;
     title.textContent = getLocalizedValue(tool.name);
+    kind.textContent = t(tool.example.kind === "output" ? "example.output" : "example.screen");
     toolLink.href = getToolHref(tool);
     error.hidden = true;
-    const image = new Image(640, 400);
+    const image = new Image(tool.example.width ?? 640, tool.example.height ?? 400);
     image.alt = getLocalizedValue(tool.example.alt);
     image.addEventListener("error", () => {
       if (image.isConnected) {

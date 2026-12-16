@@ -82,7 +82,8 @@ window.TRPG_PORTAL_I18N = {
         open: "例を見る",
         openFor: "{tool}の例を見る",
         screen: "画面例",
-        unavailable: "画面例を読み込めませんでした。",
+        output: "出力例",
+        unavailable: "作例を読み込めませんでした。",
       },
       toolAction: {
         open: "ツールを開く →",
@@ -242,7 +243,8 @@ window.TRPG_PORTAL_I18N = {
         open: "View example",
         openFor: "View example for {tool}",
         screen: "Screen example",
-        unavailable: "The screen example could not load.",
+        output: "Output example",
+        unavailable: "The example could not load.",
       },
       toolAction: {
         open: "Open Tool →",
@@ -397,7 +399,8 @@ window.TRPG_PORTAL_I18N = {
         open: "예시 보기",
         openFor: "{tool} 예시 보기",
         screen: "화면 예시",
-        unavailable: "화면 예시를 불러오지 못했습니다.",
+        output: "출력 예시",
+        unavailable: "예시를 불러오지 못했습니다.",
       },
       toolAction: {
         open: "도구 열기 →",

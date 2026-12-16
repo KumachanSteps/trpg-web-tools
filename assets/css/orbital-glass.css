@@ -922,7 +922,6 @@ body .page .tool-example-actions button[data-obs-role] {
 }
 
 .obs-example-media:not(:empty) {
-  aspect-ratio: 8 / 5;
   background: var(--obs-field);
 }
 
