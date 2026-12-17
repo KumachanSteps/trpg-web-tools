@@ -3580,7 +3580,20 @@ body {
    left black bands above/below the image). On wide screens the preview
    column may grow up to 940px so the 16:9 box itself gets bigger. */
 @media (min-width: 1181px) {
-  .app-header,
+  .app-shell {
+    --motion-upload-width: 220px;
+    --motion-effects-width: 460px;
+    --motion-preview-max-width: 940px;
+    --motion-column-gap: 12px;
+  }
+
+  .maker-page > .app-shell > .maker-header.workbench-header {
+    max-width: calc(
+      var(--motion-upload-width) + var(--motion-effects-width) +
+      var(--motion-preview-max-width) + 2 * var(--motion-column-gap)
+    );
+  }
+
   .workspace,
   .legal-footer,
   .drawer {
@@ -3588,7 +3601,8 @@ body {
   }
 
   .workspace {
-    grid-template-columns: 220px 460px minmax(420px, 940px);
+    grid-template-columns: var(--motion-upload-width) var(--motion-effects-width) minmax(420px, var(--motion-preview-max-width));
+    column-gap: var(--motion-column-gap);
   }
 
   html.viewport-fit-workspace .preview-panel .canvas-wrap {

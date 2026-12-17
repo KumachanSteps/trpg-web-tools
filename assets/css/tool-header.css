@@ -238,6 +238,23 @@ body.is-dark .app-shell > .workbench-header.app-header {
   isolation: isolate;
 }
 
+.maker-page > .app-shell {
+  padding-block-start: 12px;
+  padding-inline: 18px;
+}
+
+.maker-page > .app-shell > .maker-header {
+  max-width: 1440px;
+}
+
+@media (max-width: 760px) {
+  .maker-page > .app-shell {
+    padding-block-start: 8px;
+    padding-left: max(8px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right));
+  }
+}
+
 .maker-page::before {
   content: "";
   position: absolute;
