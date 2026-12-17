@@ -1,0 +1,24 @@
+.maker-page {
+  --maker-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 7'%3E%3Cpath fill='none' stroke='%2326384e' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 5 5.5 9 1.5'/%3E%3C/svg%3E");
+}
+
+.maker-page.is-dark {
+  --maker-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 7'%3E%3Cpath fill='none' stroke='%23d2e2f5' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round' d='M1 1.5 5 5.5 9 1.5'/%3E%3C/svg%3E");
+}
+
+.maker-page select:not([multiple]):is(:not([size]), [size="1"]) {
+  appearance: none;
+  padding-inline-end: 32px;
+  background-image: var(--maker-select-arrow);
+  background-repeat: no-repeat;
+  background-size: 10px 7px;
+  background-position: right 12px center;
+}
+
+@media (forced-colors: active) {
+  .maker-page select:not([multiple]):is(:not([size]), [size="1"]) {
+    appearance: auto;
+    padding-inline-end: 12px;
+    background-image: none;
+  }
+}
