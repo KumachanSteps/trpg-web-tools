@@ -272,6 +272,10 @@ body.portal-changelog .release-item .release-date {
   margin-bottom: 12px;
 }
 
+.support-changelog-side {
+  display: contents;
+}
+
 .support-changelog-summary .summary-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
@@ -380,6 +384,162 @@ body.portal-changelog .release-item .release-date {
 
 .support-contents a:last-child:nth-of-type(odd) {
   grid-column: 1 / -1;
+}
+
+@media (min-width: 960px) {
+  .portal-support .support-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px 24px;
+    max-width: 1160px;
+    padding-top: 20px;
+  }
+
+  .support-split > :is(.support-header, .support-intro, .support-footer) {
+    grid-column: 1 / -1;
+  }
+
+  .support-split > .support-intro {
+    margin: 8px 0 0;
+  }
+
+  .support-split > .support-intro h1 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 1.2;
+  }
+
+  .support-split > .support-footer {
+    margin-top: 4px;
+  }
+
+  .page .support-links[data-obs-ui="portal"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .support-split:has(> .support-faq) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .support-split:has(> .support-faq) > .support-intro {
+    grid-column: 1;
+    margin-top: 12px;
+  }
+
+  .support-split > .support-faq {
+    padding: 12px 24px;
+  }
+
+  .support-faq summary {
+    padding-block: 8px;
+  }
+
+  .support-faq details p {
+    margin-bottom: 8px;
+    margin-inline-start: 18px;
+    line-height: 1.55;
+  }
+
+  .portal-contact .support-split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    row-gap: 14px;
+  }
+
+  .portal-contact .support-split > .support-intro {
+    grid-area: 2 / 1 / 4;
+    margin-top: 14px;
+    padding-inline-end: 12px;
+  }
+
+  .portal-contact .support-split > .subpage-card {
+    grid-column: 2;
+    margin-top: 0;
+    padding: 18px 22px;
+  }
+
+  .portal-contact .support-split > #feedback {
+    grid-row: 2;
+  }
+
+  .portal-contact .support-split > #requests {
+    grid-row: 3;
+  }
+
+  .support-split:has(> .support-contents) {
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+  }
+
+  .support-split > .support-contents {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 12px;
+  }
+
+  .support-contents a {
+    padding-inline: 12px;
+  }
+
+  .support-contents + .subpage-card {
+    padding: 22px 28px;
+  }
+
+  .portal-changelog .support-split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .portal-changelog :is(.release-latest, .release-archive) {
+    grid-column: 1;
+  }
+
+  .portal-changelog .release-archive {
+    grid-row: 4;
+    margin: 0;
+  }
+
+  .portal-changelog .support-changelog-side {
+    display: grid;
+    grid-area: 3 / 2 / 5;
+    gap: 12px;
+  }
+
+  .portal-changelog .support-changelog-summary {
+    margin: 0;
+    padding-block: 22px;
+  }
+}
+
+@media (min-width: 960px) and (min-height: 580px) {
+  .portal-terms.portal-support .support-split {
+    box-sizing: border-box;
+    height: 100dvh;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    row-gap: 14px;
+    padding-bottom: 16px;
+  }
+
+  .portal-terms .support-split > :is(.support-contents, .terms-document) {
+    max-height: 100%;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+
+  .portal-terms .support-split > .support-contents {
+    position: static;
+  }
+
+  .portal-terms .terms-document {
+    align-self: stretch;
+    min-height: 0;
+  }
+
+  .portal-terms .terms-document:focus-visible {
+    outline: 3px solid var(--orb-card-accent);
+    outline-offset: 3px;
+  }
 }
 
 @media (max-width: 680px) {

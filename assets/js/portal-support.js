@@ -20,3 +20,16 @@ window.addEventListener("storage", (event) => {
 if (document.body.classList.contains("portal-contact") && location.hash === "#faq") {
   location.replace("./faq.html");
 }
+
+const faqEntries = document.querySelectorAll(".support-faq details");
+if (faqEntries.length) {
+  const desktop = matchMedia("(min-width: 960px)");
+  const syncFaq = () => {
+    for (const entry of faqEntries) {
+      entry.open = desktop.matches;
+    }
+  };
+
+  syncFaq();
+  desktop.addEventListener("change", syncFaq);
+}
