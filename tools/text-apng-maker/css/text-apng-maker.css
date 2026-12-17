@@ -127,6 +127,14 @@ h1, h2, h3, p { margin-top: 0; }
 
 body.is-dark .app-header { background: linear-gradient(135deg, rgba(16, 32, 55, 0.95), rgba(9, 18, 32, 0.8)); }
 
+.maker-header .maker-title-icon {
+  background-image: url("../assets/header-orbit-dawn.svg");
+}
+
+body.is-dark .maker-header .maker-title-icon {
+  background-image: url("../assets/header-orbit-deep-space.svg");
+}
+
 .title-block { grid-area: title; min-width: 0; }
 
 .eyebrow, .panel-kicker {
@@ -1573,79 +1581,13 @@ body.is-exporting .settings-body { pointer-events: none; opacity: 0.7; }
     padding: 8px max(8px, env(safe-area-inset-right)) calc(var(--sheet-peek, 64px) + 16px) max(8px, env(safe-area-inset-left));
   }
 
-  /* ヘッダー（ツールの画面だけ。terms.html は元の表示のまま）：先頭では2行（タイトル・共有・テーマ／観測所・言語・使い方・利用ルール）。説明文とショートカットは出さない */
   .maker-header {
     position: sticky;
     top: 6px;
-    z-index: 40;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 6px;
-    padding: 10px 12px;
-    border-radius: 18px;
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-  }
-  :where(.maker-header) :is(.eyebrow, .lead, #shortcutBtn) { display: none; }
-  :where(.maker-header) .title-block { order: 1; flex: 1 1 0; min-width: 0; }
-  :where(.maker-header) h1 { margin: 0; font-size: 1.22rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .maker-header .version-engrave { display: block; margin: 3px 0 0; font-size: 0.64rem; line-height: 1.2; }
-  :where(.maker-header) :is(.header-actions, .header-actions-end) { display: contents; }
-  :where(.maker-header) :is(.header-nav-link, .ghost-button, .x-share-link) { min-height: 2rem; padding: 0.3rem 0.62rem; font-size: 0.76rem; box-shadow: none; }
-  .x-share-link { order: 2; min-width: 2rem; padding: 0; font-size: 0.95rem; }
-  .theme-button { order: 3; min-width: 46px; padding: 0 2px; }
-  .theme-toggle-track { width: 40px; height: 22px; }
-  .theme-toggle-thumb { width: 18px; height: 18px; font-size: 0.66rem; }
-  body.is-dark .theme-toggle-thumb { transform: translateX(18px); }
-  .header-break { display: block; order: 4; flex-basis: 100%; height: 0; }
-  #portalLink { order: 5; }
-  .portal-long { display: none; }
-  .portal-short { display: inline; }
-  /* 言語は4つ（JP・EN・KR・CN）：区切り線を外して詰め、1行のヘッダーでもタイトルの幅を残す */
-  .language-switcher { order: 6; min-height: 2rem; gap: 0; padding: 0 0.16rem; }
-  .lang-choice-button { padding: 0.25rem 0.15rem; font-size: 0.72rem; }
-  .lang-divider { display: none; }
-  #helpBtn { order: 7; }
-  #rulesBtn { order: 8; }
-  /* 2行目（観測所・言語・使い方・利用ルール）が折り返さないよう、狭い画面ではボタンを詰める */
-  @media (max-width: 400px) {
-    .maker-header { column-gap: 5px; padding-inline: 10px; }
-    :where(.maker-header) :is(.header-nav-link, .ghost-button) { padding-inline: 0.42rem; font-size: 0.72rem; }
-  }
-  @media (max-width: 359px) {
-    .maker-header { column-gap: 4px; }
-    :where(.maker-header) :is(.header-nav-link, .ghost-button) { padding-inline: 0.34rem; font-size: 0.68rem; }
   }
 
-  /* スクロールしたとき・シートを開いたとき：1行（タイトル・言語・テーマ・⋯）。⋯ で観測所・使い方・利用ルール・共有の行を出し入れする */
-  body.is-header-compact .app-header { padding: 6px 8px 6px 12px; row-gap: 6px; }
-  body.is-header-compact h1 { font-size: clamp(0.82rem, 3.9vw, 1rem); }
-  /* 英語・韓国語はタイトルが長いので小さく（日本語・中国語はそのまま） */
-  html:not(:lang(ja)):not(:lang(zh)) body.is-header-compact h1 { font-size: clamp(0.76rem, 3.3vw, 0.9rem); }
-  body.is-header-compact .version-engrave { display: none; }
-  body.is-header-compact .language-switcher { order: 2; }
-  body.is-header-compact .theme-button { order: 3; }
-  /* 1行のときのテーマ切り替えは、つまみのアイコンだけにする */
-  body.is-header-compact .theme-button { width: 2rem; min-width: 2rem; padding: 0; }
-  body.is-header-compact .theme-toggle-track { width: 22px; height: 22px; border: 0; background: transparent; }
-  body.is-header-compact .theme-toggle-thumb, body.is-dark.is-header-compact .theme-toggle-thumb { top: 2px; left: 2px; background: transparent; box-shadow: none; font-size: 0.9rem; transform: none; }
-  body.is-dark.is-header-compact .theme-toggle-thumb { color: #e2e8f0; font-size: 1rem; }
-  body.is-dark.is-header-compact .theme-toggle-thumb::before { width: 80%; height: 80%; background: #e2e8f0; }
-  body.is-header-compact .header-menu-button { display: inline-flex; order: 4; min-width: 2rem; padding: 0; font-size: 1.05rem; letter-spacing: 0; }
-  body.is-header-compact .header-menu-button[aria-expanded="true"] { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-deep); }
-  body.is-header-compact :is(#portalLink, #xShareLink, #helpBtn, #rulesBtn) { display: none; }
-  body.is-header-compact .header-break { display: none; }
-  body.is-header-compact .app-header.is-menu-open :is(#portalLink, #xShareLink, #helpBtn, #rulesBtn) { display: inline-flex; }
-  body.is-header-compact .app-header.is-menu-open .header-break { display: block; order: 5; }
-  body.is-header-compact .app-header.is-menu-open #portalLink { order: 6; }
-  body.is-header-compact .app-header.is-menu-open #helpBtn { order: 7; }
-  body.is-header-compact .app-header.is-menu-open #rulesBtn { order: 8; }
-  body.is-header-compact .app-header.is-menu-open #xShareLink { order: 9; }
-  /* 幅 380px 未満では、1行のときテーマも ⋯ の中に入れてタイトルの幅を空ける */
-  @media (max-width: 379px) {
-    body.is-header-compact .theme-button { display: none; }
-    body.is-header-compact .app-header.is-menu-open .theme-button { display: inline-flex; order: 10; }
+  body.is-header-compact .app-shell > .maker-header.workbench-header {
+    padding-block: 2px;
   }
 
   /* 入力欄は16px以上に（iOS は16px未満の入力欄にフォーカスすると画面を拡大するため） */

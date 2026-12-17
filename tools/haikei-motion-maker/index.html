@@ -8,43 +8,66 @@
   <title>背景モーションメーカー｜TRPG WEBツール観測所</title>
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/motion-maker-style.css?v=20261210-01" />
+  <link rel="stylesheet" href="./css/motion-maker-style.css?v=20261217-t05-13" />
+  <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-17" />
 </head>
-<body>
+<body class="maker-page">
   <div class="app-shell">
-    <header class="app-header">
+    <header class="app-header maker-header workbench-header">
       <div class="title-block">
-        <p class="eyebrow">TRPG WEBツール観測所</p>
-        <h1>背景モーションメーカー</h1>
-        <p class="lead">アップロードした背景画像を揺らす・近づける・遠ざける。TRPG用の動く背景素材を作成します。</p>
+        <span class="maker-title-icon" aria-hidden="true"></span>
+        <h1 id="appTitle">背景モーションメーカー</h1>
+        <small class="maker-header-version">v1.10</small>
       </div>
-      <div class="header-actions" aria-label="ヘッダー操作">
-        <a class="portal-link header-nav-link" href="https://kumachansteps.github.io/trpg-web-tools/">←TRPG WEBツール観測所</a>
-      <a class="x-share-link" id="xShareLink" href="https://twitter.com/intent/tweet?text=%E8%83%8C%E6%99%AF%E3%83%A2%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%A1%E3%83%BC%E3%82%AB%E3%83%BC%EF%BD%9CTRPG%20WEB%E3%83%84%E3%83%BC%E3%83%AB%E8%A6%B3%E6%B8%AC%E6%89%80%20%E3%81%A7%E5%8B%95%E3%81%8F%E8%83%8C%E6%99%AF%E7%B4%A0%E6%9D%90%E3%82%92%E4%BD%9C%E6%88%90%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%20https%3A%2F%2Fkumachansteps.github.io%2Ftrpg-web-tools%2Ftools%2Fhaikei-motion-maker%2F" target="_blank" rel="noopener noreferrer" aria-label="X / Twitterで共有">
-          <span aria-hidden="true">𝕏</span>
+      <div class="maker-header-description" aria-hidden="true">
+        <p id="headerLead" class="maker-header-lead"><span></span><span></span></p>
+      </div>
+      <div class="header-actions">
+        <a class="header-nav-link workbench-back" id="portalLink" href="https://kumachansteps.github.io/trpg-web-tools/" aria-label="観測所へ戻る" title="観測所へ戻る">
+          <span class="maker-portal-icon" aria-hidden="true"></span>
         </a>
+        <button class="ghost-button" type="button" id="helpBtn" aria-label="使い方" aria-expanded="false" aria-controls="helpDrawer">
+          <svg class="maker-help-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" />
+          </svg>
+          <span id="helpLabel" class="maker-control-label">使い方</span>
+        </button>
+        <button class="ghost-button" type="button" id="shortcutBtn" aria-label="ショートカット" aria-expanded="false" aria-controls="shortcutDrawer"><span class="maker-control-label" aria-hidden="true">?</span></button>
         <div class="language-switcher" id="languageSwitcher" role="group" aria-label="言語切替">
           <button class="lang-choice-button is-active" type="button" data-lang-choice="ja" aria-pressed="true">JP</button>
-          <span class="lang-divider" aria-hidden="true">|</span>
           <button class="lang-choice-button" type="button" data-lang-choice="en" aria-pressed="false">EN</button>
-          <span class="lang-divider" aria-hidden="true">|</span>
           <button class="lang-choice-button" type="button" data-lang-choice="ko" aria-pressed="false">KR</button>
+          <button class="lang-choice-button" type="button" data-lang-choice="zh" aria-pressed="false" title="简体中文">CN</button>
         </div>
-        <button class="ghost-button" type="button" id="helpBtn">使い方</button>
-        <button class="ghost-button" type="button" id="shortcutBtn">ショートカット</button>
-        <button class="ghost-button" type="button" id="themeBtn"><span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb">☀️</span></span></button>
+        <button class="ghost-button theme-button" type="button" id="themeBtn" role="switch" aria-label="ナイトモード" aria-checked="false">
+          <span class="maker-theme-knob" aria-hidden="true">
+            <svg class="maker-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" focusable="false">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3" />
+            </svg>
+            <svg class="maker-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M20.7 14.2A8.9 8.9 0 0 1 9.8 3.3 8.9 8.9 0 1 0 20.7 14.2Z" />
+            </svg>
+          </span>
+        </button>
+        <a class="x-share-link maker-share-action" id="xShareLink" href="https://twitter.com/intent/tweet?text=%E8%83%8C%E6%99%AF%E3%83%A2%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%A1%E3%83%BC%E3%82%AB%E3%83%BC%EF%BD%9CTRPG%20WEB%E3%83%84%E3%83%BC%E3%83%AB%E8%A6%B3%E6%B8%AC%E6%89%80%20%E3%81%A7%E5%8B%95%E3%81%8F%E8%83%8C%E6%99%AF%E7%B4%A0%E6%9D%90%E3%82%92%E4%BD%9C%E6%88%90%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%20https%3A%2F%2Fkumachansteps.github.io%2Ftrpg-web-tools%2Ftools%2Fhaikei-motion-maker%2F" target="_blank" rel="noopener noreferrer" aria-label="Xで共有">
+          <span aria-hidden="true">𝕏</span><span id="xShareText">Xで共有</span>
+        </a>
       </div>
-      <div class="version-engrave">v1.10 / 2026.12.10</div>
     </header>
 
     <section class="drawer" id="helpDrawer" hidden>
       <h2>使い方</h2>
       <button class="drawer-close" type="button" data-close-drawer aria-label="閉じる">×</button>
+      <p class="lead" id="appLead">アップロードした背景画像を揺らす・近づける・遠ざける。TRPG用の動く背景素材を作成します。</p>
       <div class="guide-list">
         <p>1. 画像ファイルを選択、またはアップロード枠にドラッグ＆ドロップします。トランジションでは複数画像をまとめて読み込めます。</p>
         <p>2. エフェクトを選び、秒数・画質・画像サイズ・ループ設定を調整します。</p>
         <p>3. プレビューで動きを確認し、24FPS / 30FPS / 60FPS のWebPとして出力します。</p>
         <p>4. 通常は24FPS出力がおすすめです。より滑らかさが欲しい場合は30FPSや60FPSを試してください。</p>
+      </div>
+      <div id="helpHeaderActions" class="maker-help-actions">
+        <small>v1.10 / 2026.12.10</small>
       </div>
     </section>
 
@@ -222,8 +245,10 @@
   <script src="https://cdn.jsdelivr.net/npm/upng-js@2.1.0/UPNG.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="./js/analytics.js"></script>
-  <script src="./js/main.js?v=20261210-01"></script>
-  <script src="./js/shortcut.js"></script>
+  <script src="../../assets/js/tool-header.js?v=20261217-t05-17"></script>
+  <script src="./js/i18n-zh.js?v=20261217-t05-17"></script>
+  <script src="./js/main.js?v=20261217-t05-17"></script>
+  <script src="./js/shortcut.js?v=20261217-t05-13"></script>
   <script src="./js/script.js"></script>
 </body>
 </html>

@@ -1,0 +1,635 @@
+/* Keep the UI face separate from the families used by the APNG renderer. */
+@font-face {
+  font-family: "Noto Sans JP UI";
+  src: url("../fonts/noto-sans-jp/tool-ui.woff2?v=20261217-t05-17") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.app-shell > .workbench-header.app-header {
+  --workbench-surface: #f4f8fd;
+  --workbench-control: #fff;
+  --workbench-ink: #182941;
+  --workbench-edge: #8196ad;
+  --workbench-accent: #164b80;
+  --workbench-language-active: #145fa7;
+  --workbench-selected: #daeaff;
+  --workbench-focus: #145da0;
+  display: grid;
+  grid-template: "back title actions" minmax(44px, auto) / auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  min-height: 72px;
+  height: auto;
+  padding: 8px 16px;
+  border: 1px solid var(--workbench-edge);
+  border-radius: 18px;
+  background: var(--workbench-surface);
+  color: var(--workbench-ink);
+  overflow: visible;
+  z-index: 40;
+}
+
+body.is-dark .app-shell > .workbench-header.app-header {
+  --workbench-surface: #142238;
+  --workbench-control: #1b304b;
+  --workbench-ink: #f2f6ff;
+  --workbench-edge: #829bb8;
+  --workbench-accent: #a5ccff;
+  --workbench-language-active: #82c5ff;
+  --workbench-selected: #253d5c;
+  --workbench-focus: #a5ccff;
+}
+
+.workbench-header .title-block {
+  grid-area: title;
+  display: block;
+  min-width: 0;
+  padding: 0;
+}
+
+.app-shell > .workbench-header h1 {
+  margin: 0;
+  color: var(--workbench-ink);
+  font-size: clamp(1.1rem, 2.25vw, 1.65rem);
+  line-height: 1.2;
+  white-space: normal;
+  word-break: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.app-shell > .workbench-header .header-actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  gap: 6px;
+}
+
+.app-shell > .workbench-header :is(#portalLink, #helpBtn, #rulesBtn, #themeBtn, #languageSwitcher, #headerMenuBtn, .workbench-menu button, .workbench-menu a) {
+  order: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 5px 9px;
+  border: 1px solid var(--workbench-edge);
+  border-radius: 10px;
+  background: var(--workbench-control);
+  color: var(--workbench-ink);
+  font-size: .8125rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.app-shell > .workbench-header #portalLink {
+  grid-area: back;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.app-shell > .workbench-header #portalLink > :first-child {
+  font-size: 1.15rem;
+}
+
+.app-shell > .workbench-header #themeBtn {
+  width: 54px;
+  min-width: 54px;
+  padding-inline: 2px;
+}
+
+.app-shell > .workbench-header #languageSwitcher {
+  padding-inline: 3px;
+  padding-block: 3px;
+  gap: 1px;
+}
+
+.app-shell > .workbench-header .lang-choice-button {
+  min-width: 29px;
+  min-height: 36px;
+  padding-inline: 4px;
+  border-radius: 6px;
+  color: var(--workbench-ink);
+}
+
+.app-shell > .workbench-header .lang-choice-button[aria-pressed="true"] {
+  background: transparent;
+  box-shadow: none;
+  color: var(--workbench-language-active);
+}
+
+.app-shell > .workbench-header .workbench-more[open] #headerMenuBtn {
+  border-color: var(--workbench-accent);
+  background: var(--workbench-selected);
+  color: var(--workbench-accent);
+}
+
+.workbench-header [aria-expanded="true"]:is(#helpBtn, #rulesBtn) {
+  box-shadow: inset 0 0 0 1px var(--workbench-accent);
+}
+
+.workbench-header :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--workbench-focus);
+  outline-offset: 2px;
+}
+
+.workbench-more {
+  position: relative;
+  justify-self: end;
+}
+
+.app-shell > .workbench-header #headerMenuBtn {
+  width: 44px;
+  padding: 0;
+  list-style: none;
+  font-size: 1.375rem;
+  cursor: pointer;
+}
+
+.workbench-header #headerMenuBtn::-webkit-details-marker {
+  display: none;
+}
+
+.workbench-menu {
+  position: absolute;
+  inset: calc(100% + 6px) 0 auto auto;
+  display: grid;
+  gap: 6px;
+  width: max-content;
+  max-width: min(18rem, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid var(--workbench-edge);
+  border-radius: 12px;
+  background: var(--workbench-surface);
+  box-shadow: 0 12px 28px #0003;
+}
+
+.workbench-more:not([open]) .workbench-menu {
+  display: none;
+}
+
+.app-shell > .workbench-header .workbench-menu a {
+  width: auto;
+  gap: 6px;
+}
+
+.workbench-version {
+  padding: 4px;
+  color: var(--workbench-ink);
+  font-size: .75rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .app-shell > .workbench-header.app-header {
+    grid-template: "back title" auto "actions actions" auto / auto minmax(0, 1fr);
+    align-content: center;
+    gap: 4px 8px;
+    padding: 4px 8px;
+    border-radius: 14px;
+  }
+
+  .app-shell > .workbench-header .header-actions {
+    justify-content: flex-start;
+    gap: 4px;
+  }
+
+  .app-shell > .workbench-header .lang-choice-button {
+    min-width: 25px;
+    padding-inline: 3px;
+  }
+
+  .app-shell > .workbench-header #themeBtn {
+    width: 48px;
+    min-width: 48px;
+  }
+
+  .app-shell > .workbench-header #portalLink {
+    min-width: 44px;
+    min-height: 36px;
+  }
+
+  .workbench-header #portalShort,
+  .workbench-header .lang-divider {
+    display: none;
+  }
+
+  .workbench-header .workbench-more {
+    margin-inline-start: auto;
+  }
+
+  .app-shell > .workbench-header .header-actions > :is(#helpBtn, #rulesBtn) {
+    padding-inline: 6px;
+    font-size: .75rem;
+  }
+}
+
+.maker-page {
+  font-family: "Noto Sans JP UI", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", sans-serif;
+  position: relative;
+  isolation: isolate;
+}
+
+.maker-page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 540px;
+  background: url("../sky/Dawn_Orbit.png") right -72px top -94px / clamp(420px, 63vw, 880px) auto no-repeat;
+  filter: brightness(.72) saturate(1.35);
+  opacity: .84;
+  pointer-events: none;
+}
+
+.maker-page.is-dark::before {
+  background-image: url("../sky/DeepSpace_Orbit.png");
+  filter: none;
+  opacity: .76;
+}
+
+.maker-page .workspace > .panel:not(.control-panel) {
+  background-color: transparent;
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--panel) 70%, transparent), var(--panel) 360px);
+}
+
+@media (width <= 600px) {
+  .maker-page::before {
+    height: 310px;
+    background-position: right -52px top -38px;
+    background-size: min(110%, 460px) auto;
+  }
+}
+
+.maker-header-version,
+.maker-header-description,
+.maker-help-icon,
+.maker-help-actions {
+  display: none;
+}
+
+.maker-portal-icon {
+  display: block;
+  width: 26px;
+  height: 26px;
+  background: url("../img/observatory-dawn.png") center / contain no-repeat;
+}
+
+body.is-dark .maker-portal-icon {
+  background-image: url("../img/observatory-deep-space.png");
+}
+
+.maker-title-icon {
+  display: block;
+  align-self: center;
+  flex: none;
+  width: var(--maker-title-size);
+  height: var(--maker-title-size);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+body.maker-page:not(.is-dark) :is(.maker-title-icon, .maker-portal-icon) {
+  filter: brightness(.52) saturate(1.6);
+}
+
+body .app-shell > .maker-header #languageSwitcher {
+  padding: 0 4px;
+  gap: 0;
+}
+
+body .app-shell > .maker-header .lang-choice-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 29px;
+  min-height: 24px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  line-height: 1;
+}
+
+.maker-header .lang-choice-button + .lang-choice-button::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  width: 1px;
+  height: 13px;
+  transform: translateY(-50%);
+  background: var(--workbench-edge);
+  opacity: .75;
+  pointer-events: none;
+}
+
+body .app-shell > .maker-header :is(#helpBtn, #rulesBtn, #shortcutBtn) {
+  display: inline-grid;
+  place-items: center;
+  padding-block: 0;
+}
+
+.maker-control-label {
+  display: block;
+  line-height: 1;
+}
+
+body .app-shell > .maker-header #themeBtn {
+  --maker-theme-track: #f8e8b7;
+  --maker-theme-fill: #fff0c2;
+  --maker-theme-ink: #623700;
+  background: var(--maker-theme-track);
+  color: var(--maker-theme-ink);
+}
+
+body.is-dark .app-shell > .maker-header #themeBtn {
+  --maker-theme-track: #203b62;
+  --maker-theme-fill: #9cc8ff;
+  --maker-theme-ink: #112a4e;
+}
+
+.maker-theme-knob {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: var(--maker-theme-fill);
+  box-shadow: 0 1px 4px #112a4e37;
+}
+
+.maker-theme-knob svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+
+.maker-header #themeBtn[aria-checked="false"] .maker-theme-moon,
+.maker-header #themeBtn[aria-checked="true"] .maker-theme-sun {
+  display: none;
+}
+
+@media (width > 900px) {
+  body .app-shell > .maker-header.workbench-header {
+    grid-template: "title lead actions" minmax(48px, auto) / auto minmax(0, 1fr) auto;
+    gap: 8px clamp(12px, 1.5vw, 22px);
+    min-height: 72px;
+    padding: 4px clamp(12px, 1.4vw, 20px);
+    border-radius: 18px;
+    background: linear-gradient(120deg, #f3f8fe 35%, #ecf3fcc7);
+  }
+
+  body.is-dark .app-shell > .maker-header.workbench-header {
+    --workbench-ink: #edf5ff;
+    --workbench-control: #111d2c;
+    --workbench-edge: #617793;
+    --workbench-accent: #82b9ff;
+    --workbench-selected: #20344e;
+    background: linear-gradient(120deg, #122439 35%, #0a1422b8);
+  }
+
+  body .app-shell > .maker-header.workbench-header #portalLink {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    padding: 0;
+  }
+
+  .app-shell > .maker-header.workbench-header .title-block {
+    --maker-title-size: clamp(1.25rem, 2.35vw, 2.15rem);
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .app-shell > .maker-header.workbench-header #appTitle {
+    font-size: var(--maker-title-size);
+    font-weight: 850;
+    letter-spacing: -.025em;
+  }
+
+  .maker-header-version {
+    display: inline;
+    flex: none;
+    color: var(--muted);
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .08em;
+  }
+
+  .maker-header-description {
+    grid-area: lead;
+    position: relative;
+    display: block;
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  .maker-header-lead {
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 50%;
+    width: 100%;
+    transform: translateY(-50%);
+    margin: 0;
+    color: var(--muted);
+    font-size: .875rem;
+    line-height: 1.5;
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  .maker-header-lead > span {
+    display: block;
+    width: max-content;
+    white-space: nowrap;
+  }
+
+  .maker-header-lead[data-two-lines] {
+    visibility: visible;
+  }
+
+  html:lang(ja) .maker-header-lead {
+    font-feature-settings: "palt";
+  }
+
+  .app-shell > .maker-header .header-actions {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+
+  body .app-shell > .maker-header :is(#portalLink, #languageSwitcher, #helpBtn, #rulesBtn, #shortcutBtn, #themeBtn) {
+    min-height: 36px;
+    border-radius: 999px;
+  }
+
+  body .app-shell > .maker-header #themeBtn {
+    justify-content: flex-start;
+    width: 57px;
+    min-width: 57px;
+    height: 36px;
+    padding: 3px;
+  }
+
+  .maker-header #themeBtn[aria-checked="true"] .maker-theme-knob {
+    transform: translateX(22px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .maker-theme-knob {
+      transition: transform .18s ease;
+    }
+  }
+
+  body .app-shell > .maker-header #shortcutBtn {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    padding: 0;
+    border: 1px solid var(--workbench-edge);
+    background: var(--workbench-control);
+    color: var(--workbench-ink);
+    font-size: .95rem;
+  }
+
+}
+
+@media (width <= 900px) {
+  body .app-shell > .maker-header.workbench-header {
+    grid-template: "title actions" auto / minmax(0, 1fr) auto;
+    min-height: 56px;
+    gap: 6px 8px;
+    padding: 5px 8px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, var(--workbench-surface) 27%, color-mix(in srgb, var(--workbench-surface) 68%, transparent));
+  }
+
+  .app-shell > .maker-header.workbench-header .title-block {
+    --maker-title-size: clamp(.8rem, 2.65vw, 1.35rem);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .app-shell > .maker-header.workbench-header #appTitle {
+    font-size: var(--maker-title-size);
+    font-weight: 850;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+
+  .maker-header .maker-title-icon {
+    width: max(19px, var(--maker-title-size));
+    height: max(19px, var(--maker-title-size));
+  }
+
+  .app-shell > .maker-header.workbench-header .header-actions {
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  body .app-shell > .maker-header.workbench-header :is(#portalLink, #helpBtn, #shortcutBtn, #themeBtn) {
+    display: inline-grid;
+    place-items: center;
+    --maker-compact-control: clamp(31px, 5vw, 36px);
+    width: var(--maker-compact-control);
+    min-width: 0;
+    min-height: 0;
+    height: var(--maker-compact-control);
+    padding: 0;
+    border: 1px solid var(--workbench-edge);
+    border-radius: 50%;
+    background: var(--workbench-control);
+    color: var(--workbench-ink);
+  }
+
+  .maker-header #helpBtn {
+    padding-inline: 0;
+  }
+
+  .maker-header .maker-portal-icon {
+    width: 23px;
+    height: 23px;
+  }
+
+  .maker-header #helpLabel {
+    display: none;
+  }
+
+  .maker-header .maker-help-icon {
+    display: block;
+    width: 21px;
+    height: 21px;
+  }
+
+  .maker-header #shortcutBtn {
+    font-size: .95rem;
+  }
+
+  body .app-shell > .maker-header.workbench-header #languageSwitcher {
+    min-height: clamp(31px, 5vw, 36px);
+    padding: 0 3px;
+    border-radius: 999px;
+  }
+
+  body .app-shell > .maker-header.workbench-header .lang-choice-button {
+    min-width: 23px;
+    padding: 0 2px;
+    font-size: .67rem;
+  }
+
+  .maker-header .lang-choice-button + .lang-choice-button::before {
+    height: 11px;
+  }
+
+  body .app-shell > .maker-header.workbench-header #themeBtn {
+    background: var(--maker-theme-fill);
+    color: var(--maker-theme-ink);
+  }
+
+  .maker-theme-knob {
+    width: 21px;
+    height: 21px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .maker-help-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    color: var(--muted);
+  }
+}
+
+@media (361px <= width <= 430px) {
+  .app-shell > .maker-header.workbench-header .title-block {
+    --maker-title-size: clamp(.72rem, 2.9vw, .82rem);
+  }
+
+  .app-shell > .maker-header.workbench-header .header-actions {
+    gap: 3px;
+  }
+
+}
+
+@media (width <= 360px) {
+  body .app-shell > .maker-header.workbench-header {
+    grid-template: "title" auto "actions" auto / minmax(0, 1fr);
+    justify-items: start;
+  }
+}

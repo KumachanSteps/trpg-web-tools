@@ -21,6 +21,7 @@
       if ((api.closeMySave && api.closeMySave()) || api.closeDrawers() || api.stopPreview()) event.preventDefault();
       return;
     }
+    if (event.isComposing || event.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
     if (!hasModifier(event)) return;
     const action = CODE_ACTIONS[event.code];
     if (!action) return;

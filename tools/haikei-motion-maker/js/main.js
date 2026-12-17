@@ -43,6 +43,13 @@
     clearOutputBtn: document.getElementById('clearOutputBtn')
   };
 
+  const xShareLink = document.getElementById('xShareLink');
+  const workbenchHeader = window.WorkbenchHeader.init(
+    document.querySelector('.maker-header'),
+    document.getElementById('helpHeaderActions'),
+    xShareLink
+  );
+
   const ctx = els.previewCanvas.getContext('2d');
   const analytics = window.ToolAnalytics || null;
   const state = {
@@ -239,6 +246,14 @@
   const i18n = {
     ja: {
       htmlLang: 'ja',
+      labels: {
+        language: '言語切替',
+        close: '閉じる',
+        effects: 'エフェクト一覧',
+        effectType: 'エフェクト種別',
+        fadeThumbs: 'フェード順サムネイル',
+        transitionThumbs: 'トランジション順サムネイル'
+      },
       documentTitle: '背景モーションメーカー｜TRPG WEBツール観測所',
       langButton: 'EN',
       quality: { minimum: '最小', light: '軽量', standard: '標準', high: '高品質' },
@@ -247,8 +262,9 @@
       staticText: {
         portalName: 'TRPG WEBツール観測所',
         title: '背景モーションメーカー',
-        lead: 'アップロードした背景画像を揺らす・近づける・遠ざける。TRPG用の動く背景素材を作成します。',
+        lead: ['アップロードした背景画像を揺らす・近づける・遠ざける。', 'TRPG用の動く背景素材を作成します。'],
         portalLink: '←TRPG WEBツール観測所',
+        shareOnX: 'Xで共有',
         help: '使い方',
         shortcuts: 'ショートカット',
         helpTitle: '使い方',
@@ -513,6 +529,14 @@
     },
     en: {
       htmlLang: 'en',
+      labels: {
+        language: 'Language',
+        close: 'Close',
+        effects: 'Effect list',
+        effectType: 'Effect type',
+        fadeThumbs: 'Fade order thumbnails',
+        transitionThumbs: 'Transition order thumbnails'
+      },
       documentTitle: 'Background Motion Maker | TRPG WEB Tools Observatory',
       langButton: 'JP',
       quality: { minimum: 'Minimum', light: 'Light', standard: 'Standard', high: 'High Quality' },
@@ -521,8 +545,9 @@
       staticText: {
         portalName: 'TRPG WEB Tools Observatory',
         title: 'Background Motion Maker',
-        lead: 'Add motion to uploaded background images: shake, zoom, pan, transition, and export animated TRPG background assets.',
+        lead: ['Add motion to uploaded background images: shake, zoom, pan, ', 'transition, and export animated TRPG background assets.'],
         portalLink: '←TRPG WEB Tools Observatory',
+        shareOnX: 'Share on X',
         help: 'How to Use',
         shortcuts: 'Shortcuts',
         helpTitle: 'How to Use',
@@ -790,6 +815,14 @@
     },
     ko: {
       htmlLang: 'ko',
+      labels: {
+        language: '언어 전환',
+        close: '닫기',
+        effects: '효과 목록',
+        effectType: '효과 종류',
+        fadeThumbs: '페이드 순서 썸네일',
+        transitionThumbs: '전환 순서 썸네일'
+      },
       documentTitle: '배경 모션 메이커｜TRPG WEB 도구 관측소',
       quality: { minimum: '최소', light: '경량', standard: '표준', high: '고화질' },
       qualityRecommendation: ' ※표준 이상의 설정에서는 WebP 출력을 권장합니다.',
@@ -797,8 +830,9 @@
       staticText: {
         portalName: 'TRPG WEB 도구 관측소',
         title: '배경 모션 메이커',
-        lead: '업로드한 배경 이미지에 흔들림, 줌, 팬, 전환 효과를 적용해 TRPG용 움직이는 배경 소재를 만듭니다.',
+        lead: ['업로드한 배경 이미지에 흔들림, 줌, 팬, 전환 효과를 적용해 ', 'TRPG용 움직이는 배경 소재를 만듭니다.'],
         portalLink: '←TRPG WEB 도구 관측소',
+        shareOnX: 'X에 공유',
         help: '사용법',
         shortcuts: '단축키',
         helpTitle: '사용법',
@@ -1066,12 +1100,16 @@
     }
   };
 
+  i18n.zh = { ...window.HaikeiMotionChinese, effectFileLabels: i18n.en.effectFileLabels };
+
   function getDefaultLanguage() {
-    const saved = localStorage.getItem(LANG_STORAGE_KEY);
-    if (saved === 'ja' || saved === 'en' || saved === 'ko') return saved;
+    let saved;
+    try { saved = localStorage.getItem(LANG_STORAGE_KEY); } catch {}
+    if (Object.hasOwn(i18n, saved)) return saved;
     const browserLang = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase();
     if (browserLang.startsWith('ja')) return 'ja';
     if (browserLang.startsWith('ko')) return 'ko';
+    if (browserLang.startsWith('zh')) return 'zh';
     return 'en';
   }
 
@@ -1096,7 +1134,7 @@
   }
 
   function applyLanguage(lang, options = {}) {
-    state.lang = ['ja', 'en', 'ko'].includes(lang) ? lang : 'ja';
+    state.lang = Object.hasOwn(i18n, lang) ? lang : 'ja';
     const d = dict();
     const s = d.staticText;
 
@@ -1105,24 +1143,30 @@
     document.title = d.documentTitle;
     applyLabelMaps();
 
-    setText('.eyebrow', s.portalName);
-    setText('.title-block h1', s.title);
-    setText('.title-block .lead', s.lead);
-    setText('.portal-link', s.portalLink);
-    if (els.languageSwitcher) {
-      const switcherLabel = state.lang === 'ja' ? '言語切替' : state.lang === 'ko' ? '언어 전환' : 'Language';
-      els.languageSwitcher.setAttribute('aria-label', switcherLabel);
-    }
+    setText('#appTitle', s.title);
+    setText('#appLead', s.lead.join(''));
+    const portalLink = document.getElementById('portalLink');
+    const portalLabel = s.portalLink.replace(/^←\s*/, '');
+    portalLink.setAttribute('aria-label', portalLabel);
+    portalLink.title = portalLabel;
+    setText('#xShareText', s.shareOnX);
+    xShareLink.setAttribute('aria-label', s.shareOnX);
+    xShareLink.title = s.shareOnX;
+    els.languageSwitcher.setAttribute('aria-label', d.labels.language);
     els.langButtons.forEach(button => {
       const active = button.dataset.langChoice === state.lang;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    els.helpBtn.textContent = s.help;
-    els.shortcutBtn.textContent = s.shortcuts;
+    setText('#helpLabel', s.help);
+    els.helpBtn.setAttribute('aria-label', s.help);
+    els.helpBtn.title = s.help;
+    els.shortcutBtn.setAttribute('aria-label', s.shortcuts);
+    els.shortcutBtn.title = s.shortcuts;
+    workbenchHeader.setLead(s.lead);
     setText('#helpDrawer h2', s.helpTitle);
     setText('#shortcutDrawer h2', s.shortcutTitle);
-    document.querySelectorAll('[data-close-drawer]').forEach(button => button.setAttribute('aria-label', state.lang === 'ja' ? '閉じる' : state.lang === 'ko' ? '닫기' : 'Close'));
+    document.querySelectorAll('[data-close-drawer]').forEach(button => button.setAttribute('aria-label', d.labels.close));
 
     document.querySelectorAll('#helpDrawer .guide-list p').forEach((p, index) => {
       if (d.helpSteps[index]) p.textContent = d.helpSteps[index];
@@ -1138,8 +1182,8 @@
     setText('.effects-panel .effects-heading-row h2', s.effectsTitle);
     els.motionTab.textContent = s.motionTab;
     els.imageEditTab.textContent = s.imageEditTab;
-    els.effectGrid.setAttribute('aria-label', state.lang === 'ja' ? 'エフェクト一覧' : state.lang === 'ko' ? '효과 목록' : 'Effect list');
-    document.querySelector('.effect-tabs')?.setAttribute('aria-label', state.lang === 'ja' ? 'エフェクト種別' : state.lang === 'ko' ? '효과 종류' : 'Effect type');
+    els.effectGrid.setAttribute('aria-label', d.labels.effects);
+    document.querySelector('.effect-tabs')?.setAttribute('aria-label', d.labels.effectType);
 
     document.querySelectorAll('.effect-card').forEach(card => {
       const key = card.dataset.effect;
@@ -1204,8 +1248,8 @@
   }
 
   function switchLanguage(next) {
-    if (!['ja', 'en', 'ko'].includes(next)) return;
-    localStorage.setItem(LANG_STORAGE_KEY, next);
+    if (!Object.hasOwn(i18n, next)) return;
+    try { localStorage.setItem(LANG_STORAGE_KEY, next); } catch {}
     applyLanguage(next);
   }
 
@@ -1516,8 +1560,8 @@
     setText('.transition-thumb-head strong', isFade ? s.fadeOrder : s.transitionOrder);
     setText('.transition-thumb-head span', isFade ? s.fadeHint : s.transitionHint);
     els.transitionThumbList?.setAttribute('aria-label', isFade
-      ? (state.lang === 'ja' ? 'フェード順サムネイル' : state.lang === 'ko' ? '페이드 순서 썸네일' : 'Fade order thumbnails')
-      : (state.lang === 'ja' ? 'トランジション順サムネイル' : state.lang === 'ko' ? '전환 순서 썸네일' : 'Transition order thumbnails'));
+      ? dict().labels.fadeThumbs
+      : dict().labels.transitionThumbs);
   }
 
   function getTransitionVerb(effect = state.effect) {
@@ -1599,14 +1643,21 @@
 
   function toggleDrawer(drawer) {
     const willOpen = drawer.hidden;
-    els.helpDrawer.hidden = true;
-    els.shortcutDrawer.hidden = true;
-    drawer.hidden = !willOpen;
+    closeDrawers();
+    if (willOpen) {
+      drawer.hidden = false;
+      const button = drawer === els.helpDrawer ? els.helpBtn : els.shortcutBtn;
+      button.setAttribute('aria-expanded', 'true');
+      requestPreviewPanelLayoutSync();
+    }
   }
 
   function closeDrawers() {
     els.helpDrawer.hidden = true;
     els.shortcutDrawer.hidden = true;
+    els.helpBtn.setAttribute('aria-expanded', 'false');
+    els.shortcutBtn.setAttribute('aria-expanded', 'false');
+    requestPreviewPanelLayoutSync();
     return true;
   }
 
@@ -2934,7 +2985,9 @@ state.image = state.images[0] || null;
     const shellGap = parseFloat(shellStyle.rowGap || shellStyle.gap || '0');
     const headerHeight = Math.ceil(header.getBoundingClientRect().height || 0);
 
-    const remainingHeight = Math.floor(viewportHeight - (shellPadTop + shellPadBottom + shellGap + headerHeight));
+    const openDrawer = !els.helpDrawer.hidden ? els.helpDrawer : !els.shortcutDrawer.hidden ? els.shortcutDrawer : null;
+    const drawerHeight = openDrawer ? openDrawer.getBoundingClientRect().height + shellGap : 0;
+    const remainingHeight = Math.floor(viewportHeight - (shellPadTop + shellPadBottom + shellGap + headerHeight + drawerHeight));
     const enoughViewportHeight = remainingHeight >= 640;
     const targetWorkspaceHeight = enoughViewportHeight
       ? Math.max(640, remainingHeight)
@@ -3549,7 +3602,7 @@ state.image = state.images[0] || null;
         const outputSize = formatFileSize(blob.size);
         state.downloadUrl = url;
         state.downloadName = outputName;
-        els.downloadLink.textContent = 'ダウンロード';
+        els.downloadLink.textContent = dict().staticText.download;
         els.downloadLink.classList.remove('is-disabled');
         els.downloadLink.setAttribute('aria-disabled', 'false');
         showExportSizeToast('APNG', blob);
@@ -3823,7 +3876,7 @@ state.image = state.images[0] || null;
       const sizeWarning = getBlobSizeWarning(blob);
       state.downloadUrl = url;
       state.downloadName = outputName;
-      els.downloadLink.textContent = 'ダウンロード';
+      els.downloadLink.textContent = dict().staticText.download;
       els.downloadLink.classList.remove('is-disabled');
       els.downloadLink.setAttribute('aria-disabled', 'false');
       setStatus(dict().messages.pngZipComplete(outputName, outputSize, effectLabels[state.effect], seconds, setting.label, sizeLabel, sizeWarning));
@@ -3908,7 +3961,7 @@ state.image = state.images[0] || null;
       state.downloadName = outputName;
       state.stillDownloadUrl = stillUrl;
       state.stillDownloadName = `${safeName}_frame01.png`;
-      els.downloadLink.textContent = 'ダウンロード';
+      els.downloadLink.textContent = dict().staticText.download;
       els.downloadLink.classList.remove('is-disabled');
       els.downloadLink.setAttribute('aria-disabled', 'false');
       showExportSizeToast(fpsLabel ? `${fpsLabel} WebP` : 'WebP', blob);
@@ -4034,11 +4087,9 @@ state.image = state.images[0] || null;
   bindFloatingTooltips();
   function syncThemeButton() {
     const isDark = els.body.classList.contains('is-dark');
-    const thumb = els.themeBtn.querySelector('.theme-toggle-thumb');
-    if (thumb) thumb.textContent = isDark ? '☾' : '☀️';
-    els.themeBtn.setAttribute('aria-label', isDark ? dict().messages.darkMode : dict().messages.lightMode);
+    els.themeBtn.setAttribute('aria-label', dict().messages.darkMode);
     els.themeBtn.setAttribute('title', isDark ? dict().messages.darkMode : dict().messages.lightMode);
-    els.themeBtn.setAttribute('aria-pressed', String(isDark));
+    els.themeBtn.setAttribute('aria-checked', String(isDark));
   }
 
   els.themeBtn.addEventListener('click', () => {
@@ -4223,6 +4274,7 @@ state.image = state.images[0] || null;
     const previewLayoutObserver = new ResizeObserver(() => {
       requestPreviewPanelLayoutSync();
     });
+    previewLayoutObserver.observe(document.querySelector('.workbench-header'));
     if (els.previewPanel) previewLayoutObserver.observe(els.previewPanel);
     if (els.previewControls) previewLayoutObserver.observe(els.previewControls);
     if (els.transitionThumbPanel) previewLayoutObserver.observe(els.transitionThumbPanel);

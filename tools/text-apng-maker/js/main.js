@@ -43,12 +43,8 @@
     body: document.body,
     title: $('appTitle'),
     lead: $('appLead'),
-    eyebrow: $('appEyebrow'),
     header: document.querySelector('.app-header'),
     portalLink: $('portalLink'),
-    portalLong: $('portalLong'),
-    portalShort: $('portalShort'),
-    headerMenuBtn: $('headerMenuBtn'),
     controlPanel: $('controlPanel'),
     sheetBar: $('sheetBar'),
     sheetToggle: $('sheetToggle'),
@@ -62,11 +58,14 @@
     langButtons: document.querySelectorAll('[data-lang-choice]'),
     langSwitcher: $('languageSwitcher'),
     helpBtn: $('helpBtn'),
+    helpLabel: $('helpLabel'),
+    helpHeaderActions: $('helpHeaderActions'),
     shortcutBtn: $('shortcutBtn'),
     themeBtn: $('themeBtn'),
     helpDrawer: $('helpDrawer'),
     shortcutDrawer: $('shortcutDrawer'),
     rulesBtn: $('rulesBtn'),
+    rulesLabel: $('rulesLabel'),
     rulesDrawer: $('rulesDrawer'),
     rulesTitle: $('rulesTitle'),
     rulesBody: $('rulesBody'),
@@ -442,22 +441,19 @@
     const d = dict();
     document.documentElement.lang = d.htmlLang;
     document.title = d.documentTitle;
-    els.eyebrow.textContent = d.backToPortal;
     els.title.textContent = d.title;
-    els.lead.textContent = d.lead;
-    els.portalLong.textContent = d.backToPortal;
-    els.portalShort.textContent = d.portalShort;
-    els.portalLink.setAttribute('aria-label', d.backToPortal);
-    els.headerMenuBtn.setAttribute('aria-label', d.menu);
-    els.headerMenuBtn.title = d.menu;
+    els.lead.textContent = d.lead.join('');
+    const backLabel = d.backToPortal.replace(/^←\s*/, '');
+    els.portalLink.setAttribute('aria-label', backLabel);
+    els.portalLink.title = backLabel;
     els.sheetTitle.textContent = d.sheetTitle;
     els.sheetExportBtn.textContent = d.toExport;
     els.sheetExportBtn.title = d.toExportTitle;
     syncSheetLabels();
-    els.helpBtn.textContent = d.help;
-    els.rulesBtn.textContent = d.rulesBtn;
-    // ボタン列を詰めるため、ショートカットは「?」のアイコンだけにし、名前はツールチップと読み上げで伝える
-    els.shortcutBtn.innerHTML = '<span aria-hidden="true">?</span>';
+    els.helpLabel.textContent = d.help;
+    els.helpBtn.setAttribute('aria-label', d.help);
+    els.helpBtn.title = d.help;
+    els.rulesLabel.textContent = d.rulesBtn;
     els.shortcutBtn.setAttribute('aria-label', d.shortcuts);
     els.shortcutBtn.title = d.shortcuts;
     els.langSwitcher.setAttribute('aria-label', d.langGroup);
@@ -468,6 +464,7 @@
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-pressed', String(on));
     });
+    workbenchHeader.setLead(d.lead);
     document.querySelectorAll('[data-close-drawer]').forEach(btn => btn.setAttribute('aria-label', d.close));
     els.helpTitle.textContent = d.helpTitle;
     els.helpList.innerHTML = '';
@@ -632,12 +629,10 @@
 
   function syncThemeButton() {
     const dark = els.body.classList.contains('is-dark');
-    const thumb = els.themeBtn.querySelector('.theme-toggle-thumb');
-    if (thumb) thumb.textContent = dark ? '' : '☀️'; // 夜は CSS の月のシルエット（白い丸の上）
     const label = dark ? dict().themeDark : dict().themeLight;
-    els.themeBtn.setAttribute('aria-label', label);
+    els.themeBtn.setAttribute('aria-label', dict().themeSwitch);
     els.themeBtn.title = label;
-    els.themeBtn.setAttribute('aria-pressed', String(dark));
+    els.themeBtn.setAttribute('aria-checked', String(dark));
   }
 
   function initTheme() {
@@ -2298,8 +2293,8 @@
     drawerPairs().forEach(([d, btn]) => btn.setAttribute('aria-expanded', String(!d.hidden)));
     // スマートフォン：開いた説明はページの上にあるので、シートを閉じてそこまで移動する
     if (open && isPhone()) {
-      setHeaderMenu(false);
       setSheet('peek');
+      drawer.style.scrollMarginTop = `${Math.ceil(els.header.getBoundingClientRect().height) + 12}px`;
       drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
@@ -2464,11 +2459,6 @@
     els.sheetToggle.setAttribute('aria-label', `${sheet.state === 'peek' ? d.sheetOpen : d.sheetClose}（${els.sheetSummary.textContent}）`);
   }
 
-  function setHeaderMenu(open) {
-    els.header.classList.toggle('is-menu-open', open);
-    els.headerMenuBtn.setAttribute('aria-expanded', String(open));
-  }
-
   // 先頭から少しでもスクロールしたら1行に。戻すのはほぼ先頭まで戻ったとき（行数が変わってページが動いても行き来しないように）
   function syncHeaderCompact() {
     let compact = false;
@@ -2479,7 +2469,6 @@
     if (compact === headerCompact) return;
     headerCompact = compact;
     els.body.classList.toggle('is-header-compact', compact);
-    if (!compact) setHeaderMenu(false);
   }
 
   const isTextField = el => Boolean(el) && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && /^(text|search|number|url|email|)$/.test(el.type)));
@@ -2497,7 +2486,7 @@
     const viewH = window.innerHeight - keyboard;
     if (window.innerWidth !== sheet.baseWidth) { sheet.baseWidth = window.innerWidth; sheet.baseViewH = 0; }
     sheet.baseViewH = Math.max(sheet.baseViewH, viewH);
-    const headerBottom = headerCompact ? Math.max(0, els.header.getBoundingClientRect().bottom) : 64;
+    const headerBottom = Math.max(0, els.header.getBoundingClientRect().bottom);
     const full = Math.max(200, Math.round(viewH - headerBottom - 8));
     const peek = Math.round(els.sheetBar.getBoundingClientRect().height + safeBottom());
     // half：ページの先頭で、プレビューと再生ボタン・タイムラインが隠れない高さ
@@ -2540,7 +2529,6 @@
     syncSheetLabels();
     if (!isPhone()) return;
     syncHeaderCompact();
-    if (state !== 'peek') setHeaderMenu(false);
     // 開くときはプレビューが見えるようページの先頭へ戻す
     if (opening && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
     requestAnimationFrame(measureSheet);
@@ -2659,13 +2647,6 @@
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       });
     });
-    els.headerMenuBtn.addEventListener('click', () => setHeaderMenu(!els.header.classList.contains('is-menu-open')));
-    document.addEventListener('click', event => {
-      if (els.header.classList.contains('is-menu-open') && !els.header.contains(event.target)) setHeaderMenu(false);
-    });
-    // メニューから共有・観測所へ移動したら閉じる
-    [els.portalLink, els.shareLink].filter(Boolean).forEach(link => link.addEventListener('click', () => setHeaderMenu(false)));
-
     window.addEventListener('scroll', syncHeaderCompact, { passive: true });
     const remeasure = () => requestAnimationFrame(measureSheet);
     window.addEventListener('resize', remeasure);
@@ -2684,7 +2665,6 @@
         // 広い画面に戻ったら、シート・ヘッダーの指定を外して元の2列の表示にする
         ['--sheet-h', '--sheet-kb', '--sheet-peek', '--sheet-y'].forEach(name => els.body.style.removeProperty(name));
         els.sheetScroll.inert = false;
-        setHeaderMenu(false);
         syncHeaderCompact();
       }
       layoutStage();
@@ -2715,6 +2695,7 @@
   bindExportOptions();
   bindBatch();
   bindMyTemplates();
+  const workbenchHeader = window.WorkbenchHeader.init(els.header, els.helpHeaderActions, els.rulesBtn);
   bindEvents();
   setPreviewBg(app.previewBg);
   els.body.dataset.mode = app.mode;

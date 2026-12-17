@@ -541,7 +541,7 @@ body.is-dark .clear-button {
   .app-shell { padding: 10px; }
   .app-header { grid-template-columns: 1fr; gap: 12px; }
   .header-actions { flex-wrap: wrap; }
-  .workspace { grid-template-columns: 1fr; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
   .effect-grid { grid-template-columns: 1fr; max-height: none; }
   .settings { grid-template-columns: 1fr; }
   .button-row { grid-template-columns: 1fr; }
@@ -3605,4 +3605,44 @@ body {
     overflow-x: hidden !important;
     scrollbar-width: thin;
   }
+}
+
+.maker-header .maker-title-icon {
+  background-image: url("../assets/header-orbit-dawn.svg");
+}
+
+body.is-dark .maker-header .maker-title-icon {
+  background-image: url("../assets/header-orbit-deep-space.svg");
+}
+
+.app-shell .maker-share-action.x-share-link {
+  display: inline-flex;
+  width: auto;
+  min-height: 36px;
+  padding: 0 10px;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+.app-shell .maker-header .maker-share-action.x-share-link {
+  width: 36px;
+  padding: 0;
+  border-color: var(--workbench-edge);
+  background: var(--workbench-control);
+  color: var(--workbench-ink);
+}
+
+.maker-header .maker-share-action #xShareText {
+  display: none;
+}
+
+.maker-help-actions .maker-share-action #xShareText {
+  font-size: .8125rem;
+  font-weight: 750;
+}
+
+.app-shell .maker-share-action.x-share-link:hover {
+  border-color: currentColor;
 }

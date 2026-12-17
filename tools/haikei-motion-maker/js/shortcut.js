@@ -48,8 +48,11 @@
 
   document.addEventListener('keydown', event => {
     const api = getApi();
+    const editing = event.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"])');
+    if (event.isComposing || (editing && event.key !== 'Escape')) return;
 
     if (event.key === 'Escape' || event.code === 'Escape') {
+      if (editing && !isAnyDrawerOpen() && !api?.isDrawerOpen?.()) return;
       event.preventDefault();
       event.stopImmediatePropagation();
 
