@@ -29,6 +29,12 @@
 
 .portal-orbital .background-space::before,
 .portal-orbital .background-space::after {
+  content: none;
+}
+
+.portal-orbital[data-portal-motion] .background-space::before,
+.portal-orbital[data-portal-motion] .background-space::after {
+  content: "";
   right: auto;
   width: clamp(105px, 31vw, 223px);
   height: 7px;
@@ -41,7 +47,7 @@
   animation-timing-function: linear;
 }
 
-.portal-orbital .background-space::before {
+.portal-orbital[data-portal-motion] .background-space::before {
   --orb-meteor-travel: clamp(260px, 75vw, 980px);
   top: 35px;
   left: 94%;
@@ -49,7 +55,7 @@
   animation-delay: 1.2s;
 }
 
-.portal-orbital .background-space::after {
+.portal-orbital[data-portal-motion] .background-space::after {
   --orb-meteor-travel: clamp(190px, 56vw, 730px);
   top: 30px;
   left: 72%;
@@ -223,6 +229,12 @@
   overflow-wrap: anywhere;
 }
 
+.obs-intro #portalMotionStop[aria-pressed="true"] {
+  border-color: var(--obs-accent);
+  background: var(--obs-selected);
+  color: var(--obs-accent);
+}
+
 .obs-share-url {
   width: 100%;
   margin-top: 8px;
@@ -306,6 +318,7 @@ body .page .orb-footer-row [data-obs-role] {
   backdrop-filter: none;
   text-align: center;
   overflow-wrap: anywhere;
+  animation: none;
   transition: border-color 140ms ease, transform 140ms ease;
 }
 
@@ -490,6 +503,9 @@ body .page .orb-footer-row [data-obs-role] {
 @media (hover: hover) and (pointer: fine) {
   .portal-orbital #toolsGrid .tool-card:not(.is-disabled):hover {
     border-color: var(--orb-card-accent);
+  }
+
+  .portal-orbital[data-portal-motion] #toolsGrid .tool-card:not(.is-disabled):hover {
     transform: translateY(-2px);
   }
 }
@@ -777,19 +793,17 @@ body .page .orb-footer-row [data-obs-role] {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .portal-orbital .background-space::before,
-  .portal-orbital .background-space::after,
-  .portal-orbital .hero-ufo-lane .floating-kuma-ufo,
-  .orbital-tool-icon::after,
-  .portal-orbital #toolsGrid .tool-card:not(.tool-card-placeholder) {
-    animation: none;
-    transition: none;
-  }
+.portal-orbital:not([data-portal-motion]) .hero-ufo-lane .floating-kuma-ufo,
+.portal-orbital:not([data-portal-motion]) .orbital-tool-icon::after,
+.portal-orbital:not([data-portal-motion]) :is(#portalTopbar, .filter-panel) {
+  animation: none;
+}
 
-  .portal-orbital #toolsGrid .tool-card:not(.is-disabled):hover {
-    transform: none;
-  }
+.portal-orbital[data-portal-hidden] .background-space::before,
+.portal-orbital[data-portal-hidden] .background-space::after,
+.portal-orbital[data-portal-hidden] .hero-ufo-lane .floating-kuma-ufo,
+.portal-orbital[data-portal-hidden] .orbital-tool-icon::after {
+  animation-play-state: paused;
 }
 
 .tool-example-card {
@@ -801,6 +815,10 @@ body .page .orb-footer-row [data-obs-role] {
   background: linear-gradient(135deg, var(--orb-card-top), var(--orb-card-base));
 }
 
+.portal-orbital[data-portal-motion] .tool-example-card {
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+
 .portal-orbital #toolsGrid[data-view] .tool-example-card > .tool-card:not(.tool-card-placeholder) {
   flex: 1;
   min-width: 0;
@@ -808,6 +826,20 @@ body .page .orb-footer-row [data-obs-role] {
   border: 0;
   background: transparent;
   transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tool-example-card:has(> a.tool-card:hover) {
+    border-color: var(--orb-card-accent);
+  }
+
+  .portal-orbital[data-portal-motion] .tool-example-card:has(> a.tool-card:hover) {
+    transform: translateY(-2px);
+  }
+}
+
+.portal-orbital:not([data-portal-motion]) #toolsGrid .tool-card:not(.tool-card-placeholder) {
+  transition: none;
 }
 
 .tool-example-actions[data-obs-ui="portal"] {

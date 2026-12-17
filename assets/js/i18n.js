@@ -45,6 +45,7 @@ window.TRPG_PORTAL_I18N = {
         afterDetail: "セッションログを整理し、卓報告の文章を作れます。",
         find: "一覧では、作りたいものを検索するか「卓前」「卓中」「卓後」などで絞り込めます。",
         browse: "ツール一覧を見る",
+        motionStop: "演出を停止",
       },
       view: { label: "ツールの表示形式", grid: "グリッド表示", list: "リスト表示" },
       search: {
@@ -206,6 +207,7 @@ window.TRPG_PORTAL_I18N = {
         afterDetail: "Organize session logs and draft a session report.",
         find: "Search for what you want to make, or filter the list by when you need it.",
         browse: "Browse tools",
+        motionStop: "Stop effects",
       },
       view: { label: "Tool view", grid: "Grid view", list: "List view" },
       search: {
@@ -362,6 +364,7 @@ window.TRPG_PORTAL_I18N = {
         afterDetail: "세션 로그를 정리하고 후기에 쓸 글을 만들 수 있어요.",
         find: "만들고 싶은 것을 검색하거나 세션 전·중·후 등의 조건으로 도구를 찾아보세요.",
         browse: "도구 목록 보기",
+        motionStop: "장식 애니메이션 끄기",
       },
       view: { label: "도구 표시 방식", grid: "그리드 보기", list: "목록 보기" },
       search: {

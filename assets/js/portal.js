@@ -19,6 +19,7 @@ const modeCurrent = document.getElementById("modeCurrent");
 const twinkleStarsContainer = document.getElementById("twinkleStars");
 
 const themeStorageKey = "trpgPortalThemeV2";
+const motionStorageKey = "trpgPortalMotionStopped";
 const devToolsStorageKey = "trpgPortalDevToolsDraftV1";
 const toolsDataUrl = "./assets/data/tools.json";
 const isDeveloperMode = document.body.dataset.portalMode === "developer";
@@ -366,7 +367,9 @@ function createToolCard(tool, index) {
     .filter(Boolean)
     .join(" ");
 
-  card.style.animationDelay = `${index * 0.045}s`;
+  if (!usesOrbitalCards) {
+    card.style.animationDelay = `${index * 0.045}s`;
+  }
   card.dataset.toolId = tool.id;
 
   const hasOrbitalIcon = usesOrbitalCards && orbitalToolIconIds.has(tool.id);
@@ -1053,8 +1056,48 @@ if (window.TRPGLanguage && typeof window.TRPGLanguage.onChange === "function") {
   });
 }
 
+function initPortalMotion() {
+  const stopControl = document.getElementById("portalMotionStop");
+  if (!stopControl) {
+    return;
+  }
+
+  const body = document.body;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let motionStopped = false;
+  const syncMotion = () => {
+    stopControl.setAttribute("aria-pressed", String(motionStopped));
+    body.toggleAttribute("data-portal-motion", !motionStopped && !reducedMotion.matches);
+  };
+  const syncVisibility = () => {
+    body.toggleAttribute("data-portal-hidden", document.hidden);
+  };
+
+  try {
+    motionStopped = localStorage.getItem(motionStorageKey) === "1";
+  } catch {
+    // A blocked store does not prevent changing motion on this page.
+  }
+
+  stopControl.addEventListener("click", () => {
+    motionStopped = !motionStopped;
+    syncMotion();
+    try {
+      localStorage.setItem(motionStorageKey, motionStopped ? "1" : "0");
+    } catch {
+      // The chosen state still applies on this page.
+    }
+  });
+  reducedMotion.addEventListener("change", syncMotion);
+  document.addEventListener("visibilitychange", syncVisibility);
+  window.addEventListener("pageshow", syncVisibility);
+  syncVisibility();
+  syncMotion();
+}
+
 async function initPortal() {
   initMode();
+  initPortalMotion();
   createTwinkleStars();
   await loadToolsData();
   updateDeveloperChrome();
