@@ -207,7 +207,17 @@
       "en": "Extract and organize CoC 6e/7e growth check candidates from session logs according to selected house rules.",
       "ko": "세션 로그에서 CoC 6판·7판의 성장 체크 대상 기능을 하우스 룰별로 추출하고 정리합니다."
     },
-    "preview": "./assets/img/previews/coc-growth-checker.png",
+    "preview": "./assets/img/previews/coc-growth-checker.png?v=20261216-sample01",
+    "example": {
+      "kind": "screen",
+      "width": 1366,
+      "height": 850,
+      "alt": {
+        "ja": "架空のセッションログと、キャラクター別の成長判定候補を並べた画面",
+        "en": "Fictional session log alongside advancement candidates grouped by character",
+        "ko": "가상 세션 로그와 캐릭터별 성장 판정 후보를 나란히 표시한 화면"
+      }
+    },
     "gridDescription": {
       "ja": "ログから成長技能を抽出",
       "en": "Find skills eligible for growth",
@@ -242,7 +252,17 @@
       "en": "Analyze session logs and review each character’s success rate, criticals, fumbles, and dice roll distribution.",
       "ko": "세션 로그 HTML 또는 텍스트에서 탐사자별 성공률, 크리티컬, 펌블, 주사위 결과 분포를 분석합니다."
     },
-    "preview": "./assets/img/previews/dice-stat-analyst.png",
+    "preview": "./assets/img/previews/dice-stat-analyst.png?v=20261216-sample01",
+    "example": {
+      "kind": "screen",
+      "width": 1366,
+      "height": 850,
+      "alt": {
+        "ja": "架空のダイスログと、8回分の集計およびキャラクター別の分析結果を表示した画面",
+        "en": "Fictional dice log with a summary of eight rolls and a breakdown by character",
+        "ko": "가상 주사위 로그와 8회 굴림의 집계 및 캐릭터별 분석 결과를 표시한 화면"
+      }
+    },
     "gridDescription": {
       "ja": "成功率と出目を分析",
       "en": "Analyze rolls and success rates",
@@ -327,7 +347,17 @@
       "en": "A tool for formatting CoC 6e/7e chat palettes into a cleaner and more readable structure.",
       "ko": "CoC 6판·7판 채팅 팔레트를 판별해 읽기 쉬운 형식으로 정리하는 도구입니다."
     },
-    "preview": "./assets/img/previews/chat-palette-formatter.png",
+    "preview": "./assets/img/previews/chat-palette-formatter.png?v=20261216-sample01",
+    "example": {
+      "kind": "screen",
+      "width": 1366,
+      "height": 850,
+      "alt": {
+        "ja": "架空のキャラクター駒JSONと、技能を分類したチャットパレットの表示例",
+        "en": "Fictional character token JSON and the resulting chat palette grouped by skill category",
+        "ko": "가상 캐릭터 말 JSON과 스킬을 분류한 채팅 팔레트의 표시 예시"
+      }
+    },
     "gridDescription": {
       "ja": "チャパレを読みやすく整形",
       "en": "Format CoC chat palettes",
@@ -361,7 +391,17 @@
       "en": "A tool for organizing character expression and portrait variations for TRPG sessions and streaming use.",
       "ko": "캐릭터 스탠딩 이미지의 표정과 이미지 차분을 정리해 TRPG 세션이나 방송에서 관리하기 쉽게 만드는 도구입니다."
     },
-    "preview": "./assets/img/previews/chara-sabun-kanri-tool.png",
+    "preview": "./assets/img/previews/chara-sabun-kanri-tool.png?v=20261216-sample01",
+    "example": {
+      "kind": "screen",
+      "width": 1366,
+      "height": 850,
+      "alt": {
+        "ja": "架空の立ち絵の表情差分3枚と、生成されたファイル名や選択中のプレビューを表示した画面",
+        "en": "Three fictional portrait expressions with generated filenames and a preview of the selected image",
+        "ko": "가상 캐릭터 표정 이미지 3장과 생성된 파일명 및 선택한 이미지의 미리보기를 표시한 화면"
+      }
+    },
     "gridDescription": {
       "ja": "立ち絵の差分を管理",
       "en": "Organize portrait variants",
@@ -395,7 +435,17 @@
       "en": "A GM/KP support tool for viewing and managing multiple character sheets on one screen.",
       "ko": "KP/GM이 여러 캐릭터 시트를 한 화면에서 확인하고 관리할 수 있는 뷰어입니다."
     },
-    "preview": "./assets/img/previews/gm-charashi-viewer.png",
+    "preview": "./assets/img/previews/gm-charashi-viewer.png?v=20261216-sample01",
+    "example": {
+      "kind": "screen",
+      "width": 1366,
+      "height": 850,
+      "alt": {
+        "ja": "貼り付けた架空データの抜粋と、生成された2人分のキャラクターカード",
+        "en": "Excerpt of the pasted fictional data alongside the two generated character cards",
+        "ko": "붙여 넣은 가상 데이터의 일부와 생성된 캐릭터 카드 2장"
+      }
+    },
     "gridDescription": {
       "ja": "複数のキャラシを確認",
       "en": "View multiple character sheets",
@@ -521,7 +571,17 @@
       "ko": "Iachara의 캐릭터 정보로 캐릭터 메모와 토큰용 데이터를 생성하는 도구입니다."
     },
     "devStage": "testing",
-    "preview": "./assets/img/previews/charamemo-generator.png",
+    "preview": "./assets/img/previews/charamemo-generator.png?v=20261216-sample01",
+    "example": {
+      "kind": "screen",
+      "width": 1366,
+      "height": 850,
+      "alt": {
+        "ja": "架空の駒データとプロフィールを入力し、キャラメモとチャットパレットを生成した画面",
+        "en": "Fictional token and profile input with the generated character memo and chat palette",
+        "ko": "가상 캐릭터 말 데이터와 프로필을 입력해 생성한 캐릭터 메모와 채팅 팔레트 화면"
+      }
+    },
     "gridDescription": {
       "ja": "いあきゃらからメモ作成",
       "en": "Make notes from Iachara data",
