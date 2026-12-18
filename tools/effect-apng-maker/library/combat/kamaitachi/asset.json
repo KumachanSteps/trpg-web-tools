@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-18",
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "transparent": true,
+  "params": [],
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  },
+  "id": "combat.kamaitachi",
+  "order": 28,
+  "poster": 0.75,
+  "name": {
+    "ja": "かまいたち",
+    "en": "Wind blades",
+    "ko": "가마이타치(바람의 칼날)",
+    "zh": "镰鼬（风刃）"
+  },
+  "desc": {
+    "ja": "白い風の刃が正面から3回、素早く走る。",
+    "en": "Three white wind blades slash quickly across the screen.",
+    "ko": "하얀 바람의 칼날이 정면에서 세 번 빠르게 지나간다.",
+    "zh": "白色风刃从正面迅速划过三次。"
+  },
+  "tags": [
+    "かまいたち",
+    "風",
+    "風の刃",
+    "斬撃",
+    "wind",
+    "wind blade",
+    "slash",
+    "바람",
+    "칼날",
+    "镰鼬",
+    "风刃"
+  ],
+  "duration": {
+    "default": 0.9,
+    "min": 0.6,
+    "max": 3
+  },
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "colors": 128
+  }
+}
