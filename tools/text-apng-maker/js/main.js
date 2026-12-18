@@ -974,12 +974,22 @@
     if (view.playing) requestRender();
   }
 
+  const desktopWorkspace = window.matchMedia('(min-width: 1081px)');
+  const workspace = document.querySelector('.workspace');
+  const previewPanel = workspace.querySelector('.preview-panel');
+  const exportActions = previewPanel.querySelector('.export-primary');
+
   function layoutStage() {
     const s = scene();
     const wrap = els.stageWrap;
     const availW = Math.max(120, wrap.clientWidth);
     // スマートフォンでは、下から開く設定のシートと一緒に見られるよう、プレビューを画面の3分の1ほどに収める
-    const availH = isPhone() ? Math.max(140, window.innerHeight * 0.32) : Math.max(160, Math.min(window.innerHeight * 0.6, 620));
+    const normalHeight = isPhone() ? Math.max(140, window.innerHeight * 0.32) : Math.max(160, Math.min(window.innerHeight * 0.6, 620));
+    const previewLimit = desktopWorkspace.matches
+      ? window.WorkbenchHeader.fitWorkspace(workspace, previewPanel, els.stage, exportActions, 180, 460)
+      : Infinity;
+    if (!desktopWorkspace.matches) workspace.removeAttribute('data-viewport-fit');
+    const availH = Math.min(normalHeight, previewLimit);
     const ratio = s.width / s.height;
     let w = availW;
     let h = w / ratio;
@@ -2291,6 +2301,7 @@
     drawerPairs().forEach(([d]) => { d.hidden = true; });
     drawer.hidden = !open;
     drawerPairs().forEach(([d, btn]) => btn.setAttribute('aria-expanded', String(!d.hidden)));
+    layoutStage();
     // スマートフォン：開いた説明はページの上にあるので、シートを閉じてそこまで移動する
     if (open && isPhone()) {
       setSheet('peek');
@@ -2305,6 +2316,7 @@
       d.hidden = true;
       btn.setAttribute('aria-expanded', 'false');
     });
+    if (wasOpen) layoutStage();
     return wasOpen;
   }
 
@@ -2428,7 +2440,11 @@
     els.cancelBtn.addEventListener('click', () => { view.cancel = true; });
     els.clearResultBtn.addEventListener('click', () => { clearResult(); els.status.textContent = ''; });
     window.addEventListener('resize', () => { layoutStage(); reserveTemplateRows(); });
-    if ('ResizeObserver' in window) new ResizeObserver(() => layoutStage()).observe(els.stageWrap);
+    if ('ResizeObserver' in window) {
+      const previewLayout = new ResizeObserver(() => layoutStage());
+      [els.header, els.stageWrap, els.transport, previewPanel.querySelector('.export-grid'), exportActions]
+        .forEach(element => previewLayout.observe(element));
+    }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && view.playing) pause();
     });

@@ -441,14 +441,25 @@ body.is-dark .theme-toggle-thumb::before {
 .panel-title { margin: 0; font-size: 1.02rem; }
 
 .preview-panel {
-  position: sticky;
-  top: 14px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-height: calc(100vh - 28px);
-  overflow: auto;
-  scrollbar-gutter: stable;
+}
+
+@media (min-width: 1081px) {
+  .workspace[data-viewport-fit] {
+    height: var(--maker-workspace-height);
+    align-items: stretch;
+  }
+
+  .workspace[data-viewport-fit] > .panel {
+    overflow: auto;
+    scrollbar-gutter: stable;
+  }
+
+  .workspace[data-viewport-fit] .preview-panel > * {
+    flex: none;
+  }
 }
 
 /* ---------- モード ---------- */
@@ -1528,6 +1539,22 @@ body.is-dark .rules-credit h3 { color: var(--blue); }
 .legal-footer a:hover { text-decoration: underline; }
 
 body.is-exporting .settings-body { pointer-events: none; opacity: 0.7; }
+
+@media (min-width: 1081px) and (max-height: 800px) {
+  .preview-panel {
+    padding-block: 12px;
+    gap: 8px;
+  }
+
+  .export-card {
+    padding-block: 10px;
+    gap: 7px;
+  }
+
+  .export-grid {
+    row-gap: 6px;
+  }
+}
 
 /* ---------- レスポンシブ ---------- */
 

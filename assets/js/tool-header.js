@@ -54,5 +54,24 @@
     };
   }
 
-  window.WorkbenchHeader = { init };
+  function fitWorkspace(workspace, preview, stage, lastAction, minPreviewHeight, minWorkspaceHeight) {
+    const shell = workspace.parentElement;
+    const header = shell.querySelector('.workbench-header');
+    const shellStyle = getComputedStyle(shell);
+    const previewStyle = getComputedStyle(preview);
+    const room = Math.floor(window.innerHeight - header.offsetHeight -
+      parseFloat(shellStyle.paddingTop) - 2 * parseFloat(shellStyle.rowGap));
+    // Subtract the fitted preview's current height so resizing does not change the threshold.
+    const controlsHeight = lastAction.getBoundingClientRect().bottom - preview.getBoundingClientRect().top +
+      preview.scrollTop - stage.getBoundingClientRect().height + parseFloat(previewStyle.paddingBottom);
+    const previewLimit = Math.floor(room - controlsHeight);
+    const fits = !shell.querySelector('.drawer:not([hidden])') &&
+      room >= minWorkspaceHeight && previewLimit >= minPreviewHeight;
+    workspace.toggleAttribute('data-viewport-fit', fits);
+    if (fits) workspace.style.setProperty('--maker-workspace-height', `${room}px`);
+    else workspace.style.removeProperty('--maker-workspace-height');
+    return fits ? previewLimit : Infinity;
+  }
+
+  window.WorkbenchHeader = { init, fitWorkspace };
 })();

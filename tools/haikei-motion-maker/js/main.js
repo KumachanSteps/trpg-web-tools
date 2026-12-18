@@ -2961,109 +2961,24 @@ state.image = state.images[0] || null;
     return Math.round((wrapWidth - pad * 2) / ratio + pad * 2);
   }
 
-  function syncViewportWorkspaceLayout() {
-    const workspace = document.querySelector('.workspace');
-    const header = document.querySelector('.app-header');
-    const shell = document.querySelector('.app-shell');
-    if (!workspace || !header || !shell) return;
-
-    const isStackedLayout = window.matchMedia('(max-width: 1180px)').matches;
-    const root = document.documentElement;
-
-    if (isStackedLayout) {
-      root.classList.remove('viewport-fit-workspace', 'viewport-short-workspace');
-      root.style.removeProperty('--workspace-target-height');
-      root.style.removeProperty('--preview-canvas-target-height');
-      workspace.style.removeProperty('--workspace-target-height');
-      return;
-    }
-
-    const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 900;
-    const shellStyle = window.getComputedStyle(shell);
-    const shellPadTop = parseFloat(shellStyle.paddingTop || '0');
-    const shellPadBottom = parseFloat(shellStyle.paddingBottom || '0');
-    const shellGap = parseFloat(shellStyle.rowGap || shellStyle.gap || '0');
-    const headerHeight = Math.ceil(header.getBoundingClientRect().height || 0);
-
-    const openDrawer = !els.helpDrawer.hidden ? els.helpDrawer : !els.shortcutDrawer.hidden ? els.shortcutDrawer : null;
-    const drawerHeight = openDrawer ? openDrawer.getBoundingClientRect().height + shellGap : 0;
-    const remainingHeight = Math.floor(viewportHeight - (shellPadTop + shellPadBottom + shellGap + headerHeight + drawerHeight));
-    const enoughViewportHeight = remainingHeight >= 640;
-    const targetWorkspaceHeight = enoughViewportHeight
-      ? Math.max(640, remainingHeight)
-      : Math.max(560, viewportHeight);
-
-    const roomCanvasHeight = enoughViewportHeight
-      ? Math.max(250, Math.min(390, Math.round(targetWorkspaceHeight * 0.36)))
-      : Math.max(210, Math.min(320, Math.round(viewportHeight * 0.31)));
-    const previewWrap = els.previewCanvas?.closest('.canvas-wrap');
-    const idealCanvasHeight = getIdealPreviewHeight(previewWrap?.clientWidth || 0);
-    const targetCanvasHeight = idealCanvasHeight
-      ? Math.min(roomCanvasHeight, idealCanvasHeight)
-      : roomCanvasHeight;
-
-    root.classList.toggle('viewport-fit-workspace', enoughViewportHeight);
-    root.classList.toggle('viewport-short-workspace', !enoughViewportHeight);
-    root.style.setProperty('--workspace-target-height', `${targetWorkspaceHeight}px`);
-    root.style.setProperty('--preview-canvas-target-height', `${targetCanvasHeight}px`);
-    workspace.style.setProperty('--workspace-target-height', `${targetWorkspaceHeight}px`);
-  }
+  const workspace = document.querySelector('.workspace');
+  const desktopWorkspace = window.matchMedia('(min-width: 1181px)');
+  const previewWrap = els.previewCanvas.closest('.canvas-wrap');
+  const primaryActions = els.previewControls.querySelector('.button-row');
 
   function syncPreviewPanelLayout() {
-    const panel = els.previewPanel;
-    const canvasWrap = els.previewCanvas?.closest('.canvas-wrap');
-    const controls = els.previewControls;
-    const heading = panel?.querySelector('.panel-heading');
-    const transitionPanel = els.transitionThumbPanel;
-    if (!panel || !canvasWrap || !controls || !heading) return;
-
-    syncViewportWorkspaceLayout();
-
-    const isStackedLayout = window.matchMedia('(max-width: 1180px)').matches;
-    const isShortViewportLayout = document.documentElement.classList.contains('viewport-short-workspace');
-
-    if (isStackedLayout || isShortViewportLayout) {
-      canvasWrap.style.height = '';
-      canvasWrap.style.minHeight = '';
-      canvasWrap.style.maxHeight = '';
-      controls.style.maxHeight = '';
-      panel.style.removeProperty('--preview-controls-height');
+    if (!desktopWorkspace.matches) {
+      workspace.removeAttribute('data-viewport-fit');
+      previewWrap.style.removeProperty('--motion-preview-height');
       return;
     }
 
-    const style = window.getComputedStyle(panel);
-    const panelPaddingTop = parseFloat(style.paddingTop || '0');
-    const panelPaddingBottom = parseFloat(style.paddingBottom || '0');
-    const gap = parseFloat(style.rowGap || style.gap || '0');
-    const isTransitionVisible = transitionPanel && !transitionPanel.hidden;
-    const visibleBlocks = [heading, canvasWrap, controls].filter(Boolean).length + (isTransitionVisible ? 1 : 0);
-    const gapTotal = Math.max(0, visibleBlocks - 1) * gap;
-    const shortLaptop = window.matchMedia('(max-height: 820px)').matches;
-    const minPreviewHeight = shortLaptop ? 240 : 300;
-
-    const fullControlsHeight = controls.scrollHeight || controls.offsetHeight;
-    const transitionHeight = isTransitionVisible ? transitionPanel.offsetHeight : 0;
-    const reserved = panelPaddingTop + panelPaddingBottom + heading.offsetHeight + transitionHeight + gapTotal;
-    const available = panel.clientHeight - reserved;
-
-    if (!Number.isFinite(available) || available <= 0) return;
-
-    const controlsMaxHeight = Math.max(210, Math.min(fullControlsHeight, available - minPreviewHeight));
-    const roomHeight = Math.max(minPreviewHeight, available - controlsMaxHeight - 4);
-    const idealHeight = getIdealPreviewHeight(canvasWrap.clientWidth);
-    const nextHeight = idealHeight ? Math.min(roomHeight, idealHeight) : roomHeight;
-
-    const nextControlsHeight = `${Math.floor(controlsMaxHeight)}px`;
-    const nextCanvasHeight = `${Math.floor(nextHeight)}px`;
-
-    if (controls.style.maxHeight !== nextControlsHeight) {
-      controls.style.maxHeight = nextControlsHeight;
-    }
-    if (canvasWrap.style.height !== nextCanvasHeight) {
-      canvasWrap.style.height = nextCanvasHeight;
-      canvasWrap.style.minHeight = nextCanvasHeight;
-    }
-    panel.style.setProperty('--preview-controls-height', `${Math.ceil(controlsMaxHeight)}px`);
+    const previewLimit = window.WorkbenchHeader.fitWorkspace(
+      workspace, els.previewPanel, previewWrap, primaryActions, 200, 460
+    );
+    const normalHeight = Math.min(390, Math.max(200, getIdealPreviewHeight(previewWrap.clientWidth)));
+    const height = Math.min(normalHeight, previewLimit);
+    previewWrap.style.setProperty('--motion-preview-height', `${height}px`);
   }
 
   let previewLayoutSyncPending = false;
@@ -4221,23 +4136,7 @@ state.image = state.images[0] || null;
     });
   });
 
-  function updateWorkspaceStickyState() {
-    const workspace = document.querySelector('.workspace');
-    if (!workspace || window.matchMedia('(max-width: 1180px)').matches) {
-      workspace?.classList.remove('is-stuck');
-      return;
-    }
-    const top = workspace.getBoundingClientRect().top;
-    workspace.classList.toggle('is-stuck', top <= 9);
-  }
-
-  window.addEventListener('scroll', updateWorkspaceStickyState, { passive: true });
-
-  window.addEventListener('resize', () => {
-    syncViewportWorkspaceLayout();
-    updateWorkspaceStickyState();
-    requestPreviewPanelLayoutSync();
-  });
+  window.addEventListener('resize', requestPreviewPanelLayoutSync);
 
   function clickShortcutButton(button) {
     if (!button || button.disabled) return false;
@@ -4284,7 +4183,5 @@ state.image = state.images[0] || null;
   syncCardTabIndex(els.effectGrid, '.effect-card', els.effectGrid?.querySelector('.effect-card.is-active'));
   syncCardTabIndex(els.imageEditGrid, '.image-edit-card', els.imageEditGrid?.querySelector('.image-edit-card.is-active'));
   updateTransitionThumbs();
-  syncViewportWorkspaceLayout();
-  updateWorkspaceStickyState();
   requestPreviewPanelLayoutSync();
 })();
