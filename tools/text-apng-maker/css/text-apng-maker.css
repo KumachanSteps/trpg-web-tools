@@ -615,14 +615,22 @@ body.is-dark .template-system.is-active { color: #dfeeff; }
 .template-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  padding: 6px;
+  min-height: 34px;
+  padding: 5px 6px;
   border: 1.5px solid var(--line);
   border-radius: 999px;
   background: var(--panel-solid);
   font-size: 0.8rem;
   font-weight: 800;
   transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+
+.template-chip > span {
+  display: block;
+  line-height: 1.2;
+  text-align: center;
 }
 
 .template-chip:hover { transform: translateY(-1px); border-color: var(--line-strong); }
@@ -1252,6 +1260,7 @@ body.is-dark .accent-button:not(:disabled):hover { filter: brightness(1.03); }
   place-items: center;
   width: 38px;
   height: 38px;
+  padding: 0;
   border: 1.5px solid var(--line);
   border-radius: 999px;
   background: var(--field);
@@ -1577,7 +1586,7 @@ body.is-exporting .settings-body { pointer-events: none; opacity: 0.7; }
   .shortcut-grid > span { margin-bottom: 4px; }
   .export-main { width: 100%; }
   .settings-tab { padding: 7px 8px; font-size: 0.8rem; }
-  .template-chip { padding: 5px 9px; font-size: 0.78rem; }
+  .template-chip { min-height: 32px; padding: 5px 9px; font-size: 0.78rem; }
   .my-chip-apply { padding: 5px 2px 5px 8px; font-size: 0.78rem; }
   .my-template-add { padding: 5px 10px; }
   .time-label { margin-left: 0; width: 100%; }

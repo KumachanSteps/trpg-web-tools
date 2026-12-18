@@ -3452,6 +3452,23 @@ body {
     overflow: visible;
   }
 
+  .workspace[data-viewport-fit] .preview-panel {
+    overflow: hidden;
+    scrollbar-gutter: auto;
+  }
+
+  .workspace[data-viewport-fit] .preview-controls {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-gutter: stable;
+  }
+
+  .preview-panel > .download-actions {
+    flex: none;
+    margin-block-start: auto;
+  }
+
   .workspace:not([data-viewport-fit]) #motionPanel .effect-grid {
     height: auto;
     max-height: 520px;
@@ -3497,4 +3514,26 @@ body.is-dark .maker-header .maker-title-icon {
 
 .app-shell .maker-share-action.x-share-link:hover {
   border-color: currentColor;
+}
+
+@media (min-width: 1181px) and (max-height: 740px) {
+  .preview-panel {
+    gap: 8px;
+  }
+}
+
+@media (min-width: 1181px) and (max-height: 700px) {
+  .preview-panel {
+    padding-block: 10px;
+    gap: 6px;
+  }
+
+  .preview-panel .panel-heading h2 {
+    margin-bottom: 4px;
+  }
+
+  .preview-panel .button-row > button {
+    padding-inline: 8px;
+    font-size: .875rem;
+  }
 }

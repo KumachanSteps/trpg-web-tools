@@ -54,7 +54,7 @@
     };
   }
 
-  function fitWorkspace(workspace, preview, stage, lastAction, minPreviewHeight, minWorkspaceHeight) {
+  function fitWorkspace(workspace, preview, stage, lastAction, minPreviewHeight, minWorkspaceHeight, additionalHeight = 0) {
     const shell = workspace.parentElement;
     const header = shell.querySelector('.workbench-header');
     const shellStyle = getComputedStyle(shell);
@@ -63,8 +63,9 @@
       parseFloat(shellStyle.paddingTop) - 2 * parseFloat(shellStyle.rowGap));
     // Subtract the fitted preview's current height so resizing does not change the threshold.
     const controlsHeight = lastAction.getBoundingClientRect().bottom - preview.getBoundingClientRect().top +
-      preview.scrollTop - stage.getBoundingClientRect().height + parseFloat(previewStyle.paddingBottom);
-    const previewLimit = Math.floor(room - controlsHeight);
+      preview.scrollTop - stage.getBoundingClientRect().height +
+      parseFloat(previewStyle.paddingBottom) + parseFloat(previewStyle.borderBottomWidth);
+    const previewLimit = Math.floor(room - controlsHeight - additionalHeight);
     const fits = !shell.querySelector('.drawer:not([hidden])') &&
       room >= minWorkspaceHeight && previewLimit >= minPreviewHeight;
     workspace.toggleAttribute('data-viewport-fit', fits);

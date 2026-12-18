@@ -2965,6 +2965,7 @@ state.image = state.images[0] || null;
   const desktopWorkspace = window.matchMedia('(min-width: 1181px)');
   const previewWrap = els.previewCanvas.closest('.canvas-wrap');
   const primaryActions = els.previewControls.querySelector('.button-row');
+  const downloadActions = els.downloadLink.closest('.download-actions');
 
   function syncPreviewPanelLayout() {
     if (!desktopWorkspace.matches) {
@@ -2973,8 +2974,11 @@ state.image = state.images[0] || null;
       return;
     }
 
+    // Keep space for the action bar, even while the settings above it are scrolled.
+    const downloadSpace = downloadActions.offsetHeight + parseFloat(getComputedStyle(els.previewPanel).rowGap);
     const previewLimit = window.WorkbenchHeader.fitWorkspace(
-      workspace, els.previewPanel, previewWrap, primaryActions, 200, 460
+      workspace, els.previewPanel, previewWrap, primaryActions, 200, 460,
+      downloadSpace + els.previewControls.scrollTop
     );
     const normalHeight = Math.min(390, Math.max(200, getIdealPreviewHeight(previewWrap.clientWidth)));
     const height = Math.min(normalHeight, previewLimit);
@@ -4175,7 +4179,8 @@ state.image = state.images[0] || null;
     });
     previewLayoutObserver.observe(document.querySelector('.workbench-header'));
     if (els.previewPanel) previewLayoutObserver.observe(els.previewPanel);
-    if (els.previewControls) previewLayoutObserver.observe(els.previewControls);
+    previewLayoutObserver.observe(els.previewControls);
+    previewLayoutObserver.observe(downloadActions);
     if (els.transitionThumbPanel) previewLayoutObserver.observe(els.transitionThumbPanel);
   }
 
