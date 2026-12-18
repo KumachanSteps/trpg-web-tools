@@ -12361,6 +12361,146 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "combat.stungun",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-18",
+   "order": 26,
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.3,
+   "name": {
+    "ja": "スタンガン",
+    "en": "Stun gun",
+    "ko": "스턴건",
+    "zh": "电击枪"
+   },
+   "desc": {
+    "ja": "2つの電極のあいだで、青白い放電がバチバチとはじけ続ける。",
+    "en": "Blue-white sparks crackle non-stop between two electrodes.",
+    "ko": "두 전극 사이에서 푸르스름한 방전이 계속 파직거린다.",
+    "zh": "两个电极之间，蓝白色的电弧不停地噼啪作响。"
+   },
+   "tags": [
+    "スタンガン",
+    "電撃",
+    "放電",
+    "電気",
+    "stun gun",
+    "taser",
+    "electric",
+    "spark",
+    "스턴건",
+    "전기",
+    "电击枪",
+    "放电"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 1.5,
+    "min": 0.5,
+    "max": 4
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "combat/stungun",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "combat.shock",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-18",
+   "order": 27,
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.2,
+   "name": {
+    "ja": "感電",
+    "en": "Electrocution",
+    "ko": "감전",
+    "zh": "触电"
+   },
+   "desc": {
+    "ja": "命中点で青白く光り、枝分かれした電流が画面のあちこちへ走って、はじけ直しながら消える。",
+    "en": "A blue-white flash at the hit point sends branching currents across the screen, crackling again before fading.",
+    "ko": "명중점에서 푸르스름하게 빛나고 갈라진 전류가 화면 곳곳으로 달리며 다시 튀다가 사라진다.",
+    "zh": "命中点闪起蓝白光，分叉的电流窜向画面各处，反复噼啪后消失。"
+   },
+   "tags": [
+    "感電",
+    "電撃",
+    "電流",
+    "電気",
+    "electrocution",
+    "shock",
+    "electric",
+    "lightning",
+    "감전",
+    "전기",
+    "触电",
+    "电流"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once",
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 1,
+    "min": 0.6,
+    "max": 3
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 24,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "combat/shock",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "scifi.binary-rain",
    "version": 1,
    "status": "test",
