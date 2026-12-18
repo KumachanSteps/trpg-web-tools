@@ -1,0 +1,68 @@
+{
+  "id": "combat.shock",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-18",
+  "order": 27,
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.2,
+  "name": {
+    "ja": "感電",
+    "en": "Electrocution",
+    "ko": "감전",
+    "zh": "触电"
+  },
+  "desc": {
+    "ja": "命中点で青白く光り、枝分かれした電流が画面のあちこちへ走って、はじけ直しながら消える。",
+    "en": "A blue-white flash at the hit point sends branching currents across the screen, crackling again before fading.",
+    "ko": "명중점에서 푸르스름하게 빛나고 갈라진 전류가 화면 곳곳으로 달리며 다시 튀다가 사라진다.",
+    "zh": "命中点闪起蓝白光，分叉的电流窜向画面各处，反复噼啪后消失。"
+  },
+  "tags": [
+    "感電",
+    "電撃",
+    "電流",
+    "電気",
+    "electrocution",
+    "shock",
+    "electric",
+    "lightning",
+    "감전",
+    "전기",
+    "触电",
+    "电流"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once",
+      "loop"
+    ]
+  },
+  "duration": {
+    "default": 1.0,
+    "min": 0.6,
+    "max": 3
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

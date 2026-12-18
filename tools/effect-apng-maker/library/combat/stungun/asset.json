@@ -1,0 +1,68 @@
+{
+  "id": "combat.stungun",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-18",
+  "order": 26,
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.3,
+  "name": {
+    "ja": "スタンガン",
+    "en": "Stun gun",
+    "ko": "스턴건",
+    "zh": "电击枪"
+  },
+  "desc": {
+    "ja": "2つの電極のあいだで、青白い放電がバチバチとはじけ続ける。",
+    "en": "Blue-white sparks crackle non-stop between two electrodes.",
+    "ko": "두 전극 사이에서 푸르스름한 방전이 계속 파직거린다.",
+    "zh": "两个电极之间，蓝白色的电弧不停地噼啪作响。"
+  },
+  "tags": [
+    "スタンガン",
+    "電撃",
+    "放電",
+    "電気",
+    "stun gun",
+    "taser",
+    "electric",
+    "spark",
+    "스턴건",
+    "전기",
+    "电击枪",
+    "放电"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 1.5,
+    "min": 0.5,
+    "max": 4
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 20,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

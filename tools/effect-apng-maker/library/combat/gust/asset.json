@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-18",
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "transparent": true,
+  "params": [],
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  },
+  "id": "combat.gust",
+  "order": 29,
+  "poster": 0.3,
+  "name": {
+    "ja": "突風の一撃",
+    "en": "Gust blast",
+    "ko": "돌풍의 일격",
+    "zh": "突风一击"
+  },
+  "desc": {
+    "ja": "中心で空気がはじけ、輪と空気の筋が外へ広がって、ほこりが吹き飛ぶ。",
+    "en": "Air bursts from the centre; rings and wind streaks spread out and blow dust away.",
+    "ko": "중심에서 공기가 터지고 고리와 바람 줄기가 바깥으로 퍼지며 먼지가 날아간다.",
+    "zh": "空气在中心炸开，气环与风痕向外扩散，吹飞尘土。"
+  },
+  "tags": [
+    "突風",
+    "空気砲",
+    "風",
+    "衝撃波",
+    "gust",
+    "air blast",
+    "wind",
+    "shockwave",
+    "돌풍",
+    "바람",
+    "突风",
+    "气浪"
+  ],
+  "duration": {
+    "default": 1.0,
+    "min": 0.6,
+    "max": 3
+  },
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "colors": 128
+  }
+}
