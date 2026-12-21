@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>シナリオ検索サイト 試作</title>
+<link rel="stylesheet" href="css/finder.css?v=20261221-01">
+</head>
+<body>
+<div class="shell">
+
+<aside class="side" aria-label="サイドバー">
+  <div class="brand">
+    <strong>[サイト名]</strong>
+    <span>同人シナリオを探す <small class="ver">試作 v0.1 / 2026.12.21</small></span>
+  </div>
+
+  <div class="user">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#687079" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+    <div class="user-text"><strong id="userName">ゲスト</strong><span id="userNote">記録はこのブラウザに保存されます</span></div>
+    <button class="mini solid" id="loginBtn" type="button">ログイン</button>
+  </div>
+
+  <div class="sect">さがす</div>
+  <nav id="navMain"></nav>
+  <div class="sect">わたしの記録</div>
+  <nav id="navMine"></nav>
+
+  <div class="sect sect-row"><span>絞り込み</span><button type="button" class="link-btn" id="clearAll">すべて解除</button></div>
+  <label class="opt"><input type="checkbox" id="hidePlayed"> 通過済みを隠す</label>
+  <label class="opt"><input type="checkbox" id="showR18"> R18・R18Gも表示</label>
+  <div id="facets"></div>
+</aside>
+
+<main class="main" id="main">
+  <section class="panel topbar">
+    <input id="q" class="search" type="search" placeholder="タイトル、作者、サークル（例：海辺 タイマン）" aria-label="キーワード検索">
+    <label class="sort-label">並び順
+      <select id="sort" class="select">
+        <option value="rec">おすすめ順</option>
+        <option value="new">新着順</option>
+        <option value="likes">いいね数順</option>
+        <option value="short">プレイ時間が短い順</option>
+        <option value="cheap">価格が安い順</option>
+      </select>
+    </label>
+    <div class="seg" role="group" aria-label="表示の切り替え">
+      <button type="button" class="seg-btn" data-view="shelf" aria-label="棚で眺める">棚</button>
+      <button type="button" class="seg-btn" data-view="table" aria-label="表で探す">表</button>
+    </div>
+  </section>
+
+  <section class="moods" aria-label="雰囲気">
+    <span class="lbl">雰囲気</span>
+    <div id="moods" class="mood-row"></div>
+  </section>
+
+  <details class="panel rel" id="relBox">
+    <summary>この2人で探す（関係性）</summary>
+    <div class="rel-body" id="relBody"></div>
+  </details>
+
+  <div class="result-line"><strong id="count"></strong><div id="chips" class="chips"></div></div>
+
+  <section id="view"></section>
+</main>
+</div>
+
+<button class="veil" id="veil" type="button" aria-label="詳細を閉じる" tabindex="-1"></button>
+<aside class="sidepanel" id="detail" aria-label="シナリオの詳細" aria-hidden="true"></aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/finder.js?v=20261221-01"></script>
+</body>
+</html>
