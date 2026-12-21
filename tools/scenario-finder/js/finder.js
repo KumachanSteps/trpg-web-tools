@@ -50,7 +50,7 @@
   }
   function save() {
     try {
-      localStorage.setItem(LS, JSON.stringify({ view: state.view, want: store.want || [], played: store.played || [] }));
+      localStorage.setItem(LS, JSON.stringify({ view: state.view, sideOff: !!store.sideOff, want: store.want || [], played: store.played || [] }));
     } catch (e) { /* 保存できない環境では無視 */ }
   }
   store.want = store.want || [];
@@ -419,11 +419,12 @@
   // ---------- 上部 ----------
   function renderMoods() {
     var any = all.some(function (r) { return r.moods.length; });
-    $('moods').innerHTML = MOODS.map(function (m) {
+    $('toneN').textContent = state.moods.size ? state.moods.size : '';
+    $('moods').innerHTML = MOODS.map(function (m, idx) {
       var n = 0;
       if (any) for (var i = 0; i < all.length; i++) if (all[i].moods.indexOf(m.id) >= 0 && baseTest(all[i], null, true)) n++;
       var on = state.moods.has(m.id);
-      return '<button type="button" class="pill' + (on ? ' on' : '') + '" data-mood="' + m.id + '" aria-pressed="' + on + '"' + (any ? '' : ' disabled title="このデータには雰囲気が入っていません"') + '>' + esc(m.label) + (any ? '<span class="n">' + n + '</span>' : '') + '</button>';
+      return '<button type="button" style="--i:' + idx + '" class="pill' + (on ? ' on' : '') + '" data-mood="' + m.id + '" aria-pressed="' + on + '"' + (any ? '' : ' disabled title="このデータには雰囲気が入っていません"') + '>' + esc(m.label) + (any ? '<span class="n">' + n + '</span>' : '') + '</button>';
     }).join('');
   }
   function renderRel() {
@@ -756,6 +757,8 @@
         return render();
       }
       switch (t.id) {
+        case 'toneBtn': return setTone(t.getAttribute('aria-expanded') !== 'true', true);
+        case 'sideToggle': return setSide($('side').hasAttribute('inert'));
         case 'veil': case 'dClose': return closeDetail();
         case 'loginBtn': return toast('試作ではログインは未実装です。記録はこのブラウザに保存されます。');
         case 'clearAll':
@@ -812,6 +815,30 @@
       if ($('relBox').open && !$('relBox').contains(e.target)) $('relBox').open = false;
     });
   }
+  function setTone(open, focusFirst) {
+    var tray = $('toneTray'), btn = $('toneBtn');
+    btn.setAttribute('aria-expanded', open);
+    tray.classList.toggle('open', open);
+    document.querySelector('.moods').classList.toggle('tone-open', open);
+    if (open) {
+      tray.removeAttribute('inert');
+      tray.classList.add('anim');
+      clearTimeout(setTone.t);
+      setTone.t = setTimeout(function () { tray.classList.remove('anim'); }, 900);
+      if (focusFirst) { var f = tray.querySelector('.pill:not([disabled])'); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 60); }
+    } else {
+      tray.setAttribute('inert', '');
+    }
+  }
+  function setSide(open) {
+    var side = $('side'), btn = $('sideToggle');
+    document.querySelector('.shell').classList.toggle('side-off', !open);
+    if (open) side.removeAttribute('inert'); else side.setAttribute('inert', '');
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'サイドバーをたたむ' : 'サイドバーをひらく');
+    store.sideOff = !open;
+    save();
+  }
   // 積み・通過の印だけ更新する（カードの裏返しを保ったまま）
   function refreshMarks() {
     document.querySelectorAll('[data-want]').forEach(function (b) {
@@ -839,6 +866,8 @@
     buildFacets();
     $('sort').value = state.sort;
     renderRel();
+    if (store.sideOff) setSide(false);
+    if (state.moods.size) setTone(true);
     render();
   }).catch(function (err) {
     $('view').innerHTML = '<div class="panel empty">データを読み込めませんでした。（' + esc(err && err.message) + '）</div>';
