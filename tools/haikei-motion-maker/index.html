@@ -8,7 +8,7 @@
   <title>背景モーションメーカー｜TRPG WEBツール観測所</title>
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/motion-maker-style.css?v=20261218-t05-23" />
+  <link rel="stylesheet" href="./css/motion-maker-style.css?v=20261218-t05-24" />
   <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-20" />
   <link rel="stylesheet" href="../../assets/css/tool-controls.css?v=20261217-t05-19" />
 </head>
@@ -190,9 +190,19 @@
       </section>
 
       <section class="panel preview-panel">
-        <div class="panel-heading">
-          <p class="panel-kicker">03 / Preview & Export</p>
-          <h2>プレビュー・出力</h2>
+        <div class="panel-heading preview-heading">
+          <div>
+            <p class="panel-kicker">03 / Preview & Export</p>
+            <h2>プレビュー・出力</h2>
+          </div>
+          <label class="preview-size">
+            <span id="previewSizeLabel">プレビューの大きさ</span>
+            <select id="previewSizeSelect">
+              <option value="auto" selected>自動</option>
+              <option value="large">拡大</option>
+              <option value="compact">コンパクト</option>
+            </select>
+          </label>
         </div>
 
         <div class="canvas-wrap">
@@ -200,13 +210,14 @@
           <div class="canvas-placeholder" id="canvasPlaceholder">画像を読み込むとプレビューが表示されます</div>
         </div>
 
-        <div class="transition-thumb-panel" id="transitionThumbPanel" hidden>
-          <div class="transition-thumb-head">
-            <strong>トランジション順</strong>
-            <span>サムネイルをドラッグして順番を変更できます</span>
-          </div>
+        <details class="transition-thumb-panel" id="transitionThumbPanel" hidden>
+          <summary class="transition-thumb-summary">
+            <strong id="transitionOrderTitle">トランジション順</strong>
+            <span id="transitionOrderCount"></span>
+          </summary>
+          <p class="transition-thumb-hint" id="transitionOrderHint">サムネイルをドラッグして順番を変更できます</p>
           <div class="transition-thumb-list" id="transitionThumbList" aria-label="トランジション順サムネイル"></div>
-        </div>
+        </details>
 
         <div class="preview-controls" id="previewControls">
           <form class="settings" id="settingsForm">
@@ -247,8 +258,8 @@
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="./js/analytics.js"></script>
   <script src="../../assets/js/tool-header.js?v=20261218-t05-23"></script>
-  <script src="./js/i18n-zh.js?v=20261217-t05-17"></script>
-  <script src="./js/main.js?v=20261218-t05-23"></script>
+  <script src="./js/i18n-zh.js?v=20261218-t05-24"></script>
+  <script src="./js/main.js?v=20261218-t05-24"></script>
   <script src="./js/shortcut.js?v=20261217-t05-13"></script>
   <script src="./js/script.js"></script>
 </body>

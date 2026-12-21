@@ -39,6 +39,7 @@
     exportStatus: document.getElementById('exportStatus'),
     previewPanel: document.querySelector('.preview-panel'),
     previewControls: document.getElementById('previewControls'),
+    previewSizeSelect: document.getElementById('previewSizeSelect'),
     downloadLink: document.getElementById('downloadLink'),
     clearOutputBtn: document.getElementById('clearOutputBtn')
   };
@@ -246,6 +247,8 @@
   const i18n = {
     ja: {
       htmlLang: 'ja',
+      previewSize: { label: 'プレビューの大きさ', auto: '自動', large: '拡大', compact: 'コンパクト' },
+      orderCount: count => `（${count}枚）`,
       labels: {
         language: '言語切替',
         close: '閉じる',
@@ -529,6 +532,8 @@
     },
     en: {
       htmlLang: 'en',
+      previewSize: { label: 'Preview size', auto: 'Auto', large: 'Large', compact: 'Compact' },
+      orderCount: count => `(${count})`,
       labels: {
         language: 'Language',
         close: 'Close',
@@ -815,6 +820,8 @@
     },
     ko: {
       htmlLang: 'ko',
+      previewSize: { label: '미리보기 크기', auto: '자동', large: '확대', compact: '작게' },
+      orderCount: count => `(${count}장)`,
       labels: {
         language: '언어 전환',
         close: '닫기',
@@ -1206,6 +1213,8 @@
     setText('.image-edit-note', d.imageEditNote);
 
     setText('.preview-panel .panel-heading h2', s.previewTitle);
+    setText('#previewSizeLabel', d.previewSize.label);
+    for (const option of els.previewSizeSelect.options) option.textContent = d.previewSize[option.value];
     if (els.canvasPlaceholder) els.canvasPlaceholder.textContent = s.placeholder;
     updateThumbPanelText();
 
@@ -1557,8 +1566,9 @@
   function updateThumbPanelText() {
     const s = dict().staticText;
     const isFade = isFadeEffect(state.effect);
-    setText('.transition-thumb-head strong', isFade ? s.fadeOrder : s.transitionOrder);
-    setText('.transition-thumb-head span', isFade ? s.fadeHint : s.transitionHint);
+    setText('#transitionOrderTitle', isFade ? s.fadeOrder : s.transitionOrder);
+    setText('#transitionOrderHint', isFade ? s.fadeHint : s.transitionHint);
+    setText('#transitionOrderCount', dict().orderCount(isFade ? 2 : state.images.length));
     els.transitionThumbList?.setAttribute('aria-label', isFade
       ? dict().labels.fadeThumbs
       : dict().labels.transitionThumbs);
@@ -1708,8 +1718,12 @@
     if (!els.transitionThumbPanel || !els.transitionThumbList) return;
     updateThumbPanelText();
     const show = shouldShowTransitionThumbs();
+    const orderKind = isFadeEffect(state.effect) ? 'fade' : 'transition';
+    if (show && (els.transitionThumbPanel.hidden || els.transitionThumbPanel.dataset.orderKind !== orderKind)) {
+      els.transitionThumbPanel.open = true;
+    }
+    els.transitionThumbPanel.dataset.orderKind = orderKind;
     els.transitionThumbPanel.hidden = !show;
-    els.transitionThumbPanel.classList.toggle('is-visible', show);
     if (!show) {
       els.transitionThumbList.innerHTML = '';
       requestPreviewPanelLayoutSync();
@@ -2968,20 +2982,48 @@ state.image = state.images[0] || null;
   const downloadActions = els.downloadLink.closest('.download-actions');
 
   function syncPreviewPanelLayout() {
-    if (!desktopWorkspace.matches) {
+    const desktop = desktopWorkspace.matches;
+    const mode = els.previewSizeSelect.value;
+    const compact = mode === 'compact';
+    const orderPanel = els.transitionThumbPanel;
+    const hasOrder = !orderPanel.hidden;
+    const editingOrder = hasOrder && orderPanel.open;
+    const orderHeight = editingOrder
+      ? orderPanel.offsetHeight - orderPanel.querySelector('summary').offsetHeight
+      : 0;
+    let minHeight = 140;
+    if (desktop) {
+      minHeight = compact ? (editingOrder ? 132 : 150) : 200;
+      if (hasOrder && !compact) minHeight = editingOrder ? 160 : 180;
+    }
+    const idealHeight = getIdealPreviewHeight(previewWrap.clientWidth);
+    // Reserve more room for the sequence in Auto than in Large.
+    const orderSpace = mode === 'large' ? Math.min(orderHeight, 48) : orderHeight;
+    const modeHeight = compact ? Math.min(250, Math.round(idealHeight * .7)) : idealHeight;
+    const preferredHeight = Math.max(minHeight, modeHeight - orderSpace);
+
+    let available = Infinity;
+    if (desktop) {
+      const downloadSpace = downloadActions.offsetHeight + parseFloat(getComputedStyle(els.previewPanel).rowGap);
+      available = window.WorkbenchHeader.fitWorkspace(
+        workspace, els.previewPanel, previewWrap, primaryActions, minHeight, 460,
+        downloadSpace + els.previewControls.scrollTop
+      );
+    } else {
       workspace.removeAttribute('data-viewport-fit');
-      previewWrap.style.removeProperty('--motion-preview-height');
-      return;
+      workspace.style.removeProperty('--maker-workspace-height');
     }
 
-    // Keep space for the action bar, even while the settings above it are scrolled.
-    const downloadSpace = downloadActions.offsetHeight + parseFloat(getComputedStyle(els.previewPanel).rowGap);
-    const previewLimit = window.WorkbenchHeader.fitWorkspace(
-      workspace, els.previewPanel, previewWrap, primaryActions, 200, 460,
-      downloadSpace + els.previewControls.scrollTop
-    );
-    const normalHeight = Math.min(390, Math.max(200, getIdealPreviewHeight(previewWrap.clientWidth)));
-    const height = Math.min(normalHeight, previewLimit);
+    let fallbackMax = desktop ? 390 : Math.max(200, Math.round(window.innerHeight * .55));
+    if (desktop && editingOrder) fallbackMax = Math.max(minHeight, Math.round(window.innerHeight * .235));
+
+    if (mode !== 'large' && Number.isFinite(available)) {
+      const notesHeight = els.exportStatus.getBoundingClientRect().bottom - primaryActions.getBoundingClientRect().bottom;
+      const noteSpace = Math.min(60, Math.max(0, notesHeight));
+      available = Math.max(minHeight, available - noteSpace - (compact ? 24 : 0));
+    }
+
+    const height = Math.min(preferredHeight, Number.isFinite(available) ? available : fallbackMax);
     previewWrap.style.setProperty('--motion-preview-height', `${height}px`);
   }
 
@@ -4140,6 +4182,8 @@ state.image = state.images[0] || null;
     });
   });
 
+  els.previewSizeSelect.addEventListener('change', requestPreviewPanelLayoutSync);
+  els.transitionThumbPanel.addEventListener('toggle', requestPreviewPanelLayoutSync);
   window.addEventListener('resize', requestPreviewPanelLayoutSync);
 
   function clickShortcutButton(button) {

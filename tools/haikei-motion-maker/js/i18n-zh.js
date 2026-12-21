@@ -1,5 +1,7 @@
 window.HaikeiMotionChinese = {
   htmlLang: 'zh-CN',
+  previewSize: { label: '预览大小', auto: '自动', large: '放大', compact: '紧凑' },
+  orderCount: count => `（${count} 项）`,
   documentTitle: '背景动效制作器｜TRPG 网页工具观测站',
   labels: {
     language: '语言切换',
