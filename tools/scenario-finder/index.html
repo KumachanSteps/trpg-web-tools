@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>シナリオ検索サイト 試作</title>
-<link rel="stylesheet" href="css/finder.css?v=20261221-01">
+<link rel="stylesheet" href="css/finder.css?v=20261221-02">
 </head>
 <body>
 <div class="shell">
@@ -13,7 +13,7 @@
 <aside class="side" aria-label="サイドバー">
   <div class="brand">
     <strong>[サイト名]</strong>
-    <span>同人シナリオを探す <small class="ver">試作 v0.1 / 2026.12.21</small></span>
+    <span>同人シナリオを探す <small class="ver">試作 v0.2 / 2026.12.21</small></span>
   </div>
 
   <div class="user">
@@ -51,15 +51,14 @@
     </div>
   </section>
 
-  <section class="moods" aria-label="雰囲気">
+  <section class="moods" aria-label="雰囲気と関係性">
     <span class="lbl">雰囲気</span>
     <div id="moods" class="mood-row"></div>
+    <details class="rel" id="relBox">
+      <summary class="pill">この2人で探す（関係性）</summary>
+      <div class="panel rel-body" id="relBody"></div>
+    </details>
   </section>
-
-  <details class="panel rel" id="relBox">
-    <summary>この2人で探す（関係性）</summary>
-    <div class="rel-body" id="relBody"></div>
-  </details>
 
   <div class="result-line"><strong id="count"></strong><div id="chips" class="chips"></div></div>
 
@@ -71,6 +70,6 @@
 <aside class="sidepanel" id="detail" aria-label="シナリオの詳細" aria-hidden="true"></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/finder.js?v=20261221-01"></script>
+<script src="js/finder.js?v=20261221-02"></script>
 </body>
 </html>

@@ -423,8 +423,8 @@
       var n = 0;
       if (any) for (var i = 0; i < all.length; i++) if (all[i].moods.indexOf(m.id) >= 0 && baseTest(all[i], null, true)) n++;
       var on = state.moods.has(m.id);
-      return '<button type="button" class="pill' + (on ? ' on' : '') + '" data-mood="' + m.id + '" aria-pressed="' + on + '"' + (any ? '' : ' disabled') + '>' + esc(m.label) + (any ? '<span class="n">' + n + '</span>' : '') + '</button>';
-    }).join('') + (any ? '' : '<span class="sub">このデータには雰囲気が入っていません</span>');
+      return '<button type="button" class="pill' + (on ? ' on' : '') + '" data-mood="' + m.id + '" aria-pressed="' + on + '"' + (any ? '' : ' disabled title="このデータには雰囲気が入っていません"') + '>' + esc(m.label) + (any ? '<span class="n">' + n + '</span>' : '') + '</button>';
+    }).join('');
   }
   function renderRel() {
     var anyRel = all.some(function (r) { return r.rel; });
@@ -456,10 +456,12 @@
     if (state.hidePlayed) chips.push({ t: 'hidePlayed', label: '通過済みを隠す' });
     return chips;
   }
+  var chipsHtml = '', countText = '';
   function renderChips(n) {
     var navLabel = { recs: 'みんなのおすすめ', new: '新着', events: '企画・イベント', want: 'マイ本棚', played: '通過済み' }[state.nav];
-    $('count').textContent = (navLabel ? navLabel + '：' : '') + n.toLocaleString('ja-JP') + '件';
-    $('chips').innerHTML = activeChips().map(function (c, i) {
+    countText = (navLabel ? navLabel + '：' : '') + n.toLocaleString('ja-JP') + '件';
+    $('count').textContent = countText;
+    $('chips').innerHTML = chipsHtml = activeChips().map(function (c, i) {
       return '<button type="button" class="chip" data-chip="' + i + '">' + esc(c.label) + ' <b aria-hidden="true">×</b><span class="sr" style="position:absolute;left:-9999px">を外す</span></button>';
     }).join('');
   }
@@ -567,23 +569,22 @@
     }, 2600);
   }
 
-  function wrapTags(h) { return h ? '<div>' + h + '</div>' : ''; }
-  // ---------- 表 ----------
+    // ---------- 表 ----------
   function renderTable(list) {
     var pages = Math.max(1, Math.ceil(list.length / state.pageSize));
     if (state.page >= pages) state.page = pages - 1;
     var start = state.page * state.pageSize;
     var rows = list.slice(start, start + state.pageSize);
-    var head = '<tr><th style="width:40px"><span style="position:absolute;left:-9999px">積み</span></th><th style="width:30%">作品名</th><th style="width:86px">システム</th><th style="width:15%">形式・雰囲気</th><th style="width:110px">人数・継続</th><th style="width:96px">時間</th><th style="width:64px">ロスト</th><th style="width:96px">価格</th><th style="width:80px">' + (hasRecs ? 'おすすめ' : 'いいね') + '</th><th style="width:64px">HO</th></tr>';
+    var head = '<tr><th style="width:34px"><span style="position:absolute;left:-9999px">積み</span></th><th style="width:30%">作品名</th><th style="width:100px">システム</th><th style="width:15%">形式・雰囲気</th><th style="width:110px">人数・継続</th><th style="width:96px">時間</th><th style="width:64px">ロスト</th><th style="width:96px">価格</th><th style="width:80px">' + (hasRecs ? 'おすすめ' : 'いいね') + '</th><th style="width:64px">HO</th></tr>';
     var body = rows.map(function (r) {
       var want = has(store.want, r.id);
       var tags = (r.map ? '<span class="tag t-plain">' + esc(r.map) + '</span> ' : '') + r.moods.map(function (m) { return '<span class="tag t-mood">' + esc(moodOf(m).label) + '</span>'; }).join(' ');
       return '<tr><td><button type="button" class="star' + (want ? ' on' : '') + '" data-want="' + esc(r.id) + '" aria-pressed="' + want + '" aria-label="' + esc(r.title) + ' を積みに入れる">' + (want ? '★' : '☆') + '</button></td>' +
-        '<td>' + wrapTags((newIds.has(r.id) ? '<span class="tag t-new">NEW</span> ' : '') + (r.official ? '<span class="tag t-plain">公式</span> ' : '') + (has(store.played, r.id) ? '<span class="tag t-plain">通過済み</span> ' : '')) +
-          '<button type="button" class="rowbtn" data-open="' + esc(r.id) + '">' + esc(r.title) + '</button><div class="sub">' + esc(r.circle || '—') + '・' + esc(r.site) + '</div></td>' +
+        '<td><div class="tline">' + (newIds.has(r.id) ? '<span class="tag t-new">NEW</span>' : '') + (r.official ? '<span class="tag t-plain">公式</span>' : '') + (has(store.played, r.id) ? '<span class="tag t-plain">通過済み</span>' : '') +
+          '<button type="button" class="rowbtn" data-open="' + esc(r.id) + '" title="' + esc(r.title) + '">' + esc(r.title) + '</button></div><div class="sub">' + esc(r.circle || '—') + '・' + esc(r.site) + '</div></td>' +
         '<td><span class="tag ' + sysClass(r.system) + '">' + esc(r.system) + '</span></td>' +
-        '<td>' + (tags || '<span class="sub">—</span>') + '</td>' +
-        '<td>' + esc(playersText(r)) + (r.cont.length ? '<div class="sub">' + esc(r.cont.join('・')) + '</div>' : '') + '</td>' +
+        '<td><div class="tagline">' + (tags || '<span class="sub">—</span>') + '</div></td>' +
+        '<td>' + esc(playersText(r)) + (r.cont.length ? '<span class="sub">・' + esc(r.cont.join('・')) + '</span>' : '') + '</td>' +
         '<td>' + esc(hoursText(r)) + '</td>' +
         '<td>' + esc(r.lost || '—') + '</td>' +
         '<td>' + esc(priceText(r)) + '</td>' +
@@ -595,9 +596,9 @@
       '<button type="button" class="mini" id="prevPage"' + (state.page === 0 ? ' disabled' : '') + ' aria-label="前のページ">‹</button>' +
       '<select id="pageJump" aria-label="ページ">' + Array.from({ length: pages }, function (_, i) { return '<option value="' + i + '"' + (i === state.page ? ' selected' : '') + '>' + (i + 1) + '</option>'; }).join('') + '</select>' +
       '<button type="button" class="mini" id="nextPage"' + (state.page >= pages - 1 ? ' disabled' : '') + ' aria-label="次のページ">›</button></div>';
-    $('view').innerHTML = '<section class="panel tablewrap"><div class="tablescroll" id="tscroll">' +
+    $('view').innerHTML = '<section class="panel tablewrap"><div class="thead-bar"><strong>' + esc(countText) + '</strong><div class="chips">' + chipsHtml + '</div>' + pager + '</div><div class="tablescroll" id="tscroll">' +
       (list.length ? '<table class="tbl"><thead>' + head + '</thead><tbody>' + body + '</tbody></table>' : '<div class="empty">条件に合う作品がありません。</div>') +
-      '</div>' + pager + '</section>';
+      '</div></section>';
   }
 
   // ---------- 統計 ----------
@@ -803,7 +804,12 @@
     });
     $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { state.q = $('q').value.trim(); render(); } });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && $('detail').classList.contains('open')) closeDetail();
+      if (e.key !== 'Escape') return;
+      if ($('detail').classList.contains('open')) closeDetail();
+      else if ($('relBox').open) { $('relBox').open = false; $('relBox').querySelector('summary').focus(); }
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if ($('relBox').open && !$('relBox').contains(e.target)) $('relBox').open = false;
     });
   }
   // 積み・通過の印だけ更新する（カードの裏返しを保ったまま）
