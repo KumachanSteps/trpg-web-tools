@@ -337,6 +337,17 @@
   }
 
   // ---------- サイドバー ----------
+  var NAV_ICONS = {
+    top: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    recs: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+    new: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+    events: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16"/>',
+    stats: '<path d="M5 20V11M12 20V5M19 20v-6M3 20h18"/>',
+    want: '<path d="M5 4h4v16H5zM11 4h4v16h-4zM17 5.5l2.9.8-3.6 14.4-2.9-.8"/>',
+    played: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'
+  };
+  function navIcon(id) { return '<svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + NAV_ICONS[id] + '</svg>'; }
   var NAV_MAIN = [
     { id: 'top', label: 'トップ', view: 'shelf' },
     { id: 'recs', label: 'みんなのおすすめ' },
@@ -368,8 +379,8 @@
     function html(items) {
       return items.map(function (n) {
         var c = navCount(n.id);
-        return '<button type="button" class="nav' + (cur === n.id ? ' on' : '') + '" data-nav="' + n.id + '"' + (cur === n.id ? ' aria-current="page"' : '') + '>' +
-          '<span>' + esc(n.label) + '</span><span class="cnt' + (c === 0 || c === '—' ? ' dim' : '') + '">' + esc(c) + '</span></button>';
+        return '<button type="button" class="nav' + (cur === n.id ? ' on' : '') + '" data-nav="' + n.id + '" title="' + esc(n.label) + '"' + (cur === n.id ? ' aria-current="page"' : '') + '>' +
+          navIcon(n.id) + '<span class="nl">' + esc(n.label) + '</span><span class="cnt' + (c === 0 || c === '—' ? ' dim' : '') + '">' + esc(c) + '</span></button>';
       }).join('');
     }
     $('navMain').innerHTML = html(NAV_MAIN);
@@ -758,7 +769,7 @@
       }
       switch (t.id) {
         case 'toneBtn': return setTone(t.getAttribute('aria-expanded') !== 'true', true);
-        case 'sideToggle': return setSide($('side').hasAttribute('inert'));
+        case 'sideToggle': return setSide($('side').classList.contains('rail'));
         case 'veil': case 'dClose': return closeDetail();
         case 'loginBtn': return toast('試作ではログインは未実装です。記録はこのブラウザに保存されます。');
         case 'clearAll':
@@ -818,6 +829,7 @@
   function setTone(open, focusFirst) {
     var tray = $('toneTray'), btn = $('toneBtn');
     btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'トーンのトレイを閉じる' : 'トーンで探す');
     tray.classList.toggle('open', open);
     document.querySelector('.moods').classList.toggle('tone-open', open);
     if (open) {
@@ -833,9 +845,9 @@
   function setSide(open) {
     var side = $('side'), btn = $('sideToggle');
     document.querySelector('.shell').classList.toggle('side-off', !open);
-    if (open) side.removeAttribute('inert'); else side.setAttribute('inert', '');
+    side.classList.toggle('rail', !open);
     btn.setAttribute('aria-expanded', open);
-    btn.setAttribute('aria-label', open ? 'サイドバーをたたむ' : 'サイドバーをひらく');
+    btn.setAttribute('aria-label', open ? 'サイドバーを細くする' : 'サイドバーを広げる');
     store.sideOff = !open;
     save();
   }

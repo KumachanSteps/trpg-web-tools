@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>シナリオ検索サイト 試作</title>
-<link rel="stylesheet" href="css/finder.css?v=20261221-03">
+<link rel="stylesheet" href="css/finder.css?v=20261221-04">
 </head>
 <body>
 <div class="shell">
@@ -13,7 +13,7 @@
 <aside class="side" id="side" aria-label="サイドバー">
   <div class="brand">
     <strong>[サイト名]</strong>
-    <span>同人シナリオを探す <small class="ver">試作 v0.3 / 2026.12.21</small></span>
+    <span>同人シナリオを探す <small class="ver">試作 v0.4 / 2026.12.21</small></span>
   </div>
 
   <div class="user">
@@ -35,7 +35,7 @@
 
 <main class="main" id="main">
   <section class="panel topbar">
-    <button type="button" class="seg-btn side-btn" id="sideToggle" aria-controls="side" aria-expanded="true" aria-label="サイドバーをたたむ" title="サイドバーをたたむ／ひらく">
+    <button type="button" class="seg-btn side-btn" id="sideToggle" aria-controls="side" aria-expanded="true" aria-label="サイドバーを細くする" title="サイドバーの幅を切り替える">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path></svg>
     </button>
     <input id="q" class="search" type="search" placeholder="タイトル、作者、サークル（例：海辺 タイマン）" aria-label="キーワード検索">
@@ -55,10 +55,10 @@
   </section>
 
   <section class="moods" aria-label="トーンと関係性">
-    <button type="button" class="pill tone-btn" id="toneBtn" aria-expanded="false" aria-controls="toneTray">トーン<span class="long">で探す</span><span class="tone-n" id="toneN"></span><span class="arrow" aria-hidden="true">▸</span></button>
+    <button type="button" class="pill tone-btn" id="toneBtn" aria-expanded="false" aria-controls="toneTray"><span class="tone-label">トーンで探す</span><span class="tone-n" id="toneN"></span><span class="arrow" aria-hidden="true">▸</span><span class="tb-back" aria-hidden="true">←</span></button>
     <div class="tone-tray" id="toneTray" inert><div id="moods" class="mood-row" role="group" aria-label="トーン"></div></div>
     <details class="rel" id="relBox">
-      <summary class="pill" aria-label="関係性で探す">関係性<span class="long">で探す</span></summary>
+      <summary class="pill">関係性で探す</summary>
       <div class="panel rel-body" id="relBody"></div>
     </details>
   </section>
@@ -73,6 +73,6 @@
 <aside class="sidepanel" id="detail" aria-label="シナリオの詳細" aria-hidden="true"></aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/finder.js?v=20261221-03"></script>
+<script src="js/finder.js?v=20261221-04"></script>
 </body>
 </html>
