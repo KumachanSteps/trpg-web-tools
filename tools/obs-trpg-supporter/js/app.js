@@ -8,7 +8,7 @@
   const I18N = window.OTS_I18N;
   const { ObsClient, isLocalAddress } = window.OTS_OBS;
 
-  const VERSION = 'v0.1';
+  const VERSION = 'v0.2';
   const STORAGE_KEY = 'obsTrpgSupporter.v1';
   const PREFS_KEY = 'obsTrpgSupporter.prefs';
   const LANG_KEY = 'obsTrpgSupporterLang';
@@ -72,6 +72,15 @@
     refreshBtn: $('refreshBtn'),
     planNote: $('planNote'),
     planTable: $('planTable'),
+    colScenes: $('colScenes'),
+    colName: $('colName'),
+    colCanvas: $('colCanvas'),
+    colAudio: $('colAudio'),
+    colDevices: $('colDevices'),
+    colTable: $('colTable'),
+    colProblems: $('colProblems'),
+    colExportBtn: $('colExportBtn'),
+    colSteps: $('colSteps'),
     exportFullBtn: $('exportFullBtn'),
     exportTplBtn: $('exportTplBtn'),
     exportCliBtn: $('exportCliBtn'),
@@ -327,6 +336,7 @@
     renderPcs();
     renderOverlayControls();
     renderSources();
+    renderCollection();
     renderChecklist();
     refreshDerived();
   }
@@ -336,6 +346,7 @@
     renderRoomState();
     ui.cards.forEach(updateCard);
     renderOverlayOutput();
+    renderCollectionResult();
     renderPlan();
   }
 
@@ -497,6 +508,14 @@
       slotSelect.addEventListener('change', () => { source.slot = Number(slotSelect.value); changed(false); });
       row.appendChild(h('label', { class: 'field' }, h('span', { class: 'field-label' }, t('sources.pc')), slotSelect));
     }
+    if (source.role === 'overlay') {
+      const layoutSelect = h('select', { class: 'select-input', 'aria-label': t('sources.layout') },
+        h('option', { value: '' }, t('sources.layoutFollow')),
+        M.LAYOUT_IDS.map(id => h('option', { value: id }, t(`overlay.layouts.${id}`))));
+      layoutSelect.value = source.layout || '';
+      layoutSelect.addEventListener('change', () => { source.layout = layoutSelect.value; changed(false); });
+      row.appendChild(h('label', { class: 'field' }, h('span', { class: 'field-label' }, t('sources.layout')), layoutSelect));
+    }
 
     const body = h('div', { class: 'source-body' }, row);
     if (M.ROLES[source.role].userUrl) {
@@ -577,6 +596,100 @@
     card.badge.dataset.state = state;
     card.badge.textContent = state ? t(`sources.${state}`) : '';
     card.badge.hidden = !state;
+  }
+
+  /* ---------- シーンコレクション ---------- */
+
+  const sceneLabel = id => t(`overlay.layouts.${id}`);
+
+  function buildCollection() {
+    return M.buildSceneCollection(app.project, { sceneLabel, deviceNames: t('collection.deviceNames'), overlayBase: M.PUBLIC_OVERLAY_URL });
+  }
+
+  function renderCollection() {
+    const c = app.project.collection;
+    els.colScenes.textContent = '';
+    M.LAYOUT_IDS.forEach(id => {
+      const on = c.scenes.includes(id);
+      els.colScenes.appendChild(h('button', {
+        class: `segment${on ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(on),
+        onclick: () => {
+          c.scenes = on ? c.scenes.filter(x => x !== id) : M.LAYOUT_IDS.filter(x => x === id || c.scenes.includes(x));
+          changed(true);
+        }
+      }, sceneLabel(id)));
+    });
+    if (document.activeElement !== els.colName) els.colName.value = c.name;
+    els.colCanvas.textContent = '';
+    Object.keys(M.CANVAS_SIZES).forEach(id => els.colCanvas.appendChild(h('option', { value: id }, id.replace('x', '×'))));
+    els.colCanvas.value = c.canvas;
+    els.colDevices.textContent = '';
+    M.AUDIO_DEVICE_SETS.forEach(id => els.colDevices.appendChild(h('option', { value: id }, t(`collection.deviceSets.${id}`))));
+    els.colDevices.value = c.devices;
+    els.colSteps.textContent = '';
+    t('collection.steps').forEach(text => els.colSteps.appendChild(h('li', null, text)));
+  }
+
+  // ソース名・URLが変わるたびに作り直す所（音を出すソースの候補、シーンの中身、直す所）
+  function renderCollectionResult() {
+    const c = app.project.collection;
+    const ccfolia = app.project.sources.filter(s => M.CCFOLIA_ROLES.includes(s.role) && s.inputName.trim());
+    const auto = M.audioSourceFor(Object.assign({}, app.project, { collection: Object.assign({}, c, { audio: '*' }) }));
+    els.colAudio.textContent = '';
+    els.colAudio.appendChild(h('option', { value: '*' }, auto ? t('collection.audioAuto', { name: auto.inputName.trim() }) : t('collection.audioAutoNone')));
+    ccfolia.forEach(s => els.colAudio.appendChild(h('option', { value: s.inputName.trim() }, s.inputName.trim())));
+    if (c.audio && c.audio !== '*' && !ccfolia.some(s => s.inputName.trim() === c.audio.trim())) els.colAudio.appendChild(h('option', { value: c.audio }, t('collection.audioMissing', { name: c.audio })));
+    els.colAudio.appendChild(h('option', { value: '' }, t('collection.audioNone')));
+    els.colAudio.value = c.audio;
+
+    const result = buildCollection();
+    els.colProblems.textContent = '';
+    els.colProblems.hidden = !result.problems;
+    els.colTable.textContent = '';
+    els.colTable.hidden = Boolean(result.problems);
+    if (result.problems) {
+      result.problems.forEach(p => {
+        const text = t(`err.${p.code}`, p.params || {});
+        els.colProblems.appendChild(h('li', null, p.name ? `${p.name.trim() || t('sources.name')}: ${text}` : text));
+      });
+      return;
+    }
+    const added = new Set(result.addedSources.map(s => s.inputName.trim()));
+    els.colTable.appendChild(h('thead', null, h('tr', null, t('collection.cols').map(col => h('th', null, col)))));
+    const tbody = h('tbody');
+    result.collection.scene_order.forEach(({ name }) => {
+      const scene = result.collection.sources.find(s => s.id === 'scene' && s.name === name);
+      const items = scene.settings.items.slice().reverse();
+      const cell = h('td');
+      items.forEach((item, i) => {
+        if (i) cell.appendChild(document.createTextNode(' / '));
+        const label = `${item.name}${added.has(item.name) ? t('collection.newMark') : ''}${item.visible ? '' : t('collection.hiddenMark')}`;
+        cell.appendChild(item.visible ? document.createTextNode(label) : h('span', { class: 'is-quiet' }, label));
+      });
+      tbody.appendChild(h('tr', null, h('td', null, name), cell));
+    });
+    els.colTable.appendChild(tbody);
+    if (added.size) {
+      els.colTable.prepend(h('caption', { class: 'card-note is-quiet' }, t('collection.addedNote', { n: added.size })));
+    }
+  }
+
+  function exportCollection() {
+    const result = buildCollection();
+    if (result.problems) {
+      toast(t('collection.hasProblems'), 'warning');
+      return;
+    }
+    download(result.fileName, result.collection);
+    track('obs_collection_export', { scenes: app.project.collection.scenes.length, added: result.addedSources.length });
+    if (result.addedSources.length) {
+      // 同じ名前でソース一覧にも入れておくと、読み込んだあとに「1. OBSに接続」からまとめて更新できる
+      result.addedSources.forEach(source => app.project.sources.push(source));
+      changed(true);
+      toast(t('collection.exportedAdded', { n: result.addedSources.length }), 'success', 6000);
+    } else {
+      toast(t('collection.exported'), 'success');
+    }
   }
 
   function renderChecklist() {
@@ -888,7 +1001,7 @@
 
     els.fetchBtn.addEventListener('click', () => withBusy(() => fetchInputs(false)));
     els.addSourceBtn.addEventListener('click', () => {
-      app.project.sources.push({ inputName: M.SOURCE_PREFIX, role: 'board', slot: 0, url: '', cssMode: 'keep', css: '', width: '', height: '' });
+      app.project.sources.push({ inputName: M.SOURCE_PREFIX, role: 'board', slot: 0, url: '', cssMode: 'keep', css: '', width: '', height: '', layout: '' });
       changed(true);
     });
     els.resetSourcesBtn.addEventListener('click', () => confirmTwice(els.resetSourcesBtn, 'sources.resetConfirm', 'sources.reset', () => {
@@ -903,6 +1016,14 @@
     els.backupBtn.addEventListener('click', () => {
       if (app.backup) download(`obs-trpg-backup-${stamp()}.json`, { app: 'obs-trpg-supporter', kind: 'obs-backup', ...app.backup });
     });
+
+    const col = () => app.project.collection;
+    els.colName.addEventListener('input', () => { col().name = els.colName.value.slice(0, 80); changed(false); });
+    els.colName.addEventListener('change', () => { col().name = col().name.trim() || 'TRPG'; els.colName.value = col().name; changed(false); });
+    els.colCanvas.addEventListener('change', () => { col().canvas = els.colCanvas.value; changed(false); });
+    els.colAudio.addEventListener('change', () => { col().audio = els.colAudio.value; changed(false); });
+    els.colDevices.addEventListener('change', () => { col().devices = els.colDevices.value; changed(false); });
+    els.colExportBtn.addEventListener('click', exportCollection);
 
     els.exportFullBtn.addEventListener('click', () => download(`obs-trpg-supporter-${stamp()}.json`, M.exportProject(app.project, true)));
     els.exportTplBtn.addEventListener('click', () => download(`obs-trpg-template-${stamp()}.json`, M.exportProject(app.project, false)));
