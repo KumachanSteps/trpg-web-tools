@@ -9,7 +9,7 @@
   <meta name="description" content="TRPGの録画・配信で使うOBSのブラウザソース（CCFOLIAの盤面・ステータス・メッセージ欄など）のURLとカスタムCSSを、ルームごとにまとめて切り替えるツールです。背景透過のオーバーレイ（枠・タイトル・名札・休憩画面）も作れます。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/obs-trpg-supporter.css?v=20261021-01" />
+  <link rel="stylesheet" href="./css/obs-trpg-supporter.css?v=20261223-01" />
 </head>
 <body>
   <div class="app-shell">
@@ -32,7 +32,7 @@
         <button class="ghost-button" type="button" id="helpBtn" aria-expanded="false" aria-controls="helpDrawer" data-i18n="help">使い方</button>
         <button class="ghost-button theme-button" type="button" id="themeBtn"><span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb">☀️</span></span></button>
       </div>
-      <div class="version-engrave">v0.1 / 2026.10.21</div>
+      <div class="version-engrave">v0.2 / 2026.12.23</div>
     </header>
 
     <section class="drawer" id="helpDrawer" hidden>
@@ -120,6 +120,44 @@
       </div>
 
       <div class="column">
+        <section class="card" aria-labelledby="sceneHeading">
+          <div class="card-head"><h2 id="sceneHeading" data-i18n="scene.heading">3. 映すものと配置</h2></div>
+          <p class="card-note is-quiet" data-i18n="scene.intro"></p>
+          <div class="scene-kinds" id="sceneKinds"></div>
+          <div class="field">
+            <span class="field-label" data-i18n="scene.preset">ひな形</span>
+            <div class="segment-group" id="scenePreset" role="group" data-i18n-label="scene.preset"></div>
+          </div>
+          <div class="scene-stage" id="sceneStage" aria-describedby="sceneHint"></div>
+          <div class="button-row">
+            <p class="field-state" id="sceneHint" data-i18n="scene.dragHint"></p>
+            <span class="bar-spacer"></span>
+            <button class="ghost-button small-button" type="button" id="sceneReset" data-i18n="scene.reset">ひな形の配置に戻す</button>
+          </div>
+          <label class="field"><span class="field-label" data-i18n="scene.audio">BGM・効果音を鳴らすソース</span><select class="select-input" id="sceneAudio"></select></label>
+          <p class="card-note is-quiet" data-i18n="scene.audioNote"></p>
+          <p class="card-note is-quiet" data-i18n="scene.statusNote"></p>
+          <p class="card-note css-note" id="cssNote"></p>
+        </section>
+
+        <section class="card" aria-labelledby="buildHeading">
+          <div class="card-head"><h2 id="buildHeading" data-i18n="build.heading">4. OBSにシーンを作る</h2></div>
+          <label class="field"><span class="field-label" data-i18n="build.sceneName">シーン名</span><input class="text-input" id="sceneName" type="text" maxlength="120" spellcheck="false" /></label>
+          <div class="button-row">
+            <button class="primary-button" type="button" id="scenePlanBtn" data-i18n="build.plan" disabled>作るものを確認</button>
+            <button class="accent-button" type="button" id="sceneBuildBtn" data-i18n="build.build" disabled>OBSに作る</button>
+          </div>
+          <p class="plan-note" id="sceneNote" aria-live="polite"></p>
+          <div class="table-scroll"><table class="data-table plan-table" id="scenePlanTable" hidden></table></div>
+          <details class="regions">
+            <summary data-i18n="build.manual">OBSにつながらないとき（手で設定する）</summary>
+            <p class="card-note is-quiet" data-i18n="build.manualNote"></p>
+            <div class="table-scroll"><table class="data-table" id="manualTable"></table></div>
+          </details>
+        </section>
+
+        <details class="card advanced-card">
+          <summary class="advanced-summary" data-i18n="advanced">上級者向け：ソースを個別に切り替える</summary>
         <section class="card" aria-labelledby="sourcesHeading">
           <div class="card-head">
             <h2 id="sourcesHeading" data-i18n="sources.heading">4. ブラウザソース</h2>
@@ -147,6 +185,7 @@
           <p class="plan-note" id="planNote" aria-live="polite"></p>
           <div class="table-scroll"><table class="data-table plan-table" id="planTable" hidden></table></div>
         </section>
+        </details>
 
         <section class="card" aria-labelledby="filesHeading">
           <div class="card-head"><h2 id="filesHeading" data-i18n="files.heading">設定ファイル</h2></div>
@@ -179,9 +218,10 @@
       <p data-i18n-html="footer.note3"></p>
     </footer>
   </div>
-  <script src="./js/model.js?v=20261021-01"></script>
-  <script src="./js/obs-client.js?v=20261021-01"></script>
-  <script src="./js/i18n.js?v=20261021-01"></script>
-  <script src="./js/app.js?v=20261021-01"></script>
+  <script src="./js/model.js?v=20261223-01"></script>
+  <script src="./js/ccfolia-css.js?v=20261223-01"></script>
+  <script src="./js/obs-client.js?v=20261223-01"></script>
+  <script src="./js/i18n.js?v=20261223-01"></script>
+  <script src="./js/app.js?v=20261223-01"></script>
 </body>
 </html>

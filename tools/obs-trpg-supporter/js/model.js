@@ -68,7 +68,8 @@
       { kind: 'voice', x: 360, y: 830, w: 1200, h: 190 }
     ]
   };
-  const LAYOUT_IDS = Object.keys(LAYOUTS);
+  // scene: 「3. 映すものと配置」の枠に合わせる（座標はURLの rg で渡す）
+  const LAYOUT_IDS = ['scene'].concat(Object.keys(LAYOUTS));
 
   /* ---------- 見た目（オーバーレイの色） ---------- */
 
@@ -136,8 +137,9 @@
       websocket: { address: DEFAULT_ADDRESS },
       ccfolia: { roomId: '' },
       participants: [defaultParticipant(0), defaultParticipant(1), defaultParticipant(2)],
-      overlay: { layout: 'standard', theme: 'noir', accent: '', title: '', subtitle: '', scene: '', message: '', resume: '', plates: true },
-      sources: defaultSources()
+      overlay: { layout: 'scene', theme: 'noir', accent: '', title: '', subtitle: '', scene: '', message: '', resume: '', plates: true },
+      sources: defaultSources(),
+      scene: defaultScene()
     };
   }
 
@@ -173,7 +175,7 @@
     if (raw.overlay && typeof raw.overlay === 'object') {
       const o = raw.overlay;
       out.overlay = {
-        layout: LAYOUT_IDS.includes(o.layout) ? o.layout : 'standard',
+        layout: LAYOUT_IDS.includes(o.layout) ? o.layout : 'scene',
         theme: THEME_IDS.includes(o.theme) ? o.theme : 'noir',
         accent: isHex(o.accent) ? o.accent : '',
         title: str(o.title, 80),
@@ -185,6 +187,7 @@
       };
     }
     if (Array.isArray(raw.sources)) out.sources = raw.sources.slice(0, 40).map(sanitizeSource);
+    out.scene = normalizeScene(raw.scene);
     return out;
   }
 
@@ -240,6 +243,171 @@
     return cli ? fromCliConfig(raw) : normalizeProject(raw);
   }
 
+  /* ---------- シーンを作る（v0.2）---------- */
+
+  // 映すもの。role は ROLES のキー、css は ccfolia-css.js のキー
+  const SCENE_KINDS = {
+    board: { role: 'board', input: 'CCFOLIA Board', ccfolia: true },
+    message: { role: 'message', input: 'Message Box', ccfolia: true },
+    status: { role: 'status', input: 'Status', ccfolia: true, perPc: true },
+    overlay: { role: 'overlay', input: 'Overlay', ccfolia: false }
+  };
+  const SCENE_KIND_IDS = Object.keys(SCENE_KINDS);
+  const SCENE_PRESETS = ['boardLarge', 'boardFull', 'chatBottom'];
+  const SNAP = 20;
+
+  function defaultScene() {
+    return { name: `${SOURCE_PREFIX}Main`, preset: 'boardLarge', audio: 'board', on: { board: true, message: true, status: true, overlay: false }, rects: {} };
+  }
+
+  function cleanRect(r) {
+    if (!r || typeof r !== 'object') return null;
+    const n = v => Math.round(Number(v));
+    const out = { x: n(r.x), y: n(r.y), w: n(r.w), h: n(r.h) };
+    if (![out.x, out.y, out.w, out.h].every(Number.isFinite) || out.w < SNAP || out.h < SNAP) return null;
+    return clampRect(out);
+  }
+
+  function clampRect(r) {
+    const w = Math.min(Math.max(r.w, SNAP * 2), CANVAS.w);
+    const h = Math.min(Math.max(r.h, SNAP * 2), CANVAS.h);
+    return { x: Math.min(Math.max(r.x, 0), CANVAS.w - w), y: Math.min(Math.max(r.y, 0), CANVAS.h - h), w, h };
+  }
+
+  function normalizeScene(raw) {
+    const base = defaultScene();
+    if (!raw || typeof raw !== 'object') return base;
+    if (typeof raw.name === 'string' && raw.name.trim()) base.name = str(raw.name.trim(), 120);
+    if (SCENE_PRESETS.includes(raw.preset)) base.preset = raw.preset;
+    if (typeof raw.audio === 'string') base.audio = str(raw.audio, 40);
+    if (raw.on && typeof raw.on === 'object') SCENE_KIND_IDS.forEach(k => { if (k in raw.on) base.on[k] = Boolean(raw.on[k]); });
+    if (raw.rects && typeof raw.rects === 'object') {
+      Object.keys(raw.rects).slice(0, 20).forEach(key => {
+        const r = cleanRect(raw.rects[key]);
+        if (r && /^(board|message|overlay|status:\d)$/.test(key)) base.rects[key] = r;
+      });
+    }
+    return base;
+  }
+
+  // シーンに置く物の一覧（オンのものだけ）。key は rects のキー
+  function sceneItems(project) {
+    const on = project.scene.on;
+    const items = [];
+    if (on.board) items.push({ key: 'board', kind: 'board', slot: 0 });
+    if (on.status) project.participants.forEach((p, i) => items.push({ key: `status:${i}`, kind: 'status', slot: i }));
+    if (on.message) items.push({ key: 'message', kind: 'message', slot: 0 });
+    if (on.overlay) items.push({ key: 'overlay', kind: 'overlay', slot: 0 });
+    return items;
+  }
+
+  const snap = v => Math.round(v / SNAP) * SNAP;
+
+  // ステータス1人分の横:縦（ccfolia-css.js の status の crop と同じ 800x160）
+  const STATUS_ASPECT = 5;
+
+  // 枠の中に、PCの人数分のステータスを横5:縦1でなるべく大きく並べる
+  function statusGrid(rects, project, x, y, w, h) {
+    const n = project.participants.length;
+    if (!n) return;
+    const gap = 10;
+    let best = null;
+    for (let cols = 1; cols <= n; cols++) {
+      const rows = Math.ceil(n / cols);
+      const cw = Math.min((w - gap * (cols - 1)) / cols, ((h - gap * (rows - 1)) / rows) * STATUS_ASPECT);
+      if (!best || cw > best.cw) best = { cols, cw };
+    }
+    const cw = Math.floor(best.cw / 10) * 10;
+    const ch = Math.floor(cw / STATUS_ASPECT / 10) * 10;
+    project.participants.forEach((p, i) => {
+      const col = i % best.cols;
+      const row = Math.floor(i / best.cols);
+      rects[`status:${i}`] = { x: x + col * (cw + gap), y: y + row * (ch + gap), w: cw, h: ch };
+    });
+  }
+
+  // ひな形の配置。PCの人数に合わせてステータスを並べる
+  function presetRects(project, preset) {
+    const on = project.scene.on;
+    const rects = {};
+    if (preset === 'boardFull') {
+      // 盤面を画面いっぱいに。チャットは左下、ステータスは右上に重ねる
+      rects.board = { x: 0, y: 0, w: 1920, h: 1080 };
+      rects.message = { x: 40, y: 760, w: 1000, h: 280 };
+      statusGrid(rects, project, 1480, 40, 400, on.message ? 680 : 1000);
+    } else if (preset === 'chatBottom') {
+      // 盤面を上に。下にチャット（左）とステータス（右）
+      rects.board = { x: 240, y: 0, w: 1440, h: 810 };
+      rects.message = on.status ? { x: 0, y: 820, w: 1200, h: 260 } : { x: 0, y: 820, w: 1920, h: 260 };
+      statusGrid(rects, project, on.message ? 1220 : 0, 830, on.message ? 700 : 1920, 240);
+    } else {
+      // boardLarge: 左上に大きく盤面、右にチャット、盤面の下にステータス
+      rects.board = { x: 0, y: 0, w: on.message ? 1440 : 1920, h: on.message ? 810 : 820 };
+      rects.message = { x: 1440, y: 0, w: 480, h: 1080 };
+      statusGrid(rects, project, 0, 830, on.message ? 1430 : 1920, 240);
+    }
+    rects.overlay = { x: 0, y: 0, w: 1920, h: 1080 };
+    Object.keys(rects).forEach(k => { rects[k] = clampRect(rects[k]); });
+    return rects;
+  }
+
+  function sceneRect(project, key) {
+    return project.scene.rects[key] || presetRects(project, project.scene.preset)[key];
+  }
+
+  function sceneInputName(project, item) {
+    const kind = SCENE_KINDS[item.kind];
+    return `${SOURCE_PREFIX}${kind.perPc ? `${kind.input} PC${item.slot + 1}` : kind.input}`;
+  }
+
+  // 音を出すソースの候補（オンのココフォリアのソースだけ）。どれもなければ 'none'
+  function sceneAudioKey(project) {
+    const keys = sceneItems(project).filter(item => SCENE_KINDS[item.kind].ccfolia).map(item => item.key);
+    return keys.includes(project.scene.audio) ? project.scene.audio : project.scene.audio === 'none' ? 'none' : keys[0] || 'none';
+  }
+
+  // シーンに置くブラウザソース1件の中身。cssLib は ccfolia-css.js（OTS_CCFOLIA_CSS）
+  function sceneSourceSpec(project, item, cssLib, overlayBase) {
+    const kind = SCENE_KINDS[item.kind];
+    const spec = { key: item.key, kind: item.kind, slot: item.slot, inputName: sceneInputName(project, item), rect: sceneRect(project, item.key) };
+    if (!kind.ccfolia) {
+      return Object.assign(spec, { url: checkUrl(overlayUrl(project, overlayBase), 'overlay', overlayBase), css: OBS_DEFAULT_CSS, width: CANVAS.w, height: CANVAS.h, crop: null, audio: false });
+    }
+    if (!project.ccfolia.roomId) throw codeError('need_room');
+    const lib = cssLib.kinds[item.kind];
+    const url = checkUrl(`https://ccfolia.com/rooms/${encodeURIComponent(project.ccfolia.roomId)}`, kind.role, overlayBase);
+    const page = lib.page === 'rect' ? { w: Math.max(320, spec.rect.w), h: Math.max(120, spec.rect.h) } : lib.page;
+    return Object.assign(spec, {
+      url,
+      css: cssLib.cssFor(item.kind, item.slot + 1),
+      width: page.w,
+      height: page.h,
+      crop: lib.crop || null,
+      audio: sceneAudioKey(project) === item.key
+    });
+  }
+
+  // OBSのシーンアイテムの位置・大きさ（基本キャンバスの大きさに合わせて縮める）
+  function sceneTransform(spec, base) {
+    const sx = (base && base.w ? base.w : CANVAS.w) / CANVAS.w;
+    const sy = (base && base.h ? base.h : CANVAS.h) / CANVAS.h;
+    const r = spec.rect;
+    const tf = {
+      positionX: r.x * sx,
+      positionY: r.y * sy,
+      alignment: 5,
+      boundsType: 'OBS_BOUNDS_SCALE_INNER',
+      boundsAlignment: 0,
+      boundsWidth: Math.max(1, r.w * sx),
+      boundsHeight: Math.max(1, r.h * sy),
+      cropLeft: 0,
+      cropTop: 0,
+      cropRight: spec.crop ? Math.max(0, spec.width - spec.crop.w) : 0,
+      cropBottom: spec.crop ? Math.max(0, spec.height - spec.crop.h) : 0
+    };
+    return tf;
+  }
+
   /* ---------- オーバーレイのURL ---------- */
 
   function overlayParams(project, options = {}) {
@@ -254,6 +422,12 @@
     if (o.message) params.set('msg', o.message);
     if (o.resume) params.set('resume', o.resume);
     if (!o.plates) params.set('plates', '0');
+    if (o.layout === 'scene') {
+      sceneItems(project).filter(item => item.kind !== 'overlay').forEach(item => {
+        const r = sceneRect(project, item.key);
+        params.append('rg', `${item.kind}.${item.slot}:${r.x},${r.y},${r.w},${r.h}`);
+      });
+    }
     project.participants.forEach(p => {
       params.append('pc', `${(p.name || p.slot).replace(/~/g, '-')}~${p.color}`);
     });
@@ -269,6 +443,12 @@
   function parseOverlayParams(search) {
     const params = new URLSearchParams(search);
     const layout = LAYOUT_IDS.includes(params.get('layout')) ? params.get('layout') : 'standard';
+    const regions = params.getAll('rg').slice(0, 20).map(value => {
+      const m = String(value).match(/^(board|message|status)\.(\d):(\d+),(\d+),(\d+),(\d+)$/);
+      if (!m) return null;
+      const r = clampRect({ x: +m[3], y: +m[4], w: +m[5], h: +m[6] });
+      return { kind: m[1], slot: +m[2], ...r };
+    }).filter(Boolean);
     const theme = THEME_IDS.includes(params.get('theme')) ? params.get('theme') : 'noir';
     const pcs = params.getAll('pc').slice(0, MAX_PCS).map((value, i) => {
       const [name, color] = String(value).split('~');
@@ -276,6 +456,7 @@
     });
     return {
       layout,
+      regions,
       theme,
       accent: isHex(params.get('accent')) ? params.get('accent') : '',
       title: str(params.get('title'), 80),
@@ -446,6 +627,19 @@
     sourceProblems,
     maskUrl,
     exportProject,
-    exportCliConfig
+    exportCliConfig,
+    SCENE_KINDS,
+    SCENE_KIND_IDS,
+    SCENE_PRESETS,
+    SNAP,
+    defaultScene,
+    clampRect,
+    sceneItems,
+    presetRects,
+    sceneRect,
+    sceneInputName,
+    sceneAudioKey,
+    sceneSourceSpec,
+    sceneTransform
   };
 })(typeof window !== 'undefined' ? window : globalThis);

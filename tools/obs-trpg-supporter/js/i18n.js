@@ -22,13 +22,13 @@
       close: '閉じる',
       themeLight: 'ライトモード（クリックでナイトモード）',
       themeDark: 'ナイトモード（クリックでライトモード）',
-      devNotice: '開発中（v0.1）のツールです。実機のOBSでの確認はまだ十分ではありません。使う前に、OBSの「シーンコレクション → エクスポート」でバックアップを取ってください。',
+      devNotice: '開発中（v0.2）のツールです。実機のOBSでの確認はまだ十分ではありません。使う前に、OBSの「シーンコレクション → エクスポート」でバックアップを取ってください。',
       helpItems: [
         '1. OBSの「ツール → WebSocketサーバー設定」で「WebSocketサーバーを有効にする」をオンにし、「認証を有効にする」とパスワードを設定します（OBS 28以降）。',
         '2. 「1. OBSに接続」に、ポート番号（初期値 4455）とパスワードを入れて接続します。パスワードは保存されません。',
         '3. 「2. ルームとPC」に、CCFOLIAのルームURLと、ステータスを映すPCのキャラクターIDを入れます。URLをそのまま貼れば、IDだけを取り出します。',
-        '4. 「4. ブラウザソース」に、OBSに作ったブラウザソースの名前（完全一致）と役割を登録します。「OBSのソースを読み込む」で名前を選べます。',
-        '5. 「差分を確認」で、変わる所だけを一覧にします。この時点ではOBSは変わりません。「適用する」で更新し、「元に戻す」で直前の状態に戻せます。',
+        '4. 「3. 映すものと配置」で、盤面・チャット・ステータスなど映したいものを選び、プレビューの上で配置します。',
+        '5. 「4. OBSにシーンを作る」で「作るものを確認」→「OBSに作る」を押すと、シーンとブラウザソースを作って配置します。あとで部屋が変わったときは、もう一度押せばURLだけ更新されます。',
         '6. OBSにつながらないときも、各ソースのURLとCSSをコピーして、OBSのブラウザソースのプロパティに手で貼れます。'
       ],
       helpNotes: [
@@ -71,11 +71,12 @@
         pcBad: 'IDの形が違います'
       },
       overlay: {
-        heading: '3. オーバーレイ',
+        heading: '5. 枠・タイトル（オーバーレイ）',
         intro: '背景が透明な枠・タイトル・名札を、ブラウザソース1つで重ねます。枠の中にCCFOLIAのソースを同じ位置で置いてください。',
         layout: 'レイアウト',
-        layouts: { standard: '標準', novel: 'ノベル', combat: '戦闘', break: '休憩・待機' },
+        layouts: { scene: 'シーンの配置に合わせる', standard: '標準', novel: 'ノベル', combat: '戦闘', break: '休憩・待機' },
         layoutNotes: {
+          scene: '「3. 映すものと配置」で置いた盤面・チャット・ステータスの位置に枠と名札を出します。',
           standard: '中央に盤面、右にPCのステータス、下にメッセージ。',
           novel: '中央に立ち絵、下に台詞の枠。盤面は右上に小さく。',
           combat: '盤面とエネミー・PCのステータス、下に戦闘ログ。',
@@ -104,7 +105,7 @@
         kinds: { board: '盤面', status: 'ステータス', message: 'メッセージ', portrait: '立ち絵', enemy: 'エネミー', log: '戦闘ログ', title: 'タイトル', scene: 'シーン名', card: '待機画面', voice: 'Discord通話' }
       },
       sources: {
-        heading: '4. ブラウザソース',
+        heading: 'ブラウザソース',
         intro: 'OBSのブラウザソースの名前は<b>完全一致</b>で探します。ここにないソースや、ブラウザソース以外は変更しません。',
         fetch: 'OBSのソースを読み込む',
         fetched: 'OBSのブラウザソース {n} 件を読み込みました',
@@ -139,7 +140,7 @@
         empty: 'ソースがありません。「+ ソースを追加」で登録してください。'
       },
       apply: {
-        heading: '5. 確認して適用',
+        heading: '確認して適用',
         preview: '差分を確認',
         apply: '適用する',
         undo: '元に戻す',
@@ -177,6 +178,48 @@
         imported: '設定を読み込みました',
         note: '設定はこのブラウザにだけ自動保存します。「自分用」とNode版の config.json にはルームIDが入るので、<b>GitHubやSNSなどで公開しないでください</b>。人に渡すときは「テンプレートとして保存」を使ってください。'
       },
+      scene: {
+        heading: '3. 映すものと配置',
+        intro: '配信・録画に映したいものを選び、プレビューの上で配置します。ココフォリアの画面を目的ごとに切り出したブラウザソースとして作ります。',
+        kinds: { board: '盤面', message: 'チャット・メッセージ', status: 'ステータス', overlay: '枠・タイトル' },
+        kindNotes: { board: '背景・前景・駒だけ（チャット・BGM・ステータス・ボタン類は出さない）', message: '発言の欄だけ', status: '「2. ルームとPC」のPCごとに1つ', overlay: '「5.」の枠・タイトル・名札を一番上に重ねる' },
+        statusLabel: 'ステータス {pc}',
+        preset: 'ひな形',
+        presets: { boardLarge: '盤面大きめ', boardFull: '盤面いっぱい', chatBottom: 'チャット下' },
+        reset: 'ひな形の配置に戻す',
+        dragHint: '枠をドラッグで移動、右下の角で大きさを変えます（20px単位）。',
+        audio: 'BGM・効果音を鳴らすソース',
+        audioNote: '同じルームを開くソースが複数できるので、選んだ1つ以外は自動でミュートします（音が二重にならないように）。',
+        cssPending: 'ココフォリアを切り出すCSSは準備中です。実際の画面で確かめてから入れます。今はソースを置くだけで、まだ切り出されません。',
+        cssOk: 'ココフォリアを切り出すCSSは、{ver} で確かめたものです。OBS 31 以降で使えます。ココフォリアの画面が変わって表示がくずれたら、このツールの更新を待ってから「OBSに作る」をもう一度押してください。',
+        statusNote: 'ステータスは、ココフォリアの画面左上に出る順番（上から1人目、2人目…）で PC1、PC2… に割り当てます。'
+      },
+      build: {
+        heading: '4. OBSにシーンを作る',
+        sceneName: 'シーン名',
+        plan: '作るものを確認',
+        build: 'OBSに作る',
+        needConnect: 'OBSに接続すると、シーンを作れます。',
+        ready: '次の内容でOBSに作ります。いま映しているシーンは切り替えません。',
+        built: 'シーン「{name}」を作りました。OBSでこのシーンを選んで確かめてください。',
+        stale: '設定が変わりました。もう一度「作るものを確認」を押してください。',
+        hasErrors: '直す所があるため、作れません。',
+        sceneNew: 'シーン「{name}」を新しく作ります',
+        sceneExists: 'シーン「{name}」に置きます（すでにあります）',
+        cols: ['ソース', '内容', '配置', '音'],
+        create: '新しく作る',
+        update: 'URL・CSS・大きさを更新',
+        muted: 'ミュート',
+        audible: '音を出す',
+        noItems: '映すものを1つ以上選んでください。',
+        notBrowser: '同じ名前のソースがありますが、ブラウザソースではありません（{kind}）。',
+        manual: 'OBSにつながらないとき（手で設定する）',
+        manualNote: 'OBSで「ソースを追加 → ブラウザ」を選び、下の名前・URL・幅・高さ・カスタムCSSを入れて、表の位置に置いてください。「オーディオをOBSで制御する」をオンにし、音を出す1つ以外はミュートします。位置と大きさは1920×1080の画面での値です。',
+        manualCols: ['ソース名', 'URL', '幅×高さ', '位置・大きさ', 'CSS'],
+        copyCss: 'CSSをコピー',
+        failed: '途中で止まりました（{name}）：{msg}。ここまでに作ったものはOBSに残っています。'
+      },
+      advanced: '上級者向け：ソースを個別に切り替える',
       checklist: {
         heading: '配信・録画前のチェック',
         reset: 'チェックを外す',
@@ -246,13 +289,13 @@
       close: 'Close',
       themeLight: 'Light mode (click for night mode)',
       themeDark: 'Night mode (click for light mode)',
-      devNotice: 'This tool is in development (v0.1) and has not been fully tested with a real OBS yet. Before using it, back up your setup with Scene Collection → Export in OBS.',
+      devNotice: 'This tool is in development (v0.2) and has not been fully tested with a real OBS yet. Before using it, back up your setup with Scene Collection → Export in OBS.',
       helpItems: [
         '1. In OBS, open Tools → WebSocket Server Settings, turn on "Enable WebSocket server", turn on "Enable Authentication" and set a password (OBS 28 or later).',
         '2. In "1. Connect to OBS", enter the port (4455 by default) and the password, then connect. The password is never saved.',
         '3. In "2. Room and PCs", enter the CCFOLIA room URL and the character IDs of the PCs whose status you show. Paste the whole URL and the ID is picked out for you.',
-        '4. In "4. Browser sources", register the exact names of the browser sources you made in OBS and their roles. "Load sources from OBS" lets you pick the names.',
-        '5. "Check changes" lists only what will change. OBS is not changed yet. "Apply" updates OBS, and "Undo" returns to the previous state.',
+        '4. In "3. What to show and where", choose the board, chat, status and so on, and arrange them on the preview.',
+        '5. In "4. Build the scene in OBS", click "Check what will be made" and then "Build in OBS" to create the scene and its browser sources in place. When the room changes later, click it again to update just the URLs.',
         '6. Even without a connection to OBS, you can copy each source\'s URL and CSS and paste them into the browser source properties in OBS.'
       ],
       helpNotes: [
@@ -295,11 +338,12 @@
         pcBad: 'This does not look like an ID'
       },
       overlay: {
-        heading: '3. Overlay',
+        heading: '5. Frames and titles (overlay)',
         intro: 'A transparent layer of frames, titles and name plates in one browser source. Place the CCFOLIA sources inside the frames at the same positions.',
         layout: 'Layout',
-        layouts: { standard: 'Standard', novel: 'Novel', combat: 'Combat', break: 'Break / waiting' },
+        layouts: { scene: 'Match the scene layout', standard: 'Standard', novel: 'Novel', combat: 'Combat', break: 'Break / waiting' },
         layoutNotes: {
+          scene: 'Draws frames and name plates around the board, chat and status you placed in "3. What to show and where".',
           standard: 'Board in the middle, PC status on the right, messages at the bottom.',
           novel: 'Portrait in the middle and a dialogue box below. A small board at the top right.',
           combat: 'Board, enemy and PC status, with a combat log at the bottom.',
@@ -328,7 +372,7 @@
         kinds: { board: 'Board', status: 'Status', message: 'Messages', portrait: 'Portrait', enemy: 'Enemy', log: 'Combat log', title: 'Title', scene: 'Scene', card: 'Break card', voice: 'Discord voice' }
       },
       sources: {
-        heading: '4. Browser sources',
+        heading: 'Browser sources',
         intro: 'OBS browser sources are matched by <b>exact name</b>. Sources not listed here, and sources that are not browser sources, are never changed.',
         fetch: 'Load sources from OBS',
         fetched: 'Loaded {n} browser sources from OBS',
@@ -363,7 +407,7 @@
         empty: 'No sources yet. Add one with "+ Add source".'
       },
       apply: {
-        heading: '5. Check and apply',
+        heading: 'Check and apply',
         preview: 'Check changes',
         apply: 'Apply',
         undo: 'Undo',
@@ -401,6 +445,48 @@
         imported: 'Settings loaded',
         note: 'Settings are saved automatically in this browser only. "Save for yourself" and the Node config.json contain your room ID, so <b>never publish them on GitHub, social media or elsewhere</b>. Use "Save as a template" when sharing with others.'
       },
+      scene: {
+        heading: '3. What to show and where',
+        intro: 'Pick what you want on stream or in the recording and arrange it on the preview. Each part of the CCFOLIA screen becomes its own browser source.',
+        kinds: { board: 'Board', message: 'Chat / messages', status: 'Status', overlay: 'Frames / titles' },
+        kindNotes: { board: 'Background, foreground and pieces only (no chat, BGM, status or buttons)', message: 'The message log only', status: 'One per PC in "2. Room and PCs"', overlay: 'The frames, titles and name plates from "5." on top' },
+        statusLabel: 'Status {pc}',
+        preset: 'Template',
+        presets: { boardLarge: 'Large board', boardFull: 'Full board', chatBottom: 'Chat below' },
+        reset: 'Reset to the template',
+        dragHint: 'Drag a box to move it, and drag its bottom-right corner to resize (20px steps).',
+        audio: 'Source that plays BGM and sound effects',
+        audioNote: 'Several sources open the same room, so every source except this one is muted automatically to avoid doubled audio.',
+        cssPending: 'The CSS that cuts out parts of CCFOLIA is still being prepared and will be added after checking the real screen. For now the sources are placed but not cut out yet.',
+        cssOk: 'The CSS that cuts out parts of CCFOLIA was checked with {ver}. It needs OBS 31 or later. If CCFOLIA changes its screen and the display breaks, wait for an update of this tool and click "Build in OBS" again.',
+        statusNote: 'Status boxes follow the order shown at the top left of CCFOLIA (first from the top is PC1, then PC2, and so on).'
+      },
+      build: {
+        heading: '4. Build the scene in OBS',
+        sceneName: 'Scene name',
+        plan: 'Check what will be made',
+        build: 'Build in OBS',
+        needConnect: 'Connect to OBS to build the scene.',
+        ready: 'This will be made in OBS. The scene currently on air is not switched.',
+        built: 'Built the scene "{name}". Select it in OBS to check it.',
+        stale: 'Settings have changed. Click "Check what will be made" again.',
+        hasErrors: 'Fix the problems first. Nothing can be built yet.',
+        sceneNew: 'Create a new scene "{name}"',
+        sceneExists: 'Place into the existing scene "{name}"',
+        cols: ['Source', 'Action', 'Position', 'Audio'],
+        create: 'Create',
+        update: 'Update URL, CSS and size',
+        muted: 'Muted',
+        audible: 'Plays audio',
+        noItems: 'Choose at least one thing to show.',
+        notBrowser: 'A source with this name exists but is not a browser source ({kind}).',
+        manual: 'Without a connection to OBS (set up by hand)',
+        manualNote: 'In OBS, choose Add Source → Browser, enter the name, URL, width, height and custom CSS below, and place it as shown. Turn on "Control audio via OBS" and mute every source except the one that plays audio. Positions and sizes are for a 1920×1080 canvas.',
+        manualCols: ['Source name', 'URL', 'Width×height', 'Position / size', 'CSS'],
+        copyCss: 'Copy CSS',
+        failed: 'Stopped partway ({name}): {msg}. What was made so far stays in OBS.'
+      },
+      advanced: 'Advanced: switch sources one by one',
       checklist: {
         heading: 'Before you record or stream',
         reset: 'Clear checks',
@@ -470,13 +556,13 @@
       close: '닫기',
       themeLight: '라이트 모드(클릭하면 나이트 모드)',
       themeDark: '나이트 모드(클릭하면 라이트 모드)',
-      devNotice: '개발 중(v0.1)인 툴입니다. 실제 OBS에서의 확인은 아직 충분하지 않습니다. 사용하기 전에 OBS의 「장면 모음 → 내보내기」로 백업해 두세요.',
+      devNotice: '개발 중(v0.2)인 툴입니다. 실제 OBS에서의 확인은 아직 충분하지 않습니다. 사용하기 전에 OBS의 「장면 모음 → 내보내기」로 백업해 두세요.',
       helpItems: [
         '1. OBS의 「도구 → WebSocket 서버 설정」에서 「WebSocket 서버 사용」을 켜고, 「인증 사용」을 켠 뒤 비밀번호를 정합니다(OBS 28 이상).',
         '2. 「1. OBS에 연결」에 포트 번호(기본값 4455)와 비밀번호를 넣고 연결합니다. 비밀번호는 저장되지 않습니다.',
         '3. 「2. 룸과 PC」에 CCFOLIA 룸 URL과, 스테이터스를 보여 줄 PC의 캐릭터 ID를 넣습니다. URL을 그대로 붙여 넣으면 ID만 꺼냅니다.',
-        '4. 「4. 브라우저 소스」에 OBS에서 만든 브라우저 소스의 이름(완전 일치)과 역할을 등록합니다. 「OBS 소스 불러오기」로 이름을 고를 수 있습니다.',
-        '5. 「변경 확인」으로 바뀌는 부분만 목록으로 보여 줍니다. 이때는 OBS가 바뀌지 않습니다. 「적용」으로 갱신하고, 「되돌리기」로 직전 상태로 돌아갈 수 있습니다.',
+        '4. 「3. 보여 줄 것과 배치」에서 보드·채팅·스테이터스 등 보여 줄 것을 고르고 미리보기 위에서 배치합니다.',
+        '5. 「4. OBS에 장면 만들기」에서 「만들 것 확인」→「OBS에 만들기」를 누르면 장면과 브라우저 소스를 만들어 배치합니다. 나중에 룸이 바뀌면 다시 누르면 URL만 갱신됩니다.',
         '6. OBS에 연결되지 않을 때도 각 소스의 URL과 CSS를 복사해서 OBS 브라우저 소스 속성에 직접 붙여 넣을 수 있습니다.'
       ],
       helpNotes: [
@@ -519,11 +605,12 @@
         pcBad: 'ID 형식이 아닙니다'
       },
       overlay: {
-        heading: '3. 오버레이',
+        heading: '5. 테두리·타이틀(오버레이)',
         intro: '배경이 투명한 테두리·타이틀·이름표를 브라우저 소스 하나로 겹칩니다. 테두리 안에 CCFOLIA 소스를 같은 위치로 놓아 주세요.',
         layout: '레이아웃',
-        layouts: { standard: '표준', novel: '노벨', combat: '전투', break: '휴식·대기' },
+        layouts: { scene: '장면 배치에 맞추기', standard: '표준', novel: '노벨', combat: '전투', break: '휴식·대기' },
         layoutNotes: {
+          scene: '「3. 보여 줄 것과 배치」에서 놓은 보드·채팅·스테이터스 위치에 테두리와 이름표를 표시합니다.',
           standard: '가운데에 보드, 오른쪽에 PC 스테이터스, 아래에 메시지.',
           novel: '가운데에 스탠딩, 아래에 대사 창. 보드는 오른쪽 위에 작게.',
           combat: '보드와 에너미·PC 스테이터스, 아래에 전투 로그.',
@@ -552,7 +639,7 @@
         kinds: { board: '보드', status: '스테이터스', message: '메시지', portrait: '스탠딩', enemy: '에너미', log: '전투 로그', title: '타이틀', scene: '장면 이름', card: '대기 화면', voice: 'Discord 통화' }
       },
       sources: {
-        heading: '4. 브라우저 소스',
+        heading: '브라우저 소스',
         intro: 'OBS 브라우저 소스는 이름이 <b>완전히 일치</b>하는 것만 찾습니다. 여기에 없는 소스나 브라우저 소스가 아닌 것은 바꾸지 않습니다.',
         fetch: 'OBS 소스 불러오기',
         fetched: 'OBS 브라우저 소스 {n}개를 불러왔습니다',
@@ -587,7 +674,7 @@
         empty: '소스가 없습니다. 「+ 소스 추가」로 등록해 주세요.'
       },
       apply: {
-        heading: '5. 확인하고 적용',
+        heading: '확인하고 적용',
         preview: '변경 확인',
         apply: '적용',
         undo: '되돌리기',
@@ -625,6 +712,48 @@
         imported: '설정을 불러왔습니다',
         note: '설정은 이 브라우저에만 자동 저장됩니다. 「내 용도로 저장」과 Node 버전 config.json에는 룸 ID가 들어가므로 <b>GitHub나 SNS 등에 공개하지 마세요</b>. 다른 사람에게 줄 때는 「템플릿으로 저장」을 사용해 주세요.'
       },
+      scene: {
+        heading: '3. 보여 줄 것과 배치',
+        intro: '방송·녹화에 보여 줄 것을 고르고 미리보기 위에서 배치합니다. CCFOLIA 화면을 목적별로 잘라 낸 브라우저 소스로 만듭니다.',
+        kinds: { board: '보드', message: '채팅·메시지', status: '스테이터스', overlay: '테두리·타이틀' },
+        kindNotes: { board: '배경·전경·말만(채팅·BGM·스테이터스·버튼은 표시하지 않음)', message: '발언 칸만', status: '「2. 룸과 PC」의 PC마다 하나', overlay: '「5.」의 테두리·타이틀·이름표를 맨 위에 겹침' },
+        statusLabel: '스테이터스 {pc}',
+        preset: '템플릿',
+        presets: { boardLarge: '보드 크게', boardFull: '보드 전체', chatBottom: '채팅 아래' },
+        reset: '템플릿 배치로 되돌리기',
+        dragHint: '틀을 드래그해서 옮기고, 오른쪽 아래 모서리로 크기를 바꿉니다(20px 단위).',
+        audio: 'BGM·효과음을 낼 소스',
+        audioNote: '같은 룸을 여는 소스가 여러 개 생기므로, 고른 하나 외에는 자동으로 음소거합니다(소리가 겹치지 않도록).',
+        cssPending: 'CCFOLIA를 잘라 내는 CSS는 준비 중입니다. 실제 화면에서 확인한 뒤 넣겠습니다. 지금은 소스를 놓기만 하고 아직 잘라 내지 않습니다.',
+        cssOk: 'CCFOLIA를 잘라 내는 CSS는 {ver}에서 확인했습니다. OBS 31 이상에서 쓸 수 있습니다. CCFOLIA 화면이 바뀌어 표시가 깨지면 이 도구의 업데이트를 기다린 뒤 「OBS에 만들기」를 다시 눌러 주세요.',
+        statusNote: '스테이터스는 CCFOLIA 화면 왼쪽 위에 표시되는 순서(위에서 1번째, 2번째…)대로 PC1, PC2…에 배정합니다.'
+      },
+      build: {
+        heading: '4. OBS에 장면 만들기',
+        sceneName: '장면 이름',
+        plan: '만들 것 확인',
+        build: 'OBS에 만들기',
+        needConnect: 'OBS에 연결하면 장면을 만들 수 있습니다.',
+        ready: '다음 내용으로 OBS에 만듭니다. 지금 송출 중인 장면은 바꾸지 않습니다.',
+        built: '장면 「{name}」을(를) 만들었습니다. OBS에서 이 장면을 골라 확인해 주세요.',
+        stale: '설정이 바뀌었습니다. 「만들 것 확인」을 다시 눌러 주세요.',
+        hasErrors: '고칠 곳이 있어서 만들 수 없습니다.',
+        sceneNew: '장면 「{name}」을(를) 새로 만듭니다',
+        sceneExists: '장면 「{name}」에 놓습니다(이미 있음)',
+        cols: ['소스', '내용', '배치', '소리'],
+        create: '새로 만들기',
+        update: 'URL·CSS·크기 갱신',
+        muted: '음소거',
+        audible: '소리 냄',
+        noItems: '보여 줄 것을 하나 이상 골라 주세요.',
+        notBrowser: '같은 이름의 소스가 있지만 브라우저 소스가 아닙니다({kind}).',
+        manual: 'OBS에 연결되지 않을 때(직접 설정)',
+        manualNote: 'OBS에서 「소스 추가 → 브라우저」를 고르고, 아래의 이름·URL·너비·높이·사용자 지정 CSS를 넣은 뒤 표의 위치에 놓아 주세요. 「OBS를 통해 오디오 제어」를 켜고 소리를 낼 하나 외에는 음소거합니다. 위치와 크기는 1920×1080 화면 기준입니다.',
+        manualCols: ['소스 이름', 'URL', '너비×높이', '위치·크기', 'CSS'],
+        copyCss: 'CSS 복사',
+        failed: '도중에 멈췄습니다({name}): {msg}. 지금까지 만든 것은 OBS에 남아 있습니다.'
+      },
+      advanced: '고급: 소스를 하나씩 전환',
       checklist: {
         heading: '방송·녹화 전 체크',
         reset: '체크 해제',

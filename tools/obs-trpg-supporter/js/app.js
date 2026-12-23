@@ -7,8 +7,9 @@
   const M = window.OTS;
   const I18N = window.OTS_I18N;
   const { ObsClient, isLocalAddress } = window.OTS_OBS;
+  const CSSLIB = window.OTS_CCFOLIA_CSS;
 
-  const VERSION = 'v0.1';
+  const VERSION = 'v0.2';
   const STORAGE_KEY = 'obsTrpgSupporter.v1';
   const PREFS_KEY = 'obsTrpgSupporter.prefs';
   const LANG_KEY = 'obsTrpgSupporterLang';
@@ -80,7 +81,19 @@
     clearBtn: $('clearBtn'),
     checkList: $('checkList'),
     checkReset: $('checkReset'),
-    toastHost: $('toastHost')
+    toastHost: $('toastHost'),
+    sceneKinds: $('sceneKinds'),
+    scenePreset: $('scenePreset'),
+    sceneStage: $('sceneStage'),
+    sceneReset: $('sceneReset'),
+    sceneAudio: $('sceneAudio'),
+    cssNote: $('cssNote'),
+    sceneName: $('sceneName'),
+    scenePlanBtn: $('scenePlanBtn'),
+    sceneBuildBtn: $('sceneBuildBtn'),
+    sceneNote: $('sceneNote'),
+    scenePlanTable: $('scenePlanTable'),
+    manualTable: $('manualTable')
   };
 
   const OVERLAY_BASE = new URL('overlay.html', location.href).href.split(/[?#]/)[0];
@@ -94,6 +107,7 @@
     conn: { state: 'idle', ver: '' },
     obsInputs: null, // Map<inputName, inputKind>。読み込むまでは null
     plan: null,
+    scenePlan: null,
     backup: null,
     busy: false
   };
@@ -325,6 +339,7 @@
     renderConnection();
     renderSession();
     renderPcs();
+    renderScene();
     renderOverlayControls();
     renderSources();
     renderChecklist();
@@ -337,6 +352,9 @@
     ui.cards.forEach(updateCard);
     renderOverlayOutput();
     renderPlan();
+    renderStage();
+    renderScenePlan();
+    renderManual();
   }
 
   function renderConnection() {
@@ -354,6 +372,8 @@
     els.undoBtn.disabled = !on || !app.backup;
     els.backupBtn.disabled = !app.backup;
     els.applyBtn.disabled = !on || !planReady();
+    els.scenePlanBtn.disabled = !on;
+    els.sceneBuildBtn.disabled = !on || !scenePlanReady();
   }
 
   function renderSession() {
@@ -427,7 +447,10 @@
     els.regionTable.textContent = '';
     els.regionTable.appendChild(h('thead', null, h('tr', null, t('overlay.regionCols').map(c => h('th', null, c)))));
     const tbody = h('tbody');
-    M.LAYOUTS[o.layout].forEach(r => {
+    const regions = o.layout === 'scene'
+      ? M.sceneItems(app.project).filter(item => item.kind !== 'overlay').map(item => Object.assign({ kind: item.kind, slot: item.slot }, M.sceneRect(app.project, item.key)))
+      : M.LAYOUTS[o.layout];
+    regions.forEach(r => {
       const name = r.kind === 'status' ? `${t('overlay.kinds.status')} PC${r.slot + 1}` : t(`overlay.kinds.${r.kind}`);
       tbody.appendChild(h('tr', null, h('td', null, name), h('td', null, r.x), h('td', null, r.y), h('td', null, r.w), h('td', null, r.h)));
     });
@@ -588,6 +611,286 @@
     });
   }
 
+  /* ================= 3. 映すものと配置 ================= */
+
+  const KIND_COLORS = { board: '#4f8fd9', message: '#3aa57a', overlay: '#c28a2e' };
+
+  function itemLabel(item) {
+    if (item.kind !== 'status') return t(`scene.kinds.${item.kind}`);
+    const p = app.project.participants[item.slot];
+    return t('scene.statusLabel', { pc: p && p.name ? `${p.slot} ${p.name}` : `PC${item.slot + 1}` });
+  }
+
+  function renderScene() {
+    const scene = app.project.scene;
+    els.sceneKinds.textContent = '';
+    M.SCENE_KIND_IDS.forEach(kind => {
+      const input = h('input', { type: 'checkbox', class: 'switch-input', checked: scene.on[kind] ? '' : null, 'data-kind': kind });
+      input.checked = Boolean(scene.on[kind]);
+      input.addEventListener('change', () => { scene.on[kind] = input.checked; changed(true); });
+      els.sceneKinds.appendChild(h('label', { class: 'scene-kind', style: `--kind:${KIND_COLORS[kind] || '#8a7ad8'}` },
+        h('span', { class: 'switch' }, input, h('span', { class: 'switch-track', 'aria-hidden': 'true' })),
+        h('span', { class: 'scene-kind-text' }, h('b', null, t(`scene.kinds.${kind}`)), h('small', null, t(`scene.kindNotes.${kind}`)))));
+    });
+    els.scenePreset.textContent = '';
+    M.SCENE_PRESETS.forEach(id => {
+      els.scenePreset.appendChild(h('button', {
+        class: `segment${scene.preset === id ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(scene.preset === id),
+        onclick: () => { scene.preset = id; scene.rects = {}; changed(true); }
+      }, t(`scene.presets.${id}`)));
+    });
+    els.sceneReset.disabled = !Object.keys(scene.rects).length;
+    els.sceneAudio.textContent = '';
+    M.sceneItems(app.project).filter(item => M.SCENE_KINDS[item.kind].ccfolia).forEach(item => els.sceneAudio.appendChild(h('option', { value: item.key }, itemLabel(item))));
+    els.sceneAudio.appendChild(h('option', { value: 'none' }, t('build.muted')));
+    els.sceneAudio.value = M.sceneAudioKey(app.project);
+    els.cssNote.textContent = CSSLIB.verified ? t('scene.cssOk', { ver: CSSLIB.checkedWith }) : t('scene.cssPending');
+    els.cssNote.dataset.kind = CSSLIB.verified ? 'ok' : 'warn';
+    if (document.activeElement !== els.sceneName) els.sceneName.value = scene.name;
+    renderStage();
+  }
+
+  function renderStage() {
+    const stage = els.sceneStage;
+    const focused = stage.contains(document.activeElement) ? document.activeElement.dataset.key : '';
+    stage.textContent = '';
+    M.sceneItems(app.project).forEach(item => {
+      const r = M.sceneRect(app.project, item.key);
+      const p = app.project.participants[item.slot];
+      const color = item.kind === 'status' && p ? p.color : KIND_COLORS[item.kind];
+      const box = h('div', {
+        class: `stage-box kind-${item.kind}`, tabindex: '0', role: 'group', 'aria-label': `${itemLabel(item)} ${r.x},${r.y} ${r.w}×${r.h}`,
+        'data-key': item.key, style: `--box:${color}`
+      }, h('span', { class: 'stage-label' }, itemLabel(item)), h('span', { class: 'stage-size' }, `${r.w}×${r.h}`),
+      item.kind === 'overlay' ? null : h('span', { class: 'stage-handle', 'aria-hidden': 'true' }));
+      placeBox(box, r);
+      if (item.kind !== 'overlay') bindDrag(box, item.key);
+      stage.appendChild(box);
+      if (item.key === focused) box.focus();
+    });
+  }
+
+  function placeBox(box, r) {
+    box.style.left = `${(r.x / M.CANVAS.w) * 100}%`;
+    box.style.top = `${(r.y / M.CANVAS.h) * 100}%`;
+    box.style.width = `${(r.w / M.CANVAS.w) * 100}%`;
+    box.style.height = `${(r.h / M.CANVAS.h) * 100}%`;
+    const size = box.querySelector('.stage-size');
+    if (size) size.textContent = `${r.w}×${r.h}`;
+  }
+
+  // ドラッグで移動、右下の角で大きさを変える。20px 単位。矢印キーでも動かせる（Shift で大きさ）
+  function bindDrag(box, key) {
+    const snapTo = v => Math.round(v / M.SNAP) * M.SNAP;
+    const commit = r => {
+      app.project.scene.rects = Object.assign({}, M.presetRects(app.project, app.project.scene.preset), app.project.scene.rects, { [key]: r });
+      els.sceneReset.disabled = false;
+      changed(false);
+      renderOverlayControls();
+    };
+    box.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      event.preventDefault();
+      const resize = event.target.classList.contains('stage-handle');
+      const rect = els.sceneStage.getBoundingClientRect();
+      const scale = M.CANVAS.w / rect.width;
+      const start = M.sceneRect(app.project, key);
+      const sx = event.clientX;
+      const sy = event.clientY;
+      let next = start;
+      box.setPointerCapture(event.pointerId);
+      box.classList.add('is-dragging');
+      const move = ev => {
+        const dx = (ev.clientX - sx) * scale;
+        const dy = (ev.clientY - sy) * scale;
+        next = M.clampRect(resize
+          ? { x: start.x, y: start.y, w: snapTo(start.w + dx), h: snapTo(start.h + dy) }
+          : { x: snapTo(start.x + dx), y: snapTo(start.y + dy), w: start.w, h: start.h });
+        placeBox(box, next);
+      };
+      const up = () => {
+        box.removeEventListener('pointermove', move);
+        box.removeEventListener('pointerup', up);
+        box.removeEventListener('pointercancel', up);
+        box.classList.remove('is-dragging');
+        if (next !== start) commit(next);
+      };
+      box.addEventListener('pointermove', move);
+      box.addEventListener('pointerup', up);
+      box.addEventListener('pointercancel', up);
+    });
+    box.addEventListener('keydown', event => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+      if (!d) return;
+      event.preventDefault();
+      const r = M.sceneRect(app.project, key);
+      const step = M.SNAP;
+      const next = M.clampRect(event.shiftKey
+        ? { x: r.x, y: r.y, w: r.w + d[0] * step, h: r.h + d[1] * step }
+        : { x: r.x + d[0] * step, y: r.y + d[1] * step, w: r.w, h: r.h });
+      placeBox(box, next);
+      commit(next);
+    });
+  }
+
+  function renderManual() {
+    els.manualTable.textContent = '';
+    els.manualTable.appendChild(h('thead', null, h('tr', null, t('build.manualCols').map(c => h('th', null, c)))));
+    const tbody = h('tbody');
+    M.sceneItems(app.project).forEach(item => {
+      let spec;
+      try {
+        spec = M.sceneSourceSpec(app.project, item, CSSLIB, OVERLAY_BASE);
+      } catch (error) {
+        tbody.appendChild(h('tr', null, h('td', { class: 'plan-name' }, M.sceneInputName(app.project, item)), h('td', { colspan: '4', class: 'is-error' }, errorText(error))));
+        return;
+      }
+      const r = spec.rect;
+      const crop = spec.crop ? ` / crop ${spec.crop.w}×${spec.crop.h}` : '';
+      const copy = h('button', { class: 'ghost-button small-button', type: 'button', onclick: () => copyText(spec.css) }, t('build.copyCss'));
+      tbody.appendChild(h('tr', null,
+        h('td', { class: 'plan-name' }, spec.inputName),
+        h('td', null, h('code', { class: 'url-cell' }, display(spec.url))),
+        h('td', null, `${spec.width}×${spec.height}`),
+        h('td', null, `${r.x}, ${r.y} / ${r.w}×${r.h}${crop}`),
+        h('td', null, copy)));
+    });
+    els.manualTable.appendChild(tbody);
+  }
+
+  /* ================= 4. OBSにシーンを作る ================= */
+
+  const scenePlanReady = () => Boolean(app.scenePlan && app.scenePlan.rev === app.rev && app.scenePlan.ok);
+
+  async function buildScenePlan() {
+    const rev = app.rev;
+    const project = app.project;
+    const sceneName = project.scene.name.trim();
+    await fetchInputs(true);
+    const video = await client.call('GetVideoSettings');
+    const base = { w: Number(video.baseWidth) || M.CANVAS.w, h: Number(video.baseHeight) || M.CANVAS.h };
+    const { scenes } = await client.call('GetSceneList');
+    const sceneExists = (scenes || []).some(sc => sc.sceneName === sceneName);
+    const rows = M.sceneItems(project).map(item => {
+      const row = { key: item.key, name: M.sceneInputName(project, item), label: itemLabel(item), status: 'error', message: '', spec: null };
+      try {
+        row.spec = M.sceneSourceSpec(project, item, CSSLIB, OVERLAY_BASE);
+      } catch (error) {
+        row.message = errorText(error);
+        return row;
+      }
+      const kind = app.obsInputs.get(row.name);
+      if (kind && kind !== BROWSER_KIND) { row.message = t('build.notBrowser', { kind }); return row; }
+      row.status = kind ? 'update' : 'create';
+      return row;
+    });
+    const ok = Boolean(sceneName) && rows.length > 0 && rows.every(r => r.status !== 'error');
+    return { rev, sceneName, sceneExists, base, rows, ok };
+  }
+
+  function sceneCheck() {
+    return withBusy(async () => {
+      app.scenePlan = await buildScenePlan();
+      renderScenePlan();
+    });
+  }
+
+  // 作ったソースを「上級者向け」のソース一覧にも入れる（あとでURLだけ更新できるように）
+  function upsertSource(row) {
+    const spec = row.spec;
+    const kind = M.SCENE_KINDS[spec.kind];
+    const entry = {
+      inputName: spec.inputName, role: kind.role, slot: spec.slot, url: '',
+      cssMode: 'set', css: spec.css, width: spec.width, height: spec.height
+    };
+    // ステータスもルームのURLを開いてCSSで切り出すので、URLはルームのひな形にする
+    if (spec.kind === 'status') { entry.role = 'custom'; entry.url = 'https://ccfolia.com/rooms/{roomId}'; }
+    const list = app.project.sources;
+    const index = list.findIndex(s => s.inputName.trim() === spec.inputName);
+    if (index >= 0) list[index] = Object.assign({}, list[index], entry);
+    else list.push(entry);
+  }
+
+  function sceneBuild() {
+    if (!scenePlanReady()) return;
+    return withBusy(async () => {
+      const plan = app.scenePlan;
+      let step = plan.sceneName;
+      try {
+        if (!plan.sceneExists) await client.call('CreateScene', { sceneName: plan.sceneName });
+        for (const row of plan.rows) {
+          step = row.name;
+          const spec = row.spec;
+          const settings = { url: spec.url, width: spec.width, height: spec.height, css: spec.css, reroute_audio: true };
+          let sceneItemId;
+          if (row.status === 'create') {
+            ({ sceneItemId } = await client.call('CreateInput', { sceneName: plan.sceneName, inputName: spec.inputName, inputKind: BROWSER_KIND, inputSettings: settings, sceneItemEnabled: true }));
+          } else {
+            await client.call('SetInputSettings', { inputName: spec.inputName, inputSettings: settings, overlay: true });
+            try {
+              ({ sceneItemId } = await client.call('GetSceneItemId', { sceneName: plan.sceneName, sourceName: spec.inputName }));
+            } catch (error) {
+              ({ sceneItemId } = await client.call('CreateSceneItem', { sceneName: plan.sceneName, sourceName: spec.inputName, sceneItemEnabled: true }));
+            }
+          }
+          await client.call('SetSceneItemTransform', { sceneName: plan.sceneName, sceneItemId, sceneItemTransform: M.sceneTransform(spec, plan.base) });
+          if (M.SCENE_KINDS[spec.kind].ccfolia) await client.call('SetInputMute', { inputName: spec.inputName, inputMuted: !spec.audio });
+          upsertSource(row);
+        }
+      } catch (error) {
+        app.scenePlan = null;
+        save();
+        renderSources();
+        renderScenePlan();
+        toast(t('build.failed', { name: step, msg: errorText(error) }), 'error', 10000);
+        return;
+      }
+      track('obs_build_scene', { items: plan.rows.length });
+      app.rev++;
+      save();
+      renderSources();
+      toast(t('build.built', { name: plan.sceneName }), 'success', 6000);
+      app.scenePlan = await buildScenePlan();
+      app.scenePlan.done = plan.sceneName;
+      renderScenePlan();
+    });
+  }
+
+  function renderScenePlan() {
+    const plan = app.scenePlan;
+    const connected = app.conn.state === 'connected';
+    els.scenePlanTable.hidden = !plan;
+    let note = '';
+    let kind = '';
+    if (!M.sceneItems(app.project).length) { note = t('build.noItems'); kind = 'warn'; }
+    else if (!connected) note = t('build.needConnect');
+    else if (plan && plan.rev !== app.rev) { note = t('build.stale'); kind = 'warn'; }
+    else if (plan && !plan.ok) { note = t('build.hasErrors'); kind = 'error'; }
+    else if (plan && plan.done) { note = t('build.built', { name: plan.done }); kind = 'ok'; }
+    else if (plan) { note = t('build.ready'); kind = 'ok'; }
+    els.sceneNote.textContent = note;
+    els.sceneNote.dataset.kind = kind;
+    els.sceneBuildBtn.disabled = !connected || app.busy || !scenePlanReady();
+    if (!plan) return;
+    els.scenePlanTable.textContent = '';
+    els.scenePlanTable.appendChild(h('caption', null, plan.sceneExists ? t('build.sceneExists', { name: plan.sceneName }) : t('build.sceneNew', { name: plan.sceneName })));
+    els.scenePlanTable.appendChild(h('thead', null, h('tr', null, t('build.cols').map(c => h('th', null, c)))));
+    const tbody = h('tbody');
+    plan.rows.forEach(row => {
+      const r = row.spec ? row.spec.rect : null;
+      const action = row.status === 'error'
+        ? h('span', { class: 'is-error' }, row.message)
+        : h('span', { class: 'badge', 'data-state': row.status === 'create' ? 'change' : 'same' }, t(`build.${row.status}`));
+      const audio = !row.spec || !M.SCENE_KINDS[row.spec.kind].ccfolia ? '—' : row.spec.audio ? t('build.audible') : t('build.muted');
+      tbody.appendChild(h('tr', { 'data-status': row.status },
+        h('td', { class: 'plan-name' }, row.name, h('br'), h('small', null, row.label)),
+        h('td', null, action),
+        h('td', null, r ? `${r.x}, ${r.y} / ${r.w}×${r.h}` : '—'),
+        h('td', null, audio)));
+    });
+    els.scenePlanTable.appendChild(tbody);
+  }
+
   /* ================= OBSとの接続 ================= */
 
   async function connect() {
@@ -604,6 +907,7 @@
         app.conn = { state: 'lost', ver: '' };
         app.obsInputs = null;
         app.plan = null;
+        app.scenePlan = null;
         renderConnection();
         refreshDerived();
         toast(t('err.closed'), 'warning');
@@ -623,6 +927,7 @@
     app.conn = { state: 'idle', ver: '' };
     app.obsInputs = null;
     app.plan = null;
+    app.scenePlan = null;
     els.fetchState.textContent = '';
     renderConnection();
     refreshDerived();
@@ -895,6 +1200,12 @@
       app.project.sources = M.defaultSources();
       changed(true);
     }));
+
+    els.sceneReset.addEventListener('click', () => { app.project.scene.rects = {}; changed(true); });
+    els.sceneAudio.addEventListener('change', () => { app.project.scene.audio = els.sceneAudio.value; changed(false); });
+    els.sceneName.addEventListener('input', () => { app.project.scene.name = els.sceneName.value.slice(0, 120); changed(false); });
+    els.scenePlanBtn.addEventListener('click', sceneCheck);
+    els.sceneBuildBtn.addEventListener('click', sceneBuild);
 
     els.previewBtn.addEventListener('click', preview);
     els.applyBtn.addEventListener('click', apply);
