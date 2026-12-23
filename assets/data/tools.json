@@ -985,9 +985,9 @@
     "devHref": "./tools/obs-trpg-supporter/",
     "devStage": "prototype",
     "devNote": {
-      "ja": "OBSのブラウザソース（CCFOLIAの盤面・ステータス・メッセージ欄など）のURL・カスタムCSSを、差分を確認してから一括で適用・元に戻せる試作版。背景透過のオーバーレイ4種つき。実機のOBSでの確認はこれから。",
-      "en": "Prototype that checks and then applies (or undoes) URL and custom CSS changes to OBS browser sources such as the CCFOLIA board, status and message box, with four transparent overlay layouts. Not yet fully tested with a real OBS.",
-      "ko": "OBS 브라우저 소스(CCFOLIA 보드·스테이터스·메시지 창 등)의 URL·사용자 지정 CSS를 변경 확인 후 한 번에 적용하고 되돌릴 수 있는 시제품. 배경 투명 오버레이 4종 포함. 실제 OBS에서의 확인은 아직입니다."
+      "ja": "CCFOLIAの盤面・チャット・PCごとのステータスを自前のCSSで切り出し、プレビューで並べるだけでOBSにシーンとブラウザソースを作る試作版（v0.2、OBS 31以降）。URL・CSSの一括切り替えと背景透過のオーバーレイつき。実機のOBSでの確認はこれから。",
+      "en": "Prototype (v0.2, OBS 31+) that cuts the CCFOLIA board, chat and each PC's status out with its own CSS and builds the OBS scene and browser sources from a layout you arrange on a preview. Also switches URLs and CSS in bulk and has transparent overlays. Not yet tested with a real OBS.",
+      "ko": "CCFOLIA의 보드·채팅·PC별 스테이터스를 자체 CSS로 잘라 내고, 미리보기에서 배치하기만 하면 OBS에 장면과 브라우저 소스를 만드는 시제품(v0.2, OBS 31 이상). URL·CSS 일괄 전환과 배경 투명 오버레이 포함. 실제 OBS에서의 확인은 아직입니다."
     },
     "name": {
       "ja": "OBS TRPGサポーター",
