@@ -727,6 +727,14 @@ body.is-dark .toast-action:hover { color: #ffffff; }
 .check-list input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--ok); }
 .check-list input:checked + span { color: var(--muted); text-decoration: line-through; }
 
+/* シーンコレクション */
+.problem-list { margin: 0; padding-left: 1.2em; color: var(--danger); font-size: 0.82rem; }
+.problem-list li + li { margin-top: 2px; }
+.step-list { margin: 0; padding-left: 1.4em; font-size: 0.84rem; }
+.step-list li + li { margin-top: 4px; }
+.data-table .is-quiet { color: var(--muted); }
+#colTable caption { padding: 0 0 6px; text-align: left; }
+
 /* ---------- レスポンシブ ---------- */
 
 @media (max-width: 1100px) {

@@ -985,9 +985,9 @@
     "devHref": "./tools/obs-trpg-supporter/",
     "devStage": "prototype",
     "devNote": {
-      "ja": "OBSのブラウザソース（CCFOLIAの盤面・ステータス・メッセージ欄など）のURL・カスタムCSSを、差分を確認してから一括で適用・元に戻せる試作版。背景透過のオーバーレイ4種つき。実機のOBSでの確認はこれから。",
-      "en": "Prototype that checks and then applies (or undoes) URL and custom CSS changes to OBS browser sources such as the CCFOLIA board, status and message box, with four transparent overlay layouts. Not yet fully tested with a real OBS.",
-      "ko": "OBS 브라우저 소스(CCFOLIA 보드·스테이터스·메시지 창 등)의 URL·사용자 지정 CSS를 변경 확인 후 한 번에 적용하고 되돌릴 수 있는 시제품. 배경 투명 오버레이 4종 포함. 실제 OBS에서의 확인은 아직입니다."
+      "ja": "OBSのブラウザソース（CCFOLIAの盤面・ステータス・メッセージ欄など）のURL・カスタムCSSを、差分を確認してから一括で適用・元に戻せる試作版。背景透過のオーバーレイ4種つき。v0.2で、接続しなくてもOBSに読み込めるシーンコレクション（シーン・ソース・配置一式）を書き出せるようになりました。実機のOBSでの確認はこれから。",
+      "en": "Prototype that checks and then applies (or undoes) URL and custom CSS changes to OBS browser sources such as the CCFOLIA board, status and message box, with four transparent overlay layouts. v0.2 adds a scene collection export (scenes, sources and layout) that OBS can import without connecting. Not yet fully tested with a real OBS.",
+      "ko": "OBS 브라우저 소스(CCFOLIA 보드·스테이터스·메시지 창 등)의 URL·사용자 지정 CSS를 변경 확인 후 한 번에 적용하고 되돌릴 수 있는 시제품. 배경 투명 오버레이 4종 포함. v0.2에서 연결하지 않아도 OBS에 불러올 수 있는 장면 모음(장면·소스·배치 일체)을 내보낼 수 있게 되었습니다. 실제 OBS에서의 확인은 아직입니다."
     },
     "name": {
       "ja": "OBS TRPGサポーター",

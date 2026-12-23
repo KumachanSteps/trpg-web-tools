@@ -12,6 +12,9 @@
   const OBS_DEFAULT_CSS = 'body { background-color: rgba(0, 0, 0, 0); margin: 0px auto; overflow: hidden; }';
   const MAX_PCS = 6;
   const PC_COLORS = ['#9c8ce8', '#e8848c', '#6fc3a0', '#e8b45c', '#6aa8e8', '#c98ad8'];
+  // シーンコレクションを書き出すときのキャンバス（OBSの「基本（キャンバス）解像度」に合わせる。すべて16:9）
+  const CANVAS_SIZES = { '1920x1080': { w: 1920, h: 1080 }, '1280x720': { w: 1280, h: 720 }, '2560x1440': { w: 2560, h: 1440 }, '3840x2160': { w: 3840, h: 2160 } };
+  const AUDIO_DEVICE_SETS = ['windows', 'mac', 'linux', 'none'];
 
   /* ---------- ソースの役割 ---------- */
 
@@ -125,8 +128,13 @@
       { inputName: `${SOURCE_PREFIX}CCFOLIA Board`, role: 'board', slot: 0, url: '', cssMode: 'keep', css: '', width: '', height: '' },
       { inputName: `${SOURCE_PREFIX}Status PC1`, role: 'status', slot: 0, url: '', cssMode: 'keep', css: '', width: '', height: '' },
       { inputName: `${SOURCE_PREFIX}Message Box`, role: 'message', slot: 0, url: '', cssMode: 'keep', css: '', width: '', height: '' },
-      { inputName: `${SOURCE_PREFIX}Overlay`, role: 'overlay', slot: 0, url: '', cssMode: 'keep', css: '', width: 1920, height: 1080 }
+      { inputName: `${SOURCE_PREFIX}Overlay`, role: 'overlay', slot: 0, url: '', cssMode: 'keep', css: '', width: 1920, height: 1080, layout: '' }
     ];
+  }
+
+  function defaultCollection() {
+    // audio: CCFOLIAの音を出すソースの名前。'*' は最初の盤面（なければ最初のCCFOLIAのソース）、'' はどれも出さない
+    return { name: 'TRPG', scenes: LAYOUT_IDS.slice(), canvas: '1920x1080', audio: '*', devices: 'windows' };
   }
 
   function defaultProject() {
@@ -137,7 +145,8 @@
       ccfolia: { roomId: '' },
       participants: [defaultParticipant(0), defaultParticipant(1), defaultParticipant(2)],
       overlay: { layout: 'standard', theme: 'noir', accent: '', title: '', subtitle: '', scene: '', message: '', resume: '', plates: true },
-      sources: defaultSources()
+      sources: defaultSources(),
+      collection: defaultCollection()
     };
   }
 
@@ -151,7 +160,9 @@
       cssMode: raw && raw.cssMode === 'set' ? 'set' : 'keep',
       css: str(raw && raw.css, 200000),
       width: toSize(raw && raw.width) || '',
-      height: toSize(raw && raw.height) || ''
+      height: toSize(raw && raw.height) || '',
+      // オーバーレイだけ: '' は「3. オーバーレイ」のレイアウトに合わせる
+      layout: LAYOUT_IDS.includes(raw && raw.layout) ? raw.layout : ''
     };
   }
 
@@ -185,6 +196,17 @@
       };
     }
     if (Array.isArray(raw.sources)) out.sources = raw.sources.slice(0, 40).map(sanitizeSource);
+    if (raw.collection && typeof raw.collection === 'object') {
+      const c = raw.collection;
+      const scenes = Array.isArray(c.scenes) ? LAYOUT_IDS.filter(id => c.scenes.includes(id)) : LAYOUT_IDS.slice();
+      out.collection = {
+        name: str(c.name, 80).trim() || 'TRPG',
+        scenes,
+        canvas: CANVAS_SIZES[c.canvas] ? c.canvas : '1920x1080',
+        audio: typeof c.audio === 'string' ? str(c.audio, 256) : '*',
+        devices: AUDIO_DEVICE_SETS.includes(c.devices) ? c.devices : 'windows'
+      };
+    }
     return out;
   }
 
@@ -310,6 +332,12 @@
     return url;
   }
 
+  // オーバーレイのソースが自分のレイアウトを持っているときは、それでURLを作る
+  function overlayProjectFor(project, source) {
+    if (!source.layout || source.layout === project.overlay.layout) return project;
+    return Object.assign({}, project, { overlay: Object.assign({}, project.overlay, { layout: source.layout }) });
+  }
+
   function participantFor(project, source) {
     return project.participants[source.slot] || null;
   }
@@ -317,7 +345,7 @@
   // ソース1件の URL を作る。足りない設定があれば codeError を投げる
   function renderUrl(project, source, overlayBase) {
     const role = ROLES[source.role] || ROLES.custom;
-    if (role.overlay) return checkUrl(overlayUrl(project, overlayBase), 'overlay', overlayBase);
+    if (role.overlay) return checkUrl(overlayUrl(overlayProjectFor(project, source), overlayBase), 'overlay', overlayBase);
     const template = role.userUrl ? String(source.url || '').trim() : role.url;
     if (!template) throw codeError(source.role === 'discord' ? 'need_discord_url' : 'need_url');
     let url = template;
@@ -370,6 +398,247 @@
     return out;
   }
 
+
+  /* ---------- OBSのシーンコレクション ---------- */
+  // OBSの「シーンコレクション → インポート」で読める形（OBS Studio の .json）。
+  // 形は obs-studio の frontend/importers/studio.cpp（必要なのは name / current_scene / sources）と
+  // libobs の obs_load_source・scene_load_item に合わせる。"version" と "resolution" は入れない
+  // （入れないと座標は絶対値（ピクセル）として読まれ、利用者のキャンバス解像度も変えない）。
+
+  const OBS_VERSION_28 = (28 << 24) >>> 0; // MAKE_SEMANTIC_VERSION(28, 0, 0)。古い版向けの移行処理を通さないため
+  const BOUNDS_SCALE_INNER = 2; // OBS_BOUNDS_SCALE_INNER: 枠に収まるように縦横比を保って拡大縮小
+  const ALIGN_TOP_LEFT = 5; // OBS_ALIGN_LEFT | OBS_ALIGN_TOP
+  const CCFOLIA_ROLES = ['board', 'background', 'message', 'status', 'custom'];
+  const AUDIO_DEVICE_IDS = {
+    windows: { desktop: 'wasapi_output_capture', mic: 'wasapi_input_capture' },
+    mac: { desktop: null, mic: 'coreaudio_input_capture' }, // macOSのデスクトップ音声はOBSの設定で別に選ぶ
+    linux: { desktop: 'pulse_output_capture', mic: 'pulse_input_capture' }
+  };
+
+  function makeUuid() {
+    if (global.crypto && typeof global.crypto.randomUUID === 'function') return global.crypto.randomUUID();
+    const hex = Array.from({ length: 32 }, () => Math.floor(Math.random() * 16).toString(16));
+    hex[12] = '4';
+    hex[16] = ((parseInt(hex[16], 16) & 3) | 8).toString(16);
+    const h = hex.join('');
+    return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+  }
+
+  // レイアウトの場所に置くソースの役割（場所に合うソースがなければ何も置かない）
+  function regionTarget(region) {
+    if (region.kind === 'board') return { role: 'board' };
+    if (region.kind === 'status') return { role: 'status', slot: region.slot };
+    if (region.kind === 'message' || region.kind === 'log') return { role: 'message' };
+    if (region.kind === 'voice') return { role: 'discord' };
+    return null;
+  }
+
+  // 重ね順（小さいほど下）。オーバーレイの枠はCCFOLIAの上、休憩画面の上にDiscordを出す
+  const STACK = { background: 0, board: 1, status: 2, message: 3, custom: 4, overlay: 5, discord: 6 };
+
+  function uniqueName(name, used) {
+    let out = name;
+    for (let n = 2; used.has(out); n++) out = `${name} ${n}`;
+    used.add(out);
+    return out;
+  }
+
+  // シーンごとのオーバーレイを決める。足りない分は、今あるオーバーレイのソースをもとに足す
+  function overlaysForScenes(project, scenes, sceneLabel) {
+    const sources = project.sources;
+    const used = new Set(sources.map(s => s.inputName.trim()));
+    const template = sources.find(s => s.role === 'overlay');
+    const map = {};
+    const added = [];
+    if (!template) return { map, added };
+    scenes.forEach(layout => {
+      let found = sources.find(s => s.role === 'overlay' && s.layout === layout);
+      if (!found) found = sources.find(s => s.role === 'overlay' && !s.layout && project.overlay.layout === layout);
+      if (!found) {
+        found = Object.assign(clone(template), { inputName: uniqueName(`${template.inputName.trim()} ${sceneLabel(layout)}`, used), layout });
+        added.push(found);
+      }
+      map[layout] = found;
+    });
+    return { map, added };
+  }
+
+  // CCFOLIAの音を出すソース（なければ null）
+  function audioSourceFor(project) {
+    const audio = (project.collection || defaultCollection()).audio;
+    const ccfolia = project.sources.filter(s => CCFOLIA_ROLES.includes(s.role));
+    if (audio === '*') return ccfolia.find(s => s.role === 'board') || ccfolia[0] || null;
+    return ccfolia.find(s => s.inputName.trim() === audio.trim() && audio.trim()) || null;
+  }
+
+  // options: { sceneLabel(layoutId) → シーン名に使う文字, deviceNames: { desktop, mic }, overlayBase }
+  // 返り値: { problems } または { collection, addedSources, fileName }
+  function buildSceneCollection(project, options = {}) {
+    const settings = project.collection || defaultCollection();
+    const sceneLabel = options.sceneLabel || (id => id);
+    const canvas = CANVAS_SIZES[settings.canvas] || CANVAS;
+    const k = canvas.w / CANVAS.w;
+    const scenes = LAYOUT_IDS.filter(id => settings.scenes.includes(id));
+    const problems = [];
+    if (!scenes.length) problems.push({ code: 'need_scene' });
+
+    const { map: overlayMap, added } = overlaysForScenes(project, scenes, sceneLabel);
+    const all = project.sources.concat(added);
+    sourceProblems(Object.assign({}, project, { sources: all })).forEach(p => problems.push(Object.assign({ name: all[p.index].inputName }, p)));
+    const urls = all.map(source => {
+      try { return renderUrl(project, source, options.overlayBase); } catch (error) {
+        problems.push({ name: source.inputName, code: error.code || 'url_invalid', params: error.params });
+        return null;
+      }
+    });
+    if (problems.length) return { problems };
+
+    // シーンごとに、どのソースをどこに置くか（同じソースを何シーンでも使う＝CCFOLIAを開くのは1回だけ）
+    const placements = {};
+    const baseSize = new Map();
+    scenes.forEach(layout => {
+      const items = [];
+      const taken = new Set();
+      const put = (source, rect) => {
+        if (taken.has(source)) return;
+        taken.add(source);
+        items.push({ source, rect });
+        // ブラウザソースの大きさは最初のシーンでの大きさ。ほかのシーンでは枠に合わせて拡大縮小する
+        if (!baseSize.has(source)) baseSize.set(source, { w: rect.w, h: rect.h });
+      };
+      const full = { x: 0, y: 0, w: CANVAS.w, h: CANVAS.h };
+      if (layout !== 'break') all.filter(s => s.role === 'background').slice(0, 1).forEach(s => put(s, full));
+      LAYOUTS[layout].forEach(region => {
+        const target = regionTarget(region);
+        if (!target) return;
+        const source = all.find(s => s.role === target.role && (target.slot == null || s.slot === target.slot) && !taken.has(s));
+        if (source) put(source, region);
+      });
+      if (overlayMap[layout]) put(overlayMap[layout], full);
+      items.sort((a, b) => STACK[a.source.role] - STACK[b.source.role]);
+      placements[layout] = items;
+    });
+    // どのシーンにも置かれないソースは、最初のシーンに非表示で入れる（OBSのソース一覧から消えないように）
+    const placed = new Set();
+    scenes.forEach(layout => placements[layout].forEach(item => placed.add(item.source)));
+    const leftovers = all.filter(s => !placed.has(s));
+
+    const audioSource = audioSourceFor(project);
+    const uuids = new Map(all.map(s => [s, makeUuid()]));
+    const sourceObjects = all.map((source, index) => {
+      const s = { url: urls[index] };
+      if (source.cssMode === 'set') s.css = source.css;
+      const size = baseSize.get(source);
+      const w = toSize(source.width) || (source.role === 'overlay' ? CANVAS.w : size && size.w);
+      const h = toSize(source.height) || (source.role === 'overlay' ? CANVAS.h : size && size.h);
+      if (w) s.width = w;
+      if (h) s.height = h;
+      const ccfolia = CCFOLIA_ROLES.includes(source.role);
+      // CCFOLIAの音はOBSの音声ミキサーに通し、選んだソース以外はミュート（BGMが重ならないように）
+      if (ccfolia) s.reroute_audio = true;
+      return {
+        prev_ver: OBS_VERSION_28,
+        name: source.inputName.trim(),
+        uuid: uuids.get(source),
+        id: 'browser_source',
+        versioned_id: 'browser_source',
+        settings: s,
+        mixers: 63,
+        sync: 0,
+        flags: 0,
+        volume: 1.0,
+        balance: 0.5,
+        enabled: true,
+        muted: ccfolia && source !== audioSource,
+        monitoring_type: 0,
+        hotkeys: {},
+        private_settings: {}
+      };
+    });
+
+    const sceneNames = new Map();
+    const usedNames = new Set(all.map(s => s.inputName.trim()));
+    scenes.forEach(layout => sceneNames.set(layout, uniqueName(`${SOURCE_PREFIX}${sceneLabel(layout)}`, usedNames)));
+    const scale = rect => ({ x: Math.round(rect.x * k), y: Math.round(rect.y * k), w: Math.round(rect.w * k), h: Math.round(rect.h * k) });
+    const sceneItem = (source, rect, id, visible) => {
+      const r = scale(rect);
+      return {
+        name: source.inputName.trim(),
+        source_uuid: uuids.get(source),
+        visible,
+        locked: false,
+        rot: 0.0,
+        pos: { x: r.x, y: r.y },
+        scale: { x: 1.0, y: 1.0 },
+        align: ALIGN_TOP_LEFT,
+        bounds_type: BOUNDS_SCALE_INNER,
+        bounds_align: 0,
+        bounds_crop: false,
+        bounds: { x: r.w, y: r.h },
+        crop_left: 0,
+        crop_top: 0,
+        crop_right: 0,
+        crop_bottom: 0,
+        id,
+        group_item_backup: false,
+        scale_filter: 'disable',
+        blend_method: 'default',
+        blend_type: 'normal',
+        private_settings: {}
+      };
+    };
+    const sceneObjects = scenes.map((layout, sceneIndex) => {
+      const items = placements[layout].map((item, i) => sceneItem(item.source, item.rect, i + 1, true));
+      if (sceneIndex === 0) {
+        leftovers.forEach(source => items.unshift(sceneItem(source, { x: 0, y: 0, w: CANVAS.w, h: CANVAS.h }, 0, false)));
+        items.forEach((item, i) => { item.id = i + 1; });
+      }
+      return {
+        prev_ver: OBS_VERSION_28,
+        name: sceneNames.get(layout),
+        uuid: makeUuid(),
+        id: 'scene',
+        versioned_id: 'scene',
+        settings: { id_counter: items.length, custom_size: false, items },
+        mixers: 0,
+        sync: 0,
+        flags: 0,
+        volume: 1.0,
+        balance: 0.5,
+        enabled: true,
+        muted: false,
+        hotkeys: {},
+        private_settings: {}
+      };
+    });
+
+    const first = sceneNames.get(scenes[0]);
+    const collection = {
+      name: settings.name || 'TRPG',
+      current_scene: first,
+      current_program_scene: first,
+      scene_order: scenes.map(layout => ({ name: sceneNames.get(layout) })),
+      sources: sourceObjects.concat(sceneObjects),
+      groups: [],
+      quick_transitions: [],
+      transitions: [],
+      saved_projectors: [],
+      transition_duration: 300,
+      preview_locked: false,
+      scaling_enabled: false,
+      modules: {}
+    };
+    // マイク・デスクトップ音声（新しいシーンコレクションには入らないので、ここで入れる）
+    const devices = AUDIO_DEVICE_IDS[settings.devices];
+    const names = options.deviceNames || { desktop: 'Desktop Audio', mic: 'Mic/Aux' };
+    const device = (id, name) => ({ prev_ver: OBS_VERSION_28, name: uniqueName(name, usedNames), uuid: makeUuid(), id, versioned_id: id, settings: { device_id: 'default' }, mixers: 63, sync: 0, flags: 0, volume: 1.0, balance: 0.5, enabled: true, muted: false, monitoring_type: 0, hotkeys: {}, private_settings: {} });
+    if (devices && devices.desktop) collection.DesktopAudioDevice1 = device(devices.desktop, names.desktop);
+    if (devices && devices.mic) collection.AuxAudioDevice1 = device(devices.mic, names.mic);
+
+    const fileName = `${collection.name.replace(/[\\/:*?"<>|\s]+/g, '_').replace(/^_+|_+$/g, '') || 'TRPG'}.json`;
+    return { collection, addedSources: added, fileName };
+  }
+
   /* ---------- 書き出し ---------- */
 
   // includeSecrets: false のときは、ルームID・キャラクターID・DiscordのURLを空にする（共有・テンプレート用）
@@ -401,7 +670,7 @@
       sources: project.sources.map(source => {
         const role = ROLES[source.role] || ROLES.custom;
         const item = { inputName: source.inputName };
-        if (role.overlay) item.urlTemplate = overlayUrl(project, PUBLIC_OVERLAY_URL);
+        if (role.overlay) item.urlTemplate = overlayUrl(overlayProjectFor(project, source), PUBLIC_OVERLAY_URL);
         else item.urlTemplate = role.userUrl ? source.url : role.url;
         if (item.urlTemplate && item.urlTemplate.includes('{characterId}')) {
           const p = participantFor(project, source);
@@ -424,6 +693,8 @@
     OBS_DEFAULT_CSS,
     MAX_PCS,
     PC_COLORS,
+    CANVAS_SIZES,
+    AUDIO_DEVICE_SETS,
     ROLES,
     ROLE_IDS,
     LAYOUTS,
@@ -436,6 +707,7 @@
     parseCharacterId,
     defaultParticipant,
     defaultSources,
+    defaultCollection,
     defaultProject,
     normalizeProject,
     importConfig,
@@ -446,6 +718,9 @@
     sourceProblems,
     maskUrl,
     exportProject,
-    exportCliConfig
+    exportCliConfig,
+    CCFOLIA_ROLES,
+    audioSourceFor,
+    buildSceneCollection
   };
 })(typeof window !== 'undefined' ? window : globalThis);
