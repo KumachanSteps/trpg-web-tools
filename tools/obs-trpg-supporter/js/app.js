@@ -9,7 +9,7 @@
   const { ObsClient, isLocalAddress } = window.OTS_OBS;
   const CSSLIB = window.OTS_CCFOLIA_CSS;
 
-  const VERSION = 'v0.21';
+  const VERSION = 'v0.22';
   const STORAGE_KEY = 'obsTrpgSupporter.v1';
   const PREFS_KEY = 'obsTrpgSupporter.prefs';
   const LANG_KEY = 'obsTrpgSupporterLang';
@@ -173,7 +173,25 @@
     d.helpNotes.forEach(text => els.helpNotes.appendChild(h('p', null, text)));
     els.xShareLink.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(d.shareText)}&url=${encodeURIComponent(PUBLIC_URL)}`;
     syncThemeButton();
+    if (ui.header) ui.header.setLead(d.leadLines);
     renderAll();
+    fitWorkspace();
+  }
+
+  /* ================= 画面の高さに合わせる（背景モーションメーカーと同じ）================= */
+
+  // 横幅が広いときは、3列のパネルを画面の高さに合わせ、列ごとにスクロールする
+  const desktopWorkspace = window.matchMedia('(min-width: 1181px)');
+  function fitWorkspace() {
+    const workspace = document.querySelector('.workspace');
+    const shell = workspace.parentElement;
+    const header = shell.querySelector('.workbench-header');
+    const style = getComputedStyle(shell);
+    const room = Math.floor(window.innerHeight - header.offsetHeight - parseFloat(style.paddingTop) - 2 * parseFloat(style.rowGap));
+    const fits = desktopWorkspace.matches && room >= 520 && !shell.querySelector('.drawer:not([hidden])');
+    workspace.toggleAttribute('data-viewport-fit', fits);
+    if (fits) workspace.style.setProperty('--maker-workspace-height', `${room}px`);
+    else workspace.style.removeProperty('--maker-workspace-height');
   }
 
   /* ================= 小物 ================= */
@@ -277,12 +295,10 @@
 
   function syncThemeButton() {
     const dark = els.body.classList.contains('is-dark');
-    const thumb = els.themeBtn.querySelector('.theme-toggle-thumb');
-    if (thumb) thumb.textContent = dark ? '☾' : '☀️';
     const label = dark ? t('themeDark') : t('themeLight');
     els.themeBtn.setAttribute('aria-label', label);
     els.themeBtn.title = label;
-    els.themeBtn.setAttribute('aria-pressed', String(dark));
+    els.themeBtn.setAttribute('aria-checked', String(dark));
   }
 
   function initTheme() {
@@ -1179,10 +1195,12 @@
       const open = els.helpDrawer.hidden;
       els.helpDrawer.hidden = !open;
       els.helpBtn.setAttribute('aria-expanded', String(open));
+      fitWorkspace();
     });
     document.querySelectorAll('[data-close-drawer]').forEach(btn => btn.addEventListener('click', () => {
       btn.closest('.drawer').hidden = true;
       els.helpBtn.setAttribute('aria-expanded', 'false');
+      fitWorkspace();
     }));
 
     els.connectBtn.addEventListener('click', connect);
@@ -1269,6 +1287,9 @@
 
   /* ================= 起動 ================= */
 
+  ui.header = window.WorkbenchHeader ? window.WorkbenchHeader.init(document.querySelector('.maker-header'), document.getElementById('helpHeaderActions'), els.xShareLink) : null;
+  window.addEventListener('resize', fitWorkspace);
+  desktopWorkspace.addEventListener('change', fitWorkspace);
   initTheme();
   load();
   app.lang = detectLang();

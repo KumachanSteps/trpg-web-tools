@@ -806,9 +806,67 @@ body.is-dark .toast-action:hover { color: #ffffff; }
 .advanced-card[open] .advanced-summary { border-bottom: 1px solid var(--line); }
 .advanced-card > .card { margin: 12px; box-shadow: none; }
 
+/* ---------- 背景モーションメーカーと同じヘッダーと3列（v0.22）---------- */
+
+.maker-header .maker-title-icon { background-image: url("../assets/header-broadcast-dawn.svg"); }
+body.is-dark .maker-header .maker-title-icon { background-image: url("../assets/header-broadcast-deep-space.svg"); }
+.app-shell .maker-header .maker-share-action.x-share-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 1px solid var(--workbench-edge);
+  border-radius: 999px;
+  background: var(--workbench-control);
+  color: var(--workbench-ink);
+}
+.maker-header .maker-share-action #xShareText { display: none; }
+.maker-help-actions .maker-share-action { display: inline-flex; gap: 6px; align-items: center; }
+.maker-help-actions .maker-share-action #xShareText { font-size: .8125rem; font-weight: 750; }
+.app-shell > .maker-header.app-header { box-shadow: none; }
+.app-shell > .maker-header #shortcutBtn.obs-no-shortcut { display: none !important; }
+.card .dev-notice { padding: 8px 10px; font-size: 0.76rem; border-radius: 10px; }
+
+@media (min-width: 1181px) {
+  .app-shell {
+    --obs-side-width: 420px;
+    --obs-build-width: 460px;
+    --obs-column-gap: 12px;
+  }
+  .maker-page > .app-shell > .maker-header.workbench-header,
+  .workspace, .drawer, .legal-footer { max-width: 1760px; }
+  .workspace {
+    grid-template-columns: var(--obs-side-width) minmax(520px, 1fr) var(--obs-build-width);
+    column-gap: var(--obs-column-gap);
+    align-items: start;
+  }
+  .workspace[data-viewport-fit] {
+    height: var(--maker-workspace-height);
+    align-items: stretch;
+  }
+  .workspace[data-viewport-fit] > .column {
+    min-height: 0;
+    overflow: auto;
+    scrollbar-gutter: stable;
+    padding-bottom: 2px;
+  }
+  .workspace .card { padding: 14px 16px; gap: 10px; }
+}
+
+@media (min-width: 1181px) and (max-width: 1500px) {
+  .app-shell { --obs-side-width: 330px; --obs-build-width: 360px; }
+  .workspace { grid-template-columns: var(--obs-side-width) minmax(440px, 1fr) var(--obs-build-width); }
+}
+
 /* ---------- レスポンシブ ---------- */
 
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 860px) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
 }
 
