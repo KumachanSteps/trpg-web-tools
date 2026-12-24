@@ -985,9 +985,9 @@
     "devHref": "./tools/obs-trpg-supporter/",
     "devStage": "prototype",
     "devNote": {
-      "ja": "CCFOLIAの盤面・盤面メッセージ・タブごとのチャット欄・PCごとのステータスを自前のCSSで切り出し、プレビューで並べるだけでOBSにシーンとブラウザソースを作る試作版（v0.22、OBS 31以降）。URL・CSSの一括切り替えと背景透過のオーバーレイつき。実機のOBSでの確認はこれから。",
-      "en": "Prototype (v0.22, OBS 31+) that cuts the CCFOLIA board, board message, per-tab chat panels and each PC's status out with its own CSS and builds the OBS scene and browser sources from a layout you arrange on a preview. Also switches URLs and CSS in bulk and has transparent overlays. Not yet tested with a real OBS.",
-      "ko": "CCFOLIA의 보드·보드 메시지·탭별 채팅 패널·PC별 스테이터스를 자체 CSS로 잘라 내고, 미리보기에서 배치하기만 하면 OBS에 장면과 브라우저 소스를 만드는 시제품(v0.22, OBS 31 이상). URL·CSS 일괄 전환과 배경 투명 오버레이 포함. 실제 OBS에서의 확인은 아직입니다."
+      "ja": "CCFOLIAの盤面・盤面メッセージ・タブごとのチャット欄・PCごとのステータスを自前のCSSで切り出し、プレビューで並べるだけでOBSにシーンとブラウザソースを作る試作版（v0.23、OBS 31以降）。URL・CSSの一括切り替えと背景透過のオーバーレイつき。実機のOBSでの確認はこれから。",
+      "en": "Prototype (v0.23, OBS 31+) that cuts the CCFOLIA board, board message, per-tab chat panels and each PC's status out with its own CSS and builds the OBS scene and browser sources from a layout you arrange on a preview. Also switches URLs and CSS in bulk and has transparent overlays. Not yet tested with a real OBS.",
+      "ko": "CCFOLIA의 보드·보드 메시지·탭별 채팅 패널·PC별 스테이터스를 자체 CSS로 잘라 내고, 미리보기에서 배치하기만 하면 OBS에 장면과 브라우저 소스를 만드는 시제품(v0.23, OBS 31 이상). URL·CSS 일괄 전환과 배경 투명 오버레이 포함. 실제 OBS에서의 확인은 아직입니다."
     },
     "name": {
       "ja": "OBS TRPGサポーター",

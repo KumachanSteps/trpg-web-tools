@@ -9,7 +9,7 @@
   const { ObsClient, isLocalAddress } = window.OTS_OBS;
   const CSSLIB = window.OTS_CCFOLIA_CSS;
 
-  const VERSION = 'v0.22';
+  const VERSION = 'v0.23';
   const STORAGE_KEY = 'obsTrpgSupporter.v1';
   const PREFS_KEY = 'obsTrpgSupporter.prefs';
   const LANG_KEY = 'obsTrpgSupporterLang';
@@ -192,6 +192,22 @@
     workspace.toggleAttribute('data-viewport-fit', fits);
     if (fits) workspace.style.setProperty('--maker-workspace-height', `${room}px`);
     else workspace.style.removeProperty('--maker-workspace-height');
+    fitStage();
+  }
+
+  // プレビュー（16:9）を、列の高さに収まる大きさにする。下の切り替えが画面からはみ出さないように
+  function fitStage() {
+    const stage = els.sceneStage;
+    stage.style.removeProperty('--stage-w');
+    const workspace = document.querySelector('.workspace');
+    if (!workspace.hasAttribute('data-viewport-fit')) return;
+    const column = stage.closest('.column');
+    const card = stage.closest('.card');
+    const free = Math.min(card.clientHeight - card.scrollHeight, column.clientHeight - card.offsetHeight);
+    if (free >= 0) return;
+    const full = stage.offsetWidth;
+    const width = Math.max(320, Math.min(full, Math.floor((stage.offsetHeight + free - 2) * 16 / 9)));
+    stage.style.setProperty('--stage-w', `${width}px`);
   }
 
   /* ================= 小物 ================= */
@@ -661,8 +677,11 @@
       input.addEventListener('change', () => { scene.on[kind] = input.checked; changed(true); });
       els.sceneKinds.appendChild(h('label', { class: 'scene-kind', style: `--kind:${KIND_COLORS[kind] || '#8a7ad8'}` },
         h('span', { class: 'switch' }, input, h('span', { class: 'switch-track', 'aria-hidden': 'true' })),
-        h('span', { class: 'scene-kind-text' }, h('b', null, t(`scene.kinds.${kind}`)), h('small', null, t(`scene.kindNotes.${kind}`)))));
+        h('b', { class: 'scene-kind-text' }, t(`scene.kinds.${kind}`))));
     });
+    const kindNotes = $('sceneKindNotes');
+    kindNotes.textContent = '';
+    M.SCENE_KIND_IDS.forEach(kind => kindNotes.appendChild(h('li', null, h('b', null, t(`scene.kinds.${kind}`)), ' ', t(`scene.kindNotes.${kind}`))));
     els.chatTabsBox.hidden = !scene.on.message;
     els.chatMode.textContent = '';
     M.CHAT_MODES.forEach(id => {
@@ -689,6 +708,7 @@
     els.cssNote.dataset.kind = CSSLIB.verified ? 'ok' : 'warn';
     if (document.activeElement !== els.sceneName) els.sceneName.value = scene.name;
     renderStage();
+    fitStage();
   }
 
   function renderStage() {
@@ -1191,6 +1211,28 @@
       applyLanguage();
     }));
     els.themeBtn.addEventListener('click', toggleTheme);
+    // 各セクションの「i」：説明を吹き出しで開閉する。外をクリックか Esc で閉じる
+    const closeInfo = except => document.querySelectorAll('.info-btn[aria-expanded="true"]').forEach(btn => {
+      if (btn === except) return;
+      btn.setAttribute('aria-expanded', 'false');
+      const pop = document.getElementById(btn.getAttribute('aria-controls'));
+      if (pop) pop.hidden = true;
+    });
+    document.querySelectorAll('.info-btn').forEach(btn => {
+      btn.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopPropagation();
+        const pop = document.getElementById(btn.getAttribute('aria-controls'));
+        const open = btn.getAttribute('aria-expanded') !== 'true';
+        closeInfo(btn);
+        const fold = btn.closest('details');
+        if (open && fold) fold.open = true;
+        btn.setAttribute('aria-expanded', String(open));
+        if (pop) pop.hidden = !open;
+      });
+    });
+    document.addEventListener('click', event => { if (!event.target.closest('.info-pop')) closeInfo(null); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeInfo(null); });
     els.helpBtn.addEventListener('click', () => {
       const open = els.helpDrawer.hidden;
       els.helpDrawer.hidden = !open;

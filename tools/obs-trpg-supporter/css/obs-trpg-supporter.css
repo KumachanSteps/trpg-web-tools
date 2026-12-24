@@ -829,19 +829,106 @@ body.is-dark .maker-header .maker-title-icon { background-image: url("../assets/
 .app-shell > .maker-header #shortcutBtn.obs-no-shortcut { display: none !important; }
 .card .dev-notice { padding: 8px 10px; font-size: 0.76rem; border-radius: 10px; }
 
+/* ---------- v0.23：プレビューを上に、説明は「i」に、一画面に収める ---------- */
+
+.card { position: relative; }
+.card-head .info-btn { margin-right: auto; }
+.info-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel-soft);
+  color: var(--muted);
+  font: italic 800 0.74rem/1 Georgia, "Times New Roman", serif;
+  cursor: pointer;
+}
+.info-btn:hover, .info-btn[aria-expanded="true"] { border-color: var(--blue); background: var(--blue); color: #ffffff; }
+.info-btn.is-warn { border-color: color-mix(in srgb, var(--warn) 60%, transparent); color: var(--warn); }
+.info-btn.is-warn[aria-expanded="true"], .info-btn.is-warn:hover { background: var(--warn); color: #ffffff; }
+.info-pop {
+  position: absolute;
+  top: 46px;
+  left: 12px;
+  right: 12px;
+  z-index: 30;
+  display: grid;
+  gap: 6px;
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgba(10, 20, 40, 0.22);
+}
+body.is-dark .info-pop { background: #162132; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); }
+.info-pop[hidden] { display: none; }
+.info-pop .card-note { font-size: 0.76rem; line-height: 1.55; color: var(--ink); }
+.info-list { display: grid; gap: 3px; margin: 0; padding-left: 1.1em; font-size: 0.76rem; line-height: 1.5; }
+
+/* 1. 接続：1行にまとめる */
+.conn-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto auto; gap: 8px; align-items: end; }
+.conn-row > button[hidden] { display: none; }
+.pc-list { gap: 6px; }
+
+/* 3. プレビュー */
+.stage-card .card-head { justify-content: flex-start; }
+.stage-card .card-head .info-btn { margin-right: 0; }
+.compact-seg { padding: 2px; border-radius: 10px; }
+.compact-seg .segment { flex: 0 0 auto; padding: 4px 10px; font-size: 0.76rem; }
+.stage-fit { display: grid; justify-items: center; min-width: 0; }
+.icon-button { min-width: 30px; padding-inline: 8px; font-size: 1rem; line-height: 1; }
+.stage-fit .scene-stage { width: 100%; }
+.scene-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.scene-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 8px;
+  border-left-width: 4px;
+  border-radius: 999px;
+}
+.scene-kind .scene-kind-text { display: inline; font-size: 0.82rem; }
+.scene-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.scene-row[hidden], .scene-row .field[hidden] { display: none; }
+.row-label { color: var(--muted); font-size: 0.76rem; font-weight: 800; white-space: nowrap; }
+.scene-row .select-input { width: auto; min-width: 200px; padding-block: 5px; }
+.inline-field { flex: 1 1 180px; }
+.inline-field .text-input { padding-block: 5px; }
+
+/* 4. のあとの、たたんだカード */
+.fold-card { display: block; padding: 0; }
+.fold-summary { display: flex; align-items: center; gap: 8px; padding: 12px 16px; cursor: pointer; list-style: none; }
+.fold-summary::-webkit-details-marker { display: none; }
+.fold-summary::before { content: "▸"; color: var(--muted); font-size: 0.8rem; transition: transform .15s; }
+.fold-card[open] > .fold-summary::before { transform: rotate(90deg); }
+.fold-summary h2 { margin: 0; font-size: 0.95rem; font-weight: 900; }
+.fold-body { display: grid; gap: 10px; padding: 0 16px 14px; }
+.fold-body .segment-group { flex-wrap: wrap; }
+.fold-body .segment { flex: 1 1 auto; white-space: nowrap; }
+.workspace[data-viewport-fit] > .column { position: relative; }
+.advanced-summary { padding: 12px 16px; font-size: 0.9rem; }
+
 @media (min-width: 1181px) {
   .app-shell {
-    --obs-side-width: 420px;
-    --obs-build-width: 460px;
+    --obs-side-width: 360px;
+    --obs-build-width: 380px;
     --obs-column-gap: 12px;
   }
   .maker-page > .app-shell > .maker-header.workbench-header,
-  .workspace, .drawer, .legal-footer { max-width: 1760px; }
+  .workspace, .drawer, .legal-footer { max-width: 1880px; }
   .workspace {
     grid-template-columns: var(--obs-side-width) minmax(520px, 1fr) var(--obs-build-width);
     column-gap: var(--obs-column-gap);
     align-items: start;
   }
+  .workspace .card { padding: 12px 14px; gap: 9px; }
+  .workspace .fold-card, .workspace .advanced-card { padding: 0; }
   .workspace[data-viewport-fit] {
     height: var(--maker-workspace-height);
     align-items: stretch;
@@ -852,18 +939,22 @@ body.is-dark .maker-header .maker-title-icon { background-image: url("../assets/
     scrollbar-gutter: stable;
     padding-bottom: 2px;
   }
-  .workspace .card { padding: 14px 16px; gap: 10px; }
+  /* プレビューの列は、列の高さいっぱいにプレビューを広げる（16:9 を保つ） */
+  .workspace[data-viewport-fit] > .column-stage { overflow: hidden; scrollbar-gutter: auto; }
+  .workspace[data-viewport-fit] .stage-fit .scene-stage { width: var(--stage-w, 100%); }
 }
 
 @media (min-width: 1181px) and (max-width: 1500px) {
-  .app-shell { --obs-side-width: 330px; --obs-build-width: 360px; }
-  .workspace { grid-template-columns: var(--obs-side-width) minmax(440px, 1fr) var(--obs-build-width); }
+  .app-shell { --obs-side-width: 320px; --obs-build-width: 330px; }
+  .conn-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .conn-row > button { grid-column: 1 / -1; justify-self: start; }
 }
 
 /* ---------- レスポンシブ ---------- */
 
 @media (max-width: 1180px) {
   .workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .column-stage { order: -1; grid-column: 1 / -1; }
 }
 
 @media (max-width: 860px) {
@@ -871,6 +962,8 @@ body.is-dark .maker-header .maker-title-icon { background-image: url("../assets/
 }
 
 @media (max-width: 820px) {
+  .conn-row { grid-template-columns: minmax(0, 1fr); }
+  .conn-row > button { justify-self: start; }
   .app-shell { padding: 10px; gap: 10px; }
   .app-header { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "lead" "actions"; row-gap: 10px; padding: 16px 16px 28px; }
   .header-actions { justify-content: flex-start; }
