@@ -9,7 +9,7 @@
   <meta name="description" content="TRPGの録画・配信で使うOBSのブラウザソース（CCFOLIAの盤面・ステータス・メッセージ欄など）のURLとカスタムCSSを、ルームごとにまとめて切り替えるツールです。背景透過のオーバーレイ（枠・タイトル・名札・休憩画面）も作れます。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/obs-trpg-supporter.css?v=20261223-01" />
+  <link rel="stylesheet" href="./css/obs-trpg-supporter.css?v=20261224-01" />
 </head>
 <body>
   <div class="app-shell">
@@ -32,7 +32,7 @@
         <button class="ghost-button" type="button" id="helpBtn" aria-expanded="false" aria-controls="helpDrawer" data-i18n="help">使い方</button>
         <button class="ghost-button theme-button" type="button" id="themeBtn"><span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb">☀️</span></span></button>
       </div>
-      <div class="version-engrave">v0.2 / 2026.12.23</div>
+      <div class="version-engrave">v0.21 / 2026.12.24</div>
     </header>
 
     <section class="drawer" id="helpDrawer" hidden>
@@ -124,6 +124,12 @@
           <div class="card-head"><h2 id="sceneHeading" data-i18n="scene.heading">3. 映すものと配置</h2></div>
           <p class="card-note is-quiet" data-i18n="scene.intro"></p>
           <div class="scene-kinds" id="sceneKinds"></div>
+          <div class="chat-tabs" id="chatTabsBox">
+            <span class="field-label" data-i18n="scene.chat.label">チャット欄に出すタブ</span>
+            <div class="segment-group" id="chatMode" role="group" data-i18n-label="scene.chat.label"></div>
+            <label class="field" id="chatSecretField"><span class="field-label" data-i18n="scene.chat.secretLabel">秘匿タブの名前</span><input class="text-input" id="chatSecret" type="text" maxlength="240" data-i18n-ph="scene.chat.secretPh" /></label>
+            <p class="card-note is-quiet" data-i18n="scene.chat.note"></p>
+          </div>
           <div class="field">
             <span class="field-label" data-i18n="scene.preset">ひな形</span>
             <div class="segment-group" id="scenePreset" role="group" data-i18n-label="scene.preset"></div>
@@ -218,10 +224,10 @@
       <p data-i18n-html="footer.note3"></p>
     </footer>
   </div>
-  <script src="./js/model.js?v=20261223-01"></script>
-  <script src="./js/ccfolia-css.js?v=20261223-01"></script>
-  <script src="./js/obs-client.js?v=20261223-01"></script>
-  <script src="./js/i18n.js?v=20261223-01"></script>
-  <script src="./js/app.js?v=20261223-01"></script>
+  <script src="./js/model.js?v=20261224-01"></script>
+  <script src="./js/ccfolia-css.js?v=20261224-01"></script>
+  <script src="./js/obs-client.js?v=20261224-01"></script>
+  <script src="./js/i18n.js?v=20261224-01"></script>
+  <script src="./js/app.js?v=20261224-01"></script>
 </body>
 </html>

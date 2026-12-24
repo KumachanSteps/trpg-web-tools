@@ -125,7 +125,7 @@
     return [
       { inputName: `${SOURCE_PREFIX}CCFOLIA Board`, role: 'board', slot: 0, url: '', cssMode: 'keep', css: '', width: '', height: '' },
       { inputName: `${SOURCE_PREFIX}Status PC1`, role: 'status', slot: 0, url: '', cssMode: 'keep', css: '', width: '', height: '' },
-      { inputName: `${SOURCE_PREFIX}Message Box`, role: 'message', slot: 0, url: '', cssMode: 'keep', css: '', width: '', height: '' },
+      { inputName: `${SOURCE_PREFIX}Chat Main`, role: 'message', slot: 0, url: '', cssMode: 'keep', css: '', width: '', height: '' },
       { inputName: `${SOURCE_PREFIX}Overlay`, role: 'overlay', slot: 0, url: '', cssMode: 'keep', css: '', width: 1920, height: 1080 }
     ];
   }
@@ -248,16 +248,37 @@
   // 映すもの。role は ROLES のキー、css は ccfolia-css.js のキー
   const SCENE_KINDS = {
     board: { role: 'board', input: 'CCFOLIA Board', ccfolia: true },
-    message: { role: 'message', input: 'Message Box', ccfolia: true },
+    boardMessage: { role: 'board', input: 'Board Message', ccfolia: true },
+    message: { role: 'message', input: 'Chat', ccfolia: true, perTab: true },
     status: { role: 'status', input: 'Status', ccfolia: true, perPc: true },
     overlay: { role: 'overlay', input: 'Overlay', ccfolia: false }
   };
   const SCENE_KIND_IDS = Object.keys(SCENE_KINDS);
   const SCENE_PRESETS = ['boardLarge', 'boardFull', 'chatBottom'];
   const SNAP = 20;
+  // チャット欄に出すタブ。mainInfo: メイン＋情報、mainInfoTalk: ＋雑談、secret: ＋HOごとの秘匿タブ
+  const CHAT_MODES = ['mainInfo', 'mainInfoTalk', 'secret'];
+  const MAX_SECRET_TABS = 6;
 
   function defaultScene() {
-    return { name: `${SOURCE_PREFIX}Main`, preset: 'boardLarge', audio: 'board', on: { board: true, message: true, status: true, overlay: false }, rects: {} };
+    return {
+      name: `${SOURCE_PREFIX}Main`, preset: 'boardLarge', audio: 'board',
+      on: { board: true, boardMessage: true, message: true, status: true, overlay: false },
+      chat: { mode: 'mainInfo', secret: [] },
+      rects: {}
+    };
+  }
+
+  // チャット欄のタブ一覧。id: main / info / talk / secret。label は秘匿タブだけ（ほかは画面の言葉で出す）
+  function chatTabs(project) {
+    const chat = project.scene.chat;
+    const tabs = [{ id: 'main', input: 'Main' }, { id: 'info', input: 'Info' }];
+    if (chat.mode !== 'mainInfo') tabs.push({ id: 'talk', input: 'Talk' });
+    if (chat.mode === 'secret') {
+      const names = chat.secret.length ? chat.secret : project.participants.map(p => p.slot);
+      names.slice(0, MAX_SECRET_TABS).forEach((name, i) => tabs.push({ id: 'secret', input: `Secret ${i + 1}`, label: name || `${i + 1}` }));
+    }
+    return tabs;
   }
 
   function cleanRect(r) {
@@ -281,10 +302,14 @@
     if (SCENE_PRESETS.includes(raw.preset)) base.preset = raw.preset;
     if (typeof raw.audio === 'string') base.audio = str(raw.audio, 40);
     if (raw.on && typeof raw.on === 'object') SCENE_KIND_IDS.forEach(k => { if (k in raw.on) base.on[k] = Boolean(raw.on[k]); });
+    if (raw.chat && typeof raw.chat === 'object') {
+      if (CHAT_MODES.includes(raw.chat.mode)) base.chat.mode = raw.chat.mode;
+      if (Array.isArray(raw.chat.secret)) base.chat.secret = raw.chat.secret.slice(0, MAX_SECRET_TABS).map(v => str(String(v).trim(), 40)).filter(Boolean);
+    }
     if (raw.rects && typeof raw.rects === 'object') {
       Object.keys(raw.rects).slice(0, 20).forEach(key => {
         const r = cleanRect(raw.rects[key]);
-        if (r && /^(board|message|overlay|status:\d)$/.test(key)) base.rects[key] = r;
+        if (r && /^(board|boardMessage|overlay|status:\d|message:\d)$/.test(key)) base.rects[key] = r;
       });
     }
     return base;
@@ -296,7 +321,8 @@
     const items = [];
     if (on.board) items.push({ key: 'board', kind: 'board', slot: 0 });
     if (on.status) project.participants.forEach((p, i) => items.push({ key: `status:${i}`, kind: 'status', slot: i }));
-    if (on.message) items.push({ key: 'message', kind: 'message', slot: 0 });
+    if (on.message) chatTabs(project).forEach((tab, i) => items.push({ key: `message:${i}`, kind: 'message', slot: i, tab }));
+    if (on.boardMessage) items.push({ key: 'boardMessage', kind: 'boardMessage', slot: 0 });
     if (on.overlay) items.push({ key: 'overlay', kind: 'overlay', slot: 0 });
     return items;
   }
@@ -346,6 +372,24 @@
       rects.message = { x: 1440, y: 0, w: 480, h: 1080 };
       statusGrid(rects, project, 0, 830, on.message ? 1430 : 1920, 240);
     }
+    // チャット欄はタブの数で等分する（縦長なら縦に、横長なら横に並べる）
+    const chat = rects.message;
+    delete rects.message;
+    const tabs = chatTabs(project).length;
+    const gap = 10;
+    const vertical = chat.h >= chat.w;
+    for (let i = 0; i < tabs; i++) {
+      if (vertical) {
+        const each = Math.floor((chat.h - gap * (tabs - 1)) / tabs);
+        rects[`message:${i}`] = { x: chat.x, y: chat.y + i * (each + gap), w: chat.w, h: each };
+      } else {
+        const each = Math.floor((chat.w - gap * (tabs - 1)) / tabs);
+        rects[`message:${i}`] = { x: chat.x + i * (each + gap), y: chat.y, w: each, h: chat.h };
+      }
+    }
+    // 盤面メッセージは盤面の下のほう、中央に重ねる（ココフォリアと同じ位置）
+    const b = rects.board;
+    rects.boardMessage = { x: b.x + Math.round(b.w * 0.15), y: b.y + b.h - 200, w: Math.round(b.w * 0.7), h: 180 };
     rects.overlay = { x: 0, y: 0, w: 1920, h: 1080 };
     Object.keys(rects).forEach(k => { rects[k] = clampRect(rects[k]); });
     return rects;
@@ -357,7 +401,9 @@
 
   function sceneInputName(project, item) {
     const kind = SCENE_KINDS[item.kind];
-    return `${SOURCE_PREFIX}${kind.perPc ? `${kind.input} PC${item.slot + 1}` : kind.input}`;
+    if (kind.perPc) return `${SOURCE_PREFIX}${kind.input} PC${item.slot + 1}`;
+    if (kind.perTab) return `${SOURCE_PREFIX}${kind.input} ${item.tab.input}${item.tab.label ? ` (${item.tab.label})` : ''}`;
+    return `${SOURCE_PREFIX}${kind.input}`;
   }
 
   // 音を出すソースの候補（オンのココフォリアのソースだけ）。どれもなければ 'none'
@@ -379,7 +425,7 @@
     const page = lib.page === 'rect' ? { w: Math.max(320, spec.rect.w), h: Math.max(120, spec.rect.h) } : lib.page;
     return Object.assign(spec, {
       url,
-      css: cssLib.cssFor(item.kind, item.slot + 1),
+      css: cssLib.cssFor(item.kind, item.slot + 1, { boardMessage: Boolean(project.scene.on.boardMessage) }),
       width: page.w,
       height: page.h,
       crop: lib.crop || null,
@@ -423,7 +469,7 @@
     if (o.resume) params.set('resume', o.resume);
     if (!o.plates) params.set('plates', '0');
     if (o.layout === 'scene') {
-      sceneItems(project).filter(item => item.kind !== 'overlay').forEach(item => {
+      sceneItems(project).filter(item => item.kind !== 'overlay' && item.kind !== 'boardMessage').forEach(item => {
         const r = sceneRect(project, item.key);
         params.append('rg', `${item.kind}.${item.slot}:${r.x},${r.y},${r.w},${r.h}`);
       });
@@ -632,6 +678,9 @@
     SCENE_KIND_IDS,
     SCENE_PRESETS,
     SNAP,
+    CHAT_MODES,
+    MAX_SECRET_TABS,
+    chatTabs,
     defaultScene,
     clampRect,
     sceneItems,

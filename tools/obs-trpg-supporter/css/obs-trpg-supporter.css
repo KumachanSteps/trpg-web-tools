@@ -742,6 +742,8 @@ body.is-dark .toast-action:hover { color: #ffffff; }
   cursor: pointer;
 }
 .scene-kind-text { display: grid; gap: 2px; }
+.chat-tabs { display: grid; gap: 8px; padding: 10px 12px; border: 1px dashed var(--line-strong); border-radius: 12px; }
+.chat-tabs[hidden], .chat-tabs .field[hidden] { display: none; }
 .scene-kind-text b { font-size: 0.88rem; }
 .scene-kind-text small { color: var(--muted); font-size: 0.74rem; line-height: 1.45; }
 .scene-stage {
