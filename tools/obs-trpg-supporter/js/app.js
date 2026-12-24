@@ -9,7 +9,7 @@
   const { ObsClient, isLocalAddress } = window.OTS_OBS;
   const CSSLIB = window.OTS_CCFOLIA_CSS;
 
-  const VERSION = 'v0.2';
+  const VERSION = 'v0.21';
   const STORAGE_KEY = 'obsTrpgSupporter.v1';
   const PREFS_KEY = 'obsTrpgSupporter.prefs';
   const LANG_KEY = 'obsTrpgSupporterLang';
@@ -83,6 +83,10 @@
     checkReset: $('checkReset'),
     toastHost: $('toastHost'),
     sceneKinds: $('sceneKinds'),
+    chatTabsBox: $('chatTabsBox'),
+    chatMode: $('chatMode'),
+    chatSecretField: $('chatSecretField'),
+    chatSecret: $('chatSecret'),
     scenePreset: $('scenePreset'),
     sceneStage: $('sceneStage'),
     sceneReset: $('sceneReset'),
@@ -613,9 +617,20 @@
 
   /* ================= 3. 映すものと配置 ================= */
 
-  const KIND_COLORS = { board: '#4f8fd9', message: '#3aa57a', overlay: '#c28a2e' };
+  const KIND_COLORS = { board: '#4f8fd9', boardMessage: '#d0627a', message: '#3aa57a', overlay: '#c28a2e' };
+
+  // タブの数が変わったら、チャット欄の位置だけひな形に戻す（ほかの配置はそのまま）
+  function dropChatRects() {
+    const rects = app.project.scene.rects;
+    Object.keys(rects).forEach(key => { if (key.startsWith('message:')) delete rects[key]; });
+  }
+
+  function tabLabel(tab) {
+    return tab.label ? `${t('scene.chat.tabs.secret')}：${tab.label}` : t(`scene.chat.tabs.${tab.id}`);
+  }
 
   function itemLabel(item) {
+    if (item.kind === 'message') return t('scene.chat.panelLabel', { tab: tabLabel(item.tab) });
     if (item.kind !== 'status') return t(`scene.kinds.${item.kind}`);
     const p = app.project.participants[item.slot];
     return t('scene.statusLabel', { pc: p && p.name ? `${p.slot} ${p.name}` : `PC${item.slot + 1}` });
@@ -632,6 +647,16 @@
         h('span', { class: 'switch' }, input, h('span', { class: 'switch-track', 'aria-hidden': 'true' })),
         h('span', { class: 'scene-kind-text' }, h('b', null, t(`scene.kinds.${kind}`)), h('small', null, t(`scene.kindNotes.${kind}`)))));
     });
+    els.chatTabsBox.hidden = !scene.on.message;
+    els.chatMode.textContent = '';
+    M.CHAT_MODES.forEach(id => {
+      els.chatMode.appendChild(h('button', {
+        class: `segment${scene.chat.mode === id ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(scene.chat.mode === id),
+        onclick: () => { scene.chat.mode = id; dropChatRects(); changed(true); }
+      }, t(`scene.chat.modes.${id}`)));
+    });
+    els.chatSecretField.hidden = scene.chat.mode !== 'secret';
+    if (document.activeElement !== els.chatSecret) els.chatSecret.value = scene.chat.secret.join(', ');
     els.scenePreset.textContent = '';
     M.SCENE_PRESETS.forEach(id => {
       els.scenePreset.appendChild(h('button', {
@@ -1202,6 +1227,11 @@
     }));
 
     els.sceneReset.addEventListener('click', () => { app.project.scene.rects = {}; changed(true); });
+    els.chatSecret.addEventListener('change', () => {
+      app.project.scene.chat.secret = els.chatSecret.value.split(/[,、，]/).map(v => v.trim().slice(0, 40)).filter(Boolean).slice(0, M.MAX_SECRET_TABS);
+      dropChatRects();
+      changed(true);
+    });
     els.sceneAudio.addEventListener('change', () => { app.project.scene.audio = els.sceneAudio.value; changed(false); });
     els.sceneName.addEventListener('input', () => { app.project.scene.name = els.sceneName.value.slice(0, 120); changed(false); });
     els.scenePlanBtn.addEventListener('click', sceneCheck);

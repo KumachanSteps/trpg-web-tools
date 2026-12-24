@@ -181,8 +181,17 @@
       scene: {
         heading: '3. 映すものと配置',
         intro: '配信・録画に映したいものを選び、プレビューの上で配置します。ココフォリアの画面を目的ごとに切り出したブラウザソースとして作ります。',
-        kinds: { board: '盤面', message: 'チャット・メッセージ', status: 'ステータス', overlay: '枠・タイトル' },
-        kindNotes: { board: '背景・前景・駒だけ（チャット・BGM・ステータス・ボタン類は出さない）', message: '発言の欄だけ', status: '「2. ルームとPC」のPCごとに1つ', overlay: '「5.」の枠・タイトル・名札を一番上に重ねる' },
+        kinds: { board: '盤面', boardMessage: '盤面メッセージ', message: 'チャット欄', status: 'ステータス', overlay: '枠・タイトル' },
+        kindNotes: { board: '背景・前景・駒だけ（チャット・BGM・ステータス・ボタン類は出さない）', boardMessage: '盤面の下に出る、メイン・情報タブの発言の吹き出し', message: '右側のチャットの履歴。下で選んだタブごとに1つ', status: '「2. ルームとPC」のPCごとに1つ', overlay: '「5.」の枠・タイトル・名札を一番上に重ねる' },
+        chat: {
+          label: 'チャット欄に出すタブ',
+          modes: { mainInfo: 'メイン・情報', mainInfoTalk: 'メイン・情報・雑談', secret: '＋HOごとの秘匿タブ' },
+          tabs: { main: 'メイン', info: '情報', talk: '雑談', secret: '秘匿' },
+          secretLabel: '秘匿タブの名前（カンマ区切り。空ならPCごと）',
+          secretPh: '例：HO1秘匿, HO2秘匿',
+          panelLabel: 'チャット欄（{tab}）',
+          note: 'ココフォリアのタブは、URLやCSSでは選べず、ページを読み込み直すとメインに戻ります。OBSでソースを右クリック →「対話」を開き、チャット欄にマウスを乗せると下にタブが出るので、そのソースのタブを押してください（配信には映りません）。秘匿タブは見られる人が限られているので、その「対話」の画面でココフォリアにログインしておく必要があります。'
+        },
         statusLabel: 'ステータス {pc}',
         preset: 'ひな形',
         presets: { boardLarge: '盤面大きめ', boardFull: '盤面いっぱい', chatBottom: 'チャット下' },
@@ -448,8 +457,17 @@
       scene: {
         heading: '3. What to show and where',
         intro: 'Pick what you want on stream or in the recording and arrange it on the preview. Each part of the CCFOLIA screen becomes its own browser source.',
-        kinds: { board: 'Board', message: 'Chat / messages', status: 'Status', overlay: 'Frames / titles' },
-        kindNotes: { board: 'Background, foreground and pieces only (no chat, BGM, status or buttons)', message: 'The message log only', status: 'One per PC in "2. Room and PCs"', overlay: 'The frames, titles and name plates from "5." on top' },
+        kinds: { board: 'Board', boardMessage: 'Board message', message: 'Chat panel', status: 'Status', overlay: 'Frames / titles' },
+        kindNotes: { board: 'Background, foreground and pieces only (no chat, BGM, status or buttons)', boardMessage: 'The message box shown at the bottom of the board for Main and Info posts', message: 'The chat log on the right. One per tab chosen below', status: 'One per PC in "2. Room and PCs"', overlay: 'The frames, titles and name plates from "5." on top' },
+        chat: {
+          label: 'Tabs to show in the chat panel',
+          modes: { mainInfo: 'Main, Info', mainInfoTalk: 'Main, Info, Talk', secret: '+ secret tab per HO' },
+          tabs: { main: 'Main', info: 'Info', talk: 'Talk', secret: 'Secret' },
+          secretLabel: 'Secret tab names (comma separated; empty = one per PC)',
+          secretPh: 'e.g. HO1 secret, HO2 secret',
+          panelLabel: 'Chat panel ({tab})',
+          note: 'CCFOLIA tabs cannot be chosen by URL or CSS, and the page goes back to Main when it reloads. In OBS, right-click the source → Interact, hover over the chat panel to show the tabs at the bottom, and click the tab for that source (this is not shown on stream). Secret tabs are visible only to certain people, so log in to CCFOLIA in that Interact window.'
+        },
         statusLabel: 'Status {pc}',
         preset: 'Template',
         presets: { boardLarge: 'Large board', boardFull: 'Full board', chatBottom: 'Chat below' },
@@ -715,8 +733,17 @@
       scene: {
         heading: '3. 보여 줄 것과 배치',
         intro: '방송·녹화에 보여 줄 것을 고르고 미리보기 위에서 배치합니다. CCFOLIA 화면을 목적별로 잘라 낸 브라우저 소스로 만듭니다.',
-        kinds: { board: '보드', message: '채팅·메시지', status: '스테이터스', overlay: '테두리·타이틀' },
-        kindNotes: { board: '배경·전경·말만(채팅·BGM·스테이터스·버튼은 표시하지 않음)', message: '발언 칸만', status: '「2. 룸과 PC」의 PC마다 하나', overlay: '「5.」의 테두리·타이틀·이름표를 맨 위에 겹침' },
+        kinds: { board: '보드', boardMessage: '보드 메시지', message: '채팅 패널', status: '스테이터스', overlay: '테두리·타이틀' },
+        kindNotes: { board: '배경·전경·말만(채팅·BGM·스테이터스·버튼은 표시하지 않음)', boardMessage: '보드 아래에 뜨는 메인·정보 탭 발언 말풍선', message: '오른쪽 채팅 기록. 아래에서 고른 탭마다 하나', status: '「2. 룸과 PC」의 PC마다 하나', overlay: '「5.」의 테두리·타이틀·이름표를 맨 위에 겹침' },
+        chat: {
+          label: '채팅 패널에 표시할 탭',
+          modes: { mainInfo: '메인·정보', mainInfoTalk: '메인·정보·잡담', secret: '＋HO별 비밀 탭' },
+          tabs: { main: '메인', info: '정보', talk: '잡담', secret: '비밀' },
+          secretLabel: '비밀 탭 이름(쉼표로 구분. 비우면 PC마다)',
+          secretPh: '예: HO1 비밀, HO2 비밀',
+          panelLabel: '채팅 패널({tab})',
+          note: 'CCFOLIA 탭은 URL이나 CSS로 고를 수 없고, 페이지를 다시 읽으면 메인으로 돌아갑니다. OBS에서 소스를 우클릭 →「상호작용」을 열고 채팅 패널에 마우스를 올리면 아래에 탭이 나오니, 그 소스의 탭을 눌러 주세요(방송에는 나오지 않습니다). 비밀 탭은 볼 수 있는 사람이 정해져 있으므로, 그 「상호작용」 화면에서 CCFOLIA에 로그인해 두어야 합니다.'
+        },
         statusLabel: '스테이터스 {pc}',
         preset: '템플릿',
         presets: { boardLarge: '보드 크게', boardFull: '보드 전체', chatBottom: '채팅 아래' },
