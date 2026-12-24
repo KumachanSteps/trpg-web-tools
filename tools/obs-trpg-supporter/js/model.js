@@ -265,7 +265,9 @@
       name: `${SOURCE_PREFIX}Main`, preset: 'boardLarge', audio: 'board',
       on: { board: true, boardMessage: true, message: true, status: true, overlay: false },
       chat: { mode: 'mainInfo', secret: [] },
-      rects: {}
+      rects: {},
+      // プレビューで消したもの・動かないようにしたもの・重なり順（下→上）。どれも rects と同じキー
+      hidden: [], locked: [], order: []
     };
   }
 
@@ -295,6 +297,8 @@
     return { x: Math.min(Math.max(r.x, 0), CANVAS.w - w), y: Math.min(Math.max(r.y, 0), CANVAS.h - h), w, h };
   }
 
+  const SCENE_KEY = /^(board|boardMessage|overlay|status:\d|message:\d)$/;
+
   function normalizeScene(raw) {
     const base = defaultScene();
     if (!raw || typeof raw !== 'object') return base;
@@ -309,22 +313,53 @@
     if (raw.rects && typeof raw.rects === 'object') {
       Object.keys(raw.rects).slice(0, 20).forEach(key => {
         const r = cleanRect(raw.rects[key]);
-        if (r && /^(board|boardMessage|overlay|status:\d|message:\d)$/.test(key)) base.rects[key] = r;
+        if (r && SCENE_KEY.test(key)) base.rects[key] = r;
       });
     }
+    ['hidden', 'locked', 'order'].forEach(name => {
+      if (Array.isArray(raw[name])) base[name] = [...new Set(raw[name].filter(key => typeof key === 'string' && SCENE_KEY.test(key)))].slice(0, 30);
+    });
     return base;
   }
 
-  // シーンに置く物の一覧（オンのものだけ）。key は rects のキー
-  function sceneItems(project) {
-    const on = project.scene.on;
+  // シーンに置く物の一覧（オンのもの。プレビューで消したものも含む）。下→上の重なり順。key は rects のキー
+  function allSceneItems(project) {
+    const scene = project.scene;
+    const on = scene.on;
     const items = [];
     if (on.board) items.push({ key: 'board', kind: 'board', slot: 0 });
     if (on.status) project.participants.forEach((p, i) => items.push({ key: `status:${i}`, kind: 'status', slot: i }));
     if (on.message) chatTabs(project).forEach((tab, i) => items.push({ key: `message:${i}`, kind: 'message', slot: i, tab }));
     if (on.boardMessage) items.push({ key: 'boardMessage', kind: 'boardMessage', slot: 0 });
-    if (on.overlay) items.push({ key: 'overlay', kind: 'overlay', slot: 0 });
-    return items;
+    // 重なり順を決めたものはその順に。決めていないもの（あとで増えたPCなど）はその上に、ひな形の順で
+    const order = scene.order || [];
+    const rank = (item, i) => (order.includes(item.key) ? order.indexOf(item.key) : 1000 + i);
+    const sorted = items.map((item, i) => ({ item, r: rank(item, i) })).sort((a, b) => a.r - b.r).map(x => x.item);
+    // 枠・タイトルはいつも一番上
+    if (on.overlay) sorted.push({ key: 'overlay', kind: 'overlay', slot: 0 });
+    const hidden = scene.hidden || [];
+    const locked = scene.locked || [];
+    sorted.forEach(item => { item.hidden = hidden.includes(item.key); item.locked = locked.includes(item.key); });
+    return sorted;
+  }
+
+  // OBSに作るもの（プレビューで消したものを除く）
+  function sceneItems(project) {
+    return allSceneItems(project).filter(item => !item.hidden);
+  }
+
+  // 重なり順を1つ上（dir=1）／下（dir=-1）へ。枠・タイトルは動かさない
+  function moveInOrder(project, key, dir) {
+    // 消したものは飛ばして、見えている隣と入れ替える
+    const items = allSceneItems(project).filter(item => item.kind !== 'overlay');
+    const keys = items.map(item => item.key);
+    const i = keys.indexOf(key);
+    let j = i + dir;
+    while (j >= 0 && j < keys.length && items[j].hidden) j += dir;
+    if (i < 0 || j < 0 || j >= keys.length) return false;
+    [keys[i], keys[j]] = [keys[j], keys[i]];
+    project.scene.order = keys;
+    return true;
   }
 
   const snap = v => Math.round(v / SNAP) * SNAP;
@@ -334,7 +369,9 @@
 
   // 枠の中に、PCの人数分のステータスを横5:縦1でなるべく大きく並べる
   function statusGrid(rects, project, x, y, w, h) {
-    const n = project.participants.length;
+    const hidden = project.scene.hidden || [];
+    const shown = project.participants.map((p, i) => i).filter(i => !hidden.includes(`status:${i}`));
+    const n = shown.length;
     if (!n) return;
     const gap = 10;
     let best = null;
@@ -345,11 +382,13 @@
     }
     const cw = Math.floor(best.cw / 10) * 10;
     const ch = Math.floor(cw / STATUS_ASPECT / 10) * 10;
-    project.participants.forEach((p, i) => {
+    shown.forEach((slot, i) => {
       const col = i % best.cols;
       const row = Math.floor(i / best.cols);
-      rects[`status:${i}`] = { x: x + col * (cw + gap), y: y + row * (ch + gap), w: cw, h: ch };
+      rects[`status:${slot}`] = { x: x + col * (cw + gap), y: y + row * (ch + gap), w: cw, h: ch };
     });
+    // 消したPCの枠は、戻したときのために左上の1人目の位置に置いておく
+    project.participants.forEach((p, i) => { if (!rects[`status:${i}`]) rects[`status:${i}`] = { x, y, w: Math.max(cw, 200), h: Math.max(ch, 40) }; });
   }
 
   // ひな形の配置。PCの人数に合わせてステータスを並べる
@@ -375,18 +414,20 @@
     // チャット欄はタブの数で等分する（縦長なら縦に、横長なら横に並べる）
     const chat = rects.message;
     delete rects.message;
-    const tabs = chatTabs(project).length;
+    // 消したタブは数えない（秘匿タブを人数に合わせて減らしたとき、残りで等分する）
+    const hiddenKeys = project.scene.hidden || [];
+    const all = chatTabs(project).map((tab, i) => i);
+    const shownTabs = all.filter(i => !hiddenKeys.includes(`message:${i}`));
+    const tabs = Math.max(shownTabs.length, 1);
     const gap = 10;
     const vertical = chat.h >= chat.w;
-    for (let i = 0; i < tabs; i++) {
-      if (vertical) {
-        const each = Math.floor((chat.h - gap * (tabs - 1)) / tabs);
-        rects[`message:${i}`] = { x: chat.x, y: chat.y + i * (each + gap), w: chat.w, h: each };
-      } else {
-        const each = Math.floor((chat.w - gap * (tabs - 1)) / tabs);
-        rects[`message:${i}`] = { x: chat.x + i * (each + gap), y: chat.y, w: each, h: chat.h };
-      }
-    }
+    const each = Math.floor(((vertical ? chat.h : chat.w) - gap * (tabs - 1)) / tabs);
+    all.forEach(slot => {
+      const i = Math.max(shownTabs.indexOf(slot), 0);
+      rects[`message:${slot}`] = vertical
+        ? { x: chat.x, y: chat.y + i * (each + gap), w: chat.w, h: each }
+        : { x: chat.x + i * (each + gap), y: chat.y, w: each, h: chat.h };
+    });
     // 盤面メッセージは盤面の下のほう、中央に重ねる（ココフォリアと同じ位置）
     const b = rects.board;
     rects.boardMessage = { x: b.x + Math.round(b.w * 0.15), y: b.y + b.h - 200, w: Math.round(b.w * 0.7), h: 180 };
@@ -684,6 +725,8 @@
     defaultScene,
     clampRect,
     sceneItems,
+    allSceneItems,
+    moveInOrder,
     presetRects,
     sceneRect,
     sceneInputName,

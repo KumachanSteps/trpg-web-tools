@@ -83,6 +83,7 @@
     checkReset: $('checkReset'),
     toastHost: $('toastHost'),
     sceneKinds: $('sceneKinds'),
+    stageTools: $('stageTools'),
     chatTabsBox: $('chatTabsBox'),
     chatMode: $('chatMode'),
     chatSecretField: $('chatSecretField'),
@@ -103,6 +104,7 @@
   const OVERLAY_BASE = new URL('overlay.html', location.href).href.split(/[?#]/)[0];
 
   const app = {
+    sel: null,
     lang: 'ja',
     project: M.defaultProject(),
     prefs: { mask: true, checks: [] },
@@ -655,6 +657,76 @@
   function dropChatRects() {
     const rects = app.project.scene.rects;
     Object.keys(rects).forEach(key => { if (key.startsWith('message:')) delete rects[key]; });
+    const scene = app.project.scene;
+    ['hidden', 'locked', 'order'].forEach(name => { scene[name] = scene[name].filter(key => !key.startsWith('message:')); });
+    if (app.sel && app.sel.startsWith('message:')) app.sel = null;
+  }
+
+  // プレビューで選んだ枠の操作（消す・戻す・ロック・重なり順）
+  function toggleKey(name, key, on) {
+    const list = app.project.scene[name].filter(k => k !== key);
+    if (on) list.push(key);
+    app.project.scene[name] = list;
+  }
+  function hideItem(key) {
+    toggleKey('hidden', key, true);
+    if (app.sel === key) app.sel = null;
+    changed(true);
+  }
+  function showItem(key) {
+    toggleKey('hidden', key, false);
+    app.sel = key;
+    changed(true);
+  }
+  function selectItem(key) {
+    if (app.sel === key) return;
+    app.sel = key;
+    els.sceneStage.querySelectorAll('.stage-box').forEach(box => box.classList.toggle('is-selected', box.dataset.key === key));
+    renderStageTools();
+  }
+
+  function renderStageTools() {
+    const box = els.stageTools;
+    box.textContent = '';
+    const items = M.allSceneItems(app.project);
+    const sel = items.find(item => item.key === app.sel && !item.hidden && item.kind !== 'overlay');
+    if (!sel) app.sel = null;
+    const row = h('div', { class: 'stage-tools-row' });
+    if (sel) {
+      const movable = items.filter(item => item.kind !== 'overlay' && !item.hidden);
+      const pos = movable.findIndex(item => item.key === sel.key);
+      row.appendChild(h('span', { class: 'stage-sel-name', style: `--box:${boxColor(sel)}` }, itemLabel(sel)));
+      row.appendChild(h('button', {
+        class: `ghost-button small-button${sel.locked ? ' is-on' : ''}`, type: 'button', 'aria-pressed': String(sel.locked),
+        onclick: () => { toggleKey('locked', sel.key, !sel.locked); changed(true); }
+      }, sel.locked ? t('scene.tools.unlock') : t('scene.tools.lock')));
+      row.appendChild(h('button', {
+        class: 'ghost-button small-button', type: 'button', disabled: pos >= movable.length - 1 ? '' : null,
+        onclick: () => { if (M.moveInOrder(app.project, sel.key, 1)) changed(true); }
+      }, t('scene.tools.front')));
+      row.appendChild(h('button', {
+        class: 'ghost-button small-button', type: 'button', disabled: pos <= 0 ? '' : null,
+        onclick: () => { if (M.moveInOrder(app.project, sel.key, -1)) changed(true); }
+      }, t('scene.tools.back')));
+      row.appendChild(h('button', { class: 'ghost-button small-button is-danger', type: 'button', onclick: () => hideItem(sel.key) }, t('scene.tools.remove')));
+    } else {
+      row.appendChild(h('span', { class: 'stage-tools-hint' }, t('scene.tools.hint')));
+    }
+    box.appendChild(row);
+    const hidden = items.filter(item => item.hidden);
+    if (hidden.length) {
+      box.appendChild(h('div', { class: 'stage-tools-row is-hidden-list' },
+        h('span', { class: 'row-label' }, t('scene.tools.removed')),
+        hidden.map(item => h('button', {
+          class: 'hidden-chip', type: 'button', style: `--box:${boxColor(item)}`, title: t('scene.tools.restore'),
+          onclick: () => showItem(item.key)
+        }, itemLabel(item), h('span', { 'aria-hidden': 'true' }, ' ↺')))));
+    }
+  }
+
+  function boxColor(item) {
+    const p = app.project.participants[item.slot];
+    return item.kind === 'status' && p ? p.color : KIND_COLORS[item.kind];
   }
 
   function tabLabel(tab) {
@@ -717,18 +789,18 @@
     stage.textContent = '';
     M.sceneItems(app.project).forEach(item => {
       const r = M.sceneRect(app.project, item.key);
-      const p = app.project.participants[item.slot];
-      const color = item.kind === 'status' && p ? p.color : KIND_COLORS[item.kind];
+      const cls = `stage-box kind-${item.kind}${item.locked ? ' is-locked' : ''}${item.key === app.sel ? ' is-selected' : ''}`;
       const box = h('div', {
-        class: `stage-box kind-${item.kind}`, tabindex: '0', role: 'group', 'aria-label': `${itemLabel(item)} ${r.x},${r.y} ${r.w}×${r.h}`,
-        'data-key': item.key, style: `--box:${color}`
-      }, h('span', { class: 'stage-label' }, itemLabel(item)), h('span', { class: 'stage-size' }, `${r.w}×${r.h}`),
-      item.kind === 'overlay' ? null : h('span', { class: 'stage-handle', 'aria-hidden': 'true' }));
+        class: cls, tabindex: '0', role: 'group', 'aria-label': `${itemLabel(item)} ${r.x},${r.y} ${r.w}×${r.h}`,
+        'data-key': item.key, style: `--box:${boxColor(item)}`
+      }, h('span', { class: 'stage-label' }, item.locked ? h('span', { class: 'stage-lock', 'aria-hidden': 'true' }, '🔒 ') : null, itemLabel(item)), h('span', { class: 'stage-size' }, `${r.w}×${r.h}`),
+      item.kind === 'overlay' || item.locked ? null : h('span', { class: 'stage-handle', 'aria-hidden': 'true' }));
       placeBox(box, r);
-      if (item.kind !== 'overlay') bindDrag(box, item.key);
+      if (item.kind !== 'overlay') bindDrag(box, item.key, item.locked);
       stage.appendChild(box);
       if (item.key === focused) box.focus();
     });
+    renderStageTools();
   }
 
   function placeBox(box, r) {
@@ -741,7 +813,8 @@
   }
 
   // ドラッグで移動、右下の角で大きさを変える。20px 単位。矢印キーでも動かせる（Shift で大きさ）
-  function bindDrag(box, key) {
+  function bindDrag(box, key, locked) {
+    box.addEventListener('focus', () => selectItem(key));
     const snapTo = v => Math.round(v / M.SNAP) * M.SNAP;
     const commit = r => {
       app.project.scene.rects = Object.assign({}, M.presetRects(app.project, app.project.scene.preset), app.project.scene.rects, { [key]: r });
@@ -752,6 +825,10 @@
     box.addEventListener('pointerdown', event => {
       if (event.button !== 0) return;
       event.preventDefault();
+      event.stopPropagation();
+      selectItem(key);
+      box.focus({ preventScroll: true });
+      if (locked) return;
       const resize = event.target.classList.contains('stage-handle');
       const rect = els.sceneStage.getBoundingClientRect();
       const scale = M.CANVAS.w / rect.width;
@@ -781,8 +858,9 @@
       box.addEventListener('pointercancel', up);
     });
     box.addEventListener('keydown', event => {
+      if (event.key === 'Delete' || event.key === 'Backspace') { event.preventDefault(); hideItem(key); return; }
       const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
-      if (!d) return;
+      if (!d || locked) return;
       event.preventDefault();
       const r = M.sceneRect(app.project, key);
       const step = M.SNAP;
@@ -845,7 +923,17 @@
       row.status = kind ? 'update' : 'create';
       return row;
     });
-    const ok = Boolean(sceneName) && rows.length > 0 && rows.every(r => r.status !== 'error');
+    // プレビューで削除したもので、すでにこのシーンにあるものは、OBSでも非表示にする
+    let sceneSources = new Set();
+    if (sceneExists) {
+      const list = await client.call('GetSceneItemList', { sceneName });
+      sceneSources = new Set((list.sceneItems || []).map(it => it.sourceName));
+    }
+    M.allSceneItems(project).filter(item => item.hidden).forEach(item => {
+      const name = M.sceneInputName(project, item);
+      if (sceneSources.has(name)) rows.push({ key: item.key, name, label: itemLabel(item), status: 'hide', message: '', spec: null });
+    });
+    const ok = Boolean(sceneName) && rows.some(r => r.status !== 'hide') && rows.every(r => r.status !== 'error');
     return { rev, sceneName, sceneExists, base, rows, ok };
   }
 
@@ -872,6 +960,22 @@
     else list.push(entry);
   }
 
+  // 作ったソースどうしの重なりを、プレビューの順（下→上）にそろえる。ほかのソース（カメラなど）の位置は変えない
+  async function stackSceneItems(sceneName, ids) {
+    const { sceneItems } = await client.call('GetSceneItemList', { sceneName });
+    const current = (sceneItems || []).slice().sort((a, b) => a.sceneItemIndex - b.sceneItemIndex).map(it => it.sceneItemId);
+    const ours = new Set(ids);
+    const queue = ids.slice();
+    const target = current.map(id => (ours.has(id) ? queue.shift() : id));
+    for (let i = 0; i < target.length; i++) {
+      if (current[i] === target[i]) continue;
+      const from = current.indexOf(target[i]);
+      await client.call('SetSceneItemIndex', { sceneName, sceneItemId: target[i], sceneItemIndex: i });
+      current.splice(from, 1);
+      current.splice(i, 0, target[i]);
+    }
+  }
+
   function sceneBuild() {
     if (!scenePlanReady()) return;
     return withBusy(async () => {
@@ -879,8 +983,14 @@
       let step = plan.sceneName;
       try {
         if (!plan.sceneExists) await client.call('CreateScene', { sceneName: plan.sceneName });
+        const placed = [];
         for (const row of plan.rows) {
           step = row.name;
+          if (row.status === 'hide') {
+            const { sceneItemId } = await client.call('GetSceneItemId', { sceneName: plan.sceneName, sourceName: row.name });
+            await client.call('SetSceneItemEnabled', { sceneName: plan.sceneName, sceneItemId, sceneItemEnabled: false });
+            continue;
+          }
           const spec = row.spec;
           const settings = { url: spec.url, width: spec.width, height: spec.height, css: spec.css, reroute_audio: true };
           let sceneItemId;
@@ -894,10 +1004,14 @@
               ({ sceneItemId } = await client.call('CreateSceneItem', { sceneName: plan.sceneName, sourceName: spec.inputName, sceneItemEnabled: true }));
             }
           }
+          if (row.status !== 'create') await client.call('SetSceneItemEnabled', { sceneName: plan.sceneName, sceneItemId, sceneItemEnabled: true });
           await client.call('SetSceneItemTransform', { sceneName: plan.sceneName, sceneItemId, sceneItemTransform: M.sceneTransform(spec, plan.base) });
+          placed.push(sceneItemId);
           if (M.SCENE_KINDS[spec.kind].ccfolia) await client.call('SetInputMute', { inputName: spec.inputName, inputMuted: !spec.audio });
           upsertSource(row);
         }
+        step = plan.sceneName;
+        await stackSceneItems(plan.sceneName, placed);
       } catch (error) {
         app.scenePlan = null;
         save();
@@ -941,7 +1055,7 @@
       const r = row.spec ? row.spec.rect : null;
       const action = row.status === 'error'
         ? h('span', { class: 'is-error' }, row.message)
-        : h('span', { class: 'badge', 'data-state': row.status === 'create' ? 'change' : 'same' }, t(`build.${row.status}`));
+        : h('span', { class: 'badge', 'data-state': row.status === 'create' ? 'change' : row.status === 'hide' ? 'warn' : 'same' }, t(`build.${row.status}`));
       const audio = !row.spec || !M.SCENE_KINDS[row.spec.kind].ccfolia ? '—' : row.spec.audio ? t('build.audible') : t('build.muted');
       tbody.appendChild(h('tr', { 'data-status': row.status },
         h('td', { class: 'plan-name' }, row.name, h('br'), h('small', null, row.label)),
@@ -1211,6 +1325,10 @@
       applyLanguage();
     }));
     els.themeBtn.addEventListener('click', toggleTheme);
+    // プレビューの何もない所を押したら、選ぶのをやめる
+    els.sceneStage.addEventListener('pointerdown', event => {
+      if (event.target === els.sceneStage && app.sel) { app.sel = null; renderStage(); }
+    });
     // 各セクションの「i」：説明を吹き出しで開閉する。外をクリックか Esc で閉じる
     const closeInfo = except => document.querySelectorAll('.info-btn[aria-expanded="true"]').forEach(btn => {
       if (btn === except) return;
