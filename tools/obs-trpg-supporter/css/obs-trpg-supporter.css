@@ -981,3 +981,41 @@ body.is-dark .info-pop { background: #162132; box-shadow: 0 14px 34px rgba(0, 0,
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* ---------- v0.24：プレビューの枠を選んで操作する ---------- */
+
+.badge[data-state="warn"] { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
+.stage-box.is-selected { outline: 3px solid #ffffff; outline-offset: -1px; box-shadow: 0 0 0 3px var(--box); }
+.stage-box.is-locked { cursor: pointer; border-style: dotted; }
+.stage-box.is-locked::before { opacity: 0.12; }
+.stage-lock { font-size: 0.66rem; }
+.stage-tools { display: grid; gap: 6px; }
+.stage-tools-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-height: 30px; }
+.stage-tools-hint { color: var(--muted); font-size: 0.76rem; }
+.stage-sel-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-left: 4px solid var(--box);
+  border-radius: 8px;
+  background: var(--panel-soft);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.stage-tools .small-button.is-on { border-color: var(--warn); color: var(--warn); }
+.hidden-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1.5px dashed var(--box);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: line-through;
+  cursor: pointer;
+}
+.hidden-chip:hover { color: var(--ink); text-decoration: none; }
