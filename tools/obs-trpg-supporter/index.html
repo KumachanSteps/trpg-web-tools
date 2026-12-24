@@ -9,30 +9,52 @@
   <meta name="description" content="TRPGの録画・配信で使うOBSのブラウザソース（CCFOLIAの盤面・ステータス・メッセージ欄など）のURLとカスタムCSSを、ルームごとにまとめて切り替えるツールです。背景透過のオーバーレイ（枠・タイトル・名札・休憩画面）も作れます。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/obs-trpg-supporter.css?v=20261224-01" />
+  <link rel="stylesheet" href="./css/obs-trpg-supporter.css?v=20261225-01" />
+  <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-20" />
+  <link rel="stylesheet" href="../../assets/css/tool-controls.css?v=20261217-t05-19" />
 </head>
-<body>
+<body class="maker-page">
   <div class="app-shell">
-    <header class="app-header">
+    <header class="app-header maker-header workbench-header">
       <div class="title-block">
-        <p class="eyebrow" data-i18n="eyebrow">TRPG WEBツール観測所</p>
+        <span class="maker-title-icon" aria-hidden="true"></span>
         <h1 id="appTitle" data-i18n="title">OBS TRPGサポーター</h1>
+        <small class="maker-header-version">v0.22</small>
       </div>
-      <p class="lead" data-i18n="lead">TRPGの録画・配信で使うOBSのブラウザソースを、ルームやPCが変わるたびにまとめて切り替えます。</p>
+      <div class="maker-header-description" aria-hidden="true">
+        <p id="headerLead" class="maker-header-lead"><span></span><span></span></p>
+      </div>
       <div class="header-actions">
-        <a class="header-nav-link" href="../../" data-i18n="portal">←TRPG WEBツール観測所</a>
-        <a class="x-share-link" id="xShareLink" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer" data-i18n-label="share" aria-label="X / Twitterで共有"><span aria-hidden="true">𝕏</span></a>
-        <div class="language-switcher" role="group" data-i18n-label="langGroup" aria-label="言語切替">
+        <a class="header-nav-link workbench-back" id="portalLink" href="../../" data-i18n-label="portalLabel" aria-label="観測所へ戻る" title="観測所へ戻る">
+          <span class="maker-portal-icon" aria-hidden="true"></span>
+        </a>
+        <button class="ghost-button" type="button" id="helpBtn" aria-label="使い方" aria-expanded="false" aria-controls="helpDrawer">
+          <svg class="maker-help-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" />
+          </svg>
+          <span class="maker-control-label" data-i18n="help">使い方</span>
+        </button>
+        <span id="shortcutBtn" class="obs-no-shortcut" hidden></span>
+        <div class="language-switcher" id="languageSwitcher" role="group" data-i18n-label="langGroup" aria-label="言語切替">
           <button class="lang-choice-button is-active" type="button" data-lang-choice="ja" aria-pressed="true">JP</button>
-          <span class="lang-divider" aria-hidden="true">|</span>
           <button class="lang-choice-button" type="button" data-lang-choice="en" aria-pressed="false">EN</button>
-          <span class="lang-divider" aria-hidden="true">|</span>
           <button class="lang-choice-button" type="button" data-lang-choice="ko" aria-pressed="false">KR</button>
         </div>
-        <button class="ghost-button" type="button" id="helpBtn" aria-expanded="false" aria-controls="helpDrawer" data-i18n="help">使い方</button>
-        <button class="ghost-button theme-button" type="button" id="themeBtn"><span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb">☀️</span></span></button>
+        <button class="ghost-button theme-button" type="button" id="themeBtn" role="switch" aria-label="ナイトモード" aria-checked="false">
+          <span class="maker-theme-knob" aria-hidden="true">
+            <svg class="maker-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" focusable="false">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3" />
+            </svg>
+            <svg class="maker-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M20.7 14.2A8.9 8.9 0 0 1 9.8 3.3 8.9 8.9 0 1 0 20.7 14.2Z" />
+            </svg>
+          </span>
+        </button>
+        <a class="x-share-link maker-share-action" id="xShareLink" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer" data-i18n-label="share" aria-label="X / Twitterで共有">
+          <span aria-hidden="true">𝕏</span><span id="xShareText" data-i18n="shareShort">Xで共有</span>
+        </a>
       </div>
-      <div class="version-engrave">v0.21 / 2026.12.24</div>
     </header>
 
     <section class="drawer" id="helpDrawer" hidden>
@@ -40,9 +62,10 @@
       <button class="drawer-close" type="button" data-close-drawer data-i18n-label="close" aria-label="閉じる">×</button>
       <div class="guide-list" id="helpList"></div>
       <div class="guide-notes" id="helpNotes"></div>
+      <div id="helpHeaderActions" class="maker-help-actions">
+        <small>v0.22 / 2026.12.25</small>
+      </div>
     </section>
-
-    <p class="dev-notice" data-i18n="devNotice"></p>
 
     <main class="workspace">
       <div class="column">
@@ -146,8 +169,12 @@
           <p class="card-note css-note" id="cssNote"></p>
         </section>
 
+      </div>
+
+      <div class="column">
         <section class="card" aria-labelledby="buildHeading">
           <div class="card-head"><h2 id="buildHeading" data-i18n="build.heading">4. OBSにシーンを作る</h2></div>
+          <p class="dev-notice" data-i18n="devNotice"></p>
           <label class="field"><span class="field-label" data-i18n="build.sceneName">シーン名</span><input class="text-input" id="sceneName" type="text" maxlength="120" spellcheck="false" /></label>
           <div class="button-row">
             <button class="primary-button" type="button" id="scenePlanBtn" data-i18n="build.plan" disabled>作るものを確認</button>
@@ -224,10 +251,11 @@
       <p data-i18n-html="footer.note3"></p>
     </footer>
   </div>
-  <script src="./js/model.js?v=20261224-01"></script>
-  <script src="./js/ccfolia-css.js?v=20261224-01"></script>
-  <script src="./js/obs-client.js?v=20261224-01"></script>
-  <script src="./js/i18n.js?v=20261224-01"></script>
-  <script src="./js/app.js?v=20261224-01"></script>
+  <script src="./js/model.js?v=20261225-01"></script>
+  <script src="./js/ccfolia-css.js?v=20261225-01"></script>
+  <script src="./js/obs-client.js?v=20261225-01"></script>
+  <script src="./js/i18n.js?v=20261225-01"></script>
+  <script src="../../assets/js/tool-header.js?v=20261218-t05-23"></script>
+  <script src="./js/app.js?v=20261225-01"></script>
 </body>
 </html>
