@@ -9,7 +9,7 @@
   const { ObsClient, isLocalAddress } = window.OTS_OBS;
   const CSSLIB = window.OTS_CCFOLIA_CSS;
 
-  const VERSION = 'v0.23';
+  const VERSION = 'v0.25';
   const STORAGE_KEY = 'obsTrpgSupporter.v1';
   const PREFS_KEY = 'obsTrpgSupporter.prefs';
   const LANG_KEY = 'obsTrpgSupporterLang';
@@ -697,18 +697,18 @@
       const pos = movable.findIndex(item => item.key === sel.key);
       row.appendChild(h('span', { class: 'stage-sel-name', style: `--box:${boxColor(sel)}` }, itemLabel(sel)));
       row.appendChild(h('button', {
-        class: `ghost-button small-button${sel.locked ? ' is-on' : ''}`, type: 'button', 'aria-pressed': String(sel.locked),
+        class: `tool-btn tool-lock${sel.locked ? ' is-on' : ''}`, type: 'button', 'aria-pressed': String(sel.locked),
         onclick: () => { toggleKey('locked', sel.key, !sel.locked); changed(true); }
-      }, sel.locked ? t('scene.tools.unlock') : t('scene.tools.lock')));
+      }, icon(sel.locked ? 'unlock' : 'lock'), sel.locked ? t('scene.tools.unlock') : t('scene.tools.lock')));
       row.appendChild(h('button', {
-        class: 'ghost-button small-button', type: 'button', disabled: pos >= movable.length - 1 ? '' : null,
+        class: 'tool-btn tool-order', type: 'button', disabled: pos >= movable.length - 1 ? '' : null,
         onclick: () => { if (M.moveInOrder(app.project, sel.key, 1)) changed(true); }
-      }, t('scene.tools.front')));
+      }, icon('front'), t('scene.tools.front')));
       row.appendChild(h('button', {
-        class: 'ghost-button small-button', type: 'button', disabled: pos <= 0 ? '' : null,
+        class: 'tool-btn tool-order', type: 'button', disabled: pos <= 0 ? '' : null,
         onclick: () => { if (M.moveInOrder(app.project, sel.key, -1)) changed(true); }
-      }, t('scene.tools.back')));
-      row.appendChild(h('button', { class: 'ghost-button small-button is-danger', type: 'button', onclick: () => hideItem(sel.key) }, t('scene.tools.remove')));
+      }, icon('back'), t('scene.tools.back')));
+      row.appendChild(h('button', { class: 'tool-btn tool-remove', type: 'button', onclick: () => hideItem(sel.key) }, icon('trash'), t('scene.tools.remove')));
     } else {
       row.appendChild(h('span', { class: 'stage-tools-hint' }, t('scene.tools.hint')));
     }
@@ -722,6 +722,29 @@
           onclick: () => showItem(item.key)
         }, itemLabel(item), h('span', { 'aria-hidden': 'true' }, ' ↺')))));
     }
+  }
+
+  // ボタン用の小さな線のアイコン（SVG）
+  const ICON_PATHS = {
+    lock: ['M7 11V8a5 5 0 0 1 10 0v3', 'M5.5 11h13a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-7A1.5 1.5 0 0 1 5.5 11Z', 'M12 15v2.5'],
+    unlock: ['M7 11V8a5 5 0 0 1 9.6-2', 'M5.5 11h13a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5v-7A1.5 1.5 0 0 1 5.5 11Z', 'M12 15v2.5'],
+    front: ['M9 4h11v11H9Z', 'M4 9v11h11', 'M14.5 7.5v4M12.5 9.5l2-2 2 2'],
+    back: ['M4 4h11v11H4Z', 'M9 20h11V9', 'M9.5 7.5v4M7.5 9.5l2 2 2-2'],
+    trash: ['M4 7h16', 'M9 7V4.5h6V7', 'M6.5 7l1 13h9l1-13', 'M10 11v5.5M14 11v5.5']
+  };
+  function icon(name, cls) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', cls || 'tool-icon');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    ICON_PATHS[name].forEach(d => {
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d);
+      svg.appendChild(path);
+    });
+    return svg;
   }
 
   function boxColor(item) {
@@ -793,7 +816,7 @@
       const box = h('div', {
         class: cls, tabindex: '0', role: 'group', 'aria-label': `${itemLabel(item)} ${r.x},${r.y} ${r.w}×${r.h}`,
         'data-key': item.key, style: `--box:${boxColor(item)}`
-      }, h('span', { class: 'stage-label' }, item.locked ? h('span', { class: 'stage-lock', 'aria-hidden': 'true' }, '🔒 ') : null, itemLabel(item)), h('span', { class: 'stage-size' }, `${r.w}×${r.h}`),
+      }, h('span', { class: 'stage-label' }, item.locked ? icon('lock', 'stage-lock') : null, itemLabel(item)), h('span', { class: 'stage-size' }, `${r.w}×${r.h}`),
       item.kind === 'overlay' || item.locked ? null : h('span', { class: 'stage-handle', 'aria-hidden': 'true' }));
       placeBox(box, r);
       if (item.kind !== 'overlay') bindDrag(box, item.key, item.locked);
