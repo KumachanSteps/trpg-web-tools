@@ -808,8 +808,8 @@ body.is-dark .toast-action:hover { color: #ffffff; }
 
 /* ---------- 背景モーションメーカーと同じヘッダーと3列（v0.22）---------- */
 
-.maker-header .maker-title-icon { background-image: url("../assets/header-broadcast-dawn.svg"); }
-body.is-dark .maker-header .maker-title-icon { background-image: url("../assets/header-broadcast-deep-space.svg"); }
+.maker-header .maker-title-icon { background-image: url("../assets/header-obs-support-dawn.svg"); }
+body.is-dark .maker-header .maker-title-icon { background-image: url("../assets/header-obs-support-deep-space.svg"); }
 .app-shell .maker-header .maker-share-action.x-share-link {
   display: inline-flex;
   align-items: center;
@@ -988,7 +988,7 @@ body.is-dark .info-pop { background: #162132; box-shadow: 0 14px 34px rgba(0, 0,
 .stage-box.is-selected { outline: 3px solid #ffffff; outline-offset: -1px; box-shadow: 0 0 0 3px var(--box); }
 .stage-box.is-locked { cursor: pointer; border-style: dotted; }
 .stage-box.is-locked::before { opacity: 0.12; }
-.stage-lock { font-size: 0.66rem; }
+.stage-lock { width: 11px; height: 11px; margin-right: 3px; vertical-align: -1px; fill: none; stroke: #ffd27a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .stage-tools { display: grid; gap: 6px; }
 .stage-tools-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-height: 30px; }
 .stage-tools-hint { color: var(--muted); font-size: 0.76rem; }
@@ -1004,7 +1004,33 @@ body.is-dark .info-pop { background: #162132; box-shadow: 0 14px 34px rgba(0, 0,
   font-size: 0.8rem;
   font-weight: 800;
 }
-.stage-tools .small-button.is-on { border-color: var(--warn); color: var(--warn); }
+/* 選んだ枠のボタン：ロック＝琥珀、重なり順＝青、削除＝赤 */
+.tool-btn {
+  --tone: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 11px 4px 9px;
+  border: 1.5px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 11%, transparent);
+  color: color-mix(in srgb, var(--tone) 82%, var(--ink));
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.tool-btn:not(:disabled):hover { background: color-mix(in srgb, var(--tone) 20%, transparent); border-color: var(--tone); }
+.tool-btn:disabled { opacity: 0.4; cursor: default; }
+.tool-btn:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; }
+.tool-icon { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.tool-lock { --tone: #d9962a; }
+.tool-lock.is-on, .tool-lock.is-on:not(:disabled):hover { background: #d9962a; border-color: #d9962a; color: #ffffff; }
+.tool-lock.is-on:not(:disabled):hover { background: #c4831c; }
+.tool-order { --tone: var(--blue); }
+.tool-remove { --tone: #dc4b4b; margin-left: auto; background: #dc4b4b; border-color: #dc4b4b; color: #ffffff; box-shadow: 0 4px 12px rgba(220, 75, 75, 0.28); }
+.tool-remove:not(:disabled):hover { background: #c23a3a; border-color: #c23a3a; color: #ffffff; }
 .hidden-chip {
   display: inline-flex;
   align-items: center;
