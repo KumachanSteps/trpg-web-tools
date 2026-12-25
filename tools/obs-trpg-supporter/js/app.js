@@ -9,7 +9,7 @@
   const { ObsClient, isLocalAddress } = window.OTS_OBS;
   const CSSLIB = window.OTS_CCFOLIA_CSS;
 
-  const VERSION = 'v0.29';
+  const VERSION = 'v0.30';
   const STORAGE_KEY = 'obsTrpgSupporter.v1';
   const PREFS_KEY = 'obsTrpgSupporter.prefs';
   const LANG_KEY = 'obsTrpgSupporterLang';
@@ -948,7 +948,7 @@
     M.SCENE_PRESETS.forEach(id => {
       els.scenePreset.appendChild(h('button', {
         class: `segment${scene.preset === id ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(scene.preset === id),
-        onclick: () => { scene.preset = id; scene.rects = {}; changed(true); }
+        onclick: () => { scene.preset = id; scene.rects = {}; M.applyPresetPcs(app.project, id); changed(true); }
       }, t(`scene.presets.${id}`)));
     });
     els.sceneReset.disabled = !Object.keys(scene.rects).length;
