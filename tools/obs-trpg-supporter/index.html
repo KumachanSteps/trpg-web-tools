@@ -9,7 +9,7 @@
   <meta name="description" content="TRPGの録画・配信で使うOBSのブラウザソース（CCFOLIAの盤面・ステータス・メッセージ欄など）のURLとカスタムCSSを、ルームごとにまとめて切り替えるツールです。背景透過のオーバーレイ（枠・タイトル・名札・休憩画面）も作れます。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/obs-trpg-supporter.css?v=20261225-07" />
+  <link rel="stylesheet" href="./css/obs-trpg-supporter.css?v=20261225-08" />
   <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-20" />
   <link rel="stylesheet" href="../../assets/css/tool-controls.css?v=20261217-t05-19" />
 </head>
@@ -19,7 +19,7 @@
       <div class="title-block">
         <span class="maker-title-icon" aria-hidden="true"></span>
         <h1 id="appTitle" data-i18n="title">OBS TRPGサポーター</h1>
-        <small class="maker-header-version">v0.28</small>
+        <small class="maker-header-version">v0.29</small>
       </div>
       <div class="maker-header-description" aria-hidden="true">
         <p id="headerLead" class="maker-header-lead"><span></span><span></span></p>
@@ -63,7 +63,7 @@
       <div class="guide-list" id="helpList"></div>
       <div class="guide-notes" id="helpNotes"></div>
       <div id="helpHeaderActions" class="maker-help-actions">
-        <small>v0.28 / 2026.12.25</small>
+        <small>v0.29 / 2026.12.25</small>
       </div>
     </section>
 
@@ -94,7 +94,15 @@
           </div>
           <div class="info-pop" id="infoSession" hidden>
             <p class="card-note" data-i18n="session.maskNote"></p>
+            <p class="card-note" data-i18n-html="discord.note"></p>
+            <p class="card-note" data-i18n-html="discord.idNote"></p>
+            <p class="card-note" data-i18n-html="discord.portraitNote"></p>
           </div>
+          <div class="panel-tabs" role="tablist" data-i18n-label="discord.tabs">
+            <button class="panel-tab is-active" type="button" role="tab" id="tabRoom" aria-selected="true" aria-controls="panelRoom" data-i18n="discord.tabRoom">ルームとPC</button>
+            <button class="panel-tab" type="button" role="tab" id="tabDiscord" aria-selected="false" aria-controls="panelDiscord" data-i18n="discord.tabDiscord">Discord</button>
+          </div>
+          <div class="tab-panel" id="panelRoom" role="tabpanel" aria-labelledby="tabRoom">
           <label class="field">
             <span class="field-label" data-i18n="session.room">CCFOLIAのルームURL または ルームID</span>
             <span class="secret-input">
@@ -105,6 +113,20 @@
           <p class="field-state" id="roomState"></p>
           <div class="pc-list" id="pcList"></div>
           <button class="ghost-button small-button" type="button" id="addPcBtn" data-i18n="session.addPc">+ PCを追加</button>
+          </div>
+          <div class="tab-panel" id="panelDiscord" role="tabpanel" aria-labelledby="tabDiscord" hidden>
+            <label class="field">
+              <span class="field-label"><span data-i18n="discord.voice">StreamKitの音声ウィジェットのURL</span> <a class="inline-link" href="https://streamkit.discord.com/overlay" target="_blank" rel="noopener noreferrer" data-i18n="discord.openStreamkit">StreamKitを開く</a></span>
+              <input class="text-input" id="voiceInput" type="password" spellcheck="false" autocomplete="off" data-i18n-ph="discord.voicePh" />
+            </label>
+            <p class="field-state" id="voiceState"></p>
+            <div class="scene-row">
+              <span class="row-label" data-i18n="discord.shape">顔アイコンの形</span>
+              <div class="segment-group compact-seg" id="faceShape" role="group" data-i18n-label="discord.shape"></div>
+            </div>
+            <div class="dc-list" id="discordPcs"></div>
+            <input type="file" id="imagePick" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+          </div>
         </section>
       </div>
 
@@ -135,6 +157,11 @@
             <span class="row-label" data-i18n="scene.chat.short">チャットのタブ</span>
             <div class="segment-group compact-seg" id="chatMode" role="group" data-i18n-label="scene.chat.label"></div>
             <label class="field inline-field" id="chatSecretField"><input class="text-input" id="chatSecret" type="text" maxlength="240" data-i18n-ph="scene.chat.secretPh" data-i18n-label="scene.chat.secretLabel" /></label>
+          </div>
+          <div class="scene-row" id="chatStyleBox">
+            <span class="row-label" data-i18n="scene.chat.styleShort">チャットの出方</span>
+            <div class="segment-group compact-seg" id="chatStyle" role="group" data-i18n-label="scene.chat.styleShort"></div>
+            <label class="inline-field fade-field" id="chatFadeField"><input class="text-input num-input" id="chatFadeSec" type="number" min="3" max="600" step="1" data-i18n-label="scene.chat.fadeSec" /><span data-i18n="scene.chat.fadeUnit">秒で消す</span></label>
           </div>
           <div class="scene-row">
             <span class="row-label" data-i18n="scene.audioShort">音を鳴らす</span>
@@ -273,11 +300,12 @@
       <p data-i18n-html="footer.note3"></p>
     </footer>
   </div>
-  <script src="./js/model.js?v=20261225-07"></script>
-  <script src="./js/ccfolia-css.js?v=20261225-07"></script>
-  <script src="./js/obs-client.js?v=20261225-07"></script>
-  <script src="./js/i18n.js?v=20261225-07"></script>
+  <script src="./js/model.js?v=20261225-08"></script>
+  <script src="./js/ccfolia-css.js?v=20261225-08"></script>
+  <script src="./js/discord-css.js?v=20261225-08"></script>
+  <script src="./js/obs-client.js?v=20261225-08"></script>
+  <script src="./js/i18n.js?v=20261225-08"></script>
   <script src="../../assets/js/tool-header.js?v=20261218-t05-23"></script>
-  <script src="./js/app.js?v=20261225-07"></script>
+  <script src="./js/app.js?v=20261225-08"></script>
 </body>
 </html>

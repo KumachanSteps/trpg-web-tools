@@ -9,7 +9,7 @@
   const { ObsClient, isLocalAddress } = window.OTS_OBS;
   const CSSLIB = window.OTS_CCFOLIA_CSS;
 
-  const VERSION = 'v0.28';
+  const VERSION = 'v0.29';
   const STORAGE_KEY = 'obsTrpgSupporter.v1';
   const PREFS_KEY = 'obsTrpgSupporter.prefs';
   const LANG_KEY = 'obsTrpgSupporterLang';
@@ -44,6 +44,18 @@
     roomState: $('roomState'),
     pcList: $('pcList'),
     addPcBtn: $('addPcBtn'),
+    tabRoom: $('tabRoom'),
+    tabDiscord: $('tabDiscord'),
+    panelRoom: $('panelRoom'),
+    panelDiscord: $('panelDiscord'),
+    voiceInput: $('voiceInput'),
+    voiceState: $('voiceState'),
+    faceShape: $('faceShape'),
+    discordPcs: $('discordPcs'),
+    imagePick: $('imagePick'),
+    chatStyle: $('chatStyle'),
+    chatFadeField: $('chatFadeField'),
+    chatFadeSec: $('chatFadeSec'),
     layoutSeg: $('layoutSeg'),
     layoutNote: $('layoutNote'),
     themeSelect: $('themeSelect'),
@@ -344,7 +356,7 @@
     }
     try {
       const prefs = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
-      if (prefs) app.prefs = { mask: prefs.mask !== false, checks: Array.isArray(prefs.checks) ? prefs.checks.map(Boolean) : [] };
+      if (prefs) app.prefs = { mask: prefs.mask !== false, checks: Array.isArray(prefs.checks) ? prefs.checks.map(Boolean) : [], panel: prefs.panel === 'discord' ? 'discord' : 'room' };
     } catch (error) { /* noop */ }
   }
 
@@ -416,6 +428,7 @@
 
   function renderSession() {
     els.maskSwitch.checked = app.prefs.mask;
+    setPanel(app.prefs.panel, true);
     if (document.activeElement !== els.roomInput) els.roomInput.value = app.project.ccfolia.roomId;
     els.roomInput.type = app.revealRoom ? 'text' : 'password';
     els.roomReveal.textContent = app.revealRoom ? t('session.hide') : t('session.reveal');
@@ -460,6 +473,141 @@
       els.pcList.appendChild(h('div', { class: 'pc-row' }, h('span', { class: 'pc-slot', style: `--pc:${p.color}` }, p.slot), nameInput, charInput, colorInput, remove));
     });
     els.addPcBtn.disabled = app.project.participants.length >= M.MAX_PCS;
+    renderDiscord();
+  }
+
+  /* ---------- 2. のDiscordタブ（v0.29）---------- */
+
+  function setPanel(name, keep) {
+    const discord = name === 'discord';
+    els.tabRoom.classList.toggle('is-active', !discord);
+    els.tabDiscord.classList.toggle('is-active', discord);
+    els.tabRoom.setAttribute('aria-selected', String(!discord));
+    els.tabDiscord.setAttribute('aria-selected', String(discord));
+    els.panelRoom.hidden = discord;
+    els.panelDiscord.hidden = !discord;
+    if (keep) return;
+    app.prefs.panel = discord ? 'discord' : 'room';
+    savePrefs();
+    fitWorkspace();
+  }
+
+  const maskId = id => (app.prefs.mask ? `${String(id).slice(0, 2)}${'•'.repeat(6)}` : id);
+
+  function renderDiscord() {
+    const d = app.project.discord;
+    renderVoice();
+    els.faceShape.textContent = '';
+    M.FACE_SHAPES.forEach(id => els.faceShape.appendChild(h('button', {
+      class: `segment${d.shape === id ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(d.shape === id),
+      onclick: () => { d.shape = id; changed(true); }
+    }, t(`discord.shapes.${id}`))));
+    els.discordPcs.textContent = '';
+    app.project.participants.forEach(p => els.discordPcs.appendChild(discordRow(p, d.shape)));
+  }
+
+  // StreamKitのURLの欄と、その下の状態だけ（入力中にPCの行を作り直さないように分ける）
+  function renderVoice() {
+    const d = app.project.discord;
+    const has = Boolean(d.guildId && d.channelId);
+    els.voiceInput.type = app.prefs.mask ? 'password' : 'text';
+    if (document.activeElement !== els.voiceInput && els.voiceInput.dataset.bad !== '1') {
+      els.voiceInput.value = has ? `https://streamkit.discord.com/overlay/voice/${d.guildId}/${d.channelId}` : '';
+    }
+    els.voiceState.classList.toggle('is-error', els.voiceInput.dataset.bad === '1');
+    els.voiceState.textContent = els.voiceInput.dataset.bad === '1' ? t('discord.voiceBad')
+      : has ? t('discord.voiceOk', { guild: maskId(d.guildId), channel: maskId(d.channelId) }) : t('discord.voiceEmpty');
+  }
+
+  // 画像を1枚選んで、縮めた data: URL を apply に渡す。GIFは小さければそのまま（動きを残す）
+  function pickImage(max, apply) {
+    ui.pick = { max, apply };
+    els.imagePick.value = '';
+    els.imagePick.click();
+  }
+
+  async function shrinkImage(file, max) {
+    const read = () => new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(String(fr.result));
+      fr.onerror = () => reject(fr.error);
+      fr.readAsDataURL(file);
+    });
+    if (file.type === 'image/gif' && file.size * 1.37 < M.MAX_IMAGE_CHARS) return read();
+    const bitmap = await createImageBitmap(file);
+    let scale = Math.min(1, max.w / bitmap.width, max.h / bitmap.height);
+    for (let i = 0; i < 6; i++) {
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const url = canvas.toDataURL('image/webp', 0.86);
+      if (url.length <= M.MAX_IMAGE_CHARS && url.startsWith('data:image/webp')) return url;
+      if (url.length <= M.MAX_IMAGE_CHARS) return canvas.toDataURL('image/png');
+      scale *= 0.75;
+    }
+    throw new Error(t('discord.imageTooBig'));
+  }
+
+  function imageThumb(opts) {
+    const img = opts.image ? h('img', { src: opts.image, alt: '' }) : h('span', { class: 'dc-empty' }, opts.empty);
+    const pick = h('button', {
+      class: `dc-thumb ${opts.cls}`, type: 'button', style: `--pc:${opts.color}`, title: t('discord.pick'),
+      'aria-label': `${opts.label} ${t('discord.pick')}`, onclick: () => pickImage(opts.max, opts.apply)
+    }, img);
+    const clear = opts.image ? h('button', {
+      class: 'dc-clear', type: 'button', title: t('discord.clear'), 'aria-label': `${opts.label} ${t('discord.clear')}`,
+      onclick: () => { opts.apply(''); }
+    }, '×') : null;
+    return h('div', { class: 'dc-media' }, h('span', { class: 'dc-media-label' }, opts.label), h('div', { class: 'dc-thumb-wrap' }, pick, clear));
+  }
+
+  function discordRow(p, shape) {
+    const d = p.discord;
+    const idInput = h('input', {
+      class: 'text-input', type: app.prefs.mask ? 'password' : 'text', value: d.userId, spellcheck: 'false', autocomplete: 'off', inputmode: 'numeric',
+      placeholder: t('discord.userId'), 'aria-label': `${p.slot} ${t('discord.userId')}`
+    });
+    idInput.addEventListener('change', () => {
+      const id = M.parseUserId(idInput.value);
+      idInput.classList.toggle('is-bad', id === null);
+      if (id === null) { toast(t('discord.userBad'), 'warning'); return; }
+      d.userId = id;
+      idInput.value = id;
+      changed(false);
+    });
+    const set = fn => value => { fn(value); changed(true); };
+    const face = imageThumb({
+      cls: `shape-${shape}`, color: p.color, image: d.face, label: t('discord.face'), empty: t('discord.avatar'),
+      max: { w: 320, h: 320 }, apply: set(v => { d.face = v; })
+    });
+    const pr = d.portrait;
+    const modes = h('div', { class: 'segment-group compact-seg', role: 'group', 'aria-label': `${p.slot} ${t('discord.portrait')}` },
+      M.PORTRAIT_MODES.map(id => h('button', {
+        class: `segment${pr.mode === id ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(pr.mode === id),
+        onclick: () => { pr.mode = id; changed(true); }
+      }, t(`discord.portraitModes.${id}`))));
+    let body = null;
+    if (pr.mode === 'images') {
+      const max = { w: 900, h: 1200 };
+      body = h('div', { class: 'dc-portraits' },
+        imageThumb({ cls: 'shape-portrait', color: p.color, image: pr.talk, label: t('discord.talk'), empty: t('discord.avatar'), max, apply: set(v => { pr.talk = v; }) }),
+        imageThumb({ cls: 'shape-portrait', color: p.color, image: pr.idle, label: t('discord.idle'), empty: t('discord.sameAsTalk'), max, apply: set(v => { pr.idle = v; }) }));
+    } else if (pr.mode === 'url') {
+      const urlInput = h('input', { class: 'text-input', type: 'url', value: pr.url, spellcheck: 'false', autocomplete: 'off', placeholder: t('discord.urlPh'), 'aria-label': `${p.slot} ${t('discord.url')}` });
+      urlInput.addEventListener('change', () => {
+        const url = M.parsePortraitUrl(urlInput.value);
+        urlInput.classList.toggle('is-bad', url === null);
+        if (url === null) { toast(t('err.url_portrait'), 'warning'); return; }
+        pr.url = url;
+        changed(false);
+      });
+      body = urlInput;
+    }
+    return h('div', { class: 'dc-pc', style: `--pc:${p.color}` },
+      h('div', { class: 'dc-head' }, h('span', { class: 'pc-slot', style: `--pc:${p.color}` }, p.slot), h('b', { class: 'dc-name' }, p.name || ''), idInput),
+      h('div', { class: 'dc-body' }, face,
+        h('div', { class: 'dc-portrait' }, h('span', { class: 'dc-media-label' }, t('discord.portrait')), modes, body)));
   }
 
   function renderOverlayControls() {
@@ -651,7 +799,7 @@
 
   /* ================= 3. 映すものと配置 ================= */
 
-  const KIND_COLORS = { board: '#4f8fd9', boardMessage: '#d0627a', message: '#3aa57a', overlay: '#c28a2e' };
+  const KIND_COLORS = { board: '#4f8fd9', boardMessage: '#d0627a', message: '#3aa57a', face: '#d98ac0', portrait: '#8a7ad8', overlay: '#c28a2e' };
 
   // タブの数が変わったら、チャット欄の位置だけひな形に戻す（ほかの配置はそのまま）
   function dropChatRects() {
@@ -749,7 +897,7 @@
 
   function boxColor(item) {
     const p = app.project.participants[item.slot];
-    return item.kind === 'status' && p ? p.color : KIND_COLORS[item.kind];
+    return M.SCENE_KINDS[item.kind].perPc && p ? p.color : KIND_COLORS[item.kind];
   }
 
   function tabLabel(tab) {
@@ -758,9 +906,10 @@
 
   function itemLabel(item) {
     if (item.kind === 'message') return t('scene.chat.panelLabel', { tab: tabLabel(item.tab) });
-    if (item.kind !== 'status') return t(`scene.kinds.${item.kind}`);
+    if (!M.SCENE_KINDS[item.kind].perPc) return t(`scene.kinds.${item.kind}`);
     const p = app.project.participants[item.slot];
-    return t('scene.statusLabel', { pc: p && p.name ? `${p.slot} ${p.name}` : `PC${item.slot + 1}` });
+    const pc = p && p.name ? `${p.slot} ${p.name}` : `PC${item.slot + 1}`;
+    return item.kind === 'status' ? t('scene.statusLabel', { pc }) : `${t(`scene.kinds.${item.kind}`)} ${pc}`;
   }
 
   function renderScene() {
@@ -786,6 +935,14 @@
       }, t(`scene.chat.modes.${id}`)));
     });
     els.chatSecretField.hidden = scene.chat.mode !== 'secret';
+    $('chatStyleBox').hidden = !scene.on.message;
+    els.chatStyle.textContent = '';
+    M.CHAT_STYLES.forEach(id => els.chatStyle.appendChild(h('button', {
+      class: `segment${scene.chat.style === id ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(scene.chat.style === id),
+      onclick: () => { scene.chat.style = id; changed(true); }
+    }, t(`scene.chat.styles.${id}`))));
+    els.chatFadeField.hidden = scene.chat.style !== 'fade';
+    if (document.activeElement !== els.chatFadeSec) els.chatFadeSec.value = String(scene.chat.fadeSec);
     if (document.activeElement !== els.chatSecret) els.chatSecret.value = scene.chat.secret.join(', ');
     els.scenePreset.textContent = '';
     M.SCENE_PRESETS.forEach(id => {
@@ -812,7 +969,8 @@
     stage.textContent = '';
     M.sceneItems(app.project).forEach(item => {
       const r = M.sceneRect(app.project, item.key);
-      const cls = `stage-box kind-${item.kind}${item.locked ? ' is-locked' : ''}${item.key === app.sel ? ' is-selected' : ''}`;
+      const shape = item.kind === 'face' ? ` shape-${app.project.discord.shape}` : '';
+      const cls = `stage-box kind-${item.kind}${shape}${item.locked ? ' is-locked' : ''}${item.key === app.sel ? ' is-selected' : ''}`;
       const box = h('div', {
         class: cls, tabindex: '0', role: 'group', 'aria-label': `${itemLabel(item)} ${r.x},${r.y} ${r.w}×${r.h}`,
         'data-key': item.key, style: `--box:${boxColor(item)}`
@@ -977,6 +1135,11 @@
     };
     // ステータスもルームのURLを開いてCSSで切り出すので、URLはルームのひな形にする
     if (spec.kind === 'status') { entry.role = 'custom'; entry.url = 'https://ccfolia.com/rooms/{roomId}'; }
+    // 顔・立ち絵：StreamKitのものはURLごと入れる。Reactiveなど貼ったURLのものは一覧に入れない
+    if (kind.discord) {
+      if (!/^https:\/\/streamkit\.discord\.com\//.test(spec.url)) return;
+      entry.url = spec.url;
+    }
     const list = app.project.sources;
     const index = list.findIndex(s => s.inputName.trim() === spec.inputName);
     if (index >= 0) list[index] = Object.assign({}, list[index], entry);
@@ -1401,6 +1564,30 @@
     });
     els.roomInput.addEventListener('change', () => { if (els.roomInput.dataset.bad !== '1') els.roomInput.value = app.project.ccfolia.roomId; });
     els.roomReveal.addEventListener('click', () => { app.revealRoom = !app.revealRoom; renderSession(); });
+    els.tabRoom.addEventListener('click', () => setPanel('room'));
+    els.tabDiscord.addEventListener('click', () => setPanel('discord'));
+    els.voiceInput.addEventListener('input', () => {
+      const ids = M.parseVoiceUrl(els.voiceInput.value);
+      els.voiceInput.dataset.bad = ids === null ? '1' : '';
+      els.voiceInput.classList.toggle('is-bad', ids === null);
+      if (ids) Object.assign(app.project.discord, ids);
+      changed(false);
+      renderVoice();
+    });
+    els.voiceInput.addEventListener('change', () => { if (els.voiceInput.dataset.bad !== '1') renderVoice(); });
+    els.imagePick.addEventListener('change', async () => {
+      const file = els.imagePick.files && els.imagePick.files[0];
+      const pick = ui.pick;
+      ui.pick = null;
+      if (!file || !pick) return;
+      try { pick.apply(await shrinkImage(file, pick.max)); } catch (error) { toast(errorText(error), 'warning'); }
+    });
+    els.chatFadeSec.addEventListener('change', () => {
+      const sec = Math.round(Number(els.chatFadeSec.value));
+      if (Number.isFinite(sec) && sec >= 3 && sec <= 600) app.project.scene.chat.fadeSec = sec;
+      els.chatFadeSec.value = String(app.project.scene.chat.fadeSec);
+      changed(false);
+    });
     els.addPcBtn.addEventListener('click', () => {
       if (app.project.participants.length >= M.MAX_PCS) return;
       app.project.participants.push(M.defaultParticipant(app.project.participants.length));
