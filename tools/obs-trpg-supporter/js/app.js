@@ -9,7 +9,7 @@
   const { ObsClient, isLocalAddress } = window.OTS_OBS;
   const CSSLIB = window.OTS_CCFOLIA_CSS;
 
-  const VERSION = 'v0.32';
+  const VERSION = 'v0.33';
   const STORAGE_KEY = 'obsTrpgSupporter.v1';
   const PREFS_KEY = 'obsTrpgSupporter.prefs';
   const LANG_KEY = 'obsTrpgSupporterLang';
@@ -101,7 +101,6 @@
     scenePreset: $('scenePreset'),
     sceneStage: $('sceneStage'),
     sceneReset: $('sceneReset'),
-    sceneAudio: $('sceneAudio'),
     cssNote: $('cssNote'),
     sceneName: $('sceneName'),
     scenePlanBtn: $('scenePlanBtn'),
@@ -883,15 +882,6 @@
       row.appendChild(h('span', { class: 'stage-tools-hint' }, t('scene.tools.hint')));
     }
     box.appendChild(row);
-    const hidden = items.filter(item => item.hidden);
-    if (hidden.length) {
-      box.appendChild(h('div', { class: 'stage-tools-row is-hidden-list' },
-        h('span', { class: 'row-label' }, t('scene.tools.removed')),
-        hidden.map(item => h('button', {
-          class: 'hidden-chip', type: 'button', style: `--box:${boxColor(item)}`, title: t('scene.tools.restore'),
-          onclick: () => showItem(item.key)
-        }, itemLabel(item), h('span', { 'aria-hidden': 'true' }, ' ↺')))));
-    }
   }
 
   // ボタン用の小さな線のアイコン（SVG）
@@ -967,11 +957,7 @@
         onclick: () => { scene.preset = id; scene.rects = {}; M.applyPresetPcs(app.project, id); changed(true); }
       }, t(`scene.presets.${id}`)));
     });
-    els.sceneReset.disabled = !Object.keys(scene.rects).length;
-    els.sceneAudio.textContent = '';
-    M.sceneItems(app.project).filter(item => M.SCENE_KINDS[item.kind].ccfolia).forEach(item => els.sceneAudio.appendChild(h('option', { value: item.key }, itemLabel(item))));
-    els.sceneAudio.appendChild(h('option', { value: 'none' }, t('build.muted')));
-    els.sceneAudio.value = M.sceneAudioKey(app.project);
+    els.sceneReset.disabled = !Object.keys(scene.rects).length && !(scene.hidden || []).length;
     els.cssNote.textContent = CSSLIB.verified ? t('scene.cssOk', { ver: CSSLIB.checkedWith }) : t('scene.cssPending');
     els.cssNote.dataset.kind = CSSLIB.verified ? 'ok' : 'warn';
     if (document.activeElement !== els.sceneName) els.sceneName.value = scene.name;
@@ -1624,13 +1610,19 @@
       changed(true);
     }));
 
-    els.sceneReset.addEventListener('click', () => { app.project.scene.rects = {}; changed(true); });
+    // ひな形の配置に戻す。消した枠も戻す（ひな形の人数より多いPCはまた消したものにする）
+    els.sceneReset.addEventListener('click', () => {
+      const scene = app.project.scene;
+      scene.rects = {};
+      scene.hidden = [];
+      M.applyPresetPcs(app.project, M.resolvePreset(app.project, scene.preset) === scene.preset ? scene.preset : '');
+      changed(true);
+    });
     els.chatSecret.addEventListener('change', () => {
       app.project.scene.chat.secret = els.chatSecret.value.split(/[,、，]/).map(v => v.trim().slice(0, 40)).filter(Boolean).slice(0, M.MAX_SECRET_TABS);
       dropChatRects();
       changed(true);
     });
-    els.sceneAudio.addEventListener('change', () => { app.project.scene.audio = els.sceneAudio.value; changed(false); });
     els.sceneName.addEventListener('input', () => { app.project.scene.name = els.sceneName.value.slice(0, 120); changed(false); });
     els.scenePlanBtn.addEventListener('click', sceneCheck);
     els.sceneBuildBtn.addEventListener('click', sceneBuild);

@@ -511,10 +511,10 @@
     const statusKeys = project.participants.map((p, i) => `status:${i}`);
     const tabKeys = chatTabs(project).map((tab, i) => `message:${i}`);
     if (preset === 'boardFull') {
-      // 盤面を画面いっぱいに。盤面メッセージは下の中央、チャットは左下、ステータスは右上に重ねる
+      // 盤面を画面いっぱいに。下の帯に、左からチャット（メイン）・盤面メッセージ・雑談を重ねる。ステータスは右上
       rects.board = { x: 0, y: 0, w: 1920, h: 1080 };
-      rects.boardMessage = { x: 560, y: 860, w: 800, h: 180 };
-      splitInto(rects, tabKeys, hidden, { x: 40, y: 600, w: 480, h: 440 }, 10);
+      rects.boardMessage = { x: 560, y: 840, w: 800, h: 200 };
+      bandTabs(project, rects, tabKeys, hidden, { x: 40, y: 800, w: 460, h: 240 }, { x: 1420, y: 800, w: 460, h: 240 });
       stackStatus(rects, statusKeys, hidden, 1560, 680, 320, 12);
     } else if (preset === 'typeC') {
       // 3人・左上に盤面：下の帯に、左からチャット（メイン）・盤面メッセージ・ほかのタブ（雑談など）。
@@ -723,9 +723,9 @@
   }
 
   // 音を出すソースの候補（オンのココフォリアのソースだけ）。どれもなければ 'none'
-  function sceneAudioKey(project) {
-    const keys = sceneItems(project).filter(item => SCENE_KINDS[item.kind].ccfolia).map(item => item.key);
-    return keys.includes(project.scene.audio) ? project.scene.audio : project.scene.audio === 'none' ? 'none' : keys[0] || 'none';
+  // v0.33 から、ココフォリアのソースはどれもミュートで固定（音はOBSやDiscordで別に流す）
+  function sceneAudioKey() {
+    return 'none';
   }
 
   // シーンに置くブラウザソース1件の中身。cssLib は ccfolia-css.js（OTS_CCFOLIA_CSS）
