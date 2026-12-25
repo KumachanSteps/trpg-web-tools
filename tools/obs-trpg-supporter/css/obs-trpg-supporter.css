@@ -1099,3 +1099,5 @@ body.is-dark .info-pop { background: #162132; box-shadow: 0 14px 34px rgba(0, 0,
 .stage-tools-row .stage-sel-name { max-width: 11em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
 .stage-tools-row .num-input { width: 52px; padding: 3px 6px; }
 .stage-tools-row .fade-field { gap: 4px; font-size: 0.74rem; }
+
+.stage-tools { grid-template-rows: 34px; }
