@@ -254,8 +254,10 @@
     overlay: { role: 'overlay', input: 'Overlay', ccfolia: false }
   };
   const SCENE_KIND_IDS = Object.keys(SCENE_KINDS);
-  // auto = PLの人数で型A／型Bを選ぶ。typeA = 中央に盤面＋下の帯（PL3〜5向け）、typeB = 左上に盤面＋右に立ち絵（PL1〜2向け）
-  const SCENE_PRESETS = ['auto', 'typeA', 'typeB', 'boardFull'];
+  // auto = PLの人数で選ぶ（2人以下→typeB、3人→typeC、4人以上→typeA）。
+  // typeB = 2人・左上に盤面、typeD = 2人・中央に盤面（下に盤面メッセージとステータス、ステータスの横にPLの顔）、
+  // typeC = 3人・左上に盤面（下にチャット・盤面メッセージ・雑談、右にステータスと立ち絵）、typeA = 4人以上・中央に盤面
+  const SCENE_PRESETS = ['auto', 'typeB', 'typeD', 'typeC', 'typeA', 'boardFull'];
   const OLD_PRESETS = { boardLarge: 'auto', chatBottom: 'typeA' };
   const SNAP = 20;
   // チャット欄に出すタブ。mainInfo: メイン＋情報、mainInfoTalk: ＋雑談、secret: ＋HOごとの秘匿タブ
@@ -378,7 +380,7 @@
     if (preset !== 'auto') return preset;
     const hidden = project.scene.hidden || [];
     const shown = project.participants.filter((p, i) => !hidden.includes(`status:${i}`)).length;
-    return shown <= 2 ? 'typeB' : 'typeA';
+    return shown <= 2 ? 'typeB' : shown === 3 ? 'typeC' : 'typeA';
   }
 
   // 枠の中に、いくつかの枠を縦（または横）に等分して並べる。消したものは数えず、戻したときのために先頭の位置に置く
@@ -420,6 +422,34 @@
       rects.boardMessage = { x: 560, y: 860, w: 800, h: 180 };
       splitInto(rects, tabKeys, hidden, { x: 40, y: 600, w: 480, h: 440 }, 10);
       stackStatus(rects, statusKeys, hidden, 1560, 680, 320, 12);
+    } else if (preset === 'typeC') {
+      // 3人・左上に盤面：下の帯に、左からチャット（メイン）・盤面メッセージ・ほかのタブ（雑談など）。
+      // 右の列はPCごとに1段ずつ、立ち絵の場所を空けてステータスを段の下に置く。基本情報は余白にオーバーレイで
+      rects.board = { x: 40, y: 40, w: 1380, h: 776 };
+      rects.boardMessage = { x: 440, y: 856, w: 620, h: 204 };
+      const shownTabs = tabKeys.filter(k => !hidden.includes(k));
+      const first = shownTabs[0] || tabKeys[0];
+      if (first) rects[first] = { x: 20, y: 836, w: 400, h: 224 };
+      const rest = tabKeys.filter(k => k !== first);
+      if (rest.length) splitInto(rects, rest, hidden, { x: 1080, y: 836, w: 380, h: 224 }, 8, true);
+      const shownPcs = statusKeys.filter(k => !hidden.includes(k));
+      const slot = Math.floor(1040 / Math.max(shownPcs.length, 1));
+      statusKeys.forEach(k => {
+        const i = Math.max(shownPcs.indexOf(k), 0);
+        rects[k] = { x: 1560, y: 20 + slot * (i + 1) - 84, w: 340, h: 68 };
+      });
+    } else if (preset === 'typeD') {
+      // 2人・中央に盤面：左右の端は立ち絵、下に盤面メッセージとステータス2人分。
+      // ステータスの左はPLの顔の場所（Discordのオーバーレイで話すと光らせる）なので空けておく
+      rects.board = { x: 370, y: 110, w: 1180, h: 664 };
+      rects.boardMessage = { x: 140, y: 820, w: 800, h: 230 };
+      splitInto(rects, tabKeys, hidden, { x: 20, y: 110, w: 330, h: 664 }, 10, true);
+      const shownPcs = statusKeys.filter(k => !hidden.includes(k));
+      statusKeys.forEach(k => {
+        const i = Math.max(shownPcs.indexOf(k), 0);
+        // 3人目以降は2列の下に詰める
+        rects[k] = { x: 1110 + (i % 2) * 460, y: 900 + Math.floor(i / 2) * 80, w: 320, h: 64 };
+      });
     } else if (preset === 'typeB') {
       // 型B（PL1〜2）：盤面を左上に、その下に盤面メッセージを大きく。右側は立ち絵の場所、ステータスは右下に大きく
       rects.board = { x: 60, y: 60, w: 1200, h: 675 };
