@@ -118,7 +118,73 @@
   /* ---------- 初期データ ---------- */
 
   function defaultParticipant(index) {
-    return { slot: `PC${index + 1}`, name: '', characterId: '', color: PC_COLORS[index % PC_COLORS.length] };
+    return { slot: `PC${index + 1}`, name: '', characterId: '', color: PC_COLORS[index % PC_COLORS.length], discord: defaultPcDiscord() };
+  }
+
+  /* ---------- Discord（v0.29）----------
+   * 顔アイコン（face）と立ち絵（portrait）は、Discord StreamKit の音声ウィジェットを1人分だけ残すCSSで作る。
+   * face.image / portrait.talk / portrait.idle は、選んだ画像を縮めた data: URL（空ならDiscordのアイコン）。
+   * portrait.mode: none（置かない）/ images（話す・黙るの2枚をStreamKitで切り替え）/ url（Reactiveなど、URLをそのまま使う） */
+  const FACE_SHAPES = ['circle', 'square', 'rect'];
+  const PORTRAIT_MODES = ['none', 'images', 'url'];
+  const MAX_IMAGE_CHARS = 600000;
+
+  function defaultPcDiscord() {
+    return { userId: '', face: '', portrait: { mode: 'none', talk: '', idle: '', url: '' } };
+  }
+
+  function defaultDiscord() {
+    return { guildId: '', channelId: '', shape: 'circle' };
+  }
+
+  const isSnowflake = v => /^\d{15,21}$/.test(String(v || ''));
+  const cleanImage = v => (typeof v === 'string' && /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v) && v.length <= MAX_IMAGE_CHARS ? v : '');
+
+  // StreamKitの音声ウィジェットのURL（または「サーバーID/チャンネルID」）から2つのIDを取り出す
+  function parseVoiceUrl(input) {
+    const text = String(input || '').trim();
+    if (!text) return { guildId: '', channelId: '' };
+    const m = text.match(/overlay\/voice\/(\d{15,21})\/(\d{15,21})/) || text.match(/^(\d{15,21})\s*[/ ,]\s*(\d{15,21})$/);
+    return m ? { guildId: m[1], channelId: m[2] } : null;
+  }
+
+  function parseUserId(input) {
+    const text = String(input || '').trim();
+    if (!text) return '';
+    const m = text.match(/(?:users|avatars)\/(\d{15,21})/);
+    if (m) return m[1];
+    return isSnowflake(text) ? text : null;
+  }
+
+  // 立ち絵のURL（Reactiveなど）。https だけ
+  function parsePortraitUrl(input) {
+    const text = String(input || '').trim();
+    if (!text) return '';
+    try {
+      const u = new URL(text);
+      if (u.protocol !== 'https:' || u.username || u.password) return null;
+      return u.toString().slice(0, 2048);
+    } catch (error) { return null; }
+  }
+
+  function normalizePcDiscord(raw) {
+    const out = defaultPcDiscord();
+    if (!raw || typeof raw !== 'object') return out;
+    out.userId = parseUserId(raw.userId) || '';
+    out.face = cleanImage(raw.face);
+    const pr = raw.portrait && typeof raw.portrait === 'object' ? raw.portrait : {};
+    out.portrait.mode = PORTRAIT_MODES.includes(pr.mode) ? pr.mode : 'none';
+    out.portrait.talk = cleanImage(pr.talk);
+    out.portrait.idle = cleanImage(pr.idle);
+    out.portrait.url = parsePortraitUrl(pr.url) || '';
+    return out;
+  }
+
+  function voiceWidgetUrl(project) {
+    const d = project.discord;
+    if (!isSnowflake(d.guildId) || !isSnowflake(d.channelId)) throw codeError('need_voice');
+    const q = 'icon=true&online=true&logo=white&text_color=%23ffffff&text_size=14&text_outline_color=%23000000&text_outline_size=0&text_shadow_color=%23000000&text_shadow_size=0&bg_color=%231e2124&bg_opacity=0&bg_shadow_color=%23000000&bg_shadow_size=0&invite_code=&limit_speaking=false&small_avatars=false&hide_names=true&fade_chat=0';
+    return `https://streamkit.discord.com/overlay/voice/${d.guildId}/${d.channelId}?${q}`;
   }
 
   function defaultSources() {
@@ -139,7 +205,8 @@
       participants: [defaultParticipant(0), defaultParticipant(1), defaultParticipant(2)],
       overlay: { layout: 'scene', theme: 'noir', accent: '', title: '', subtitle: '', scene: '', message: '', resume: '', plates: true },
       sources: defaultSources(),
-      scene: defaultScene()
+      scene: defaultScene(),
+      discord: defaultDiscord()
     };
   }
 
@@ -169,7 +236,8 @@
         slot: `PC${i + 1}`,
         name: str(p && (p.name != null ? p.name : p.displayName), 60),
         characterId: parseCharacterId(p && (p.characterId != null ? p.characterId : p.ccfoliaCharacterId)) || '',
-        color: isHex(p && (p.color || p.themeColor)) ? (p.color || p.themeColor) : PC_COLORS[i % PC_COLORS.length]
+        color: isHex(p && (p.color || p.themeColor)) ? (p.color || p.themeColor) : PC_COLORS[i % PC_COLORS.length],
+        discord: normalizePcDiscord(p && p.discord)
       }));
     }
     if (raw.overlay && typeof raw.overlay === 'object') {
@@ -188,6 +256,11 @@
     }
     if (Array.isArray(raw.sources)) out.sources = raw.sources.slice(0, 40).map(sanitizeSource);
     out.scene = normalizeScene(raw.scene);
+    if (raw.discord && typeof raw.discord === 'object') {
+      out.discord.guildId = isSnowflake(raw.discord.guildId) ? String(raw.discord.guildId) : '';
+      out.discord.channelId = isSnowflake(raw.discord.channelId) ? String(raw.discord.channelId) : '';
+      out.discord.shape = FACE_SHAPES.includes(raw.discord.shape) ? raw.discord.shape : 'circle';
+    }
     return out;
   }
 
@@ -251,6 +324,8 @@
     boardMessage: { role: 'board', input: 'Board Message', ccfolia: true },
     message: { role: 'message', input: 'Chat', ccfolia: true, perTab: true },
     status: { role: 'status', input: 'Status', ccfolia: true, perPc: true },
+    face: { role: 'discord', input: 'Face', ccfolia: false, perPc: true, discord: true },
+    portrait: { role: 'discord', input: 'Portrait', ccfolia: false, perPc: true, discord: true },
     overlay: { role: 'overlay', input: 'Overlay', ccfolia: false }
   };
   const SCENE_KIND_IDS = Object.keys(SCENE_KINDS);
@@ -263,12 +338,14 @@
   // チャット欄に出すタブ。mainInfo: メイン＋情報、mainInfoTalk: ＋雑談、secret: ＋HOごとの秘匿タブ
   const CHAT_MODES = ['mainInfo', 'mainInfoTalk', 'secret'];
   const MAX_SECRET_TABS = 6;
+  // チャット欄の出方。fixed: 履歴を出したまま、fade: 発言から fadeSec 秒で消える
+  const CHAT_STYLES = ['fixed', 'fade'];
 
   function defaultScene() {
     return {
       name: `${SOURCE_PREFIX}Main`, preset: 'auto', audio: 'board',
-      on: { board: true, boardMessage: true, message: true, status: true, overlay: false },
-      chat: { mode: 'mainInfo', secret: [] },
+      on: { board: true, boardMessage: true, message: true, status: true, face: false, portrait: false, overlay: false },
+      chat: { mode: 'mainInfo', secret: [], style: 'fixed', fadeSec: 20 },
       rects: {},
       // プレビューで消したもの・動かないようにしたもの・重なり順（下→上）。どれも rects と同じキー
       hidden: [], locked: [], order: []
@@ -301,7 +378,7 @@
     return { x: Math.min(Math.max(r.x, 0), CANVAS.w - w), y: Math.min(Math.max(r.y, 0), CANVAS.h - h), w, h };
   }
 
-  const SCENE_KEY = /^(board|boardMessage|overlay|status:\d|message:\d)$/;
+  const SCENE_KEY = /^(board|boardMessage|overlay|status:\d|message:\d|face:\d|portrait:\d)$/;
 
   function normalizeScene(raw) {
     const base = defaultScene();
@@ -313,10 +390,13 @@
     if (raw.on && typeof raw.on === 'object') SCENE_KIND_IDS.forEach(k => { if (k in raw.on) base.on[k] = Boolean(raw.on[k]); });
     if (raw.chat && typeof raw.chat === 'object') {
       if (CHAT_MODES.includes(raw.chat.mode)) base.chat.mode = raw.chat.mode;
+      if (CHAT_STYLES.includes(raw.chat.style)) base.chat.style = raw.chat.style;
+      const sec = Math.round(Number(raw.chat.fadeSec));
+      if (Number.isFinite(sec) && sec >= 3 && sec <= 600) base.chat.fadeSec = sec;
       if (Array.isArray(raw.chat.secret)) base.chat.secret = raw.chat.secret.slice(0, MAX_SECRET_TABS).map(v => str(String(v).trim(), 40)).filter(Boolean);
     }
     if (raw.rects && typeof raw.rects === 'object') {
-      Object.keys(raw.rects).slice(0, 20).forEach(key => {
+      Object.keys(raw.rects).slice(0, 40).forEach(key => {
         const r = cleanRect(raw.rects[key]);
         if (r && SCENE_KEY.test(key)) base.rects[key] = r;
       });
@@ -333,7 +413,10 @@
     const on = scene.on;
     const items = [];
     if (on.board) items.push({ key: 'board', kind: 'board', slot: 0 });
+    // 立ち絵は盤面のすぐ上（ステータス・顔・チャットが立ち絵の上に重なるように）。「置かない」のPCは出さない
+    if (on.portrait) project.participants.forEach((p, i) => { if (p.discord.portrait.mode !== 'none') items.push({ key: `portrait:${i}`, kind: 'portrait', slot: i }); });
     if (on.status) project.participants.forEach((p, i) => items.push({ key: `status:${i}`, kind: 'status', slot: i }));
+    if (on.face) project.participants.forEach((p, i) => items.push({ key: `face:${i}`, kind: 'face', slot: i }));
     if (on.message) chatTabs(project).forEach((tab, i) => items.push({ key: `message:${i}`, kind: 'message', slot: i, tab }));
     if (on.boardMessage) items.push({ key: 'boardMessage', kind: 'boardMessage', slot: 0 });
     // 重なり順を決めたものはその順に。決めていないもの（あとで増えたPCなど）はその上に、ひな形の順で
@@ -483,9 +566,62 @@
       stackStatus(rects, sideR, [], 1600, 780, 300, 16);
       statusKeys.filter(k => hidden.includes(k)).forEach(k => { rects[k] = { x: 20, y: 700, w: 300, h: 60 }; });
     }
+    placePortraits(project, preset, rects, hidden, statusKeys);
+    placeFaces(project, rects, hidden, statusKeys, tabKeys);
     rects.overlay = { x: 0, y: 0, w: 1920, h: 1080 };
     Object.keys(rects).forEach(k => { rects[k] = clampRect(rects[k]); });
     return rects;
+  }
+
+  const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+  // 顔アイコンは、ステータスの左に下端をそろえて置く。はみ出す・盤面やチャットに重なるときは、ステータスを右に詰めて場所を作る
+  function placeFaces(project, rects, hidden, statusKeys, tabKeys) {
+    const on = project.scene.on;
+    const shape = project.discord.shape;
+    const blockers = [];
+    if (on.board && !hidden.includes('board')) blockers.push(rects.board);
+    if (on.boardMessage && !hidden.includes('boardMessage')) blockers.push(rects.boardMessage);
+    if (on.message) tabKeys.forEach(k => { if (!hidden.includes(k) && rects[k]) blockers.push(rects[k]); });
+    statusKeys.forEach((key, i) => {
+      const st = rects[key];
+      if (!st) return;
+      const size = Math.min(128, st.h + 12);
+      const w = shape === 'rect' ? Math.round(size * 0.75) : size;
+      const face = { x: st.x - w - 8, y: st.y + st.h - size, w, h: size };
+      if (on.face && !hidden.includes(`face:${i}`) && !hidden.includes(key) && (face.x < 0 || blockers.some(b => overlaps(face, b)))) {
+        face.x = st.x;
+        rects[key] = { x: st.x + w + 8, y: st.y, w: Math.max(SNAP * 2, st.w - w - 8), h: st.h };
+      }
+      rects[`face:${i}`] = face;
+    });
+  }
+
+  // 立ち絵の場所。ひな形ごとに空けてある所へ、映すPCの分だけ並べる
+  function placePortraits(project, preset, rects, hidden, statusKeys) {
+    const keys = project.participants.map((p, i) => `portrait:${i}`);
+    const shown = keys.filter(k => !hidden.includes(k));
+    const sides = (left, right) => {
+      splitInto(rects, shown.filter((k, i) => i % 2 === 0), [], left, 10, true);
+      splitInto(rects, shown.filter((k, i) => i % 2 === 1), [], right, 10, true);
+    };
+    if (preset === 'typeC') {
+      // 3人 左上：右の列の、各PCの段（ステータスの上）
+      keys.forEach((k, i) => {
+        const st = rects[statusKeys[i]];
+        const slot = Math.floor(1040 / Math.max(statusKeys.filter(sk => !hidden.includes(sk)).length, 1));
+        rects[k] = st ? { x: 1440, y: Math.max(0, st.y + st.h - slot + 16), w: 470, h: slot - 16 } : { x: 1440, y: 20, w: 470, h: 320 };
+      });
+    } else if (preset === 'typeD') {
+      sides({ x: 0, y: 40, w: 360, h: 1040 }, { x: 1560, y: 40, w: 360, h: 1040 });
+    } else if (preset === 'typeA') {
+      sides({ x: 0, y: 40, w: 330, h: 720 }, { x: 1590, y: 40, w: 330, h: 720 });
+    } else if (preset === 'typeB') {
+      splitInto(rects, shown, [], { x: 1290, y: 40, w: 610, h: 720 }, 10);
+    } else {
+      splitInto(rects, shown, [], { x: 1200, y: 300, w: 700, h: 780 }, 10);
+    }
+    keys.filter(k => !rects[k]).forEach(k => { rects[k] = { x: 1440, y: 40, w: 440, h: 700 }; });
   }
 
   function sceneRect(project, key) {
@@ -509,6 +645,7 @@
   function sceneSourceSpec(project, item, cssLib, overlayBase) {
     const kind = SCENE_KINDS[item.kind];
     const spec = { key: item.key, kind: item.kind, slot: item.slot, inputName: sceneInputName(project, item), rect: sceneRect(project, item.key) };
+    if (kind.discord) return Object.assign(spec, discordSourceSpec(project, item, spec.rect));
     if (!kind.ccfolia) {
       return Object.assign(spec, { url: checkUrl(overlayUrl(project, overlayBase), 'overlay', overlayBase), css: OBS_DEFAULT_CSS, width: CANVAS.w, height: CANVAS.h, crop: null, audio: false });
     }
@@ -518,12 +655,32 @@
     const page = lib.page === 'rect' ? { w: Math.max(320, spec.rect.w), h: Math.max(120, spec.rect.h) } : lib.page;
     return Object.assign(spec, {
       url,
-      css: cssLib.cssFor(item.kind, item.slot + 1, { boardMessage: Boolean(project.scene.on.boardMessage) }),
+      css: cssLib.cssFor(item.kind, item.slot + 1, { boardMessage: Boolean(project.scene.on.boardMessage), chat: project.scene.chat }),
       width: page.w,
       height: page.h,
       crop: lib.crop || null,
       audio: sceneAudioKey(project) === item.key
     });
+  }
+
+  // 顔アイコン・立ち絵のソース。StreamKit（DiscordのCSSは discord-css.js の OTS_DISCORD_CSS）か、貼ったURLそのまま
+  function discordSourceSpec(project, item, rect) {
+    const p = project.participants[item.slot];
+    const d = p.discord;
+    // 顔アイコンは小さいので、2倍の大きさで描いて縮める（ぼやけないように）
+    const k = item.kind === 'face' ? 2 : 1;
+    const size = { width: Math.min(2048, Math.max(64, rect.w * k)), height: Math.min(2048, Math.max(64, rect.h * k)), crop: null, audio: false };
+    if (item.kind === 'portrait' && d.portrait.mode === 'url') {
+      if (!d.portrait.url) throw codeError('need_portrait_url');
+      return Object.assign(size, { url: checkUrl(d.portrait.url, 'portrait'), css: OBS_DEFAULT_CSS });
+    }
+    if (!d.userId) throw codeError('need_user');
+    const lib = global.OTS_DISCORD_CSS;
+    const url = checkUrl(voiceWidgetUrl(project), 'discord');
+    const css = item.kind === 'face'
+      ? lib.faceCss({ userId: d.userId, image: d.face, shape: project.discord.shape, color: p.color })
+      : lib.portraitCss({ userId: d.userId, talk: d.portrait.talk, idle: d.portrait.idle || d.portrait.talk });
+    return Object.assign(size, { url, css });
   }
 
   // OBSのシーンアイテムの位置・大きさ（基本キャンバスの大きさに合わせて縮める）
@@ -562,7 +719,7 @@
     if (o.resume) params.set('resume', o.resume);
     if (!o.plates) params.set('plates', '0');
     if (o.layout === 'scene') {
-      sceneItems(project).filter(item => item.kind !== 'overlay' && item.kind !== 'boardMessage').forEach(item => {
+      sceneItems(project).filter(item => ['board', 'message', 'status'].includes(item.kind)).forEach(item => {
         const r = sceneRect(project, item.key);
         params.append('rg', `${item.kind}.${item.slot}:${r.x},${r.y},${r.w},${r.h}`);
       });
@@ -620,6 +777,10 @@
     if (role === 'overlay') {
       const base = new URL(overlayBase || PUBLIC_OVERLAY_URL);
       if (parsed.origin !== base.origin || parsed.pathname !== base.pathname) throw codeError('url_overlay');
+      return url;
+    }
+    if (role === 'portrait') {
+      if (parsed.protocol !== 'https:') throw codeError('url_portrait');
       return url;
     }
     if (role === 'discord') {
@@ -682,7 +843,7 @@
   // ルームIDなどを伏せて表示する
   function maskUrl(url, project) {
     let out = String(url || '');
-    const secrets = [project.ccfolia.roomId].concat(project.participants.map(p => p.characterId)).filter(Boolean);
+    const secrets = [project.ccfolia.roomId, project.discord.guildId, project.discord.channelId].concat(project.participants.map(p => p.characterId)).filter(Boolean);
     secrets.forEach(secret => {
       const encoded = encodeURIComponent(secret);
       out = out.split(encoded).join('•'.repeat(Math.min(8, Math.max(4, secret.length))));
@@ -700,7 +861,8 @@
     out.exportedAt = new Date().toISOString();
     if (!includeSecrets) {
       out.ccfolia.roomId = '';
-      out.participants.forEach(p => { p.characterId = ''; });
+      out.participants.forEach(p => { p.characterId = ''; if (p.discord) { p.discord.userId = ''; p.discord.portrait.url = ''; } });
+      if (out.discord) { out.discord.guildId = ''; out.discord.channelId = ''; }
       out.sources.forEach(s => {
         if (s.role === 'discord') s.url = '';
         if (s.role === 'custom') {
@@ -785,6 +947,14 @@
     sceneInputName,
     sceneAudioKey,
     sceneSourceSpec,
-    sceneTransform
+    sceneTransform,
+    FACE_SHAPES,
+    PORTRAIT_MODES,
+    CHAT_STYLES,
+    MAX_IMAGE_CHARS,
+    parseVoiceUrl,
+    parseUserId,
+    parsePortraitUrl,
+    voiceWidgetUrl
   };
 })(typeof window !== 'undefined' ? window : globalThis);

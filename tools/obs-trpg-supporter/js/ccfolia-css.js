@@ -62,6 +62,16 @@
     'ul[role="log"] .MuiDivider-root { border-color: rgba(255, 255, 255, 0.25) !important; }'
   ]).join('\n');
 
+  // フェード型：発言（1件ずつの行）が出てから sec 秒で消える。読み込み直したときに見えている行も同じように消える
+  function fadeCss(chat) {
+    if (!chat || chat.style !== 'fade') return '';
+    const sec = Math.min(Math.max(3, Math.round(Number(chat.fadeSec)) || 20), 600);
+    return '\n' + [
+      `ul[role="log"] > div > div { animation: otsChatFade 0.8s ease-in ${sec}s forwards; }`,
+      '@keyframes otsChatFade { to { opacity: 0; } }'
+    ].join('\n');
+  }
+
   function statusCss(slot) {
     const n = Math.min(Math.max(1, Math.floor(Number(slot)) || 1), 99);
     return COMMON.concat([
@@ -74,13 +84,13 @@
   }
 
   global.OTS_CCFOLIA_CSS = {
-    version: '1.1',
+    version: '1.2',
     checkedWith: 'CCFOLIA 1.38.6 (2026-12-23)',
     verified: true,
     kinds: {
       board: { page: { w: 1920, h: 1080 }, css: boardCss },
       boardMessage: { page: 'rect', css: () => BOARD_MSG_CSS },
-      message: { page: 'rect', css: () => MESSAGE_CSS },
+      message: { page: 'rect', css: (slot, opts) => MESSAGE_CSS + fadeCss(opts && opts.chat) },
       status: { page: { w: 1920, h: 1080 }, crop: { w: 800, h: 160 }, css: statusCss }
     },
     cssFor(kind, slot, opts) {
