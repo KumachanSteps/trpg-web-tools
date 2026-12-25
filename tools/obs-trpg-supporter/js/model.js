@@ -254,7 +254,9 @@
     overlay: { role: 'overlay', input: 'Overlay', ccfolia: false }
   };
   const SCENE_KIND_IDS = Object.keys(SCENE_KINDS);
-  const SCENE_PRESETS = ['boardLarge', 'boardFull', 'chatBottom'];
+  // auto = PLの人数で型A／型Bを選ぶ。typeA = 中央に盤面＋下の帯（PL3〜5向け）、typeB = 左上に盤面＋右に立ち絵（PL1〜2向け）
+  const SCENE_PRESETS = ['auto', 'typeA', 'typeB', 'boardFull'];
+  const OLD_PRESETS = { boardLarge: 'auto', chatBottom: 'typeA' };
   const SNAP = 20;
   // チャット欄に出すタブ。mainInfo: メイン＋情報、mainInfoTalk: ＋雑談、secret: ＋HOごとの秘匿タブ
   const CHAT_MODES = ['mainInfo', 'mainInfoTalk', 'secret'];
@@ -262,7 +264,7 @@
 
   function defaultScene() {
     return {
-      name: `${SOURCE_PREFIX}Main`, preset: 'boardLarge', audio: 'board',
+      name: `${SOURCE_PREFIX}Main`, preset: 'auto', audio: 'board',
       on: { board: true, boardMessage: true, message: true, status: true, overlay: false },
       chat: { mode: 'mainInfo', secret: [] },
       rects: {},
@@ -304,6 +306,7 @@
     if (!raw || typeof raw !== 'object') return base;
     if (typeof raw.name === 'string' && raw.name.trim()) base.name = str(raw.name.trim(), 120);
     if (SCENE_PRESETS.includes(raw.preset)) base.preset = raw.preset;
+    else if (OLD_PRESETS[raw.preset]) base.preset = OLD_PRESETS[raw.preset];
     if (typeof raw.audio === 'string') base.audio = str(raw.audio, 40);
     if (raw.on && typeof raw.on === 'object') SCENE_KIND_IDS.forEach(k => { if (k in raw.on) base.on[k] = Boolean(raw.on[k]); });
     if (raw.chat && typeof raw.chat === 'object') {
@@ -367,70 +370,89 @@
   // ステータス1人分の横:縦（ccfolia-css.js の status の crop と同じ 800x160）
   const STATUS_ASPECT = 5;
 
-  // 枠の中に、PCの人数分のステータスを横5:縦1でなるべく大きく並べる
-  function statusGrid(rects, project, x, y, w, h) {
-    const hidden = project.scene.hidden || [];
-    const shown = project.participants.map((p, i) => i).filter(i => !hidden.includes(`status:${i}`));
-    const n = shown.length;
-    if (!n) return;
-    const gap = 10;
-    let best = null;
-    for (let cols = 1; cols <= n; cols++) {
-      const rows = Math.ceil(n / cols);
-      const cw = Math.min((w - gap * (cols - 1)) / cols, ((h - gap * (rows - 1)) / rows) * STATUS_ASPECT);
-      if (!best || cw > best.cw) best = { cols, cw };
-    }
-    const cw = Math.floor(best.cw / 10) * 10;
-    const ch = Math.floor(cw / STATUS_ASPECT / 10) * 10;
-    shown.forEach((slot, i) => {
-      const col = i % best.cols;
-      const row = Math.floor(i / best.cols);
-      rects[`status:${slot}`] = { x: x + col * (cw + gap), y: y + row * (ch + gap), w: cw, h: ch };
-    });
-    // 消したPCの枠は、戻したときのために左上の1人目の位置に置いておく
-    project.participants.forEach((p, i) => { if (!rects[`status:${i}`]) rects[`status:${i}`] = { x, y, w: Math.max(cw, 200), h: Math.max(ch, 40) }; });
-  }
+
 
   // ひな形の配置。PCの人数に合わせてステータスを並べる
-  function presetRects(project, preset) {
-    const on = project.scene.on;
-    const rects = {};
-    if (preset === 'boardFull') {
-      // 盤面を画面いっぱいに。チャットは左下、ステータスは右上に重ねる
-      rects.board = { x: 0, y: 0, w: 1920, h: 1080 };
-      rects.message = { x: 40, y: 760, w: 1000, h: 280 };
-      statusGrid(rects, project, 1480, 40, 400, on.message ? 680 : 1000);
-    } else if (preset === 'chatBottom') {
-      // 盤面を上に。下にチャット（左）とステータス（右）
-      rects.board = { x: 240, y: 0, w: 1440, h: 810 };
-      rects.message = on.status ? { x: 0, y: 820, w: 1200, h: 260 } : { x: 0, y: 820, w: 1920, h: 260 };
-      statusGrid(rects, project, on.message ? 1220 : 0, 830, on.message ? 700 : 1920, 240);
-    } else {
-      // boardLarge: 左上に大きく盤面、右にチャット、盤面の下にステータス
-      rects.board = { x: 0, y: 0, w: on.message ? 1440 : 1920, h: on.message ? 810 : 820 };
-      rects.message = { x: 1440, y: 0, w: 480, h: 1080 };
-      statusGrid(rects, project, 0, 830, on.message ? 1430 : 1920, 240);
-    }
-    // チャット欄はタブの数で等分する（縦長なら縦に、横長なら横に並べる）
-    const chat = rects.message;
-    delete rects.message;
-    // 消したタブは数えない（秘匿タブを人数に合わせて減らしたとき、残りで等分する）
-    const hiddenKeys = project.scene.hidden || [];
-    const all = chatTabs(project).map((tab, i) => i);
-    const shownTabs = all.filter(i => !hiddenKeys.includes(`message:${i}`));
-    const tabs = Math.max(shownTabs.length, 1);
-    const gap = 10;
-    const vertical = chat.h >= chat.w;
-    const each = Math.floor(((vertical ? chat.h : chat.w) - gap * (tabs - 1)) / tabs);
-    all.forEach(slot => {
-      const i = Math.max(shownTabs.indexOf(slot), 0);
-      rects[`message:${slot}`] = vertical
-        ? { x: chat.x, y: chat.y + i * (each + gap), w: chat.w, h: each }
-        : { x: chat.x + i * (each + gap), y: chat.y, w: each, h: chat.h };
+  // 「おまかせ」のときに使う型。映すPC（消していないもの）が2人以下なら型B、それより多ければ型A
+  function resolvePreset(project, preset) {
+    if (preset !== 'auto') return preset;
+    const hidden = project.scene.hidden || [];
+    const shown = project.participants.filter((p, i) => !hidden.includes(`status:${i}`)).length;
+    return shown <= 2 ? 'typeB' : 'typeA';
+  }
+
+  // 枠の中に、いくつかの枠を縦（または横）に等分して並べる。消したものは数えず、戻したときのために先頭の位置に置く
+  function splitInto(rects, keys, hidden, box, gap, forceVertical) {
+    const shown = keys.filter(k => !hidden.includes(k));
+    const n = Math.max(shown.length, 1);
+    const vertical = forceVertical || box.h >= box.w;
+    const each = Math.floor(((vertical ? box.h : box.w) - gap * (n - 1)) / n);
+    keys.forEach(k => {
+      const i = Math.max(shown.indexOf(k), 0);
+      rects[k] = vertical
+        ? { x: box.x, y: box.y + i * (each + gap), w: box.w, h: each }
+        : { x: box.x + i * (each + gap), y: box.y, w: each, h: box.h };
     });
-    // 盤面メッセージは盤面の下のほう、中央に重ねる（ココフォリアと同じ位置）
-    const b = rects.board;
-    rects.boardMessage = { x: b.x + Math.round(b.w * 0.15), y: b.y + b.h - 200, w: Math.round(b.w * 0.7), h: 180 };
+  }
+
+  // ステータスを、下端をそろえて縦に積む（幅 w、高さは 5:1）
+  function stackStatus(rects, keys, hidden, x, bottom, w, gap) {
+    const h = Math.round(w / STATUS_ASPECT);
+    const shown = keys.filter(k => !hidden.includes(k));
+    const n = shown.length;
+    keys.forEach(k => {
+      const i = shown.indexOf(k);
+      const row = i < 0 ? n - 1 : i;
+      rects[k] = { x, y: bottom - (n - row) * (h + gap) + gap, w, h };
+    });
+  }
+
+  // ひな形の配置（1920×1080）。配信の画面例から：盤面は16:9のまま上に、盤面メッセージは盤面の外の下に
+  function presetRects(project, presetId) {
+    const preset = resolvePreset(project, presetId);
+    const hidden = project.scene.hidden || [];
+    const rects = {};
+    const statusKeys = project.participants.map((p, i) => `status:${i}`);
+    const tabKeys = chatTabs(project).map((tab, i) => `message:${i}`);
+    if (preset === 'boardFull') {
+      // 盤面を画面いっぱいに。盤面メッセージは下の中央、チャットは左下、ステータスは右上に重ねる
+      rects.board = { x: 0, y: 0, w: 1920, h: 1080 };
+      rects.boardMessage = { x: 560, y: 860, w: 800, h: 180 };
+      splitInto(rects, tabKeys, hidden, { x: 40, y: 600, w: 480, h: 440 }, 10);
+      stackStatus(rects, statusKeys, hidden, 1560, 680, 320, 12);
+    } else if (preset === 'typeB') {
+      // 型B（PL1〜2）：盤面を左上に、その下に盤面メッセージを大きく。右側は立ち絵の場所、ステータスは右下に大きく
+      rects.board = { x: 60, y: 60, w: 1200, h: 675 };
+      rects.boardMessage = { x: 60, y: 780, w: 960, h: 260 };
+      // チャットは1つ目を盤面メッセージの右に。2つ目からは盤面の右に縦に並べる（秘匿タブなどで増えたとき）
+      const shownTabs = tabKeys.filter(k => !hidden.includes(k));
+      const first = shownTabs[0] || tabKeys[0];
+      if (first) rects[first] = { x: 1040, y: 780, w: 400, h: 260 };
+      const rest = tabKeys.filter(k => k !== first);
+      if (rest.length) splitInto(rects, rest, hidden, { x: 1280, y: 60, w: 400, h: 675 }, 10, true);
+      stackStatus(rects, statusKeys, hidden, 1480, 1040, 400, 20);
+    } else {
+      // 型A（PL3〜5）：盤面を中央の上に。下の帯に、左からチャット（メイン）・盤面メッセージ・ほかのタブ。
+      // 左右の端は立ち絵の場所で、ステータスは左右に交互に、下端をそろえて積む
+      rects.board = { x: 330, y: 40, w: 1260, h: 709 };
+      rects.boardMessage = { x: 610, y: 880, w: 700, h: 180 };
+      const shownTabs = tabKeys.filter(k => !hidden.includes(k));
+      const first = shownTabs[0] || tabKeys[0];
+      const left = { x: 200, y: 800, w: 390, h: 260 };
+      const right = { x: 1330, y: 800, w: 390, h: 260 };
+      if (first) rects[first] = left;
+      const rest = tabKeys.filter(k => k !== first);
+      const shownRest = rest.filter(k => !hidden.includes(k));
+      // ほかのタブが2つ以上（雑談・秘匿など）なら、右端の列に縦に並べ、ステータスは左の列にまとめる
+      const column = shownRest.length >= 2;
+      if (rest.length) splitInto(rects, rest, hidden, column ? { x: 1600, y: 40, w: 300, h: 1020 } : right, 10, true);
+      const shownPcs = statusKeys.filter(k => !hidden.includes(k));
+      const sideL = column ? shownPcs : shownPcs.filter((k, i) => i % 2 === 0);
+      const sideR = column ? [] : shownPcs.filter((k, i) => i % 2 === 1);
+      stackStatus(rects, sideL, [], 20, 780, 300, 16);
+      stackStatus(rects, sideR, [], 1600, 780, 300, 16);
+      statusKeys.filter(k => hidden.includes(k)).forEach(k => { rects[k] = { x: 20, y: 700, w: 300, h: 60 }; });
+    }
     rects.overlay = { x: 0, y: 0, w: 1920, h: 1080 };
     Object.keys(rects).forEach(k => { rects[k] = clampRect(rects[k]); });
     return rects;
@@ -728,6 +750,7 @@
     allSceneItems,
     moveInOrder,
     presetRects,
+    resolvePreset,
     sceneRect,
     sceneInputName,
     sceneAudioKey,

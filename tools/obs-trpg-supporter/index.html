@@ -9,7 +9,7 @@
   <meta name="description" content="TRPGの録画・配信で使うOBSのブラウザソース（CCFOLIAの盤面・ステータス・メッセージ欄など）のURLとカスタムCSSを、ルームごとにまとめて切り替えるツールです。背景透過のオーバーレイ（枠・タイトル・名札・休憩画面）も作れます。" />
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/obs-trpg-supporter.css?v=20261225-05" />
+  <link rel="stylesheet" href="./css/obs-trpg-supporter.css?v=20261225-06" />
   <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-20" />
   <link rel="stylesheet" href="../../assets/css/tool-controls.css?v=20261217-t05-19" />
 </head>
@@ -19,7 +19,7 @@
       <div class="title-block">
         <span class="maker-title-icon" aria-hidden="true"></span>
         <h1 id="appTitle" data-i18n="title">OBS TRPGサポーター</h1>
-        <small class="maker-header-version">v0.26</small>
+        <small class="maker-header-version">v0.27</small>
       </div>
       <div class="maker-header-description" aria-hidden="true">
         <p id="headerLead" class="maker-header-lead"><span></span><span></span></p>
@@ -63,7 +63,7 @@
       <div class="guide-list" id="helpList"></div>
       <div class="guide-notes" id="helpNotes"></div>
       <div id="helpHeaderActions" class="maker-help-actions">
-        <small>v0.26 / 2026.12.25</small>
+        <small>v0.27 / 2026.12.25</small>
       </div>
     </section>
 
@@ -119,6 +119,7 @@
           </div>
           <div class="info-pop" id="infoScene" hidden>
             <p class="card-note" data-i18n="scene.intro"></p>
+            <p class="card-note" data-i18n="scene.presetNote"></p>
             <ul class="info-list" id="sceneKindNotes"></ul>
             <p class="card-note" data-i18n="scene.dragHint"></p>
             <p class="card-note" data-i18n="scene.statusNote"></p>
@@ -272,11 +273,11 @@
       <p data-i18n-html="footer.note3"></p>
     </footer>
   </div>
-  <script src="./js/model.js?v=20261225-05"></script>
-  <script src="./js/ccfolia-css.js?v=20261225-05"></script>
-  <script src="./js/obs-client.js?v=20261225-05"></script>
-  <script src="./js/i18n.js?v=20261225-05"></script>
+  <script src="./js/model.js?v=20261225-06"></script>
+  <script src="./js/ccfolia-css.js?v=20261225-06"></script>
+  <script src="./js/obs-client.js?v=20261225-06"></script>
+  <script src="./js/i18n.js?v=20261225-06"></script>
   <script src="../../assets/js/tool-header.js?v=20261218-t05-23"></script>
-  <script src="./js/app.js?v=20261225-05"></script>
+  <script src="./js/app.js?v=20261225-06"></script>
 </body>
 </html>
