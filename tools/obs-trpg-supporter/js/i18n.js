@@ -26,7 +26,7 @@
       close: '閉じる',
       themeLight: 'ライトモード（クリックでナイトモード）',
       themeDark: 'ナイトモード（クリックでライトモード）',
-      devNotice: '開発中（v0.30）のツールです。実機のOBSでの確認はまだ十分ではありません。使う前に、OBSの「シーンコレクション → エクスポート」でバックアップを取ってください。',
+      devNotice: '開発中（v0.31）のツールです。実機のOBSでの確認はまだ十分ではありません。使う前に、OBSの「シーンコレクション → エクスポート」でバックアップを取ってください。',
       helpItems: [
         '1. OBSの「ツール → WebSocketサーバー設定」で「WebSocketサーバーを有効にする」をオンにし、「認証を有効にする」とパスワードを設定します（OBS 28以降）。',
         '2. 「1. OBSに接続」に、ポート番号（初期値 4455）とパスワードを入れて接続します。パスワードは保存されません。',
@@ -228,6 +228,7 @@
           styles: { fixed: '固定', fade: 'フェード' },
           fadeSec: '発言が消えるまでの秒数',
           fadeUnit: '秒で消す',
+          fadeUnitShort: '秒',
           panelLabel: 'チャット欄（{tab}）',
           note: 'ココフォリアのタブは、URLやCSSでは選べず、ページを読み込み直すとメインに戻ります。OBSでソースを右クリック →「対話」を開き、チャット欄にマウスを乗せると下にタブが出るので、そのソースのタブを押してください（配信には映りません）。秘匿タブは見られる人が限られているので、その「対話」の画面でココフォリアにログインしておく必要があります。'
         },
@@ -349,7 +350,7 @@
       close: 'Close',
       themeLight: 'Light mode (click for night mode)',
       themeDark: 'Night mode (click for light mode)',
-      devNotice: 'This tool is in development (v0.30) and has not been fully tested with a real OBS yet. Before using it, back up your setup with Scene Collection → Export in OBS.',
+      devNotice: 'This tool is in development (v0.31) and has not been fully tested with a real OBS yet. Before using it, back up your setup with Scene Collection → Export in OBS.',
       helpItems: [
         '1. In OBS, open Tools → WebSocket Server Settings, turn on "Enable WebSocket server", turn on "Enable Authentication" and set a password (OBS 28 or later).',
         '2. In "1. Connect to OBS", enter the port (4455 by default) and the password, then connect. The password is never saved.',
@@ -551,6 +552,7 @@
           styles: { fixed: 'Fixed', fade: 'Fade' },
           fadeSec: 'Seconds until a post fades',
           fadeUnit: 's to fade',
+          fadeUnitShort: 's',
           panelLabel: 'Chat panel ({tab})',
           note: 'CCFOLIA tabs cannot be chosen by URL or CSS, and the page goes back to Main when it reloads. In OBS, right-click the source → Interact, hover over the chat panel to show the tabs at the bottom, and click the tab for that source (this is not shown on stream). Secret tabs are visible only to certain people, so log in to CCFOLIA in that Interact window.'
         },
@@ -672,7 +674,7 @@
       close: '닫기',
       themeLight: '라이트 모드(클릭하면 나이트 모드)',
       themeDark: '나이트 모드(클릭하면 라이트 모드)',
-      devNotice: '개발 중(v0.30)인 툴입니다. 실제 OBS에서의 확인은 아직 충분하지 않습니다. 사용하기 전에 OBS의 「장면 모음 → 내보내기」로 백업해 두세요.',
+      devNotice: '개발 중(v0.31)인 툴입니다. 실제 OBS에서의 확인은 아직 충분하지 않습니다. 사용하기 전에 OBS의 「장면 모음 → 내보내기」로 백업해 두세요.',
       helpItems: [
         '1. OBS의 「도구 → WebSocket 서버 설정」에서 「WebSocket 서버 사용」을 켜고, 「인증 사용」을 켠 뒤 비밀번호를 정합니다(OBS 28 이상).',
         '2. 「1. OBS에 연결」에 포트 번호(기본값 4455)와 비밀번호를 넣고 연결합니다. 비밀번호는 저장되지 않습니다.',
@@ -874,6 +876,7 @@
           styles: { fixed: '고정', fade: '페이드' },
           fadeSec: '발언이 사라질 때까지 초',
           fadeUnit: '초 뒤 사라짐',
+          fadeUnitShort: '초',
           panelLabel: '채팅 패널({tab})',
           note: 'CCFOLIA 탭은 URL이나 CSS로 고를 수 없고, 페이지를 다시 읽으면 메인으로 돌아갑니다. OBS에서 소스를 우클릭 →「상호작용」을 열고 채팅 패널에 마우스를 올리면 아래에 탭이 나오니, 그 소스의 탭을 눌러 주세요(방송에는 나오지 않습니다). 비밀 탭은 볼 수 있는 사람이 정해져 있으므로, 그 「상호작용」 화면에서 CCFOLIA에 로그인해 두어야 합니다.'
         },

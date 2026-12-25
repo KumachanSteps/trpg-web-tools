@@ -1082,3 +1082,20 @@ body.is-dark .info-pop { background: #162132; box-shadow: 0 14px 34px rgba(0, 0,
 .stage-box.kind-face { border-style: dashed; }
 .fade-field { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--muted); }
 .num-input { width: 64px; padding-block: 4px; }
+
+/* v0.31 プレビューの下の行は高さを固定（出し入れでプレビューの大きさが変わらないように） */
+.stage-tools { grid-template-rows: 34px 30px; }
+.stage-tools-row { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; min-height: 0; }
+.stage-tools-row > * { flex: 0 0 auto; }
+.stage-tools-row .tool-remove { margin-left: auto; }
+.stage-tools-row .stage-tools-hint { white-space: nowrap; }
+.tool-style .segment { padding: 3px 9px; }
+.stage-card .scene-row { flex-wrap: nowrap; min-height: 36px; }
+.stage-card .scene-row .compact-seg { flex: 0 0 auto; }
+.scene-row.is-off, .inline-field.is-off { visibility: hidden; }
+#chatSecretField { min-width: 0; }
+.stage-tools-row { gap: 6px; }
+.stage-tools-row .tool-btn { padding: 4px 9px 4px 7px; }
+.stage-tools-row .stage-sel-name { max-width: 11em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.stage-tools-row .num-input { width: 52px; padding: 3px 6px; }
+.stage-tools-row .fade-field { gap: 4px; font-size: 0.74rem; }
