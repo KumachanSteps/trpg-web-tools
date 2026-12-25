@@ -9,7 +9,7 @@
   const { ObsClient, isLocalAddress } = window.OTS_OBS;
   const CSSLIB = window.OTS_CCFOLIA_CSS;
 
-  const VERSION = 'v0.33';
+  const VERSION = 'v0.34';
   const STORAGE_KEY = 'obsTrpgSupporter.v1';
   const PREFS_KEY = 'obsTrpgSupporter.prefs';
   const LANG_KEY = 'obsTrpgSupporterLang';
@@ -461,9 +461,9 @@
       const remove = h('button', {
         class: 'icon-button small-icon', type: 'button', 'aria-label': t('session.removePc'), title: t('session.removePc'),
         onclick: () => {
-          app.project.participants.splice(index, 1);
-          app.project.participants.forEach((q, i) => { q.slot = `PC${i + 1}`; });
-          app.project.sources.forEach(s => { if (s.slot > index) s.slot--; else if (s.slot === index && s.role === 'status') s.slot = Math.max(0, index - 1); });
+          // そのPCのステータス・顔・立ち絵・秘匿タブもプレビューから消える
+          M.removePc(app.project, index);
+          if (app.sel && !M.allSceneItems(app.project).some(item => item.key === app.sel)) app.sel = null;
           changed(true);
         }
       }, '×');
