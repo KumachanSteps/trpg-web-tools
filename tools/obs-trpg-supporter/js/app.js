@@ -9,7 +9,7 @@
   const { ObsClient, isLocalAddress } = window.OTS_OBS;
   const CSSLIB = window.OTS_CCFOLIA_CSS;
 
-  const VERSION = 'v0.31';
+  const VERSION = 'v0.32';
   const STORAGE_KEY = 'obsTrpgSupporter.v1';
   const PREFS_KEY = 'obsTrpgSupporter.prefs';
   const LANG_KEY = 'obsTrpgSupporterLang';
@@ -990,7 +990,7 @@
       const box = h('div', {
         class: cls, tabindex: '0', role: 'group', 'aria-label': `${itemLabel(item)} ${r.x},${r.y} ${r.w}×${r.h}`,
         'data-key': item.key, style: `--box:${boxColor(item)}`
-      }, h('span', { class: 'stage-label' }, item.locked ? icon('lock', 'stage-lock') : null, itemLabel(item)), h('span', { class: 'stage-size' }, `${r.w}×${r.h}`, item.kind === 'message' && M.isFadeTab(app.project, item.tab) ? ` · ${t('scene.chat.styles.fade')}` : ''),
+      }, h('span', { class: 'stage-label' }, item.locked ? icon('lock', 'stage-lock') : null, itemLabel(item)), h('span', { class: 'stage-size', 'data-suffix': item.kind === 'message' && M.isFadeTab(app.project, item.tab) ? ` · ${t('scene.chat.styles.fade')}` : '' }, `${r.w}×${r.h}`),
       item.kind === 'overlay' || item.locked ? null : h('span', { class: 'stage-handle', 'aria-hidden': 'true' }));
       placeBox(box, r);
       if (item.kind !== 'overlay') bindDrag(box, item.key, item.locked);
@@ -1006,7 +1006,7 @@
     box.style.width = `${(r.w / M.CANVAS.w) * 100}%`;
     box.style.height = `${(r.h / M.CANVAS.h) * 100}%`;
     const size = box.querySelector('.stage-size');
-    if (size) size.textContent = `${r.w}×${r.h}`;
+    if (size) size.textContent = `${r.w}×${r.h}${size.dataset.suffix || ''}`;
   }
 
   // ドラッグで移動、右下の角で大きさを変える。20px 単位。矢印キーでも動かせる（Shift で大きさ）
