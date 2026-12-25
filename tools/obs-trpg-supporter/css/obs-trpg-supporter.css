@@ -897,7 +897,7 @@ body.is-dark .info-pop { background: #162132; box-shadow: 0 14px 34px rgba(0, 0,
 .scene-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .scene-row[hidden], .scene-row .field[hidden] { display: none; }
 .row-label { color: var(--muted); font-size: 0.76rem; font-weight: 800; white-space: nowrap; }
-.scene-row .select-input { width: auto; min-width: 200px; padding-block: 5px; }
+.scene-row .select-input { flex: 0 0 auto; width: 260px; max-width: 100%; padding-block: 5px; text-overflow: ellipsis; }
 .inline-field { flex: 1 1 180px; }
 .inline-field .text-input { padding-block: 5px; }
 

@@ -26,7 +26,7 @@
       close: '閉じる',
       themeLight: 'ライトモード（クリックでナイトモード）',
       themeDark: 'ナイトモード（クリックでライトモード）',
-      devNotice: '開発中（v0.25）のツールです。実機のOBSでの確認はまだ十分ではありません。使う前に、OBSの「シーンコレクション → エクスポート」でバックアップを取ってください。',
+      devNotice: '開発中（v0.26）のツールです。実機のOBSでの確認はまだ十分ではありません。使う前に、OBSの「シーンコレクション → エクスポート」でバックアップを取ってください。',
       helpItems: [
         '1. OBSの「ツール → WebSocketサーバー設定」で「WebSocketサーバーを有効にする」をオンにし、「認証を有効にする」とパスワードを設定します（OBS 28以降）。',
         '2. 「1. OBSに接続」に、ポート番号（初期値 4455）とパスワードを入れて接続します。パスワードは保存されません。',
@@ -310,7 +310,7 @@
       close: 'Close',
       themeLight: 'Light mode (click for night mode)',
       themeDark: 'Night mode (click for light mode)',
-      devNotice: 'This tool is in development (v0.25) and has not been fully tested with a real OBS yet. Before using it, back up your setup with Scene Collection → Export in OBS.',
+      devNotice: 'This tool is in development (v0.26) and has not been fully tested with a real OBS yet. Before using it, back up your setup with Scene Collection → Export in OBS.',
       helpItems: [
         '1. In OBS, open Tools → WebSocket Server Settings, turn on "Enable WebSocket server", turn on "Enable Authentication" and set a password (OBS 28 or later).',
         '2. In "1. Connect to OBS", enter the port (4455 by default) and the password, then connect. The password is never saved.',
@@ -594,7 +594,7 @@
       close: '닫기',
       themeLight: '라이트 모드(클릭하면 나이트 모드)',
       themeDark: '나이트 모드(클릭하면 라이트 모드)',
-      devNotice: '개발 중(v0.25)인 툴입니다. 실제 OBS에서의 확인은 아직 충분하지 않습니다. 사용하기 전에 OBS의 「장면 모음 → 내보내기」로 백업해 두세요.',
+      devNotice: '개발 중(v0.26)인 툴입니다. 실제 OBS에서의 확인은 아직 충분하지 않습니다. 사용하기 전에 OBS의 「장면 모음 → 내보내기」로 백업해 두세요.',
       helpItems: [
         '1. OBS의 「도구 → WebSocket 서버 설정」에서 「WebSocket 서버 사용」을 켜고, 「인증 사용」을 켠 뒤 비밀번호를 정합니다(OBS 28 이상).',
         '2. 「1. OBS에 연결」에 포트 번호(기본값 4455)와 비밀번호를 넣고 연결합니다. 비밀번호는 저장되지 않습니다.',
