@@ -342,13 +342,15 @@
   const MAX_SECRET_TABS = 6;
   // チャット欄の出方。fixed: 履歴を出したまま、fade: 発言から fadeSec 秒で消える
   const CHAT_STYLES = ['fixed', 'fade'];
+  const DEFAULT_FADE = ['Info', 'Secret 1', 'Secret 2', 'Secret 3', 'Secret 4', 'Secret 5', 'Secret 6'];
 
   function defaultScene() {
     return {
       name: `${SOURCE_PREFIX}Main`, preset: 'auto', audio: 'board',
       on: { board: true, boardMessage: true, message: true, status: true, face: false, portrait: false, overlay: false },
       // fade: フェード型にするチャット欄（タブの input 名：Main / Info / Talk / Secret 1…）。ほかは固定型
-      chat: { mode: 'mainInfo', secret: [], fade: [], fadeSec: 20 },
+      // 情報・秘匿タブはフェード、メイン・雑談は固定がはじめの設定
+      chat: { mode: 'mainInfo', secret: [], fade: DEFAULT_FADE.slice(), fadeSec: 20, fadeV: 2 },
       rects: {},
       // プレビューで消したもの・動かないようにしたもの・重なり順（下→上）。どれも rects と同じキー
       hidden: [], locked: [], order: []
@@ -396,7 +398,8 @@
     if (raw.on && typeof raw.on === 'object') SCENE_KIND_IDS.forEach(k => { if (k in raw.on) base.on[k] = Boolean(raw.on[k]); });
     if (raw.chat && typeof raw.chat === 'object') {
       if (CHAT_MODES.includes(raw.chat.mode)) base.chat.mode = raw.chat.mode;
-      if (Array.isArray(raw.chat.fade)) base.chat.fade = [...new Set(raw.chat.fade.filter(v => /^(Main|Info|Talk|Secret [1-6])$/.test(String(v))))];
+      // v0.31 のときの「全部固定」（はじめの設定）は、新しいはじめの設定に置きかえる
+      if (Array.isArray(raw.chat.fade) && raw.chat.fadeV === 2) base.chat.fade = [...new Set(raw.chat.fade.filter(v => /^(Main|Info|Talk|Secret [1-6])$/.test(String(v))))];
       // v0.29 はチャット欄すべてを同じ出方にしていた
       else if (raw.chat.style === 'fade') base.chat.fade = ['Main', 'Info', 'Talk'].concat([1, 2, 3, 4, 5, 6].map(n => `Secret ${n}`));
       const sec = Math.round(Number(raw.chat.fadeSec));
@@ -530,7 +533,7 @@
       // ステータスの左はPLの顔の場所（Discordのオーバーレイで話すと光らせる）なので空けておく
       rects.board = { x: 370, y: 110, w: 1180, h: 664 };
       rects.boardMessage = { x: 140, y: 820, w: 800, h: 230 };
-      splitInto(rects, tabKeys, hidden, { x: 20, y: 110, w: 330, h: 664 }, 10, true);
+      splitInto(rects, tabKeys.filter((k, i) => chatTabs(project)[i].id !== 'secret'), hidden, { x: 20, y: 110, w: 330, h: 664 }, 10, true);
       const shownPcs = statusKeys.filter(k => !hidden.includes(k));
       statusKeys.forEach(k => {
         const i = Math.max(shownPcs.indexOf(k), 0);
@@ -542,14 +545,14 @@
       rects.board = { x: 60, y: 60, w: 1200, h: 675 };
       // 下の帯に、左からチャット（メイン）・盤面メッセージ・雑談。秘匿タブは盤面の右に縦に
       rects.boardMessage = { x: 440, y: 780, w: 600, h: 260 };
-      bandTabs(project, rects, tabKeys, hidden, { x: 60, y: 780, w: 360, h: 260 }, { x: 1060, y: 780, w: 400, h: 260 }, { x: 1280, y: 60, w: 400, h: 675 });
+      bandTabs(project, rects, tabKeys, hidden, { x: 60, y: 780, w: 360, h: 260 }, { x: 1060, y: 780, w: 400, h: 260 });
       stackStatus(rects, statusKeys, hidden, 1480, 1040, 400, 20);
     } else {
       // 型A（PL3〜5）：盤面を中央の上に。下の帯に、左からチャット（メイン）・盤面メッセージ・ほかのタブ。
       // 左右の端は立ち絵の場所で、ステータスは左右に交互に、下端をそろえて積む
       rects.board = { x: 330, y: 40, w: 1260, h: 709 };
       rects.boardMessage = { x: 610, y: 880, w: 700, h: 180 };
-      bandTabs(project, rects, tabKeys, hidden, { x: 200, y: 800, w: 390, h: 260 }, { x: 1330, y: 800, w: 390, h: 260 }, { x: 1600, y: 40, w: 300, h: 580 });
+      bandTabs(project, rects, tabKeys, hidden, { x: 200, y: 800, w: 390, h: 260 }, { x: 1330, y: 800, w: 390, h: 260 });
       // ステータスは前半を左、後半を右に（4人なら2人ずつ）
       const shownPcs = statusKeys.filter(k => !hidden.includes(k));
       const half = Math.ceil(shownPcs.length / 2);
@@ -561,6 +564,7 @@
     }
     placePortraits(project, preset, rects, hidden, statusKeys);
     placeFaces(project, rects, hidden, statusKeys, tabKeys);
+    placeSecrets(project, rects, hidden, statusKeys, tabKeys);
     rects.overlay = { x: 0, y: 0, w: 1920, h: 1080 };
     Object.keys(rects).forEach(k => { rects[k] = clampRect(rects[k]); });
     return rects;
@@ -569,7 +573,7 @@
   // 下の帯のチャット：左にメイン、右に雑談（なければ2つ目のタブ）。
   // 雑談があるときの情報タブはメインと同じ左の枠に、メインの下に、秘匿タブは雑談と同じ右の枠に横に並べる
   // extra があれば、秘匿タブはそこに縦に並べる
-  function bandTabs(project, rects, tabKeys, hidden, left, right, extra) {
+  function bandTabs(project, rects, tabKeys, hidden, left, right) {
     const tabs = chatTabs(project);
     const keyOf = id => { const i = tabs.findIndex(t => t.id === id); return i < 0 ? null : tabKeys[i]; };
     const main = keyOf('main');
@@ -586,10 +590,58 @@
     // 右の枠の先頭は雑談
     if (talk) { rightKeys.splice(rightKeys.indexOf(talk), 1); rightKeys.unshift(talk); }
     splitInto(rects, leftKeys.filter(Boolean), hidden, left, 8, true);
-    const secrets = rightKeys.filter(k => tabs[tabKeys.indexOf(k)].id === 'secret');
-    const inRight = extra ? rightKeys.filter(k => !secrets.includes(k)) : rightKeys;
+    // 秘匿タブは placeSecrets がPCのステータスの上に置く
+    const inRight = rightKeys.filter(k => tabs[tabKeys.indexOf(k)].id !== 'secret');
     if (inRight.length) splitInto(rects, inRight, hidden, right, 8, true);
-    if (extra && secrets.length) splitInto(rects, secrets, hidden, extra, 8, true);
+  }
+
+  // 秘匿タブは、そのPCのステータスの真上に置く（n番目の秘匿タブ＝映すPCのn人目）。
+  // 同じ列で詰めて並んだステータス（4人〜の左右など）は、その固まりの上にまとめて縦に並べる。
+  // 上の端は、ステータスの上にある盤面・盤面メッセージ・ほかのチャットの下まで
+  function placeSecrets(project, rects, hidden, statusKeys, tabKeys) {
+    const tabs = chatTabs(project);
+    const secretKeys = tabKeys.filter((k, i) => tabs[i].id === 'secret');
+    if (!secretKeys.length) return;
+    const shownPcs = statusKeys.filter(k => !hidden.includes(k) && rects[k]);
+    const blockers = ['board', 'boardMessage'].concat(tabKeys.filter((k, i) => tabs[i].id !== 'secret'))
+      .filter(k => rects[k] && !hidden.includes(k)).map(k => rects[k]);
+    const pairs = secretKeys.map((k, j) => ({ key: k, status: shownPcs[Math.min(j, shownPcs.length - 1)] }));
+    if (!shownPcs.length) { splitInto(rects, secretKeys, hidden, { x: 1600, y: 40, w: 300, h: 580 }, 8, true); return; }
+    // 列ごと（左端のx）に、上から順にステータスを並べ、間が狭いものを1つの固まりにする
+    const plans = [];
+    const columns = {};
+    shownPcs.forEach(k => { const x = rects[k].x; (columns[x] = columns[x] || []).push(k); });
+    Object.values(columns).forEach(col => {
+      col.sort((a, b) => rects[a].y - rects[b].y);
+      const groups = [];
+      col.forEach(k => {
+        const last = groups[groups.length - 1];
+        const prev = last && rects[last[last.length - 1]];
+        if (prev && rects[k].y - (prev.y + prev.h) < 100) last.push(k);
+        else groups.push([k]);
+      });
+      let floor = 0;
+      groups.forEach(group => {
+        const top = rects[group[0]];
+        const xs = group.map(k => rects[k]);
+        const x = Math.min(...xs.map(r => r.x));
+        const w = Math.max(...xs.map(r => r.x + r.w)) - x;
+        let ceil = floor;
+        blockers.forEach(b => { if (b.x < x + w && x < b.x + b.w && b.y + b.h <= top.y) ceil = Math.max(ceil, b.y + b.h); });
+        const mine = pairs.filter(p => group.includes(p.status)).map(p => p.key);
+        const visible = mine.filter(k => !hidden.includes(k));
+        const bottom = top.y - 8;
+        const room = Math.max(SNAP * 2, bottom - ceil - 8);
+        if (mine.length) plans.push({ mine, x, w, bottom, h: Math.min(room, Math.max(visible.length, 1) * 300) });
+        const lastRect = rects[group[group.length - 1]];
+        floor = lastRect.y + lastRect.h;
+      });
+    });
+    // 横に並んだステータス（2人 中央など）の上は、低いほうに高さをそろえる
+    plans.forEach(plan => {
+      const h = Math.min(...plans.filter(o => o.bottom === plan.bottom).map(o => o.h));
+      splitInto(rects, plan.mine, hidden, { x: plan.x, y: plan.bottom - h, w: plan.w, h }, 8, true);
+    });
   }
 
   const overlaps = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
