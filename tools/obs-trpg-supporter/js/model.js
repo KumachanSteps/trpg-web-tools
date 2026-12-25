@@ -347,7 +347,8 @@
     return {
       name: `${SOURCE_PREFIX}Main`, preset: 'auto', audio: 'board',
       on: { board: true, boardMessage: true, message: true, status: true, face: false, portrait: false, overlay: false },
-      chat: { mode: 'mainInfo', secret: [], style: 'fixed', fadeSec: 20 },
+      // fade: フェード型にするチャット欄（タブの input 名：Main / Info / Talk / Secret 1…）。ほかは固定型
+      chat: { mode: 'mainInfo', secret: [], fade: [], fadeSec: 20 },
       rects: {},
       // プレビューで消したもの・動かないようにしたもの・重なり順（下→上）。どれも rects と同じキー
       hidden: [], locked: [], order: []
@@ -360,7 +361,10 @@
     const tabs = [{ id: 'main', input: 'Main' }, { id: 'info', input: 'Info' }];
     if (chat.mode !== 'mainInfo') tabs.push({ id: 'talk', input: 'Talk' });
     if (chat.mode === 'secret') {
-      const names = chat.secret.length ? chat.secret : project.participants.map(p => p.slot);
+      // 名前を入れていなければ、映すPC（ステータスを消していないPC）の数だけ。2人用のひな形なら2つ
+      const hidden = project.scene.hidden || [];
+      const shownPcs = project.participants.filter((p, i) => !hidden.includes(`status:${i}`));
+      const names = chat.secret.length ? chat.secret : (shownPcs.length ? shownPcs : project.participants).map(p => p.slot);
       names.slice(0, MAX_SECRET_TABS).forEach((name, i) => tabs.push({ id: 'secret', input: `Secret ${i + 1}`, label: name || `${i + 1}` }));
     }
     return tabs;
@@ -392,7 +396,9 @@
     if (raw.on && typeof raw.on === 'object') SCENE_KIND_IDS.forEach(k => { if (k in raw.on) base.on[k] = Boolean(raw.on[k]); });
     if (raw.chat && typeof raw.chat === 'object') {
       if (CHAT_MODES.includes(raw.chat.mode)) base.chat.mode = raw.chat.mode;
-      if (CHAT_STYLES.includes(raw.chat.style)) base.chat.style = raw.chat.style;
+      if (Array.isArray(raw.chat.fade)) base.chat.fade = [...new Set(raw.chat.fade.filter(v => /^(Main|Info|Talk|Secret [1-6])$/.test(String(v))))];
+      // v0.29 はチャット欄すべてを同じ出方にしていた
+      else if (raw.chat.style === 'fade') base.chat.fade = ['Main', 'Info', 'Talk'].concat([1, 2, 3, 4, 5, 6].map(n => `Secret ${n}`));
       const sec = Math.round(Number(raw.chat.fadeSec));
       if (Number.isFinite(sec) && sec >= 3 && sec <= 600) base.chat.fadeSec = sec;
       if (Array.isArray(raw.chat.secret)) base.chat.secret = raw.chat.secret.slice(0, MAX_SECRET_TABS).map(v => str(String(v).trim(), 40)).filter(Boolean);
@@ -684,12 +690,19 @@
     const page = lib.page === 'rect' ? { w: Math.max(320, spec.rect.w), h: Math.max(120, spec.rect.h) } : lib.page;
     return Object.assign(spec, {
       url,
-      css: cssLib.cssFor(item.kind, item.slot + 1, { boardMessage: Boolean(project.scene.on.boardMessage), chat: project.scene.chat }),
+      css: cssLib.cssFor(item.kind, item.slot + 1, {
+        boardMessage: Boolean(project.scene.on.boardMessage),
+        chat: item.tab ? { style: isFadeTab(project, item.tab) ? 'fade' : 'fixed', fadeSec: project.scene.chat.fadeSec } : null
+      }),
       width: page.w,
       height: page.h,
       crop: lib.crop || null,
       audio: sceneAudioKey(project) === item.key
     });
+  }
+
+  function isFadeTab(project, tab) {
+    return project.scene.chat.fade.includes(tab.input);
   }
 
   // 顔アイコン・立ち絵のソース。StreamKit（DiscordのCSSは discord-css.js の OTS_DISCORD_CSS）か、貼ったURLそのまま
@@ -982,6 +995,7 @@
     FACE_SHAPES,
     PORTRAIT_MODES,
     CHAT_STYLES,
+    isFadeTab,
     MAX_IMAGE_CHARS,
     parseVoiceUrl,
     parseUserId,

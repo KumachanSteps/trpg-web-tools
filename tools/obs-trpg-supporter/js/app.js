@@ -9,7 +9,7 @@
   const { ObsClient, isLocalAddress } = window.OTS_OBS;
   const CSSLIB = window.OTS_CCFOLIA_CSS;
 
-  const VERSION = 'v0.30';
+  const VERSION = 'v0.31';
   const STORAGE_KEY = 'obsTrpgSupporter.v1';
   const PREFS_KEY = 'obsTrpgSupporter.prefs';
   const LANG_KEY = 'obsTrpgSupporterLang';
@@ -53,9 +53,7 @@
     faceShape: $('faceShape'),
     discordPcs: $('discordPcs'),
     imagePick: $('imagePick'),
-    chatStyle: $('chatStyle'),
-    chatFadeField: $('chatFadeField'),
-    chatFadeSec: $('chatFadeSec'),
+
     layoutSeg: $('layoutSeg'),
     layoutNote: $('layoutNote'),
     themeSelect: $('themeSelect'),
@@ -848,6 +846,30 @@
         class: `tool-btn tool-lock${sel.locked ? ' is-on' : ''}`, type: 'button', 'aria-pressed': String(sel.locked),
         onclick: () => { toggleKey('locked', sel.key, !sel.locked); changed(true); }
       }, icon(sel.locked ? 'unlock' : 'lock'), sel.locked ? t('scene.tools.unlock') : t('scene.tools.lock')));
+      // チャット欄は、この枠だけ「固定」「フェード」を切り替える
+      if (sel.kind === 'message') {
+        const chat = app.project.scene.chat;
+        const fade = M.isFadeTab(app.project, sel.tab);
+        row.appendChild(h('div', { class: 'segment-group compact-seg tool-style', role: 'group', 'aria-label': t('scene.chat.styleShort') },
+          M.CHAT_STYLES.map(id => h('button', {
+            class: `segment${(id === 'fade') === fade ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String((id === 'fade') === fade),
+            onclick: () => {
+              chat.fade = chat.fade.filter(v => v !== sel.tab.input);
+              if (id === 'fade') chat.fade.push(sel.tab.input);
+              changed(true);
+            }
+          }, t(`scene.chat.styles.${id}`)))));
+        if (fade) {
+          const sec = h('input', { class: 'text-input num-input', type: 'number', min: '3', max: '600', step: '1', value: String(chat.fadeSec), 'aria-label': t('scene.chat.fadeSec'), title: t('scene.chat.fadeSec') });
+          sec.addEventListener('change', () => {
+            const n = Math.round(Number(sec.value));
+            if (Number.isFinite(n) && n >= 3 && n <= 600) chat.fadeSec = n;
+            sec.value = String(chat.fadeSec);
+            changed(false);
+          });
+          row.appendChild(h('label', { class: 'fade-field' }, sec, h('span', null, t('scene.chat.fadeUnitShort'))));
+        }
+      }
       row.appendChild(h('button', {
         class: 'tool-btn tool-order', type: 'button', disabled: pos >= movable.length - 1 ? '' : null,
         onclick: () => { if (M.moveInOrder(app.project, sel.key, 1)) changed(true); }
@@ -926,7 +948,8 @@
     const kindNotes = $('sceneKindNotes');
     kindNotes.textContent = '';
     M.SCENE_KIND_IDS.forEach(kind => kindNotes.appendChild(h('li', null, h('b', null, t(`scene.kinds.${kind}`)), ' ', t(`scene.kindNotes.${kind}`))));
-    els.chatTabsBox.hidden = !scene.on.message;
+    // 行を出し入れするとプレビューの大きさが変わるので、隠すときも場所は残す
+    els.chatTabsBox.classList.toggle('is-off', !scene.on.message);
     els.chatMode.textContent = '';
     M.CHAT_MODES.forEach(id => {
       els.chatMode.appendChild(h('button', {
@@ -934,15 +957,8 @@
         onclick: () => { scene.chat.mode = id; dropChatRects(); changed(true); }
       }, t(`scene.chat.modes.${id}`)));
     });
-    els.chatSecretField.hidden = scene.chat.mode !== 'secret';
-    $('chatStyleBox').hidden = !scene.on.message;
-    els.chatStyle.textContent = '';
-    M.CHAT_STYLES.forEach(id => els.chatStyle.appendChild(h('button', {
-      class: `segment${scene.chat.style === id ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(scene.chat.style === id),
-      onclick: () => { scene.chat.style = id; changed(true); }
-    }, t(`scene.chat.styles.${id}`))));
-    els.chatFadeField.hidden = scene.chat.style !== 'fade';
-    if (document.activeElement !== els.chatFadeSec) els.chatFadeSec.value = String(scene.chat.fadeSec);
+    els.chatSecretField.classList.toggle('is-off', scene.chat.mode !== 'secret');
+
     if (document.activeElement !== els.chatSecret) els.chatSecret.value = scene.chat.secret.join(', ');
     els.scenePreset.textContent = '';
     M.SCENE_PRESETS.forEach(id => {
@@ -974,7 +990,7 @@
       const box = h('div', {
         class: cls, tabindex: '0', role: 'group', 'aria-label': `${itemLabel(item)} ${r.x},${r.y} ${r.w}×${r.h}`,
         'data-key': item.key, style: `--box:${boxColor(item)}`
-      }, h('span', { class: 'stage-label' }, item.locked ? icon('lock', 'stage-lock') : null, itemLabel(item)), h('span', { class: 'stage-size' }, `${r.w}×${r.h}`),
+      }, h('span', { class: 'stage-label' }, item.locked ? icon('lock', 'stage-lock') : null, itemLabel(item)), h('span', { class: 'stage-size' }, `${r.w}×${r.h}`, item.kind === 'message' && M.isFadeTab(app.project, item.tab) ? ` · ${t('scene.chat.styles.fade')}` : ''),
       item.kind === 'overlay' || item.locked ? null : h('span', { class: 'stage-handle', 'aria-hidden': 'true' }));
       placeBox(box, r);
       if (item.kind !== 'overlay') bindDrag(box, item.key, item.locked);
@@ -1581,12 +1597,6 @@
       ui.pick = null;
       if (!file || !pick) return;
       try { pick.apply(await shrinkImage(file, pick.max)); } catch (error) { toast(errorText(error), 'warning'); }
-    });
-    els.chatFadeSec.addEventListener('change', () => {
-      const sec = Math.round(Number(els.chatFadeSec.value));
-      if (Number.isFinite(sec) && sec >= 3 && sec <= 600) app.project.scene.chat.fadeSec = sec;
-      els.chatFadeSec.value = String(app.project.scene.chat.fadeSec);
-      changed(false);
     });
     els.addPcBtn.addEventListener('click', () => {
       if (app.project.participants.length >= M.MAX_PCS) return;
