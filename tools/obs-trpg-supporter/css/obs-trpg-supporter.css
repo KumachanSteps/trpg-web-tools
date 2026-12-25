@@ -881,6 +881,8 @@ body.is-dark .info-pop { background: #162132; box-shadow: 0 14px 34px rgba(0, 0,
 .stage-card .card-head .info-btn { margin-right: 0; }
 .compact-seg { padding: 2px; border-radius: 10px; }
 .compact-seg .segment { flex: 0 0 auto; padding: 4px 10px; font-size: 0.76rem; }
+.stage-card .card-head { gap: 8px; }
+.stage-card .compact-seg .segment { padding: 4px 8px; }
 .stage-fit { display: grid; justify-items: center; min-width: 0; }
 .icon-button { min-width: 30px; padding-inline: 8px; font-size: 1rem; line-height: 1; }
 .stage-fit .scene-stage { width: 100%; }
