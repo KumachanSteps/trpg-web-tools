@@ -26,7 +26,7 @@
       close: '閉じる',
       themeLight: 'ライトモード（クリックでナイトモード）',
       themeDark: 'ナイトモード（クリックでライトモード）',
-      devNotice: '開発中（v0.33）のツールです。実機のOBSでの確認はまだ十分ではありません。使う前に、OBSの「シーンコレクション → エクスポート」でバックアップを取ってください。',
+      devNotice: '開発中（v0.34）のツールです。実機のOBSでの確認はまだ十分ではありません。使う前に、OBSの「シーンコレクション → エクスポート」でバックアップを取ってください。',
       helpItems: [
         '1. OBSの「ツール → WebSocketサーバー設定」で「WebSocketサーバーを有効にする」をオンにし、「認証を有効にする」とパスワードを設定します（OBS 28以降）。',
         '2. 「1. OBSに接続」に、ポート番号（初期値 4455）とパスワードを入れて接続します。パスワードは保存されません。',
@@ -237,7 +237,7 @@
         tools: { hint: '枠をクリックすると、削除・ロック・重なり順の変更ができます。消した枠は右上の ↺ で戻せます。', lock: 'ロック', unlock: 'ロックを外す', front: '前へ', back: '後ろへ', remove: '削除', removed: '削除したもの', restore: 'クリックで戻す' },
         audioShort: '音を鳴らす',
         presets: { auto: 'おまかせ', typeB: '2人 左上', typeD: '2人 中央', typeC: '3人 左上', typeA: '4人〜 中央', boardFull: '盤面いっぱい' },
-        presetNote: 'ひな形の「おまかせ」は、映すPCが2人以下なら「2人 左上」、3人なら「3人 左上」、4人以上なら「4人〜 中央」になります。下の帯は、左からチャット（メイン）・盤面メッセージ・雑談の順です。ひな形を選ぶと、ステータスを2人用は2つ、3人用は3つ、4人〜は4つ（左右に2つずつ）にそろえます（多い分は「削除したもの」から戻せます）。「2人 中央」は盤面を中央に、下に盤面メッセージとステータスを並べ、ステータスの左をPLの顔（Discordのオーバーレイ）用に空けます。盤面メッセージはどれも盤面の外の下です。',
+        presetNote: 'ひな形の「おまかせ」は、映すPCが2人以下なら「2人 左上」、3人なら「3人 左上」、4人以上なら「4人〜 中央」になります。下の帯は、左からチャット（メイン）・盤面メッセージ・雑談の順です。ひな形を選ぶと、「2. ルームとPC」の人数もそろいます（2人用は2人、3人用は3人、4人〜は4人。足りなければ空欄を足し、多ければ後ろの空欄を消します。入力ずみのPCは消さず、枠だけ消します）。「2.」でPCを消すと、そのPCのステータス・顔・立ち絵・秘匿タブも消えます。「2人 中央」は盤面を中央に、下に盤面メッセージとステータスを並べ、ステータスの左をPLの顔（Discordのオーバーレイ）用に空けます。盤面メッセージはどれも盤面の外の下です。',
         reset: 'ひな形の配置に戻す',
         dragHint: '枠をドラッグで移動、右下の角で大きさを変えます（20px単位）。',
         audio: 'BGM・効果音を鳴らすソース',
@@ -350,7 +350,7 @@
       close: 'Close',
       themeLight: 'Light mode (click for night mode)',
       themeDark: 'Night mode (click for light mode)',
-      devNotice: 'This tool is in development (v0.33) and has not been fully tested with a real OBS yet. Before using it, back up your setup with Scene Collection → Export in OBS.',
+      devNotice: 'This tool is in development (v0.34) and has not been fully tested with a real OBS yet. Before using it, back up your setup with Scene Collection → Export in OBS.',
       helpItems: [
         '1. In OBS, open Tools → WebSocket Server Settings, turn on "Enable WebSocket server", turn on "Enable Authentication" and set a password (OBS 28 or later).',
         '2. In "1. Connect to OBS", enter the port (4455 by default) and the password, then connect. The password is never saved.',
@@ -674,7 +674,7 @@
       close: '닫기',
       themeLight: '라이트 모드(클릭하면 나이트 모드)',
       themeDark: '나이트 모드(클릭하면 라이트 모드)',
-      devNotice: '개발 중(v0.33)인 툴입니다. 실제 OBS에서의 확인은 아직 충분하지 않습니다. 사용하기 전에 OBS의 「장면 모음 → 내보내기」로 백업해 두세요.',
+      devNotice: '개발 중(v0.34)인 툴입니다. 실제 OBS에서의 확인은 아직 충분하지 않습니다. 사용하기 전에 OBS의 「장면 모음 → 내보내기」로 백업해 두세요.',
       helpItems: [
         '1. OBS의 「도구 → WebSocket 서버 설정」에서 「WebSocket 서버 사용」을 켜고, 「인증 사용」을 켠 뒤 비밀번호를 정합니다(OBS 28 이상).',
         '2. 「1. OBS에 연결」에 포트 번호(기본값 4455)와 비밀번호를 넣고 연결합니다. 비밀번호는 저장되지 않습니다.',

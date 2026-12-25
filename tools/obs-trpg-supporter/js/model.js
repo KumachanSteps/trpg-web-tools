@@ -698,10 +698,20 @@
   }
 
   // ひな形に合わせて、映すPCの数をそろえる。消すのはプレビューの「削除」と同じ扱いなので、あとで戻せる
+  // 何も入力していないPC（名前・キャラクター・Discordがどれも空）か
+  function isBlankPc(p) {
+    const d = p.discord || {};
+    const pr = d.portrait || {};
+    return !p.name && !p.characterId && !d.userId && !d.face && !pr.talk && !pr.idle && !pr.url;
+  }
+
+  // ひな形の人数に「2. ルームとPC」をそろえる。足りなければ空欄を足し、多ければ後ろの空欄から消す。
+  // 入力ずみのPCは消さず、その枠（ステータス・顔・立ち絵）を消したものにする
   function applyPresetPcs(project, preset) {
     const n = PRESET_PCS[preset];
     if (!n) return;
     while (project.participants.length < n && project.participants.length < MAX_PCS) project.participants.push(defaultParticipant(project.participants.length));
+    while (project.participants.length > n && isBlankPc(project.participants[project.participants.length - 1])) removePc(project, project.participants.length - 1);
     const perPc = ['status', 'face', 'portrait'];
     const hidden = (project.scene.hidden || []).filter(key => {
       const m = key.match(/^(status|face|portrait):(\d)$/);
@@ -709,6 +719,26 @@
     });
     project.participants.forEach((p, i) => { if (i >= n) perPc.forEach(kind => hidden.push(`${kind}:${i}`)); });
     project.scene.hidden = hidden;
+  }
+
+  // PCを1人消す。そのPCの枠（ステータス・顔・立ち絵）を消し、後ろのPCの枠の番号を1つ詰める。
+  // 秘匿タブの数も変わるので、チャット欄の配置・削除・ロックは作り直す
+  function removePc(project, index) {
+    project.participants.splice(index, 1);
+    project.participants.forEach((q, i) => { q.slot = `PC${i + 1}`; });
+    const scene = project.scene;
+    const remap = key => {
+      if (key.startsWith('message:')) return null;
+      const m = key.match(/^(status|face|portrait):(\d)$/);
+      if (!m) return key;
+      const i = Number(m[2]);
+      return i === index ? null : i > index ? `${m[1]}:${i - 1}` : key;
+    };
+    ['hidden', 'locked', 'order'].forEach(name => { scene[name] = (scene[name] || []).map(remap).filter(Boolean); });
+    const rects = {};
+    Object.keys(scene.rects).forEach(key => { const k = remap(key); if (k) rects[k] = scene.rects[key]; });
+    scene.rects = rects;
+    project.sources.forEach(src => { if (src.slot > index) src.slot--; else if (src.slot === index && src.role === 'status') src.slot = Math.max(0, index - 1); });
   }
 
   function sceneRect(project, key) {
@@ -1028,6 +1058,8 @@
     SCENE_PRESETS,
     PRESET_PCS,
     applyPresetPcs,
+    removePc,
+    isBlankPc,
     SNAP,
     CHAT_MODES,
     MAX_SECRET_TABS,
