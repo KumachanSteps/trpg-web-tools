@@ -256,6 +256,7 @@
     }
     if (Array.isArray(raw.sources)) out.sources = raw.sources.slice(0, 40).map(sanitizeSource);
     out.scene = normalizeScene(raw.scene);
+    if (out.scene.preset === 'auto') out.scene.preset = resolvePreset(out, 'auto');
     if (raw.discord && typeof raw.discord === 'object') {
       out.discord.guildId = isSnowflake(raw.discord.guildId) ? String(raw.discord.guildId) : '';
       out.discord.channelId = isSnowflake(raw.discord.channelId) ? String(raw.discord.channelId) : '';
@@ -329,12 +330,13 @@
     overlay: { role: 'overlay', input: 'Overlay', ccfolia: false }
   };
   const SCENE_KIND_IDS = Object.keys(SCENE_KINDS);
-  // auto = PLの人数で選ぶ（2人以下→typeB、3人→typeC、4人以上→typeA）。
+  // 以前の auto（おまかせ）は、読みこむときにPLの人数で選びなおす（2人以下→typeB、3人→typeC、4人以上→typeA）。
   // typeB = 2人・左上に盤面、typeD = 2人・中央に盤面（下に盤面メッセージとステータス、ステータスの横にPLの顔）、
-  // typeC = 3人・左上に盤面（下にチャット・盤面メッセージ・雑談、右にステータスと立ち絵）、typeA = 4人以上・中央に盤面
-  const SCENE_PRESETS = ['auto', 'typeB', 'typeD', 'typeC', 'typeA', 'boardFull'];
+  // typeC = 3人・左上に盤面（下にチャット・盤面メッセージ・雑談、右にステータスと立ち絵）、typeA = 4人以上・中央に盤面、
+  // typeE = 4人・左上に盤面（右に2列で、PCごとに秘匿チャットとステータス。左右の列は少し縦にずらす）
+  const SCENE_PRESETS = ['typeB', 'typeD', 'typeC', 'typeE', 'typeA', 'boardFull'];
   // ひな形を選んだときに映すステータスの数（足りなければPCを足し、多ければ後ろのPCを消したものにする）
-  const PRESET_PCS = { typeB: 2, typeD: 2, typeC: 3, typeA: 4 };
+  const PRESET_PCS = { typeB: 2, typeD: 2, typeC: 3, typeE: 4, typeA: 4 };
   const OLD_PRESETS = { boardLarge: 'auto', chatBottom: 'typeA' };
   const SNAP = 20;
   // チャット欄に出すタブ。mainInfo: メイン＋情報、mainInfoTalk: ＋雑談、secret: ＋HOごとの秘匿タブ
@@ -346,7 +348,7 @@
 
   function defaultScene() {
     return {
-      name: `${SOURCE_PREFIX}Main`, preset: 'auto', audio: 'board',
+      name: `${SOURCE_PREFIX}Main`, preset: 'typeC', audio: 'board',
       on: { board: true, boardMessage: true, message: true, status: true, face: false, portrait: false, overlay: false },
       // fade: フェード型にするチャット欄（タブの input 名：Main / Info / Talk / Secret 1…）。ほかは固定型
       // 情報・秘匿タブはフェード、メイン・雑談は固定がはじめの設定
@@ -392,7 +394,7 @@
     const base = defaultScene();
     if (!raw || typeof raw !== 'object') return base;
     if (typeof raw.name === 'string' && raw.name.trim()) base.name = str(raw.name.trim(), 120);
-    if (SCENE_PRESETS.includes(raw.preset)) base.preset = raw.preset;
+    if (SCENE_PRESETS.includes(raw.preset) || raw.preset === 'auto') base.preset = raw.preset;
     else if (OLD_PRESETS[raw.preset]) base.preset = OLD_PRESETS[raw.preset];
     if (typeof raw.audio === 'string') base.audio = str(raw.audio, 40);
     if (raw.on && typeof raw.on === 'object') SCENE_KIND_IDS.forEach(k => { if (k in raw.on) base.on[k] = Boolean(raw.on[k]); });
@@ -469,7 +471,7 @@
 
 
   // ひな形の配置。PCの人数に合わせてステータスを並べる
-  // 「おまかせ」のときに使う型。映すPC（消していないもの）が2人以下なら型B、それより多ければ型A
+  // 以前の「おまかせ」のときに使う型。映すPC（消していないもの）が2人以下なら型B、3人なら型C、それより多ければ型A
   function resolvePreset(project, preset) {
     if (preset !== 'auto') return preset;
     const hidden = project.scene.hidden || [];
@@ -527,6 +529,22 @@
       statusKeys.forEach(k => {
         const i = Math.max(shownPcs.indexOf(k), 0);
         rects[k] = { x: 1560, y: 20 + slot * (i + 1) - 84, w: 340, h: 68 };
+      });
+    } else if (preset === 'typeE') {
+      // 4人・左上に盤面：下の帯は3人 左上と同じ並び。右は2列で、奇数番目のPCを左の列、偶数番目を右の列に。
+      // PCごとに秘匿チャットの下にステータス。右の列は少し下にずらして、左右の段が縦に一部重なるようにする
+      rects.board = { x: 30, y: 30, w: 1290, h: 726 };
+      rects.boardMessage = { x: 410, y: 786, w: 520, h: 274 };
+      bandTabs(project, rects, tabKeys, hidden, { x: 20, y: 786, w: 380, h: 274 }, { x: 940, y: 786, w: 370, h: 274 });
+      const shownPcs = statusKeys.filter(k => !hidden.includes(k));
+      const rows = Math.max(Math.ceil(shownPcs.length / 2), 1);
+      const shift = rows > 1 ? 160 : 0;
+      const slot = Math.floor((1040 - shift) / rows);
+      statusKeys.forEach(k => {
+        const i = Math.max(shownPcs.indexOf(k), 0);
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        rects[k] = { x: 1340 + col * 290, y: 20 + slot * (row + 1) - 54 + col * shift, w: 270, h: 54 };
       });
     } else if (preset === 'typeD') {
       // 2人・中央に盤面：左右の端は立ち絵、下に盤面メッセージとステータス2人分。
@@ -684,6 +702,12 @@
         const st = rects[statusKeys[i]];
         const slot = Math.floor(1040 / Math.max(statusKeys.filter(sk => !hidden.includes(sk)).length, 1));
         rects[k] = st ? { x: 1440, y: Math.max(0, st.y + st.h - slot + 16), w: 470, h: slot - 16 } : { x: 1440, y: 20, w: 470, h: 320 };
+      });
+    } else if (preset === 'typeE') {
+      // 4人 左上：各PCの列の、ステータスの上（秘匿チャットと重なる場所）
+      keys.forEach((k, i) => {
+        const st = rects[statusKeys[i]];
+        rects[k] = st ? { x: st.x, y: Math.max(0, st.y - 380), w: st.w, h: 372 } : { x: 1340, y: 20, w: 270, h: 372 };
       });
     } else if (preset === 'typeD') {
       sides({ x: 0, y: 40, w: 360, h: 1040 }, { x: 1560, y: 40, w: 360, h: 1040 });
