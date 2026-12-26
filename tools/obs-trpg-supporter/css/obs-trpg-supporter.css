@@ -1101,3 +1101,39 @@ body.is-dark .info-pop { background: #162132; box-shadow: 0 14px 34px rgba(0, 0,
 .stage-tools-row .fade-field { gap: 4px; font-size: 0.74rem; }
 
 .stage-tools { grid-template-rows: 34px; }
+
+/* v0.36 映すもののスイッチは1行に。文字の長さに合わせたチップを横いっぱいに並べ、オンは色つき・オフは薄く。
+   狭いときは丸の印を外して文字を小さくし、それでも入らない（英語など）ときだけ折り返す */
+.stage-card .scene-kinds { display: flex; flex-wrap: wrap; gap: 6px; container-type: inline-size; }
+.stage-card .scene-kind {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-soft);
+  color: var(--muted);
+  white-space: nowrap;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.stage-card .scene-kind .scene-kind-text { display: block; font-size: 0.78rem; }
+/* チェックボックスはチップ全体にかぶせる（丸の印を外しても押せるように） */
+.stage-card .scene-kind { position: relative; }
+.stage-card .scene-kind .switch { position: static; }
+.stage-card .scene-kind .switch-track { width: 14px; height: 14px; border-radius: 50%; background: transparent; border: 2px solid var(--kind); box-sizing: border-box; }
+.stage-card .scene-kind .switch-track::after { display: none; }
+.stage-card .scene-kind .switch-input:checked + .switch-track { background: var(--kind); }
+.stage-card .scene-kind:has(.switch-input:checked) { border-color: var(--kind); background: color-mix(in srgb, var(--kind) 16%, var(--panel-solid)); color: var(--ink); }
+.stage-card .scene-kind:hover { border-color: var(--kind); }
+.stage-card .scene-kind:has(.switch-input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--blue) 55%, transparent); outline-offset: 2px; }
+.stage-card .scene-kind .switch-input:focus-visible + .switch-track { outline: none; }
+@container (max-width: 700px) {
+  .stage-card .scene-kind { gap: 0; padding: 0 7px; }
+  .stage-card .scene-kind .scene-kind-text { font-size: 0.72rem; }
+  .stage-card .scene-kind .switch-track { display: none; }
+  .stage-card .scene-kind:not(:has(.switch-input:checked)) { border-style: dashed; }
+}

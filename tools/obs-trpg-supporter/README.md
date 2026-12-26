@@ -1,6 +1,6 @@
 # OBS TRPGサポーター
 
-CCFOLIAをOBSで映すためのシーンとブラウザソースを、プレビューで選んで並べるだけで作るツールです。盤面・チャット・PCごとのステータスを、自前のカスタムCSSで切り出します。開発中（v0.35）。画面のヘッダーと3列のレイアウトは背景モーションメーカーと共通（`assets/css/tool-header.css` / `assets/js/tool-header.js`）。元になった仕様草案は「OBS TRPG Supporter Starter v0.1」（README / DESIGN）です。
+CCFOLIAをOBSで映すためのシーンとブラウザソースを、プレビューで選んで並べるだけで作るツールです。盤面・チャット・PCごとのステータスを、自前のカスタムCSSで切り出します。開発中（v0.36）。画面のヘッダーと3列のレイアウトは背景モーションメーカーと共通（`assets/css/tool-header.css` / `assets/js/tool-header.js`）。元になった仕様草案は「OBS TRPG Supporter Starter v0.1」（README / DESIGN）です。
 
 - **OBSに接続**：ブラウザから obs-websocket v5 に直接つなぎます（Node.js不要）。接続先は `ws://127.0.0.1` / `ws://localhost` / `ws://[::1]` だけ。パスワードはメモリ上でだけ使い、保存しません。Chrome・Edge・Firefox、またはOBSの「カスタムブラウザドック」で動きます。Safariはhttpsのページからローカルへの接続を止めることがあります。
 - **ルームとPC**：CCFOLIAのルームURL（またはID）と、PCごとの名前・キャラクターID・色。URLを貼るとIDだけを取り出します。「画面ではIDを伏せる」がオンのときは、画面上のURLを `••••` で表示します（コピーされるのは本物）。
