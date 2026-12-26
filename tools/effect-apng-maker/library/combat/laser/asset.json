@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-18",
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "transparent": true,
+  "params": [],
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  },
+  "id": "combat.laser",
+  "order": 33,
+  "poster": 0.25,
+  "name": {
+    "ja": "レーザー",
+    "en": "Laser",
+    "ko": "레이저",
+    "zh": "激光"
+  },
+  "desc": {
+    "ja": "画面の端から赤く細いビームが一瞬で走り、命中点で閃光と火花。赤く焼けた焦げ跡が冷えて消える。",
+    "en": "A thin red beam shoots in from the screen edge; a flash and sparks at the hit point leave a red-hot scorch mark that cools.",
+    "ko": "화면 가장자리에서 가늘고 붉은 빔이 순식간에 날아와 명중점에서 섬광과 불꽃. 붉게 달군 그을음 자국이 식으며 사라진다.",
+    "zh": "细长的红色光束从画面边缘瞬间射来，命中点闪光并迸出火花，灼红的焦痕逐渐冷却消失。"
+  },
+  "tags": [
+    "レーザー",
+    "ビーム",
+    "光線",
+    "サイバー",
+    "SF",
+    "laser",
+    "beam",
+    "cyber",
+    "sci-fi",
+    "레이저",
+    "빔",
+    "激光",
+    "光束"
+  ],
+  "duration": {
+    "default": 1.0,
+    "min": 0.6,
+    "max": 3
+  },
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "colors": 128
+  }
+}

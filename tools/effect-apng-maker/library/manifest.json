@@ -12708,6 +12708,217 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-18",
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "transparent": true,
+   "params": [],
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "id": "combat.emp",
+   "order": 31,
+   "poster": 0.12,
+   "name": {
+    "ja": "EMP",
+    "en": "EMP",
+    "ko": "EMP",
+    "zh": "电磁脉冲"
+   },
+   "desc": {
+    "ja": "中心でためた電気が青い輪になって一気に広がり、通ったあとが一瞬ノイズとグリッチで乱れる。",
+    "en": "Charged energy blasts out as a blue electric ring; the area it passes flickers with noise and glitches.",
+    "ko": "중심에 모인 전기가 푸른 고리로 단숨에 퍼지고, 지나간 자리가 잠시 노이즈와 글리치로 흐트러진다.",
+    "zh": "中心蓄积的电能化作蓝色电环瞬间扩散，经过之处短暂出现噪点与故障干扰。"
+   },
+   "tags": [
+    "EMP",
+    "電磁パルス",
+    "サイバー",
+    "電子攻撃",
+    "グリッチ",
+    "electromagnetic pulse",
+    "cyber",
+    "glitch",
+    "전자기 펄스",
+    "사이버",
+    "电磁脉冲",
+    "赛博"
+   ],
+   "duration": {
+    "default": 1.4,
+    "min": 0.8,
+    "max": 3
+   },
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 24,
+    "colors": 128
+   },
+   "path": "combat/emp",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-18",
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "transparent": true,
+   "params": [],
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "id": "combat.hacking",
+   "order": 32,
+   "poster": 0.4,
+   "name": {
+    "ja": "ハッキング",
+    "en": "Hacking",
+    "ko": "해킹",
+    "zh": "黑客入侵"
+   },
+   "desc": {
+    "ja": "命中点から回路のようなデータ線が網の目にのび、ブロック状のグリッチが走って、明滅しながら消える。",
+    "en": "Circuit-like data lines branch out from the hit point into a network, block glitches flicker, then everything blinks out.",
+    "ko": "명중점에서 회로 같은 데이터 선이 그물처럼 뻗고, 블록 모양 글리치가 번쩍이다 깜빡이며 사라진다.",
+    "zh": "数据线如电路般从命中点向外延伸成网，块状故障闪烁，最后闪烁着消失。"
+   },
+   "tags": [
+    "ハッキング",
+    "サイバー",
+    "電子攻撃",
+    "回路",
+    "データ",
+    "グリッチ",
+    "hacking",
+    "cyber",
+    "circuit",
+    "data",
+    "glitch",
+    "해킹",
+    "사이버",
+    "黑客",
+    "赛博"
+   ],
+   "duration": {
+    "default": 1.6,
+    "min": 1,
+    "max": 3
+   },
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 24,
+    "colors": 128
+   },
+   "path": "combat/hacking",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-18",
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "transparent": true,
+   "params": [],
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "id": "combat.laser",
+   "order": 33,
+   "poster": 0.25,
+   "name": {
+    "ja": "レーザー",
+    "en": "Laser",
+    "ko": "레이저",
+    "zh": "激光"
+   },
+   "desc": {
+    "ja": "画面の端から赤く細いビームが一瞬で走り、命中点で閃光と火花。赤く焼けた焦げ跡が冷えて消える。",
+    "en": "A thin red beam shoots in from the screen edge; a flash and sparks at the hit point leave a red-hot scorch mark that cools.",
+    "ko": "화면 가장자리에서 가늘고 붉은 빔이 순식간에 날아와 명중점에서 섬광과 불꽃. 붉게 달군 그을음 자국이 식으며 사라진다.",
+    "zh": "细长的红色光束从画面边缘瞬间射来，命中点闪光并迸出火花，灼红的焦痕逐渐冷却消失。"
+   },
+   "tags": [
+    "レーザー",
+    "ビーム",
+    "光線",
+    "サイバー",
+    "SF",
+    "laser",
+    "beam",
+    "cyber",
+    "sci-fi",
+    "레이저",
+    "빔",
+    "激光",
+    "光束"
+   ],
+   "duration": {
+    "default": 1,
+    "min": 0.6,
+    "max": 3
+   },
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 24,
+    "colors": 128
+   },
+   "path": "combat/laser",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "scifi.binary-rain",
    "version": 1,
    "status": "test",

@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-18",
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "transparent": true,
+  "params": [],
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  },
+  "id": "combat.emp",
+  "order": 31,
+  "poster": 0.12,
+  "name": {
+    "ja": "EMP",
+    "en": "EMP",
+    "ko": "EMP",
+    "zh": "电磁脉冲"
+  },
+  "desc": {
+    "ja": "中心でためた電気が青い輪になって一気に広がり、通ったあとが一瞬ノイズとグリッチで乱れる。",
+    "en": "Charged energy blasts out as a blue electric ring; the area it passes flickers with noise and glitches.",
+    "ko": "중심에 모인 전기가 푸른 고리로 단숨에 퍼지고, 지나간 자리가 잠시 노이즈와 글리치로 흐트러진다.",
+    "zh": "中心蓄积的电能化作蓝色电环瞬间扩散，经过之处短暂出现噪点与故障干扰。"
+  },
+  "tags": [
+    "EMP",
+    "電磁パルス",
+    "サイバー",
+    "電子攻撃",
+    "グリッチ",
+    "electromagnetic pulse",
+    "cyber",
+    "glitch",
+    "전자기 펄스",
+    "사이버",
+    "电磁脉冲",
+    "赛博"
+  ],
+  "duration": {
+    "default": 1.4,
+    "min": 0.8,
+    "max": 3
+  },
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "colors": 128
+  }
+}
