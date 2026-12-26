@@ -2051,25 +2051,6 @@ body.is-dark .transition-thumb-panel {
   display: none !important;
 }
 
-.transition-thumb-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.transition-thumb-head strong {
-  font-size: 0.82rem;
-  font-weight: 900;
-}
-
-.transition-thumb-head span {
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
 .transition-thumb-list {
   display: flex;
   gap: 8px;
@@ -2293,25 +2274,6 @@ body.is-dark .transition-thumb-panel {
   display: none !important;
 }
 
-.transition-thumb-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.transition-thumb-head strong {
-  font-size: 0.82rem;
-  font-weight: 900;
-}
-
-.transition-thumb-head span {
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 750;
-}
-
 .transition-thumb-list {
   min-height: 86px;
   display: flex;
@@ -2418,10 +2380,6 @@ body.is-dark .transition-thumb-card {
   min-height: 124px;
 }
 
-.transition-thumb-head {
-  margin-bottom: 5px;
-}
-
 .transition-thumb-list {
   min-height: 80px;
   padding: 0 0 2px;
@@ -2444,10 +2402,6 @@ body.is-dark .transition-thumb-card {
     margin-top: 2px;
     padding: 8px 10px 6px;
     min-height: 118px;
-  }
-
-  .transition-thumb-head {
-    margin-bottom: 4px;
   }
 }
 
@@ -2922,23 +2876,12 @@ body.is-dark .toast-error {
     overflow: visible;
   }
 
-  .preview-panel .canvas-wrap {
-    height: auto !important;
-    min-height: 280px !important;
-    max-height: min(58vh, 520px);
-  }
-
   .preview-controls {
     max-height: 360px;
   }
 }
 
 @media (max-width: 760px) {
-  .preview-panel .canvas-wrap {
-    min-height: 240px !important;
-    max-height: none;
-  }
-
   .preview-controls {
     max-height: none;
   }
@@ -3438,13 +3381,6 @@ body {
     scrollbar-gutter: stable;
   }
 
-  .workspace .preview-panel .canvas-wrap {
-    flex: none;
-    height: var(--motion-preview-height, 260px);
-    min-height: 0;
-    max-height: none;
-  }
-
   .workspace .preview-controls,
   .workspace[data-viewport-fit] #motionPanel .effect-grid {
     height: auto;
@@ -3453,12 +3389,14 @@ body {
   }
 
   .workspace[data-viewport-fit] .preview-panel {
+    align-self: start;
+    max-height: var(--maker-workspace-height);
     overflow: hidden;
     scrollbar-gutter: auto;
   }
 
   .workspace[data-viewport-fit] .preview-controls {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     min-height: 0;
     overflow: auto;
     scrollbar-gutter: stable;
@@ -3536,4 +3474,84 @@ body.is-dark .maker-header .maker-title-icon {
     padding-inline: 8px;
     font-size: .875rem;
   }
+}
+
+.preview-panel .canvas-wrap {
+  flex: none;
+  height: var(--motion-preview-height, 260px);
+  min-height: 0;
+  max-height: none;
+}
+
+.preview-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 12px;
+}
+
+.preview-size {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.preview-size select {
+  min-height: 34px;
+  max-width: 100%;
+  padding-block: 4px;
+  padding-inline-start: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--panel-solid);
+  color: var(--ink);
+}
+
+.transition-thumb-panel {
+  min-height: 0;
+}
+
+.transition-thumb-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-block: 3px;
+  color: var(--ink);
+  font-size: .82rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.transition-thumb-summary::-webkit-details-marker {
+  display: none;
+}
+
+.transition-thumb-summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-inline-start: auto;
+  margin-inline-end: 3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.transition-thumb-panel[open] .transition-thumb-summary::after {
+  transform: rotate(225deg);
+}
+
+.transition-thumb-summary span,
+.transition-thumb-hint {
+  color: var(--muted);
+  font-size: .72rem;
+}
+
+.transition-thumb-hint {
+  margin: 4px 0 7px;
 }

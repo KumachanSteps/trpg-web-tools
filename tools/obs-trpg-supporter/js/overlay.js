@@ -10,7 +10,7 @@
   const TEXT = {
     ja: {
       breakTitle: '休憩中', breakMsg: 'しばらくお待ちください', resume: '再開予定 {time}',
-      kinds: { board: '盤面', status: 'ステータス', message: 'メッセージ', portrait: '立ち絵', enemy: 'エネミー', log: '戦闘ログ', title: 'タイトル', scene: 'シーン名', card: '待機画面', voice: 'Discord通話' }
+      kinds: { board: '盤面', status: 'ステータス', message: 'チャット', portrait: '立ち絵', enemy: 'エネミー', log: '戦闘ログ', title: 'タイトル', scene: 'シーン名', card: '待機画面', voice: 'Discord通話' }
     },
     en: {
       breakTitle: 'On break', breakMsg: 'We will be right back', resume: 'Back at {time}',
@@ -132,7 +132,7 @@
     applyTheme();
     stage.textContent = '';
     clockNode = null;
-    const regions = M.LAYOUTS[cfg.layout];
+    const regions = cfg.layout === 'scene' ? cfg.regions : M.LAYOUTS[cfg.layout];
     if (cfg.layout === 'break') stage.appendChild(el('div', 'break-bg'));
     // 目安は枠の下に敷く
     if (cfg.guide) regions.forEach(r => { if (r.kind !== 'card') { const g = renderGuide(r); if (g) stage.appendChild(g); } });
