@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-18",
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "transparent": true,
+  "params": [],
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  },
+  "id": "combat.fire-strike",
+  "order": 30,
+  "poster": 0.25,
+  "name": {
+    "ja": "炎の一撃",
+    "en": "Fire strike",
+    "ko": "화염의 일격",
+    "zh": "火焰一击"
+  },
+  "desc": {
+    "ja": "中央で火球が爆ぜて燃えあがり、火の玉を四方へ吐き出して周りにも火がつく。煙と火の粉を残して消える。",
+    "en": "A fireball bursts in the centre and blazes up, spitting fire blobs all around that ignite; fades with smoke and embers.",
+    "ko": "중앙에서 화구가 터져 타오르고, 사방으로 불덩이를 뱉어 주위에도 불이 붙는다. 연기와 불티를 남기고 사라진다.",
+    "zh": "火球在中央爆开燃起，向四周喷出火团并点燃周围，留下烟与火星后消散。"
+  },
+  "tags": [
+    "炎",
+    "火",
+    "火球",
+    "爆炎",
+    "発火",
+    "fire",
+    "flame",
+    "fireball",
+    "burst",
+    "화염",
+    "불",
+    "火焰",
+    "火球"
+  ],
+  "duration": {
+    "default": 2.0,
+    "min": 1.2,
+    "max": 4
+  },
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 20,
+    "colors": 128
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-18",
+  "category": "combat",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "transparent": true,
+  "params": [],
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  },
+  "id": "combat.hacking",
+  "order": 32,
+  "poster": 0.4,
+  "name": {
+    "ja": "ハッキング",
+    "en": "Hacking",
+    "ko": "해킹",
+    "zh": "黑客入侵"
+  },
+  "desc": {
+    "ja": "命中点から回路のようなデータ線が網の目にのび、ブロック状のグリッチが走って、明滅しながら消える。",
+    "en": "Circuit-like data lines branch out from the hit point into a network, block glitches flicker, then everything blinks out.",
+    "ko": "명중점에서 회로 같은 데이터 선이 그물처럼 뻗고, 블록 모양 글리치가 번쩍이다 깜빡이며 사라진다.",
+    "zh": "数据线如电路般从命中点向外延伸成网，块状故障闪烁，最后闪烁着消失。"
+  },
+  "tags": [
+    "ハッキング",
+    "サイバー",
+    "電子攻撃",
+    "回路",
+    "データ",
+    "グリッチ",
+    "hacking",
+    "cyber",
+    "circuit",
+    "data",
+    "glitch",
+    "해킹",
+    "사이버",
+    "黑客",
+    "赛博"
+  ],
+  "duration": {
+    "default": 1.6,
+    "min": 1.0,
+    "max": 3
+  },
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "colors": 128
+  }
+}
