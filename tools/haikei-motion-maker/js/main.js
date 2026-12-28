@@ -37,8 +37,12 @@
     loopInput: document.getElementById('loopInput'),
     playBtn: document.getElementById('playBtn'),
     exportWebpBtn: document.getElementById('exportWebpBtn'),
-    exportWebp30Btn: document.getElementById('exportWebp30Btn'),
-    exportWebp60Btn: document.getElementById('exportWebp60Btn'),
+    webpFps: document.getElementById('webpFps'),
+    webpSummary: document.getElementById('webpSummary'),
+    webpResult: document.getElementById('webpResult'),
+    webpResultSize: document.getElementById('webpResultSize'),
+    webpRecoveryHint: document.getElementById('webpRecoveryHint'),
+    applyLightWebp: document.getElementById('applyLightWebp'),
     exportNote: document.querySelector('.export-note'),
     exportStatus: document.getElementById('exportStatus'),
     previewPanel: document.querySelector('.preview-panel'),
@@ -78,7 +82,10 @@
     stillDownloadUrl: '',
     stillDownloadName: '',
     sourceHasTransparency: false,
-    lastOutputAnalytics: null
+    lastOutputAnalytics: null,
+    lastWebpBytes: null,
+    lastWebpRevision: null,
+    exportRevision: 0
   };
 
   const DEV_SAMPLE_IMAGE_PATH = './assets/sample/sample_and_juliet.jpeg';
@@ -271,6 +278,19 @@
       quality: { minimum: '最小', light: '軽量', standard: '標準', high: '高品質' },
       qualityRecommendation: ' ※標準以上の設定の場合、WebP出力をおすすめします。',
       exportNote: '※ 5MB以内でWebPファイルが出力されるように設定を調整してください。超過する場合は画質・画像サイズ・秒数を下げるか、30FPS / 60FPSでの出力ではなく、デフォルトの24FPSで出力してください。',
+      webpOutput: {
+        fpsLabel: 'フレームレート',
+        exportButton: 'WebPを書き出す',
+        secondsUnit: '秒',
+        framesUnit: 'フレーム',
+        lightButton: '軽量設定を適用',
+        recoveryHint: '5MBを超えています。FPS・秒数・画質・画像サイズを調整して、もう一度書き出せます。',
+        resultSize: '出力サイズ',
+        previousSize: '前回の出力サイズ',
+        overLimit: '5MB超過',
+        withinLimit: '5MB以内',
+        lightApplied: '24FPS・最小画質・元の比率・最長2秒に設定しました。確認して書き出してください。',
+      },
       staticText: {
         portalName: 'TRPG WEBツール観測所',
         title: '背景モーションメーカー',
@@ -319,7 +339,7 @@
       helpSteps: [
         '1. 画像ファイルを選択、またはアップロード枠にドラッグ＆ドロップします。トランジションでは複数画像をまとめて読み込めます。',
         '2. エフェクトを選び、秒数・画質・画像サイズ・ループ設定を調整します。',
-        '3. プレビューで動きを確認し、24FPS / 30FPS / 60FPS のWebPとして出力します。',
+        '3. プレビューで動きを確認し、24・30・60FPSから選んで「WebPを書き出す」を押します。',
         '4. 通常は24FPS出力がおすすめです。より滑らかにしたい場合は30FPSや60FPSを試してください。'
       ],
       shortcutLabels: [
@@ -566,6 +586,19 @@
       quality: { minimum: 'Minimum', light: 'Light', standard: 'Standard', high: 'High Quality' },
       qualityRecommendation: ' For standard or higher settings, WebP output is recommended.',
       exportNote: 'Adjust the settings so the WebP file stays under 5 MB. If it exceeds the limit, lower the quality, image size, or duration, or use the default 24 FPS output instead of 30 FPS or 60 FPS.',
+      webpOutput: {
+        fpsLabel: 'Frame rate',
+        exportButton: 'Export WebP',
+        secondsUnit: 's',
+        framesUnit: 'frames',
+        lightButton: 'Apply lightweight settings',
+        recoveryHint: 'This file exceeds 5 MB. Adjust the frame rate, duration, quality, or dimensions, then export again.',
+        resultSize: 'File size',
+        previousSize: 'Previous file size',
+        overLimit: 'Over 5 MB',
+        withinLimit: 'Within 5 MB',
+        lightApplied: 'Set to 24 FPS, minimum quality, original aspect ratio, and up to 2 seconds. Review and export again.',
+      },
       staticText: {
         portalName: 'TRPG WEB Tools Observatory',
         title: 'Background Motion Maker',
@@ -614,7 +647,7 @@
       helpSteps: [
         '1. Select image files or drag and drop them into the upload area. Transition effects can use multiple images.',
         '2. Choose an effect, then adjust duration, quality, image size, and loop settings.',
-        '3. Check the motion in the preview, then export as WebP at 24 FPS, 30 FPS, or 60 FPS.',
+        '3. Check the motion, choose 24, 30, or 60 FPS, then select Export WebP.',
         '4. 24 FPS is recommended for normal use. Try 30 FPS or 60 FPS when you want smoother motion.'
       ],
       shortcutLabels: [
@@ -863,6 +896,19 @@
       quality: { minimum: '최소', light: '경량', standard: '표준', high: '고화질' },
       qualityRecommendation: ' ※표준 이상의 설정에서는 WebP 출력을 권장합니다.',
       exportNote: '※ WebP 파일이 5MB 이내가 되도록 설정을 조정해 주세요. 초과하는 경우 화질, 이미지 크기 또는 재생 시간을 낮추거나 30FPS / 60FPS 대신 기본 24FPS로 출력해 주세요.',
+      webpOutput: {
+        fpsLabel: '프레임 레이트',
+        exportButton: 'WebP 내보내기',
+        secondsUnit: '초',
+        framesUnit: '프레임',
+        lightButton: '경량 설정 적용',
+        recoveryHint: '5MB를 초과했습니다. FPS, 재생 시간, 화질 또는 이미지 크기를 조정한 후 다시 내보낼 수 있습니다.',
+        resultSize: '파일 크기',
+        previousSize: '이전 파일 크기',
+        overLimit: '5MB 초과',
+        withinLimit: '5MB 이내',
+        lightApplied: '24 FPS, 최소 화질, 원본 비율, 최대 2초로 설정했습니다. 확인 후 다시 내보내세요.',
+      },
       staticText: {
         portalName: 'TRPG WEB 도구 관측소',
         title: '배경 모션 메이커',
@@ -911,7 +957,7 @@
       helpSteps: [
         '1. 이미지 파일을 선택하거나 업로드 영역에 드래그 앤 드롭합니다. 전환 효과에서는 여러 이미지를 한 번에 불러올 수 있습니다.',
         '2. 효과를 선택한 뒤 재생 시간, 화질, 이미지 크기 및 반복 설정을 조정합니다.',
-        '3. 미리보기에서 움직임을 확인하고 24FPS / 30FPS / 60FPS WebP로 출력합니다.',
+        '3. 미리보기에서 움직임을 확인하고 24, 30, 60 FPS 중 하나를 선택한 뒤 WebP를 내보냅니다.',
         '4. 일반적으로 24FPS 출력을 권장합니다. 더 부드러운 움직임이 필요하면 30FPS 또는 60FPS를 사용해 보세요.'
       ],
       shortcutLabels: [
@@ -1275,16 +1321,11 @@
     refreshSizeInputLabels();
 
     els.playBtn.textContent = state.playing ? s.stop : s.play;
-    els.exportWebpBtn.textContent = s.webp;
-    els.exportWebp30Btn.textContent = s.webp30;
-    if (els.exportWebp60Btn) els.exportWebp60Btn.textContent = s.webp60;
-
-    els.exportWebpBtn.dataset.tooltip = d.tooltip.webp;
-    els.exportWebp30Btn.dataset.tooltip = d.tooltip.webp30;
-    if (els.exportWebp60Btn) els.exportWebp60Btn.dataset.tooltip = d.tooltip.webp60;
-    els.exportWebpBtn.setAttribute('aria-label', `${s.webp}. ${d.tooltip.webp}`);
-    els.exportWebp30Btn.setAttribute('aria-label', `${s.webp30}. ${d.tooltip.webp30}`);
-    if (els.exportWebp60Btn) els.exportWebp60Btn.setAttribute('aria-label', `${s.webp60}. ${d.tooltip.webp60}`);
+    setText('#webpFpsLabel', d.webpOutput.fpsLabel);
+    els.exportWebpBtn.textContent = d.webpOutput.exportButton;
+    els.webpRecoveryHint.textContent = d.webpOutput.recoveryHint;
+    els.applyLightWebp.textContent = d.webpOutput.lightButton;
+    renderWebpResult();
 
     els.downloadLink.textContent = s.download;
     els.clearOutputBtn.textContent = state.isExporting ? s.cancelExport : s.clear;
@@ -1519,6 +1560,7 @@
 
   function updateOutputFileName() {
     els.fileNameInput.value = buildOutputBaseName();
+    updateWebpSummary();
   }
 
   function sanitizeFileName(name) {
@@ -1644,6 +1686,7 @@
 
 
   function hideDownload() {
+    state.exportRevision += 1;
     if (state.downloadUrl) URL.revokeObjectURL(state.downloadUrl);
     if (state.stillDownloadUrl) URL.revokeObjectURL(state.stillDownloadUrl);
     state.downloadUrl = '';
@@ -1686,12 +1729,15 @@
     state.fadeOrder = ['image', 'fill'];
     state.sourceHasTransparency = false;
     state.lastOutputAnalytics = null;
+    state.lastWebpBytes = null;
+    renderWebpResult();
     analytics?.resetOutputTracking();
     if (els.imageEditGrid) {
       [...els.imageEditGrid.querySelectorAll('.image-edit-card')].forEach(card => card.classList.toggle('is-active', card.dataset.filter === 'none'));
     }
     els.fileInput.value = '';
     els.fileNameInput.value = 'haikei_motion';
+    updateWebpSummary();
     els.canvasPlaceholder.classList.remove('is-hidden');
     els.imageInfo.innerHTML = `<p class="empty-note">${dict().messages.emptyImageInfo}</p>`;
     updateTransitionThumbs();
@@ -1998,6 +2044,7 @@
       state.imageFiles = loaded.map(entry => entry.file);
       state.sourceHasTransparency = detectImageTransparency(state.images);
       state.lastOutputAnalytics = null;
+      state.lastWebpBytes = null;
       analytics?.resetOutputTracking();
 state.image = state.images[0] || null;
       state.imageName = loaded.length === 1 ? loaded[0].file.name : `${loaded[0].file.name.replace(/\.[^/.]+$/, '')}_and_${loaded.length - 1}_more`;
@@ -3637,8 +3684,8 @@ state.image = state.images[0] || null;
   */
   function setExportButtonsDisabled(disabled) {
     els.exportWebpBtn.disabled = disabled;
-    if (els.exportWebp30Btn) els.exportWebp30Btn.disabled = disabled;
-    if (els.exportWebp60Btn) els.exportWebp60Btn.disabled = disabled;
+    els.webpFps.disabled = disabled;
+    els.applyLightWebp.disabled = disabled;
     els.playBtn.disabled = disabled;
   }
 
@@ -3655,8 +3702,8 @@ state.image = state.images[0] || null;
     updateClearButtonState();
   }
 
-  function checkExportCancelled() {
-    if (state.cancelExportRequested) {
+  function checkExportCancelled(revision = state.exportRevision) {
+    if (state.cancelExportRequested || revision !== state.exportRevision) {
       const error = new Error('EXPORT_CANCELLED');
       error.code = 'EXPORT_CANCELLED';
       throw error;
@@ -3908,10 +3955,42 @@ state.image = state.images[0] || null;
     }
   }
 
-  async function exportWebp(options = {}) {
-    const fpsOverride = options.fpsOverride || null;
-    const fpsLabel = options.fpsLabel || null;
-    showToast(dict().messages.webpStart(fpsLabel), 'info', 3200);
+  function getWebpSettings() {
+    const outputFps = Number(els.webpFps.querySelector('input:checked').value);
+    const seconds = getSeconds();
+    const setting = getCurrentQualitySetting();
+    const frames = Math.max(2, Math.round(seconds * outputFps));
+    return { outputFps, seconds, setting, frames, ...getExportSize() };
+  }
+
+  function updateWebpSummary() {
+    const { secondsUnit, framesUnit } = dict().webpOutput;
+    const { seconds, frames, width, height, setting } = getWebpSettings();
+    const dimensions = state.image ? `${width}×${height}` : '—';
+    const duration = new Intl.NumberFormat(dict().htmlLang, { maximumFractionDigits: 2 }).format(seconds);
+    els.webpSummary.textContent = `${duration} ${secondsUnit} · ${frames} ${framesUnit} · ${dimensions} · ${setting.label}`;
+  }
+
+  function renderWebpResult() {
+    const bytes = state.lastWebpBytes;
+    const overLimit = bytes > MAX_OUTPUT_BYTES;
+    const downloadable = state.lastWebpRevision === state.exportRevision && Boolean(state.downloadUrl);
+    els.webpResult.hidden = bytes === null || (!overLimit && !downloadable);
+    if (els.webpResult.hidden) return;
+
+    const copy = dict().webpOutput;
+    const label = downloadable ? copy.resultSize : copy.previousSize;
+    const result = overLimit ? copy.overLimit : copy.withinLimit;
+    els.webpResult.dataset.overLimit = String(overLimit);
+    els.webpResultSize.textContent = `${label} ${formatFileSize(bytes)} · ${result}`;
+    els.webpRecoveryHint.hidden = !overLimit;
+    els.applyLightWebp.hidden = !overLimit;
+  }
+
+  async function exportWebp() {
+    if (state.isExporting) return;
+    const { seconds, setting, outputFps, frames, width, height } = getWebpSettings();
+    const fpsLabel = `${outputFps}FPS`;
     if (!state.image && !(state.images && state.images.length)) {
       setStatus(dict().messages.needImage);
       analytics?.sendError({ error_code: 'missing_image', error_stage: 'webp_generation', feature_id: 'webp_generation', recoverable: true });
@@ -3919,16 +3998,13 @@ state.image = state.images[0] || null;
     }
 
     const processingStartedAt = performance.now();
-    analytics?.sendFeature('webp_generation', 'webp_generation', 'execute', String(fpsOverride || 24));
+    analytics?.sendFeature('webp_generation', 'webp_generation', 'execute', String(outputFps));
 
     if (state.playing) togglePlay();
     hideDownload();
 
-    const seconds = getSeconds();
-    const setting = qualitySettings[els.qualityInput.value] || qualitySettings.standard;
-    const outputFps = fpsOverride || setting.fps;
-    const { width, height, label: sizeLabel } = getExportSize();
-    const frames = Math.max(2, Math.round(seconds * outputFps));
+    const revision = state.exportRevision;
+    const loopEnabled = els.loopInput.checked;
     const totalDurationMs = Math.max(1, Math.round(seconds * 1000));
     const delays = buildFrameDelaySequence(frames, totalDurationMs);
     const safeName = buildOutputBaseName();
@@ -3945,42 +4021,42 @@ state.image = state.images[0] || null;
 
     try {
       for (let i = 0; i < frames; i++) {
-        checkExportCancelled();
+        checkExportCancelled(revision);
         const progress = frames === 1 ? 1 : i / (frames - 1);
         drawFrame(progress, offCtx, width, height);
         const blob = await canvasToWebpBlob(offscreen, webpQuality);
-        checkExportCancelled();
+        checkExportCancelled(revision);
         const bytes = await blobToUint8Array(blob);
-        checkExportCancelled();
+        checkExportCancelled(revision);
         frameChunks.push(extractWebpImageChunks(bytes));
         if (i % 4 === 0 || i === frames - 1) {
           setStatus(dict().messages.webpProgress(fpsLabel, i + 1, frames));
           await new Promise(resolve => setTimeout(resolve, 0));
-          checkExportCancelled();
+          checkExportCancelled(revision);
         }
       }
 
-      checkExportCancelled();
-      const animatedBytes = buildAnimatedWebp(frameChunks, width, height, delays, els.loopInput.checked);
+      checkExportCancelled(revision);
+      const animatedBytes = buildAnimatedWebp(frameChunks, width, height, delays, loopEnabled);
       const blob = new Blob([animatedBytes], { type: 'image/webp' });
-      const url = URL.createObjectURL(blob);
 
       drawFrame(0, offCtx, width, height);
       const stillBlob = await canvasToPngBlob(offscreen);
-      const stillUrl = URL.createObjectURL(stillBlob);
+      checkExportCancelled(revision);
 
       const sizeWarning = getBlobSizeWarning(blob);
       const outputName = `${safeName}.webp`;
-      const outputSize = formatFileSize(blob.size);
-      state.downloadUrl = url;
+      state.downloadUrl = URL.createObjectURL(blob);
       state.downloadName = outputName;
-      state.stillDownloadUrl = stillUrl;
+      state.stillDownloadUrl = URL.createObjectURL(stillBlob);
       state.stillDownloadName = `${safeName}_frame01.png`;
       els.downloadLink.textContent = dict().staticText.download;
       els.downloadLink.classList.remove('is-disabled');
       els.downloadLink.setAttribute('aria-disabled', 'false');
-      showExportSizeToast(fpsLabel ? `${fpsLabel} WebP` : 'WebP', blob);
-      setStatus(`${dict().messages.webpComplete(fpsLabel, outputName, outputSize, effectLabels[state.effect], els.loopInput.checked, seconds, outputFps, setting.label, sizeLabel, sizeWarning)} ${dict().messages.webpPlaybackNote}`);
+      state.lastWebpBytes = blob.size;
+      state.lastWebpRevision = revision;
+      renderWebpResult();
+      setStatus(sizeWarning ? '' : dict().messages.webpPlaybackNote);
       const sourceTotalBytes = state.imageFiles.reduce((sum, file) => sum + Math.max(0, Number(file?.size) || 0), 0);
       const sourceMaxBytes = state.imageFiles.reduce((max, file) => Math.max(max, Math.max(0, Number(file?.size) || 0)), 0);
       const sourceMaxDimensions = state.images.reduce((current, image) => {
@@ -4004,7 +4080,7 @@ state.image = state.images[0] || null;
         output_megapixel_bucket: getMegapixelBucket(width, height),
         duration_seconds: seconds,
         duration_bucket: getDurationBucket(seconds),
-        loop_enabled: els.loopInput.checked,
+        loop_enabled: loopEnabled,
         input_count: state.images?.length || (state.image ? 1 : 0),
         output_count: 2,
         processing_time_ms: Math.max(0, Math.round(performance.now() - processingStartedAt)),
@@ -4212,9 +4288,35 @@ state.image = state.images[0] || null;
   });
 
   els.playBtn.addEventListener('click', togglePlay);
-  els.exportWebpBtn.addEventListener('click', () => exportWebp({ fpsOverride: 24, fpsLabel: '24FPS' }));
-  els.exportWebp30Btn?.addEventListener('click', () => exportWebp({ fpsOverride: 30, fpsLabel: '30FPS' }));
-  els.exportWebp60Btn?.addEventListener('click', () => exportWebp({ fpsOverride: 60, fpsLabel: '60FPS' }));
+  function changeWebpFps() {
+    hideDownload();
+    updateWebpSummary();
+  }
+
+  function setWebpFps(fps) {
+    els.webpFps.querySelector(`input[value="${fps}"]`).checked = true;
+    changeWebpFps();
+  }
+
+  function exportWebpShortcut(fps) {
+    if (state.isExporting) return false;
+    setWebpFps(fps);
+    exportWebp();
+    return true;
+  }
+
+  els.webpFps.addEventListener('change', changeWebpFps);
+  els.exportWebpBtn.addEventListener('click', exportWebp);
+  els.applyLightWebp.addEventListener('click', () => {
+    setWebpFps(24);
+    els.secondsInput.value = String(Math.min(getSeconds(), 2));
+    syncDurationButtons();
+    els.sizeInput.value = 'original';
+    els.qualityInput.value = 'minimum';
+    els.qualityInput.dispatchEvent(new Event('input', { bubbles: true }));
+    setStatus(dict().webpOutput.lightApplied);
+    els.exportWebpBtn.focus();
+  });
   els.clearOutputBtn.addEventListener('click', () => {
     if (state.isExporting) {
       cancelCurrentExport();
@@ -4361,9 +4463,9 @@ state.image = state.images[0] || null;
   const shortcutApi = {
     openFile: openImagePicker,
     togglePlay: () => clickShortcutButton(els.playBtn),
-    exportWebp: () => clickShortcutButton(els.exportWebpBtn),
-    exportWebp30: () => clickShortcutButton(els.exportWebp30Btn),
-    exportWebp60: () => clickShortcutButton(els.exportWebp60Btn),
+    exportWebp: () => exportWebpShortcut(24),
+    exportWebp30: () => exportWebpShortcut(30),
+    exportWebp60: () => exportWebpShortcut(60),
     closeDrawers: () => {
       if (effectsSheet.open) {
         effectsSheet.close();

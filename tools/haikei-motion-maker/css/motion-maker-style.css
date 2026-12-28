@@ -3979,6 +3979,121 @@ body.is-dark .maker-header .maker-title-icon {
   }
 }
 
+/* Keep the FPS choices in the preview controls, next to the export action. */
+.preview-panel .button-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1fr);
+  grid-template-areas: "play fps export" "summary summary summary";
+  gap: 8px;
+}
+
+.preview-panel #playBtn { grid-area: play; }
+.preview-panel #exportWebpBtn { grid-area: export; }
+
+.webp-fps {
+  position: relative;
+  grid-area: fps;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.webp-fps-legend,
+.webp-fps input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.webp-fps label {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-solid);
+  color: var(--ink);
+  font-size: .76rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.webp-fps label:has(input:checked) {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 16%, var(--panel-solid));
+  color: var(--ink);
+}
+
+.webp-fps label:has(input:focus-visible),
+.webp-result button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.webp-fps:disabled { opacity: .55; }
+
+.webp-summary {
+  grid-area: summary;
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.webp-result:not([hidden]) {
+  display: grid;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel-solid);
+}
+
+.preview-controls:has(.webp-result:not([hidden])) > .export-note {
+  display: none;
+}
+
+.webp-result[data-over-limit="true"] {
+  border-color: #bd781f;
+  background: color-mix(in srgb, #e6a545 12%, var(--panel-solid));
+}
+
+.webp-result :is(h3, p) {
+  margin: 0;
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.webp-result p { color: var(--muted); }
+
+.webp-result button:not([hidden]) {
+  width: fit-content;
+  min-height: 44px;
+  margin-block-start: 2px;
+}
+
+@media (max-width: 760px) {
+  .preview-panel .button-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "play" "fps" "summary" "export";
+  }
+
+  .preview-panel #playBtn { grid-column: auto; }
+  .webp-fps { gap: 8px; }
+  .preview-controls > .webp-result:not([hidden]) { margin-block-start: 12px; }
+}
+
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
   .mobile-effects-sheet[open] {
     animation: effects-sheet-in .2s ease-out;

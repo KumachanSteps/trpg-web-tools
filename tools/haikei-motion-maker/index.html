@@ -8,7 +8,7 @@
   <title>背景モーションメーカー｜TRPG WEBツール観測所</title>
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/motion-maker-style.css?v=t05-mobile-motion-grid-01" />
+  <link rel="stylesheet" href="./css/motion-maker-style.css?v=t06-webp-02" />
   <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-20" />
   <link rel="stylesheet" href="../../assets/css/tool-controls.css?v=20261217-t05-19" />
 </head>
@@ -64,7 +64,7 @@
       <div class="guide-list">
         <p>1. 画像ファイルを選択、またはアップロード枠にドラッグ＆ドロップします。トランジションでは複数画像をまとめて読み込めます。</p>
         <p>2. エフェクトを選び、秒数・画質・画像サイズ・ループ設定を調整します。</p>
-        <p>3. プレビューで動きを確認し、24FPS / 30FPS / 60FPS のWebPとして出力します。</p>
+        <p>3. プレビューで動きを確認し、24・30・60FPSから選んで「WebPを書き出す」を押します。</p>
         <p>4. 通常は24FPS出力がおすすめです。より滑らかさが欲しい場合は30FPSや60FPSを試してください。</p>
       </div>
       <div id="helpHeaderActions" class="maker-help-actions">
@@ -246,11 +246,21 @@
 
           <div class="button-row">
             <button class="primary-button" type="button" id="playBtn">プレビュー再生</button>
-            <button class="accent-button secondary-accent has-tooltip" type="button" id="exportWebpBtn" data-tooltip="ココフォリアで使いやすい軽量な動く画像として出力します。通常はこちらがおすすめです。" aria-label="24FPSで出力。ココフォリアで使いやすい軽量な動く画像として出力します。通常はこちらがおすすめです。">24FPSで出力</button>
-            <button class="accent-button fps30-accent has-tooltip" type="button" id="exportWebp30Btn" data-tooltip="WebPを30FPSで出力します。より滑らかですが、ファイルサイズは大きくなりやすいです。" aria-label="30FPSで出力。WebPを30FPSで出力します。より滑らかですが、ファイルサイズは大きくなりやすいです。">30FPSで出力</button>
-            <button class="accent-button fps60-accent has-tooltip" type="button" id="exportWebp60Btn" data-tooltip="WebPを60FPSで出力します。最も滑らかですが、ファイルサイズはかなり大きくなりやすいです。" aria-label="60FPSで出力。WebPを60FPSで出力します。最も滑らかですが、ファイルサイズはかなり大きくなりやすいです。">60FPSで出力</button>
+            <fieldset class="webp-fps" id="webpFps">
+              <legend class="webp-fps-legend" id="webpFpsLabel">フレームレート</legend>
+              <label><input type="radio" name="webp-fps" value="24" checked /><span>24 FPS</span></label>
+              <label><input type="radio" name="webp-fps" value="30" /><span>30 FPS</span></label>
+              <label><input type="radio" name="webp-fps" value="60" /><span>60 FPS</span></label>
+            </fieldset>
+            <p class="webp-summary" id="webpSummary"></p>
+            <button class="accent-button secondary-accent" type="button" id="exportWebpBtn" aria-describedby="webpSummary">WebPを書き出す</button>
           </div>
 
+          <section class="webp-result" id="webpResult" aria-labelledby="webpResultSize" hidden>
+            <h3 id="webpResultSize" aria-live="polite"></h3>
+            <p id="webpRecoveryHint" hidden></p>
+            <button class="ghost-button" type="button" id="applyLightWebp" hidden>軽量設定を適用</button>
+          </section>
           <p class="export-note">※ 5MB以内でWebPファイルが出力されるように設定を調整してください。超過する場合は画質・画像サイズ・秒数を下げるか、30FPSでの出力ではなく、デフォルトの24FPSで出力してください。</p>
           <div class="export-status" id="exportStatus" role="status" aria-live="polite"></div>
         </div>
@@ -296,8 +306,8 @@
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="./js/analytics.js"></script>
   <script src="../../assets/js/tool-header.js?v=20261218-t05-23"></script>
-  <script src="./js/i18n-zh.js?v=t05-mobile-output-01"></script>
-  <script src="./js/main.js?v=t05-mobile-output-01"></script>
+  <script src="./js/i18n-zh.js?v=t06-webp-02"></script>
+  <script src="./js/main.js?v=t06-webp-02"></script>
   <script src="./js/shortcut.js?v=20261217-t05-13"></script>
   <script src="./js/script.js"></script>
 </body>

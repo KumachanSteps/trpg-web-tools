@@ -19,6 +19,19 @@ window.HaikeiMotionChinese = {
   quality: { minimum: '最小体积', light: '轻量', standard: '标准', high: '高画质' },
   qualityRecommendation: ' 画质为标准或更高时，建议导出为 WebP。',
   exportNote: '请调整设置，将 WebP 文件控制在 5 MB 以内。若文件过大，请降低画质、缩小图像、缩短时长，或使用默认的 24 FPS 导出。',
+  webpOutput: {
+    fpsLabel: '帧率',
+    exportButton: '导出 WebP',
+    secondsUnit: '秒',
+    framesUnit: '帧',
+    lightButton: '应用轻量设置',
+    recoveryHint: '文件超过 5 MB。调整帧率、时长、画质或图像尺寸后可重新导出。',
+    resultSize: '文件大小',
+    previousSize: '上次文件大小',
+    overLimit: '超过 5 MB',
+    withinLimit: '不超过 5 MB',
+    lightApplied: '已设为 24 FPS、最低画质、原始比例和最长 2 秒。请确认后重新导出。',
+  },
   staticText: {
     title: '背景动效制作器',
     lead: ['为上传的背景图片添加抖动、缩放、平移和转场效果，', '导出可用于 TRPG 的动态背景素材。'],
@@ -66,7 +79,7 @@ window.HaikeiMotionChinese = {
   helpSteps: [
     '1. 选择图片文件，或将图片拖到上传区域。使用转场效果时，可以一次加载多张图片。',
     '2. 选择效果，再调整时长、画质、图像尺寸和循环设置。',
-    '3. 在预览中确认效果，然后以 24、30 或 60 FPS 导出 WebP。',
+    '3. 预览效果后，选择 24、30 或 60 FPS，再点击「导出 WebP」。',
     '4. 日常使用推荐 24 FPS。如需更流畅的效果，可尝试 30 或 60 FPS。'
   ],
   shortcutLabels: [
