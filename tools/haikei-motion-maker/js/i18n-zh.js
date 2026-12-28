@@ -1,5 +1,10 @@
 window.HaikeiMotionChinese = {
   htmlLang: 'zh-CN',
+  pickImage: '选择图片',
+  mobileHelpSteps: [
+    '1. 在预览中点击「选择图片」载入文件。制作转场时可以一次选择多张图片。',
+    '2. 点击屏幕底部的「选择效果」，再点选所需效果。从面板顶部向下滑动或点击 × 即可关闭。'
+  ],
   previewSize: { label: '预览大小', auto: '自动', large: '放大', compact: '紧凑' },
   orderCount: count => `（${count} 项）`,
   documentTitle: '背景动效制作器｜TRPG 网页工具观测站',
@@ -31,6 +36,7 @@ window.HaikeiMotionChinese = {
     motionTab: '动效',
     imageEditTab: '图像处理',
     previewTitle: '预览与导出',
+    mobilePreviewTitle: '预览',
     placeholder: '加载图片后将显示预览',
     transitionOrder: '转场顺序',
     transitionHint: '拖动缩略图可以调整顺序',
@@ -50,6 +56,10 @@ window.HaikeiMotionChinese = {
     clear: '清空',
     cancelExport: '取消导出',
     footerTitle: '使用须知',
+    secondsDown: '减少 0.5 秒',
+    secondsUp: '增加 0.5 秒',
+    mobileFooter1: '本工具为个人开发的非官方 TRPG 工具。请查阅所用规则系统、剧本及外部服务的条款和权利声明。',
+    mobileFooter2: '问题或建议请在 X 上私信 @KumachanSteps。无法保证回复或处理。',
     footer1: '本工具是 @KumachanSteps 个人开发的非官方 TRPG 辅助工具。请自行查阅所使用的 TRPG 规则系统、剧本及外部服务的使用条款和权利声明。',
     footer2: '如需反馈问题或提出建议，请在 X 上私信 @KumachanSteps。无法保证每条反馈都能收到回复或得到处理。'
   },

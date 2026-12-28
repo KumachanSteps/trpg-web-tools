@@ -8,7 +8,7 @@
   <title>背景モーションメーカー｜TRPG WEBツール観測所</title>
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/motion-maker-style.css?v=20261218-t05-24" />
+  <link rel="stylesheet" href="./css/motion-maker-style.css?v=t05-mobile-output-01" />
   <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-20" />
   <link rel="stylesheet" href="../../assets/css/tool-controls.css?v=20261217-t05-19" />
 </head>
@@ -107,11 +107,11 @@
         </div>
       </section>
 
-      <section class="panel effects-panel">
+      <section class="panel effects-panel" id="effectsPanel">
         <div class="panel-heading panel-heading-inline">
           <p class="panel-kicker">02 / Motion & Image Edit</p>
           <div class="effects-heading-row">
-            <h2>エフェクト選択</h2>
+            <h2 id="effectsTitle">エフェクト選択</h2>
             <div class="effect-tabs" role="tablist" aria-label="エフェクト種別">
               <button class="effect-tab is-active" type="button" id="motionTab" role="tab" aria-selected="true">モーション</button>
               <button class="effect-tab" type="button" id="imageEditTab" role="tab" aria-selected="false">画像加工</button>
@@ -193,7 +193,7 @@
         <div class="panel-heading preview-heading">
           <div>
             <p class="panel-kicker">03 / Preview & Export</p>
-            <h2>プレビュー・出力</h2>
+            <h2><span id="motionPreviewTitle">プレビュー・出力</span><span id="mobilePreviewTitle">プレビュー</span></h2>
           </div>
           <label class="preview-size">
             <span id="previewSizeLabel">プレビューの大きさ</span>
@@ -205,10 +205,19 @@
           </label>
         </div>
 
+        <div class="mobile-image-actions" id="mobileImageActions">
+          <button class="sample-call-button" type="button" id="previewUploadBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg>
+            <span id="previewUploadLabel">画像を選ぶ</span>
+          </button>
+        </div>
+
         <div class="canvas-wrap">
           <canvas id="previewCanvas" width="1280" height="720"></canvas>
           <div class="canvas-placeholder" id="canvasPlaceholder">画像を読み込むとプレビューが表示されます</div>
         </div>
+
+        <div class="mobile-image-info" id="mobileImageInfo"></div>
 
         <details class="transition-thumb-panel" id="transitionThumbPanel" hidden>
           <summary class="transition-thumb-summary">
@@ -222,7 +231,14 @@
         <div class="preview-controls" id="previewControls">
           <form class="settings" id="settingsForm">
             <label><span>ファイル名</span><input type="text" id="fileNameInput" value="haikei_motion" spellcheck="false" /></label>
-            <label><span>秒数</span><input type="number" id="secondsInput" min="0.5" max="12" step="0.5" value="3" /></label>
+            <div class="duration-setting">
+              <label for="secondsInput"><span id="secondsLabel">秒数</span></label>
+              <div class="duration-stepper">
+                <button type="button" id="secondsDown" aria-label="0.5秒減らす">−</button>
+                <input type="number" id="secondsInput" inputmode="decimal" min="0.5" max="12" step="0.5" value="3" />
+                <button type="button" id="secondsUp" aria-label="0.5秒増やす">+</button>
+              </div>
+            </div>
             <label><span>画質</span><select id="qualityInput"><option value="minimum">最小</option><option value="light">軽量</option><option value="standard" selected>標準</option><option value="high">高品質</option></select></label>
             <label><span>画像サイズ</span><select id="sizeInput"><option value="original" selected>オリジナル</option><option value="1280x720">16：9（1280 × 720）</option><option value="1280x800">8：5（1280 × 800）</option><option value="1024x768">4：3（1024 × 768）</option><option value="1200x800">3：2（1200 × 800）</option><option value="1024x1024">1：1（1024 × 1024）</option></select></label>
             <label class="checkbox-row loop-pill"><input type="checkbox" id="loopInput" checked /><span>ループする</span></label>
@@ -245,12 +261,34 @@
       </section>
     </main>
 
+    <div class="mobile-effect-dock">
+      <button class="primary-button" type="button" id="openEffectsBtn" aria-haspopup="dialog" aria-controls="effectsSheet" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 14l6-6 6 6"/></svg>
+        <span id="openEffectsLabel">エフェクト選択</span>
+      </button>
+    </div>
+    <dialog class="mobile-effects-sheet" id="effectsSheet" aria-labelledby="effectsTitle">
+      <div class="effects-sheet-grip" id="effectsSheetGrip">
+        <span class="effects-sheet-handle" aria-hidden="true"></span>
+        <button class="effects-sheet-close" type="button" id="closeEffectsBtn" aria-label="閉じる" autofocus>×</button>
+      </div>
+    </dialog>
+
     <div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
 
     <footer class="legal-footer">
-      <h2>利用上の注意</h2>
-      <p>本ツールは、開発者 <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> による個人制作の非公式TRPG支援ツールです。 各TRPGシステム、シナリオ、外部サービスの利用規約・権利表記については、利用者自身でご確認ください。</p>
-      <p>不具合報告や要望は、Xの <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> 宛のDMにてお送りください。 ただし、すべての報告や要望に返信・対応できるとは限りません。</p>
+      <div class="notice-desktop">
+        <h2>利用上の注意</h2>
+        <p>本ツールは、開発者 <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> による個人制作の非公式TRPG支援ツールです。 各TRPGシステム、シナリオ、外部サービスの利用規約・権利表記については、利用者自身でご確認ください。</p>
+        <p>不具合報告や要望は、Xの <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> 宛のDMにてお送りください。 ただし、すべての報告や要望に返信・対応できるとは限りません。</p>
+      </div>
+      <details class="notice-mobile">
+        <summary id="mobileNoticeTitle">利用上の注意</summary>
+        <div class="notice-mobile-body">
+          <p>個人制作の非公式TRPGツールです。各システム・シナリオ・外部サービスの規約と権利表記をご確認ください。</p>
+          <p>不具合・要望はXの <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> へDMで。返信・対応はお約束できません。</p>
+        </div>
+      </details>
     </footer>
   </div>
 
@@ -258,8 +296,8 @@
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="./js/analytics.js"></script>
   <script src="../../assets/js/tool-header.js?v=20261218-t05-23"></script>
-  <script src="./js/i18n-zh.js?v=20261218-t05-24"></script>
-  <script src="./js/main.js?v=20261218-t05-24"></script>
+  <script src="./js/i18n-zh.js?v=t05-mobile-output-01"></script>
+  <script src="./js/main.js?v=t05-mobile-output-01"></script>
   <script src="./js/shortcut.js?v=20261217-t05-13"></script>
   <script src="./js/script.js"></script>
 </body>

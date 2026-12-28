@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  const phoneWorkspace = window.matchMedia('(max-width: 760px)');
+
   const els = {
     body: document.body,
     toastHost: document.getElementById('toastHost'),
@@ -28,6 +30,8 @@
     transitionThumbList: document.getElementById('transitionThumbList'),
     fileNameInput: document.getElementById('fileNameInput'),
     secondsInput: document.getElementById('secondsInput'),
+    secondsDown: document.getElementById('secondsDown'),
+    secondsUp: document.getElementById('secondsUp'),
     qualityInput: document.getElementById('qualityInput'),
     sizeInput: document.getElementById('sizeInput'),
     loopInput: document.getElementById('loopInput'),
@@ -247,6 +251,11 @@
   const i18n = {
     ja: {
       htmlLang: 'ja',
+      pickImage: '画像を選ぶ',
+      mobileHelpSteps: [
+        '1. プレビューの「画像を選ぶ」から画像を読み込みます。トランジション用の画像はまとめて選べます。',
+        '2. 画面下の「エフェクト選択」を開き、使いたい効果をタップします。シート上端を下にスワイプするか、×で閉じられます。'
+      ],
       previewSize: { label: 'プレビューの大きさ', auto: '自動', large: '拡大', compact: 'コンパクト' },
       orderCount: count => `（${count}枚）`,
       labels: {
@@ -280,6 +289,7 @@
         motionTab: 'モーション',
         imageEditTab: '画像加工',
         previewTitle: 'プレビュー・出力',
+        mobilePreviewTitle: 'プレビュー',
         placeholder: '画像を読み込むとプレビューが表示されます',
         transitionOrder: 'トランジション順',
         transitionHint: 'サムネイルをドラッグして順番を変更できます',
@@ -299,6 +309,10 @@
         clear: 'クリア',
         cancelExport: '出力をキャンセル',
         footerTitle: '利用上の注意',
+        secondsDown: '0.5秒減らす',
+        secondsUp: '0.5秒増やす',
+        mobileFooter1: '個人制作の非公式TRPGツールです。各システム・シナリオ・外部サービスの規約と権利表記をご確認ください。',
+        mobileFooter2: '不具合・要望はXの @KumachanSteps へDMで。返信・対応はお約束できません。',
         footer1: '本ツールは、開発者 @KumachanSteps による個人制作の非公式TRPG支援ツールです。 各TRPGシステム、シナリオ、外部サービスの利用規約・権利表記については、利用者自身でご確認ください。',
         footer2: '不具合報告や要望は、Xの @KumachanSteps 宛のDMにてお送りください。 ただし、すべての報告や要望に返信・対応できるとは限りません。'
       },
@@ -532,6 +546,11 @@
     },
     en: {
       htmlLang: 'en',
+      pickImage: 'Choose images',
+      mobileHelpSteps: [
+        '1. Use Choose images in the preview. You can select multiple images for a transition.',
+        '2. Open Effects at the bottom and tap an effect. Swipe down from the top of the sheet or use × to close it.'
+      ],
       previewSize: { label: 'Preview size', auto: 'Auto', large: 'Large', compact: 'Compact' },
       orderCount: count => `(${count})`,
       labels: {
@@ -565,6 +584,7 @@
         motionTab: 'Motion',
         imageEditTab: 'Image Edit',
         previewTitle: 'Preview & Export',
+        mobilePreviewTitle: 'Preview',
         placeholder: 'Load an image to show the preview',
         transitionOrder: 'Transition Order',
         transitionHint: 'Drag thumbnails to reorder them',
@@ -584,6 +604,10 @@
         clear: 'Clear',
         cancelExport: 'Cancel Export',
         footerTitle: 'Notice',
+        secondsDown: 'Decrease by 0.5 seconds',
+        secondsUp: 'Increase by 0.5 seconds',
+        mobileFooter1: 'Unofficial TRPG tool. Check the terms and rights notices for any systems, scenarios, or external services you use.',
+        mobileFooter2: 'For bugs or requests, DM @KumachanSteps on X. Replies and fixes are not guaranteed.',
         footer1: 'This is an unofficial personal TRPG support tool created by @KumachanSteps. Please check the terms and rights notices for each TRPG system, scenario, and external service yourself.',
         footer2: 'For bug reports or feature requests, please send a DM to @KumachanSteps on X. Replies and fixes are not guaranteed for every request.'
       },
@@ -820,6 +844,11 @@
     },
     ko: {
       htmlLang: 'ko',
+      pickImage: '이미지 선택',
+      mobileHelpSteps: [
+        '1. 미리보기에서 이미지 선택을 눌러 파일을 불러옵니다. 전환에는 여러 장을 선택할 수 있습니다.',
+        '2. 화면 하단에서 효과 선택을 열고 원하는 효과를 누릅니다. 패널 상단을 아래로 밀거나 ×를 눌러 닫습니다.'
+      ],
       previewSize: { label: '미리보기 크기', auto: '자동', large: '확대', compact: '작게' },
       orderCount: count => `(${count}장)`,
       labels: {
@@ -852,6 +881,7 @@
         motionTab: '모션',
         imageEditTab: '이미지 편집',
         previewTitle: '미리보기·출력',
+        mobilePreviewTitle: '미리보기',
         placeholder: '이미지를 불러오면 미리보기가 표시됩니다',
         transitionOrder: '전환 순서',
         transitionHint: '썸네일을 드래그하여 순서를 변경할 수 있습니다',
@@ -871,6 +901,10 @@
         clear: '초기화',
         cancelExport: '출력 취소',
         footerTitle: '이용 안내',
+        secondsDown: '0.5초 줄이기',
+        secondsUp: '0.5초 늘리기',
+        mobileFooter1: '개인이 만든 비공식 TRPG 도구입니다. 이용하는 시스템·시나리오·외부 서비스의 약관과 권리 표기를 확인해 주세요.',
+        mobileFooter2: '오류나 요청은 X에서 @KumachanSteps에게 DM으로 보내 주세요. 답변이나 대응은 보장되지 않습니다.',
         footer1: '이 도구는 개발자 @KumachanSteps가 개인 제작한 비공식 TRPG 지원 도구입니다. 각 TRPG 시스템, 시나리오 및 외부 서비스의 이용 약관과 권리 표기는 이용자가 직접 확인해 주세요.',
         footer2: '오류 제보 및 기능 요청은 X의 @KumachanSteps 계정으로 DM을 보내 주세요. 모든 제보와 요청에 답변하거나 대응할 수 있는 것은 아닙니다.'
       },
@@ -1140,6 +1174,13 @@
     qualitySettings.high.label = d.quality.high;
   }
 
+  function updateHelpSteps(copy) {
+    const steps = phoneWorkspace.matches ? [...copy.mobileHelpSteps, ...copy.helpSteps.slice(2)] : copy.helpSteps;
+    document.querySelectorAll('#helpDrawer .guide-list p').forEach((paragraph, index) => {
+      if (steps[index]) paragraph.textContent = steps[index];
+    });
+  }
+
   function applyLanguage(lang, options = {}) {
     state.lang = Object.hasOwn(i18n, lang) ? lang : 'ja';
     const d = dict();
@@ -1175,9 +1216,7 @@
     setText('#shortcutDrawer h2', s.shortcutTitle);
     document.querySelectorAll('[data-close-drawer]').forEach(button => button.setAttribute('aria-label', d.labels.close));
 
-    document.querySelectorAll('#helpDrawer .guide-list p').forEach((p, index) => {
-      if (d.helpSteps[index]) p.textContent = d.helpSteps[index];
-    });
+    updateHelpSteps(d);
     document.querySelectorAll('#shortcutDrawer .shortcut-grid span').forEach((span, index) => {
       if (d.shortcutLabels[index]) span.textContent = d.shortcutLabels[index];
     });
@@ -1186,7 +1225,10 @@
     setText('#dropZone strong', s.dropStrong);
     setText('#dropZone small', s.dropSmall);
     if (els.loadSampleBtn) els.loadSampleBtn.textContent = s.sampleButton;
-    setText('.effects-panel .effects-heading-row h2', s.effectsTitle);
+    setText('#effectsTitle', s.effectsTitle);
+    setText('#openEffectsLabel', s.effectsTitle);
+    setText('#previewUploadLabel', d.pickImage);
+    document.getElementById('closeEffectsBtn').setAttribute('aria-label', d.labels.close);
     els.motionTab.textContent = s.motionTab;
     els.imageEditTab.textContent = s.imageEditTab;
     els.effectGrid.setAttribute('aria-label', d.labels.effects);
@@ -1212,14 +1254,17 @@
     });
     setText('.image-edit-note', d.imageEditNote);
 
-    setText('.preview-panel .panel-heading h2', s.previewTitle);
+    setText('#motionPreviewTitle', s.previewTitle);
+    setText('#mobilePreviewTitle', s.mobilePreviewTitle);
     setText('#previewSizeLabel', d.previewSize.label);
     for (const option of els.previewSizeSelect.options) option.textContent = d.previewSize[option.value];
     if (els.canvasPlaceholder) els.canvasPlaceholder.textContent = s.placeholder;
     updateThumbPanelText();
 
     els.fileNameInput.closest('label')?.querySelector('span')?.replaceChildren(document.createTextNode(s.fileName));
-    els.secondsInput.closest('label')?.querySelector('span')?.replaceChildren(document.createTextNode(s.seconds));
+    setText('#secondsLabel', s.seconds);
+    els.secondsDown.setAttribute('aria-label', s.secondsDown);
+    els.secondsUp.setAttribute('aria-label', s.secondsUp);
     els.qualityInput.closest('label')?.querySelector('span')?.replaceChildren(document.createTextNode(s.qualityLabel));
     els.sizeInput.closest('label')?.querySelector('span')?.replaceChildren(document.createTextNode(s.imageSize));
     els.loopInput.closest('label')?.querySelector('span')?.replaceChildren(document.createTextNode(s.loop));
@@ -1246,9 +1291,12 @@
     updateQualityRecommendation();
 
     setText('.legal-footer h2', s.footerTitle);
-    const footerParagraphs = document.querySelectorAll('.legal-footer p');
-    if (footerParagraphs[0]) footerParagraphs[0].innerHTML = s.footer1.replace('@KumachanSteps', '<a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a>');
-    if (footerParagraphs[1]) footerParagraphs[1].innerHTML = s.footer2.replace('@KumachanSteps', '<a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a>');
+    setText('#mobileNoticeTitle', s.footerTitle);
+    const noticeLink = '<a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a>';
+    const footerText = [s.footer1, s.footer2, s.mobileFooter1, s.mobileFooter2];
+    document.querySelectorAll('.legal-footer p').forEach((paragraph, index) => {
+      paragraph.innerHTML = footerText[index].replace('@KumachanSteps', noticeLink);
+    });
 
     syncThemeButton();
     updateOutputFileName();
@@ -1356,7 +1404,11 @@
         return;
       }
       const preset = catalog.find(item => item.value === option.value);
-      if (preset) option.textContent = preset.label;
+      if (preset) {
+        option.textContent = phoneWorkspace.matches
+          ? `${preset.key} · ${preset.width}×${preset.height}`
+          : preset.label;
+      }
     });
     els.sizeInput.value = selected;
   }
@@ -2983,7 +3035,7 @@ state.image = state.images[0] || null;
 
   function syncPreviewPanelLayout() {
     const desktop = desktopWorkspace.matches;
-    const mode = els.previewSizeSelect.value;
+    const mode = phoneWorkspace.matches ? 'auto' : els.previewSizeSelect.value;
     const compact = mode === 'compact';
     const orderPanel = els.transitionThumbPanel;
     const hasOrder = !orderPanel.hidden;
@@ -3036,6 +3088,7 @@ state.image = state.images[0] || null;
       previewLayoutSyncPending = false;
       syncPreviewCanvasSize();
       syncPreviewPanelLayout();
+      syncEffectsSheetHeight();
       // v1.10: the wrapper height may follow the export ratio, so re-measure
       // the canvas bitmap after the layout pass.
       syncPreviewCanvasSize();
@@ -3431,6 +3484,7 @@ state.image = state.images[0] || null;
     syncCardTabIndex(els.effectGrid, '.effect-card', button);
     els.loopInput.checked = getLoopDefault(state.effect);
     els.secondsInput.value = String(getEffectDefaultSeconds(state.effect));
+    syncDurationButtons();
     updateOutputFileName();
     updateTransitionThumbs();
     drawFrame(state.stillFrameTime, ctx, els.previewCanvas.width, els.previewCanvas.height, { preview: true });
@@ -4169,6 +4223,26 @@ state.image = state.images[0] || null;
     resetImage('button');
   });
 
+  function syncDurationButtons() {
+    const seconds = getSeconds();
+    els.secondsDown.setAttribute('aria-disabled', String(seconds <= Number(els.secondsInput.min)));
+    els.secondsUp.setAttribute('aria-disabled', String(seconds >= Number(els.secondsInput.max)));
+  }
+
+  function stepDuration(button, direction) {
+    if (button.getAttribute('aria-disabled') === 'true') return;
+    const duration = els.secondsInput;
+    duration.value = String(getSeconds());
+    if (direction < 0) duration.stepDown();
+    else duration.stepUp();
+    duration.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  els.secondsDown.addEventListener('click', () => stepDuration(els.secondsDown, -1));
+  els.secondsUp.addEventListener('click', () => stepDuration(els.secondsUp, 1));
+  els.secondsInput.addEventListener('input', syncDurationButtons);
+  syncDurationButtons();
+
   [els.secondsInput, els.qualityInput, els.sizeInput, els.loopInput].forEach(input => {
     input.addEventListener('input', event => {
       if (event.currentTarget === els.qualityInput) {
@@ -4186,6 +4260,98 @@ state.image = state.images[0] || null;
   els.transitionThumbPanel.addEventListener('toggle', requestPreviewPanelLayoutSync);
   window.addEventListener('resize', requestPreviewPanelLayoutSync);
 
+  const effectsPanel = document.getElementById('effectsPanel');
+  const effectsSheet = document.getElementById('effectsSheet');
+  const effectsGrip = document.getElementById('effectsSheetGrip');
+  const openEffectsBtn = document.getElementById('openEffectsBtn');
+  const mobileImageActions = document.getElementById('mobileImageActions');
+  const mobileImageInfo = document.getElementById('mobileImageInfo');
+
+  function openImagePicker() {
+    closeDrawers();
+    els.fileInput.value = '';
+    els.fileInput.click();
+    return true;
+  }
+
+  function syncEffectsSheetHeight() {
+    if (!effectsSheet.open) return;
+    const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+    const room = Math.floor(viewportHeight - previewWrap.getBoundingClientRect().bottom - 8);
+    effectsSheet.style.setProperty('--effects-sheet-room', `${Math.max(0, room)}px`);
+  }
+
+  function syncPhoneWorkspace() {
+    if (phoneWorkspace.matches) {
+      effectsSheet.append(effectsPanel);
+      mobileImageActions.append(els.loadSampleBtn, els.clearOutputBtn);
+      mobileImageInfo.append(els.imageInfo);
+    } else {
+      if (effectsSheet.open) effectsSheet.close();
+      els.previewPanel.before(effectsPanel);
+      els.dropZone.after(els.loadSampleBtn, els.imageInfo);
+      downloadActions.append(els.clearOutputBtn);
+    }
+    updateHelpSteps(dict());
+    refreshSizeInputLabels();
+    requestPreviewPanelLayoutSync();
+  }
+
+  function resetSheetDrag() {
+    sheetDrag = null;
+    effectsSheet.style.removeProperty('translate');
+  }
+
+  let sheetDrag = null;
+  effectsGrip.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+    sheetDrag = { id: event.pointerId, startY: event.clientY };
+    effectsGrip.setPointerCapture(event.pointerId);
+  });
+  effectsGrip.addEventListener('pointermove', event => {
+    if (sheetDrag?.id !== event.pointerId) return;
+    const distance = Math.max(0, event.clientY - sheetDrag.startY);
+    effectsSheet.style.translate = `0 ${distance}px`;
+  });
+  effectsGrip.addEventListener('pointerup', event => {
+    if (sheetDrag?.id !== event.pointerId) return;
+    const distance = event.clientY - sheetDrag.startY;
+    resetSheetDrag();
+    if (distance >= 64) effectsSheet.close();
+  });
+  effectsGrip.addEventListener('lostpointercapture', resetSheetDrag);
+
+  let scrollBeforeEffects = 0;
+  openEffectsBtn.addEventListener('click', () => {
+    if (!phoneWorkspace.matches || effectsSheet.open) return;
+    closeDrawers();
+    scrollBeforeEffects = window.scrollY;
+    els.previewPanel.scrollIntoView({ block: 'start', behavior: 'instant' });
+    effectsSheet.showModal();
+    syncEffectsSheetHeight();
+    requestPreviewPanelLayoutSync();
+    openEffectsBtn.setAttribute('aria-expanded', 'true');
+  });
+  document.getElementById('closeEffectsBtn').addEventListener('click', () => effectsSheet.close());
+  effectsSheet.addEventListener('click', event => {
+    if (event.target !== effectsSheet) return;
+    const bounds = effectsSheet.getBoundingClientRect();
+    if (event.clientY < bounds.top || event.clientX < bounds.left || event.clientX > bounds.right) effectsSheet.close();
+  });
+  effectsSheet.addEventListener('close', () => {
+    resetSheetDrag();
+    openEffectsBtn.setAttribute('aria-expanded', 'false');
+    if (phoneWorkspace.matches) {
+      window.scrollTo({ top: scrollBeforeEffects, behavior: 'instant' });
+      openEffectsBtn.focus({ preventScroll: true });
+    }
+    requestPreviewPanelLayoutSync();
+  });
+  document.getElementById('previewUploadBtn').addEventListener('click', openImagePicker);
+  window.visualViewport?.addEventListener('resize', requestPreviewPanelLayoutSync);
+  phoneWorkspace.addEventListener('change', syncPhoneWorkspace);
+  syncPhoneWorkspace();
+
   function clickShortcutButton(button) {
     if (!button || button.disabled) return false;
     button.click();
@@ -4193,26 +4359,22 @@ state.image = state.images[0] || null;
   }
 
   const shortcutApi = {
-    openFile: () => {
-      if (!els.fileInput) return false;
-      closeDrawers();
-      els.fileInput.value = '';
-      if (typeof els.fileInput.showPicker === 'function') {
-        els.fileInput.showPicker();
-      } else {
-        els.fileInput.click();
-      }
-      return true;
-    },
+    openFile: openImagePicker,
     togglePlay: () => clickShortcutButton(els.playBtn),
     exportWebp: () => clickShortcutButton(els.exportWebpBtn),
     exportWebp30: () => clickShortcutButton(els.exportWebp30Btn),
     exportWebp60: () => clickShortcutButton(els.exportWebp60Btn),
-    closeDrawers,
+    closeDrawers: () => {
+      if (effectsSheet.open) {
+        effectsSheet.close();
+        return true;
+      }
+      return closeDrawers();
+    },
     clearOutputDisplay,
     resetImage: () => resetImage('shortcut'),
     toggleTheme: () => clickShortcutButton(els.themeBtn),
-    isDrawerOpen: () => Boolean((els.helpDrawer && !els.helpDrawer.hidden) || (els.shortcutDrawer && !els.shortcutDrawer.hidden))
+    isDrawerOpen: () => Boolean(effectsSheet.open || (els.helpDrawer && !els.helpDrawer.hidden) || (els.shortcutDrawer && !els.shortcutDrawer.hidden))
   };
   window.HaikeiMotionMaker = shortcutApi;
   globalThis.HaikeiMotionMaker = shortcutApi;
