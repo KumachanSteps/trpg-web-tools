@@ -3929,14 +3929,33 @@ body.is-dark .maker-header .maker-title-icon {
     padding-inline-end: 0;
   }
 
+  .mobile-effects-sheet #motionPanel .effect-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
   .mobile-effects-sheet #motionPanel .effect-card {
-    grid-template-rows: 34px max-content max-content;
-    min-height: 100px;
-    padding-block: 8px;
+    grid-template-rows: auto max-content max-content;
+    min-height: 0;
+    padding: 6px;
   }
 
   .mobile-effects-sheet #motionPanel .mini-preview {
-    height: 34px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+  }
+
+  .mobile-effects-sheet #motionPanel .mini-preview::before,
+  .mobile-effects-sheet #motionPanel .mini-preview.transition::after {
+    inset: 20% 16%;
+  }
+
+  .mobile-effects-sheet #motionPanel .effect-card.is-active::after {
+    inset: 5px 5px auto auto;
+    width: 18px;
+    height: 18px;
   }
 
   .mobile-effects-sheet #imageEditPanel .image-edit-card {
