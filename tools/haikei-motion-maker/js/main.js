@@ -518,7 +518,6 @@
         sampleLoaded: 'サンプル画像を読み込みました。',
         sampleFailedStatus: 'サンプル画像を読み込めませんでした。assets/sample/sample_and_juliet.jpeg を確認してください。',
         sampleFailedToast: 'サンプル画像を読み込めませんでした。',
-        emptyImageInfo: 'まだ画像が読み込まれていません。',
         approxKb: kb => `約 ${kb.toLocaleString()} KB`,
         multiImageInfo: (count, w, h, kb, names, more) => `<strong>${count}枚の画像を読み込み済み</strong><br>先頭画像: ${w} × ${h}px<br>合計 約 ${kb.toLocaleString()} KB<br><br>${names}${more}`,
         moreImages: count => `<br>…ほか ${count} 枚`,
@@ -826,7 +825,6 @@
         sampleLoaded: 'Sample image loaded.',
         sampleFailedStatus: 'Could not load the sample image. Check assets/sample/sample_and_juliet.jpeg.',
         sampleFailedToast: 'Could not load the sample image.',
-        emptyImageInfo: 'No image loaded yet.',
         approxKb: kb => `about ${kb.toLocaleString()} KB`,
         multiImageInfo: (count, w, h, kb, names, more) => `<strong>${count} images loaded</strong><br>First image: ${w} × ${h}px<br>Total about ${kb.toLocaleString()} KB<br><br>${names}${more}`,
         moreImages: count => `<br>…and ${count} more`,
@@ -1136,7 +1134,6 @@
         sampleLoaded: '샘플 이미지를 불러왔습니다.',
         sampleFailedStatus: '샘플 이미지를 불러올 수 없습니다. assets/sample/sample_and_juliet.jpeg를 확인해 주세요.',
         sampleFailedToast: '샘플 이미지를 불러올 수 없습니다.',
-        emptyImageInfo: '아직 이미지를 불러오지 않았습니다.',
         approxKb: kb => `약 ${kb.toLocaleString()} KB`,
         multiImageInfo: (count, w, h, kb, names, more) => `<strong>${count}장의 이미지를 불러옴</strong><br>첫 이미지: ${w} × ${h}px<br>합계 약 ${kb.toLocaleString()} KB<br><br>${names}${more}`,
         moreImages: count => `<br>…외 ${count}장`,
@@ -1739,9 +1736,7 @@
     els.fileNameInput.value = 'haikei_motion';
     updateWebpSummary();
     els.canvasPlaceholder.classList.remove('is-hidden');
-    els.imageInfo.innerHTML = `<p class="empty-note">${dict().messages.emptyImageInfo}</p>`;
-    updateTransitionThumbs();
-    updateTransitionThumbs();
+    updateImageInfo([]);
     syncPreviewCanvasSize();
     drawFrame(0, ctx, els.previewCanvas.width, els.previewCanvas.height, { preview: true });
     setStatus(dict().messages.imageReset);
@@ -2159,13 +2154,14 @@ state.image = state.images[0] || null;
 
   function updateImageInfo(files) {
     const list = Array.from(files || []);
-    const messages = dict().messages;
+    els.imageInfo.hidden = !list.length;
     if (!list.length) {
-      els.imageInfo.innerHTML = `<p class="empty-note">${messages.emptyImageInfo}</p>`;
+      els.imageInfo.replaceChildren();
       updateTransitionThumbs();
       return;
     }
 
+    const messages = dict().messages;
     const totalKb = Math.max(1, Math.round(list.reduce((sum, file) => sum + (file.size || 0), 0) / 1024));
     if (list.length === 1) {
       const file = list[0];

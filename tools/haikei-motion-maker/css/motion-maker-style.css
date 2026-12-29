@@ -225,7 +225,7 @@ body.is-dark .ghost-button { background: rgba(255,255,255,0.06); }
   line-height: 1;
 }
 
-.drop-zone small, .empty-note, .image-info { color: var(--muted); }
+.drop-zone small, .image-info { color: var(--muted); }
 
 .image-info {
   margin-top: 14px;
@@ -3820,7 +3820,7 @@ body.is-dark .maker-header .maker-title-icon {
     -webkit-tap-highlight-color: transparent;
   }
 
-  .mobile-image-info:has(.image-info):not(:has(.empty-note)) {
+  .mobile-image-info:has(.image-info:not([hidden])) {
     display: block;
   }
 

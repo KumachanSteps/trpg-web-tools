@@ -228,7 +228,6 @@ window.HaikeiMotionChinese = {
     sampleLoaded: '已加载示例图片。',
     sampleFailedStatus: '无法加载示例图片，请检查 assets/sample/sample_and_juliet.jpeg。',
     sampleFailedToast: '无法加载示例图片。',
-    emptyImageInfo: '尚未加载图片。',
     approxKb: kb => `约 ${kb.toLocaleString('zh-CN')} KB`,
     multiImageInfo: (count, w, h, kb, names, more) => `<strong>已加载 ${count} 张图片</strong><br>首张图片：${w} × ${h}px<br>合计约 ${kb.toLocaleString('zh-CN')} KB<br><br>${names}${more}`,
     moreImages: count => `<br>另有 ${count} 张图片`,
