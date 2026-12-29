@@ -6,75 +6,92 @@
   <title>卓報告ジェネレータ｜TRPG WEBツール観測所</title>
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="css/report_gen_style.css?v=1.76" />
+  <link rel="preload" as="image" href="../../assets/img/observatory-dawn.png" />
+  <link rel="preload" as="image" href="../../assets/img/observatory-deep-space.png" />
+  <link rel="stylesheet" href="css/report_gen_style.css?v=t07-header-03" />
+  <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-20" />
   <script async src="../../assets/js/analytics.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="header-top-tags">
-        <span class="portal-link-wrap">
-          <a class="portal-link" href="https://kumachansteps.github.io/trpg-web-tools/" title="TRPG Webツール観測所に戻る" data-i18n="nav.back" data-i18n-title="aria.back">← TRPG Webツール観測所</a>
+<body class="maker-page report-page">
+  <div class="app-shell report-header-shell">
+    <header class="app-header maker-header workbench-header">
+      <div class="title-block">
+        <span class="maker-title-icon" aria-hidden="true">
+          <svg viewBox="0 0 54 54" fill="none" stroke="currentColor" focusable="false">
+            <circle cx="27" cy="27" r="23" fill="currentColor" fill-opacity=".065" stroke-opacity=".35" />
+            <g transform="rotate(-34 27 27)">
+              <ellipse cx="27" cy="27" rx="31" ry="17" opacity=".64" />
+              <circle cx="51" cy="16.25" r="2" fill="currentColor" />
+            </g>
+            <path transform="translate(12.7 14.4) scale(1.16)" fill="currentColor" stroke="none" d="M21.6 5.2c-.7.3-1.4.5-2.2.6.8-.5 1.3-1.2 1.6-2.1-.7.4-1.5.7-2.4.9a3.8 3.8 0 0 0-6.6 3.4A10.8 10.8 0 0 1 4.2 4a3.8 3.8 0 0 0 1.2 5.1c-.6 0-1.2-.2-1.7-.5v.1c0 1.8 1.3 3.3 3 3.7-.3.1-.7.1-1 .1-.2 0-.5 0-.7-.1.5 1.5 1.9 2.6 3.6 2.6A7.6 7.6 0 0 1 3 16.6a10.7 10.7 0 0 0 5.8 1.7c7 0 10.8-5.8 10.8-10.8v-.5c.7-.5 1.4-1.2 2-1.8z" />
+            <path class="report-icon-accent" stroke="none" d="M39 7.5Q39.4 12.1 44 12.5Q39.4 13 39 17.5Q38.6 13 34 12.5Q38.6 12.1 39 7.5Z" />
+            <path class="report-icon-letter" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 44L18.4 34.8L20.5 44M14.7 40.4H19.6M10.8 44H13.8M19 44H22" />
+          </svg>
         </span>
-        <span class="header-pill header-pill-cyan">X / Twitter</span>
-        <span class="header-pill header-pill-violet" data-i18n="tag.report">卓報告</span>
-        <span class="header-pill header-pill-amber" data-i18n="tag.template">テンプレ生成</span>
-        <div class="header-actions" aria-label="ヘルプメニュー" data-i18n-aria-label="aria.helpMenu">
-          <div class="language-switcher" role="group" aria-label="表示言語を選択" data-i18n-aria-label="language.select">
-            <button class="language-choice is-active" type="button" data-language="ja" aria-pressed="true">JP</button>
-            <button class="language-choice" type="button" data-language="en" aria-pressed="false">EN</button>
-            <button class="language-choice" type="button" data-language="ko" aria-pressed="false">KR</button>
-          </div>
-          <button id="usageToggleButton" class="header-action-button" type="button" aria-controls="usagePanel" aria-expanded="false" data-i18n="button.usage">使い方</button>
-          <button id="shortcutToggleButton" class="header-action-button" type="button" aria-controls="shortcutPanel" aria-expanded="false" data-i18n="button.shortcuts">ショートカット</button>
+        <h1 id="appTitle" data-i18n="app.title">卓報告ジェネレータ</h1>
+      </div>
+      <div class="maker-header-description" aria-hidden="true">
+        <p id="headerLead" class="maker-header-lead"><span></span><span></span></p>
+      </div>
+      <div class="header-actions">
+        <a class="header-nav-link workbench-back" id="portalLink" href="https://kumachansteps.github.io/trpg-web-tools/" aria-label="観測所へ戻る" title="観測所へ戻る" data-i18n-aria-label="aria.back" data-i18n-title="aria.back">
+          <span class="maker-portal-icon" aria-hidden="true"></span>
+        </a>
+        <button class="ghost-button" type="button" id="helpBtn" aria-label="使い方" aria-expanded="false" aria-controls="usagePanel" data-i18n-aria-label="button.usage">
+          <svg class="maker-help-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" />
+          </svg>
+          <span id="helpLabel" class="maker-control-label" data-i18n="button.usage">使い方</span>
+        </button>
+        <button class="ghost-button" type="button" id="shortcutBtn" aria-label="ショートカット" aria-expanded="false" aria-controls="shortcutPanel" data-i18n-aria-label="button.shortcuts"><span class="maker-control-label" aria-hidden="true">?</span></button>
+        <div class="language-switcher" id="languageSwitcher" role="group" aria-label="表示言語を選択" data-i18n-aria-label="language.select">
+          <button class="lang-choice-button is-active" type="button" data-language="ja" aria-pressed="true">JP</button>
+          <button class="lang-choice-button" type="button" data-language="en" aria-pressed="false">EN</button>
+          <button class="lang-choice-button" type="button" data-language="ko" aria-pressed="false">KR</button>
         </div>
-      </div>
-      <div class="header-title-area">
-        <h1 class="site-title">
-          <span class="site-title-icon" aria-hidden="true">
-            <span class="icon-bird"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 5.2c-.7.3-1.4.5-2.2.6.8-.5 1.3-1.2 1.6-2.1-.7.4-1.5.7-2.4.9a3.8 3.8 0 0 0-6.6 3.4A10.8 10.8 0 0 1 4.2 4a3.8 3.8 0 0 0 1.2 5.1c-.6 0-1.2-.2-1.7-.5v.1c0 1.8 1.3 3.3 3 3.7-.3.1-.7.1-1 .1-.2 0-.5 0-.7-.1.5 1.5 1.9 2.6 3.6 2.6A7.6 7.6 0 0 1 3 16.6a10.7 10.7 0 0 0 5.8 1.7c7 0 10.8-5.8 10.8-10.8v-.5c.7-.5 1.4-1.2 2-1.8z"/></svg></span>
-            <span class="icon-star">✦</span>
-            <span class="icon-style-a">A</span>
+        <button class="ghost-button theme-button" type="button" id="themeBtn" role="switch" aria-label="ダークモード" data-i18n-aria-label="button.darkTheme" aria-checked="false">
+          <span class="maker-theme-knob" aria-hidden="true">
+            <svg class="maker-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" focusable="false">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3" />
+            </svg>
+            <svg class="maker-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M20.7 14.2A8.9 8.9 0 0 1 9.8 3.3 8.9 8.9 0 1 0 20.7 14.2Z" />
+            </svg>
           </span>
-          <span data-i18n="app.title">卓報告ジェネレータ</span>
-        </h1>
-        <p class="header-version">v1.76 2026.10.07</p>
-        <p class="site-description">
-          <span data-i18n="app.description1">SNSの卓報告パターンをもとに、複数スタイルのX向け報告文を生成できます。</span>
-          <span data-i18n="app.description2">シナリオ名、参加者、END、装飾スタイルを入力して、コピーしやすい卓報告文を作成します。</span>
-        </p>
+        </button>
       </div>
-      <div class="header-help-panels" aria-live="polite">
-        <section id="usagePanel" class="header-help-panel" hidden>
-          <h2 data-i18n="usage.title">使い方</h2>
-          <ol>
-            <li data-i18n="usage.step1">① 入力：テンプレートを選び、システム、シナリオ名、KP / GM / DL、PC / PL、ENDなどを入力します。</li>
-            <li data-i18n="usage.step2">② 仕上げ：プレビューで文字スタイルや装飾を選び、本文を直接編集します。</li>
-            <li data-i18n="usage.step3">③ 投稿：「コピー」または「𝕏 に投稿」から投稿画面を開きます。</li>
-            <li data-i18n="usage.step4">スマートフォンでは下部のバーで「① 入力」「② 仕上げ」を切り替えます。入力中も上部のライブプレビューで仕上がりを確認できます。</li>
-          </ol>
-        </section>
-        <section id="shortcutPanel" class="header-help-panel" hidden>
-          <h2 data-i18n="shortcuts.title">ショートカット</h2>
-          <dl>
-            <div><dt>Cmd / Ctrl + Shift + C</dt><dd data-i18n="shortcuts.copy">プレビュー本文をコピーします（Cmd / Ctrl + Enter も可）。</dd></div>
-            <div><dt>Cmd / Ctrl + Shift + P</dt><dd data-i18n="shortcuts.post">プレビュー本文を 𝕏 に投稿します。</dd></div>
-            <div><dt>Cmd / Ctrl + Z</dt><dd data-i18n="shortcuts.undo">プレビューの編集を1つ元に戻します。</dd></div>
-            <div><dt>Cmd / Ctrl + Shift + Z</dt><dd data-i18n="shortcuts.redo">元に戻した編集をやり直します。</dd></div>
-            <div><dt>Cmd / Ctrl + E</dt><dd data-i18n="shortcuts.focus">プレビュー編集欄へフォーカスします。</dd></div>
-            <div><dt>Cmd + Option + ↑ / ↓</dt><dd data-i18n="shortcuts.style">テンプレートを前後に切り替えます。</dd></div>
-            <div><dt>Cmd + Option + ← / →</dt><dd data-i18n="shortcuts.font">文字スタイル（フォント）を前後に切り替えます。</dd></div>
-            <div><dt>Cmd + Option + R</dt><dd data-i18n="shortcuts.rebuild">手動編集を破棄し、入力内容からプレビューを作り直します。</dd></div>
-            <div><dt>?</dt><dd data-i18n="shortcuts.toggle">このショートカットパネルを開閉します。</dd></div>
-            <div><dt>Esc</dt><dd data-i18n="shortcuts.close">使い方 / ショートカットのパネルを閉じます。</dd></div>
-          </dl>
-          <p data-i18n="shortcuts.note">Windows では Cmd を Ctrl、Option を Alt に読み替えてください。</p>
-        </section>
-      </div>
+    </header>
+    <div class="header-help-panels" aria-live="polite">
+      <section id="usagePanel" class="header-help-panel" hidden>
+        <h2 data-i18n="usage.title">使い方</h2>
+        <ol>
+          <li data-i18n="usage.step1">① 入力：テンプレートを選び、システム、シナリオ名、KP / GM / DL、PC / PL、ENDなどを入力します。</li>
+          <li data-i18n="usage.step2">② 仕上げ：プレビューで文字スタイルや装飾を選び、本文を直接編集します。</li>
+          <li data-i18n="usage.step3">③ 投稿：「コピー」または「𝕏 に投稿」から投稿画面を開きます。</li>
+          <li data-i18n="usage.step4">スマートフォンでは下部のバーで「① 入力」「② 仕上げ」を切り替えます。入力中も上部のライブプレビューで仕上がりを確認できます。</li>
+        </ol>
+      </section>
+      <section id="shortcutPanel" class="header-help-panel" hidden>
+        <h2 data-i18n="shortcuts.title">ショートカット</h2>
+        <dl>
+          <div><dt>Cmd / Ctrl + Shift + C</dt><dd data-i18n="shortcuts.copy">プレビュー本文をコピーします（Cmd / Ctrl + Enter も可）。</dd></div>
+          <div><dt>Cmd / Ctrl + Shift + P</dt><dd data-i18n="shortcuts.post">プレビュー本文を 𝕏 に投稿します。</dd></div>
+          <div><dt>Cmd / Ctrl + Z</dt><dd data-i18n="shortcuts.undo">プレビューの編集を1つ元に戻します。</dd></div>
+          <div><dt>Cmd / Ctrl + Shift + Z</dt><dd data-i18n="shortcuts.redo">元に戻した編集をやり直します。</dd></div>
+          <div><dt>Cmd / Ctrl + E</dt><dd data-i18n="shortcuts.focus">プレビュー編集欄へフォーカスします。</dd></div>
+          <div><dt>Cmd + Option + ↑ / ↓</dt><dd data-i18n="shortcuts.style">テンプレートを前後に切り替えます。</dd></div>
+          <div><dt>Cmd + Option + ← / →</dt><dd data-i18n="shortcuts.font">文字スタイル（フォント）を前後に切り替えます。</dd></div>
+          <div><dt>Cmd + Option + R</dt><dd data-i18n="shortcuts.rebuild">手動編集を破棄し、入力内容からプレビューを作り直します。</dd></div>
+          <div><dt>?</dt><dd data-i18n="shortcuts.toggle">このショートカットパネルを開閉します。</dd></div>
+          <div><dt>Esc</dt><dd data-i18n="shortcuts.close">使い方 / ショートカットのパネルを閉じます。</dd></div>
+        </dl>
+        <p data-i18n="shortcuts.note">Windows では Cmd を Ctrl、Option を Alt に読み替えてください。</p>
+      </section>
     </div>
-  </header>
+  </div>
 
-  <main class="main app-shell">
+  <main class="main">
     <section class="panel input-panel" aria-labelledby="inputPanelTitle">
       <h2 id="inputPanelTitle" data-i18n="input.title">入力</h2>
 
@@ -234,6 +251,8 @@
           <span id="limitStatus" class="count-ok">OK</span>
         </div>
 
+        <p id="previewSampleHint" class="preview-sample-hint" data-i18n="preview.sampleHint" hidden>未入力の欄には、生成時に見本の値が入ります。コピー前に本文を確認してください。</p>
+
         <div class="btns preview-actions">
           <button id="copyButton" type="button" class="primary" title="コピー（Ctrl / ⌘ + Shift + C、または Ctrl / ⌘ + Enter）" data-i18n="button.copy" data-i18n-title="button.copyTitle">コピー</button>
           <button id="undoButton" type="button" title="元に戻す（Ctrl / ⌘ + Z）" data-i18n="button.undo" data-i18n-title="button.undoTitle">元に戻す</button>
@@ -247,7 +266,7 @@
     </section>
   </main>
 
-  <section class="tool-footer-note">
+  <footer class="tool-footer-note">
     <h2 data-i18n="footer.title">利用上の注意</h2>
     <p data-i18n="footer.body1">
       本ツールは、開発者 @KumachanSteps による個人制作の非公式TRPG支援ツールです。
@@ -257,7 +276,8 @@
       不具合報告や要望は、Xの @KumachanSteps 宛のDMにてお送りください。
       ただし、すべての報告や要望に返信・対応できるとは限りません。
     </p>
-  </section>
+    <p class="report-version">v1.76 · <time datetime="2026-10-07">2026.10.07</time></p>
+  </footer>
 
   <nav id="mobileFlowBar" class="mobile-flow-bar" aria-label="作成の流れ" data-i18n-aria-label="mobile.flow">
     <button type="button" class="flow-tab" data-mode="input" aria-pressed="true"><span class="flow-step">①</span><span data-i18n="mobile.tabInput">入力</span></button>
@@ -271,10 +291,21 @@
     <button id="clearAllButton" type="button" class="subtle bottom-action-button" data-i18n="button.clearAll">入力をクリア</button>
   </div>
 
-  <script src="js/i18l.js?v=1.76"></script>
+  <dialog id="manualCopyDialog" class="manual-copy-dialog" aria-labelledby="manualCopyTitle" aria-describedby="manualCopyHelp">
+    <h2 id="manualCopyTitle" data-i18n="copy.manualTitle">手動でコピー</h2>
+    <p id="manualCopyHelp" data-i18n="copy.manualHelp">自動コピーできませんでした。選択した本文を長押しして「コピー」、または Ctrl／⌘＋C でコピーしてください。</p>
+    <textarea id="manualCopyText" rows="8" readonly aria-label="コピーする本文" data-i18n-aria-label="copy.manualText"></textarea>
+    <form method="dialog" class="manual-copy-actions">
+      <button id="manualCopySelect" type="button" class="primary" data-i18n="copy.selectAll">全文を選択</button>
+      <button type="submit" class="subtle" data-i18n="copy.close">閉じる</button>
+    </form>
+  </dialog>
+
+  <script src="js/i18l.js?v=t07-header-02"></script>
   <script src="js/language.js?v=1.76"></script>
   <script src="js/perser.js?v=1.76"></script>
   <script src="js/template.js?v=1.76"></script>
-  <script src="js/main.js?v=1.76"></script>
+  <script src="../../assets/js/tool-header.js?v=t07-header-02"></script>
+  <script src="js/main.js?v=t07-header-02"></script>
 </body>
 </html>

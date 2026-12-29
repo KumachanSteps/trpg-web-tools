@@ -27,12 +27,13 @@
     }
 
     function arrangeActions() {
-      if (desktop.matches) {
-        portal.after(help, secondaryAction, shortcut, language, theme);
-      } else {
-        portal.after(help, shortcut, language, theme);
+      const actions = [help, shortcut, language, theme];
+      if (secondaryAction && desktop.matches) {
+        actions.splice(1, 0, secondaryAction);
+      } else if (secondaryAction) {
         drawerActions.prepend(secondaryAction);
       }
+      portal.after(...actions);
       fitLead();
     }
 

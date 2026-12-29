@@ -4,6 +4,7 @@
   const $ = id => document.getElementById(id);
   const t = (key, vars = {}) => window.REPORT_GEN_LANGUAGE?.t(key, vars) || key;
   const REPORT_PENDING_IMPORT_KEY = 'trpgWebTools.sessionReportGenerator.pendingImport';
+  const THEME_STORAGE_KEY = 'sessionReportGeneratorTheme';
   const LIVE_PEEK_COLLAPSED_KEY = 'trpgWebTools.sessionReportGenerator.livePeekCollapsed';
   const mobileQuery = window.matchMedia('(max-width: 920px)');
   const isMobileLayout = () => mobileQuery.matches;
@@ -17,6 +18,8 @@
   let manualPreviewHeight = null;
   let isPreviewDirty = false;
   let lastGeneratedPreview = '';
+  let previewUsesSample = false;
+  let copyInProgress = false;
 
   const FONT_VARIANTS = [
     { id: 'sansBoldItalic', label: '𝘼 ボールド + イタリック（サンセリフ）', tooltip: 'ボールド + イタリック（サンセリフ）', chipClass: 'f-sans-bi' },
@@ -434,8 +437,10 @@
 
   function collectData(useSample = true) {
     const suffix = getSuffix();
+    let usesSample = false;
     let gms = Array.from(document.querySelectorAll('#gmContainer .row')).map((row, index) => {
       const raw = row.querySelector('.gm-name')?.value.trim() || '';
+      if (useSample && !raw && index === 0) usesSample = true;
       return {
         role: row.querySelector('.gm-role')?.value || 'KP',
         name: addSuffix(raw || (useSample && index === 0 ? 'KP' : ''), suffix)
@@ -445,6 +450,7 @@
     let players = Array.from(document.querySelectorAll('#playerContainer .participant-row')).map((row, index) => {
       const rawPc = row.querySelector('.pc-name')?.value.trim() || '';
       const rawPl = row.querySelector('.pl-name')?.value.trim() || '';
+      if (useSample && (!rawPc || !rawPl)) usesSample = true;
       return {
         slot: row.querySelector('.player-slot')?.value || 'HO1',
         ho: row.querySelector('.ho-name')?.value.trim() || '',
@@ -453,17 +459,26 @@
       };
     }).filter(item => item.pc || item.pl || item.ho);
 
-    if (useSample && !gms.length) gms = [{ role: 'KP', name: 'KP' }];
-    if (useSample && !players.length) players = [{ slot: 'HO1', ho: '', pc: sampleName(0, 'pc'), pl: sampleName(0, 'pl') }];
+    if (useSample && !gms.length) {
+      usesSample = true;
+      gms = [{ role: 'KP', name: 'KP' }];
+    }
+    if (useSample && !players.length) {
+      usesSample = true;
+      players = [{ slot: 'HO1', ho: '', pc: sampleName(0, 'pc'), pl: sampleName(0, 'pl') }];
+    }
 
+    const scenario = $('scenarioTitle').value.trim();
+    const result = $('resultText').value.trim();
     return {
+      usesSample: usesSample || (useSample && (!scenario || !result)),
       style: $('reportStyle').value || DEFAULT_REPORT_STYLE,
       fontVariant: $('fontVariant').value || 'sansBoldItalic',
       styleText,
       system: getSystemName(),
-      scenario: $('scenarioTitle').value.trim() || (useSample ? t('dynamic.scenarioFallback') : ''),
+      scenario: scenario || (useSample ? t('dynamic.scenarioFallback') : ''),
       author: addAuthorSuffix($('authorText').value.trim()),
-      result: $('resultText').value.trim() || (useSample ? 'END A' : ''),
+      result: result || (useSample ? 'END A' : ''),
       date: $('dateText').value.trim() || (useSample ? $('dateText').placeholder || getTodayString() : ''),
       memo: $('memoText')?.value.trim() || '',
       memoPlaceholder: t('misc.memoPlaceholder'),
@@ -507,6 +522,7 @@
     if (!preview) return;
     if (push) pushHistory();
     const data = collectData(true);
+    previewUsesSample = text === null && data.usesSample;
     const generated = text !== null ? text : insertAuthorLine(window.ReportTemplate.renderParts(data), data);
     const output = text === null && isPreviewDirty
       ? mergeManualPreviewEdits(lastGeneratedPreview, preview.value, generated)
@@ -630,20 +646,65 @@
     $('tweetPreview').focus();
   }
 
+  function copyWithSelection(text) {
+    const active = document.activeElement;
+    const field = document.createElement('textarea');
+    field.className = 'clipboard-buffer';
+    field.value = text;
+    field.readOnly = true;
+    field.tabIndex = -1;
+    document.body.append(field);
+    try {
+      field.focus({ preventScroll: true });
+      field.select();
+      return document.execCommand('copy');
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      active?.focus({ preventScroll: true });
+    }
+  }
+
+  function selectManualCopyText() {
+    const field = $('manualCopyText');
+    field.focus({ preventScroll: true });
+    field.select();
+    field.scrollTop = 0;
+  }
+
   async function copyTweet() {
-    const preview = $('tweetPreview');
-    if (!preview) return;
-    if (!preview.value.trim()) {
+    const dialog = $('manualCopyDialog');
+    if (copyInProgress || dialog.open) return;
+    const text = $('tweetPreview').value;
+    if (!text.trim()) {
       showToast(t('dynamic.noCopy'));
       return;
     }
+
+    copyInProgress = true;
     try {
-      await navigator.clipboard.writeText(preview.value);
-    } catch (e) {
-      preview.select();
-      document.execCommand('copy');
+      let copied = false;
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch {
+          // Some browsers deny the Clipboard API even on trusted origins.
+        }
+      }
+
+      if (copied || copyWithSelection(text)) {
+        showToast(t('dynamic.copyDone'));
+        return;
+      }
+
+      $('manualCopyText').value = text;
+      dialog.showModal();
+      selectManualCopyText();
+    } finally {
+      copyInProgress = false;
     }
-    showToast(t('dynamic.copyDone'));
   }
 
   function postToX() {
@@ -674,6 +735,7 @@
     $('limitStatus').textContent = count <= 280 ? 'OK' : t('dynamic.over', { count: count - 280 });
     $('limitStatus').className = statusClass;
     $('dirtyBadge').hidden = !isPreviewDirty;
+    $('previewSampleHint').hidden = !previewUsesSample || !value.trim();
 
     $('livePeekBody').textContent = value || t('mobile.peekEmpty');
     $('livePeekCount').textContent = `${count} / 280`;
@@ -804,7 +866,8 @@
     const count = card.querySelector('.count-line')?.offsetHeight || 0;
     const actions = card.querySelector('.preview-actions')?.offsetHeight || 0;
     const hint = panel.querySelector('.hint')?.offsetHeight || 0;
-    const available = panel.clientHeight - h2 - head - toolbar - count - actions - hint - 54;
+    const sampleHint = $('previewSampleHint').offsetHeight;
+    const available = panel.clientHeight - h2 - head - toolbar - count - actions - hint - sampleHint - 54;
     text.style.height = `${Math.max(140, Math.min(620, available))}px`;
   }
 
@@ -881,7 +944,7 @@
 
   function closeHeaderPanels() {
     const panels = ['usagePanel', 'shortcutPanel'];
-    const buttons = ['usageToggleButton', 'shortcutToggleButton'];
+    const buttons = ['helpBtn', 'shortcutBtn'];
     panels.forEach(id => {
       const panel = $(id);
       if (panel) panel.hidden = true;
@@ -948,19 +1011,44 @@
     return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
   }
 
+  function bindWorkbenchHeader() {
+    const header = window.WorkbenchHeader.init(document.querySelector('.workbench-header'));
+    const updateLead = () => header.setLead([t('header.lead1'), t('header.lead2')]);
+    updateLead();
+    document.addEventListener('languagechange', updateLead);
+
+    const theme = $('themeBtn');
+    function applyTheme(dark) {
+      document.body.classList.toggle('is-dark', dark);
+      theme.setAttribute('aria-checked', String(dark));
+    }
+
+    try {
+      applyTheme(localStorage.getItem(THEME_STORAGE_KEY) === 'deep-space');
+    } catch {
+      applyTheme(false);
+    }
+    theme.addEventListener('click', () => {
+      const dark = !document.body.classList.contains('is-dark');
+      applyTheme(dark);
+      try { localStorage.setItem(THEME_STORAGE_KEY, dark ? 'deep-space' : 'dawn'); } catch {}
+    });
+  }
+
   function bindHeaderHelpEvents() {
-    const usageButton = $('usageToggleButton');
-    const shortcutButton = $('shortcutToggleButton');
+    const usageButton = $('helpBtn');
+    const shortcutButton = $('shortcutBtn');
 
     if (usageButton) {
-      usageButton.addEventListener('click', () => toggleHeaderPanel('usagePanel', 'usageToggleButton'));
+      usageButton.addEventListener('click', () => toggleHeaderPanel('usagePanel', 'helpBtn'));
     }
 
     if (shortcutButton) {
-      shortcutButton.addEventListener('click', () => toggleHeaderPanel('shortcutPanel', 'shortcutToggleButton'));
+      shortcutButton.addEventListener('click', () => toggleHeaderPanel('shortcutPanel', 'shortcutBtn'));
     }
 
     document.addEventListener('keydown', event => {
+      if ($('manualCopyDialog').open) return;
       if (event.key === 'Escape') {
         closeHeaderPanels();
         return;
@@ -969,7 +1057,7 @@
       // ?（テキスト欄以外で）: ショートカットパネルの開閉
       if (event.key === '?' && !event.metaKey && !event.ctrlKey && !event.altKey && !isTypingTarget(event.target)) {
         event.preventDefault();
-        toggleHeaderPanel('shortcutPanel', 'shortcutToggleButton');
+        toggleHeaderPanel('shortcutPanel', 'shortcutBtn');
         return;
       }
 
@@ -1022,6 +1110,8 @@
     $('clearAllButton').addEventListener('click', confirmResetAll);
     $('regenerateButton').addEventListener('click', regeneratePreview);
     $('copyButton').addEventListener('click', copyTweet);
+    $('manualCopySelect').addEventListener('click', selectManualCopyText);
+    $('manualCopyDialog').addEventListener('close', () => { $('manualCopyText').value = ''; });
     $('undoButton').addEventListener('click', undoPreview);
     $('redoButton').addEventListener('click', redoPreview);
     $('clearPreviewButton').addEventListener('click', clearPreview);
@@ -1071,6 +1161,7 @@
 
     // ページ全体のコマンド系ショートカット
     document.addEventListener('keydown', event => {
+      if ($('manualCopyDialog').open) return;
       const mod = event.metaKey || event.ctrlKey;
       if (!mod || event.altKey) return;
       const key = event.key.toLowerCase();
@@ -1218,6 +1309,7 @@
   }
 
   function init() {
+    bindWorkbenchHeader();
     populateReportStyles();
     populateFontVariants();
     renderFontToolbar();
