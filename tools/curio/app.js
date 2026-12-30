@@ -484,36 +484,79 @@ async function exportBatch(){if(busy)return;let list=batchVariants().map(selecte
 function openDrawer(id){closeDrawers();$(id).classList.add('drawer-open');$('drawerBackdrop').hidden=false}
 function closeDrawers(){$('filterPanel').classList.remove('drawer-open');$('editorPanel').classList.remove('drawer-open');$('drawerBackdrop').hidden=true}
 function wireHeaderTools() {
-  const entries = qs('.header-tools button[aria-controls]').map(trigger => ({
-    trigger, panel: $(trigger.getAttribute('aria-controls')),
-  }));
+  const phone = matchMedia('(max-width: 760px)');
+  const dialog = $('mobileHelpDialog');
+  const toastHost = $('toast');
+  const backdrop = $('drawerBackdrop');
+  const seenKey = 'curio-mobile-guide-seen';
+  const entries = qs('.header-tools button[aria-controls]').map(trigger => {
+    const panel = $(trigger.getAttribute('aria-controls'));
+    return {
+      trigger, panel,
+      clip: panel.querySelector('.header-panel-clip'),
+      body: panel.querySelector('.header-panel-body'),
+    };
+  });
+  const guide = entries.find(({ trigger }) => trigger.id === 'openGuide');
+  const rules = entries.find(({ trigger }) => trigger.id === 'openRules');
   let activePanel = null;
 
   function showPanel(entry) {
     if (activePanel) {
-      const { panel, trigger } = activePanel;
-      if (panel.contains(document.activeElement)) trigger.focus({ preventScroll: true });
+      const { panel, trigger, clip, body } = activePanel;
+      if (dialog.open) {
+        dialog.close();
+        clip.append(body);
+        backdrop.before(toastHost);
+      } else if (panel.contains(document.activeElement)) {
+        trigger.focus({ preventScroll: true });
+      }
       panel.inert = true;
       panel.classList.remove('is-open');
       trigger.setAttribute('aria-expanded', 'false');
     }
     activePanel = entry;
-    if (entry) {
+    if (!entry) return;
+
+    if (phone.matches) {
+      dialog.setAttribute('aria-labelledby', entry.panel.getAttribute('aria-labelledby'));
+      dialog.append(entry.body, toastHost);
+      dialog.showModal();
+      if (entry === guide) writeStorage(seenKey, true);
+    } else {
       entry.panel.inert = false;
       entry.panel.classList.add('is-open');
-      entry.trigger.setAttribute('aria-expanded', 'true');
+    }
+    entry.trigger.setAttribute('aria-expanded', 'true');
+  }
+
+  function syncPanelMode() {
+    for (const { trigger, panel } of [guide, rules]) {
+      trigger.setAttribute('aria-controls', phone.matches ? dialog.id : panel.id);
+      if (phone.matches) trigger.setAttribute('aria-haspopup', 'dialog');
+      else trigger.removeAttribute('aria-haspopup');
     }
   }
 
   for (const entry of entries) {
     entry.trigger.addEventListener('click', () => showPanel(activePanel === entry ? null : entry));
-    entry.panel.querySelector('.header-panel-close').addEventListener('click', () => showPanel(null));
+    entry.body.querySelector('.header-panel-close').addEventListener('click', () => showPanel(null));
   }
+  phone.addEventListener('change', () => {
+    showPanel(null);
+    syncPanelMode();
+  });
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    showPanel(null);
+  });
   $('footerRules').addEventListener('click', event => {
     event.preventDefault();
-    showPanel(entries.find(({ trigger }) => trigger === $('openRules')));
-    $('rulesTitle').focus({ preventScroll: true });
-    document.querySelector('.topbar').scrollIntoView();
+    showPanel(rules);
+    if (!phone.matches) {
+      $('rulesTitle').focus({ preventScroll: true });
+      document.querySelector('.topbar').scrollIntoView();
+    }
   });
   $('copyCredit').addEventListener('click', async () => {
     try {
@@ -524,10 +567,12 @@ function wireHeaderTools() {
     }
   });
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    if (!$('drawerBackdrop').hidden) closeDrawers();
+    if (event.key !== 'Escape' || dialog.open) return;
+    if (!backdrop.hidden) closeDrawers();
     else if (activePanel) showPanel(null);
   });
+  syncPanelMode();
+  if (phone.matches && !readStorage(seenKey, false)) showPanel(guide);
 }
 function wire(){setTheme();$('themeButton').onclick=()=>{theme=theme==='dawn'?'deep-space':'dawn';setTheme()};$('langButton').onclick=()=>{lang=['ja','en','ko'][(lngIndex()+1)%3];translate()};$('search').oninput=e=>{query=e.target.value;renderGallery()};$('onlyFavorites').onclick=()=>{favOnly=!favOnly;$('onlyFavorites').setAttribute('aria-pressed',String(favOnly));renderGallery()};for(let b of qs('[data-bgmode]'))b.onclick=()=>{bgMode=b.dataset.bgmode;for(let el of qs('[data-bgmode]'))el.setAttribute('aria-pressed',String(el===b));renderGallery()};
 $('selectVisible').onclick=()=>{let v=visibleVariants(),all=v.every(a=>chosen.has(a.key));for(let a of v)all?chosen.delete(a.key):chosen.add(a.key);updateCards();updateSelection()};$('clearSelection').onclick=()=>{chosen.clear();updateCards();updateSelection()};$('favoriteActive').onclick=()=>{if(active)toggleFavorite(active.key)};
