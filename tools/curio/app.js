@@ -5,6 +5,26 @@ const L={
  headerTools:['ヘッダーツール','Header tools','헤더 도구'],
  observatory:['TRPG WEBツール観測所へ戻る','Back to the TRPG Web Tools Observatory','TRPG 웹 도구 관측소로 돌아가기'],
  guide:['使い方','How to use','사용법'],
+ usageRules:['利用ルール','Usage rules','이용 규칙'],
+ usageBadge:['商用利用OK・頒布時クレジット','Commercial use allowed · Credit when distributing','상업적 이용 가능 · 배포 시 출처 표기'],
+ usageAllowed:['作品での利用','Use in your work','작품에 사용'],
+ usageWorks:['CURIOから出力した素材は、TRPGシナリオ、ルームデータ、配信、動画、ゲームなどで使えます。加工や、有料・無料を問わず作品への同梱が可能です。事前の申請や報告は不要です。','You can edit CURIO exports and include them in free or paid TRPG scenarios, room data, streams, videos, games, and similar works. No application or notice is required.','CURIO에서 내보낸 소재는 TRPG 시나리오, 룸 데이터, 방송, 영상, 게임 등에 이용할 수 있습니다. 가공하거나 유료·무료 작품에 포함할 수 있으며, 사전 신청이나 신고는 필요 없습니다.'],
+ usageStandalone:['素材単体の配布','Standalone asset distribution','소재 단독 배포'],
+ usageNoStandalone:['素材そのものを主目的として再配布・販売することは、加工の有無を問わずご遠慮ください。素材集や素材パックへの収録も含みます。','Please refrain from redistributing or selling the assets themselves, including edited versions or inclusion in asset packs.','가공 여부와 관계없이 소재 자체의 재배포·판매는 삼가 주세요. 소재 모음이나 소재 팩에 포함하는 경우도 해당합니다.'],
+ creditHeading:['クレジット','Credit','출처 표기'],
+ creditRequest:['公開・頒布・収益化する作品に使用する場合は、クレジットの記載をお願いします。有料作品にも使えます。','Please add this credit to public, distributed, or monetized works. You can use the assets in paid works.','공개·배포·수익화하는 작품에는 다음 출처를 표기해 주세요. 유료 작품에도 사용할 수 있습니다.'],
+ creditPlacement:['作品説明、配布ページ、Readme、動画・配信の概要欄など、利用者が確認できる場所に記載してください。個人的なセッションや非公開での使用では不要です。','Put the credit where your audience can find it, such as the work description, distribution page, README, or video or stream description. Credit is optional for private use.','작품 설명, 배포 페이지, README, 영상·방송 설명란 등 이용자가 확인할 수 있는 곳에 표시해 주세요. 개인 세션이나 비공개 이용에는 표기가 필요 없습니다.'],
+ copyCredit:['コピー','Copy','복사'],
+ creditCopied:['クレジットをコピーしました','Credit copied','출처를 복사했습니다'],
+ creditCopyFailed:['クレジットの文字を選択してコピーしてください','Select and copy the credit text','출처 문구를 선택해서 복사해 주세요'],
+ footerTitle:['利用上の注意','Usage notes','이용 안내'],
+ footerAbout:['による個人制作の非公式TRPG支援ツールです。画像の加工と書き出しはブラウザ内で行います。','created this unofficial TRPG tool. Image editing and export run in your browser.','가 개인적으로 제작한 비공식 TRPG 지원 도구입니다. 이미지 편집과 내보내기는 브라우저에서 처리됩니다.'],
+ footerUsage:['出力した素材の使用条件とクレジットは、利用ルールをご確認ください。','See the usage rules for output permissions and credit.','소재 사용 조건과 출처 표기 방법은 이용 규칙을 확인해 주세요.'],
+ footerTerms:['観測所の利用規約','Observatory terms','관측소 이용 약관'],
+ footerFeedback:['不具合報告やご要望は','Send bug reports and suggestions by DM to','버그 신고와 요청은'],
+ footerContact:['Xの @KumachanSteps','@KumachanSteps on X','X의 @KumachanSteps'],
+ footerFeedbackEnd:['へDMでお送りください。','.','에게 DM으로 보내 주세요.'],
+
  shareCurio:['X / Twitterで共有','Share on X / Twitter','X / Twitter에 공유'],
  shortcuts:['ショートカット','Keyboard shortcuts','단축키'],
  guideFind:['キーワード・画風・時代・カテゴリで絞り込み、素材を選びます。','Filter by keyword, style, era, or category, then choose an asset.','키워드, 화풍, 시대, 카테고리로 필터링한 뒤 소재를 선택하세요.'],
@@ -12,7 +32,7 @@ const L={
  guideExport:['背景や配置を調整し、プレビューのPNG・透過PNG・元の素材を出力します。複数選択するとZIPで一括出力できます。','Adjust the background or placement, then download a preview PNG, a transparent PNG, or the original asset. Select several assets to export them as a ZIP.','배경이나 배치를 조정한 뒤 미리보기 PNG, 투명 PNG 또는 원본 소재를 내려받으세요. 여러 소재를 선택하면 ZIP으로 내보낼 수 있습니다.'],
  shortcutTab:['次・前の操作項目に移動','Move to the next or previous control','다음 또는 이전 조작 항목으로 이동'],
  shortcutActivate:['選択中のボタンを操作','Activate the focused button','포커스된 버튼 실행'],
- shortcutEscape:['ダイアログやサイドパネルを閉じる','Close dialogs or side panels','대화 상자 또는 사이드 패널 닫기'],
+ shortcutEscape:['開いている案内やサイドパネルを閉じる','Close the open help or side panel','열린 안내 또는 사이드 패널 닫기'],
  'case-closed-short':['閉','Closed','닫힘'],
  'case-open-short':['空','Open','열림'],
  'case-cash-short':['貨幣','Cash','화폐'],
@@ -464,43 +484,55 @@ async function exportBatch(){if(busy)return;let list=batchVariants().map(selecte
 function openDrawer(id){closeDrawers();$(id).classList.add('drawer-open');$('drawerBackdrop').hidden=false}
 function closeDrawers(){$('filterPanel').classList.remove('drawer-open');$('editorPanel').classList.remove('drawer-open');$('drawerBackdrop').hidden=true}
 function wireHeaderTools() {
-  const desktop = matchMedia('(min-width: 901px)');
-  const header = document.querySelector('.topbar');
-  const triggers = [$('openGuide'), $('openShortcuts')];
+  const entries = qs('.header-tools button[aria-controls]').map(trigger => ({
+    trigger, panel: $(trigger.getAttribute('aria-controls')),
+  }));
+  let activePanel = null;
 
-  for (const trigger of triggers) {
-    const panel = $(trigger.getAttribute('aria-controls'));
-    panel.addEventListener('close', () => {
-      trigger.setAttribute('aria-expanded', String(panel.open));
-    });
-    trigger.addEventListener('click', () => {
-      const wasOpen = panel.open;
-      header.querySelector('.header-dialog[open]')?.close();
-      if (wasOpen) return;
-
-      trigger.focus();
-      if (desktop.matches) panel.show();
-      else panel.showModal();
-      trigger.setAttribute('aria-expanded', 'true');
-    });
+  function showPanel(entry) {
+    if (activePanel) {
+      const { panel, trigger } = activePanel;
+      if (panel.contains(document.activeElement)) trigger.focus({ preventScroll: true });
+      panel.inert = true;
+      panel.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+    activePanel = entry;
+    if (entry) {
+      entry.panel.inert = false;
+      entry.panel.classList.add('is-open');
+      entry.trigger.setAttribute('aria-expanded', 'true');
+    }
   }
 
-  desktop.addEventListener('change', () => header.querySelector('.header-dialog[open]')?.close());
-  document.addEventListener('click', event => {
-    if (desktop.matches && !header.contains(event.target)) {
-      header.querySelector('.header-dialog[open]')?.close();
+  for (const entry of entries) {
+    entry.trigger.addEventListener('click', () => showPanel(activePanel === entry ? null : entry));
+    entry.panel.querySelector('.header-panel-close').addEventListener('click', () => showPanel(null));
+  }
+  $('footerRules').addEventListener('click', event => {
+    event.preventDefault();
+    showPanel(entries.find(({ trigger }) => trigger === $('openRules')));
+    $('rulesTitle').focus({ preventScroll: true });
+    document.querySelector('.topbar').scrollIntoView();
+  });
+  $('copyCredit').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText($('creditText').textContent.trim());
+      toast(tr('creditCopied'));
+    } catch {
+      toast(tr('creditCopyFailed'));
     }
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && desktop.matches) {
-      header.querySelector('.header-dialog[open]')?.close();
-    }
+    if (event.key !== 'Escape') return;
+    if (!$('drawerBackdrop').hidden) closeDrawers();
+    else if (activePanel) showPanel(null);
   });
 }
 function wire(){setTheme();$('themeButton').onclick=()=>{theme=theme==='dawn'?'deep-space':'dawn';setTheme()};$('langButton').onclick=()=>{lang=['ja','en','ko'][(lngIndex()+1)%3];translate()};$('search').oninput=e=>{query=e.target.value;renderGallery()};$('onlyFavorites').onclick=()=>{favOnly=!favOnly;$('onlyFavorites').setAttribute('aria-pressed',String(favOnly));renderGallery()};for(let b of qs('[data-bgmode]'))b.onclick=()=>{bgMode=b.dataset.bgmode;for(let el of qs('[data-bgmode]'))el.setAttribute('aria-pressed',String(el===b));renderGallery()};
 $('selectVisible').onclick=()=>{let v=visibleVariants(),all=v.every(a=>chosen.has(a.key));for(let a of v)all?chosen.delete(a.key):chosen.add(a.key);updateCards();updateSelection()};$('clearSelection').onclick=()=>{chosen.clear();updateCards();updateSelection()};$('favoriteActive').onclick=()=>{if(active)toggleFavorite(active.key)};
 for(let id of fields){let el=$(id);el.addEventListener(el.type==='checkbox'||el.type==='number'||el.tagName==='SELECT'?'change':'input',()=>{let value=el.type==='checkbox'?el.checked:el.type==='range'||el.type==='number'||id==='resolution'?Number(el.value):el.value;if(el.type==='number')value=Math.min(Number(el.max),Math.max(Number(el.min),value));settings[id]=value;syncControls();renderPreview()})}
-$('flip').onclick=()=>{settings.flip=!settings.flip;syncControls();renderPreview()};$('reset').onclick=()=>{settings=defaultState();if(active?.style.id==='gothic-horror')settings.iconColor='#ffffff';renderPresets();syncControls();renderPreview()};$('download').onclick=()=>exportOne(false);$('downloadTransparent').onclick=()=>exportOne(true);$('downloadOriginal').onclick=original;$('batchDownload').onclick=exportBatch;$('openFilters').onclick=()=>openDrawer('filterPanel');$('closeFilters').onclick=closeDrawers;$('closeEditor').onclick=closeDrawers;$('drawerBackdrop').onclick=closeDrawers;document.addEventListener('keydown',e=>{if(e.key==='Escape' && !document.querySelector('dialog[open]'))closeDrawers()});window.addEventListener('resize',()=>{if(window.innerWidth>900)closeDrawers();else if(window.innerWidth>680&&$('editorPanel').classList.contains('drawer-open'))closeDrawers()});paletteRender('inkPalette',PALETTE,'iconColor');paletteRender('panelPalette',PANEL_COLORS,'panelColor');renderPresets();syncControls();translate()}
+$('flip').onclick=()=>{settings.flip=!settings.flip;syncControls();renderPreview()};$('reset').onclick=()=>{settings=defaultState();if(active?.style.id==='gothic-horror')settings.iconColor='#ffffff';renderPresets();syncControls();renderPreview()};$('download').onclick=()=>exportOne(false);$('downloadTransparent').onclick=()=>exportOne(true);$('downloadOriginal').onclick=original;$('batchDownload').onclick=exportBatch;$('openFilters').onclick=()=>openDrawer('filterPanel');$('closeFilters').onclick=closeDrawers;$('closeEditor').onclick=closeDrawers;$('drawerBackdrop').onclick=closeDrawers;window.addEventListener('resize',()=>{if(window.innerWidth>900)closeDrawers();else if(window.innerWidth>680&&$('editorPanel').classList.contains('drawer-open'))closeDrawers()});paletteRender('inkPalette',PALETTE,'iconColor');paletteRender('panelPalette',PANEL_COLORS,'panelColor');renderPresets();syncControls();translate()}
 function wireConditions() {
   const eraButtons = qs('[data-era]', $('eraFilter'));
   for (const control of eraButtons) {
