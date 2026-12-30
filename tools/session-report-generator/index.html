@@ -8,8 +8,9 @@
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="preload" as="image" href="../../assets/img/observatory-dawn.png" />
   <link rel="preload" as="image" href="../../assets/img/observatory-deep-space.png" />
-  <link rel="stylesheet" href="css/report_gen_style.css?v=t07-header-03" />
+  <link rel="stylesheet" href="css/report_gen_style.css?v=t07-row-buttons-02" />
   <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-20" />
+  <link rel="stylesheet" href="../../assets/css/tool-controls.css?v=20261217-t05-19" />
   <script async src="../../assets/js/analytics.js"></script>
 </head>
 <body class="maker-page report-page">
@@ -111,13 +112,11 @@
           <div class="field-block">
             <label for="reportStyle" data-i18n="input.reportStyle">テンプレート（囲み装飾）</label>
             <select id="reportStyle"></select>
-            <p class="hint" data-i18n="input.reportHint">名前の先頭の記号が、使っている囲みの形です。</p>
           </div>
 
           <div class="field-block">
             <label for="fontVariant" data-i18n="input.fontStyle">文字スタイル</label>
             <select id="fontVariant"></select>
-            <p class="hint" data-i18n="input.fontHint">システム名・役職・枠名・END・日付など、テンプレート側で指定された部分だけ変換します。</p>
           </div>
         </div>
 
@@ -173,14 +172,16 @@
           </div>
         </div>
         <div id="gmContainer" data-default-rows="1"></div>
-        <p class="hint" data-i18n="gm.hint">緑の＋で進行役を追加できます。KPC/KP型では、名前欄に「KPC名 / KP名」のように入れると綺麗です。</p>
       </section>
 
       <section class="section player-section" aria-label="参加者情報">
         <div class="grid-2">
-          <div>
-            <label>HO / PC / PL</label>
-            <p class="hint" data-i18n="player.hint1">HO、PC名、PL名を1行で入力します。HO補足は通常未入力でOKです。</p>
+          <div class="participant-heading-control">
+            <p class="participant-heading-label">HO / PC / PL</p>
+            <button id="participantHeadingToggle" class="participant-heading-toggle" type="button" aria-pressed="true">
+              <span data-i18n="player.heading">PC/PL見出し</span>
+              <span id="participantHeadingState" class="participant-heading-state" aria-hidden="true">表示ON</span>
+            </button>
           </div>
 
           <div class="field-block">
@@ -196,14 +197,13 @@
         <div class="btns">
           <button id="addPlayerButton" type="button" data-i18n="player.add">＋ 参加者を追加</button>
         </div>
-        <p class="hint" data-i18n="player.hint2">枠が PC/PL・PL/PC の場合は見出しに反映します。PC1・HO1 は個別行に表示されます。</p>
+        <p class="hint" data-i18n="player.hint2">先頭の枠が PC/PL・PL/PC の場合はその順で出力します。PC1・HO1 は各行に表示します。</p>
       </section>
 
       <section class="section misc-section" aria-label="補足情報">
         <div class="field-block">
           <label for="memoText" data-i18n="misc.memo">感想・ひとこと</label>
           <textarea id="memoText" placeholder="〔感想〕" data-i18n-placeholder="misc.memoPlaceholder"></textarea>
-          <p class="hint" data-i18n="misc.memoHint">囲みの外、本文の末尾に入ります。</p>
         </div>
         <!-- 日付はテンプレートに出さない（卓ログトラッカー連携の受け皿としてだけ残す） -->
         <input id="dateText" type="hidden" />
@@ -216,7 +216,7 @@
       </section>
 
       <div class="input-panel-footer mobile-only">
-        <button id="mobileClearAllButton" type="button" class="subtle" data-i18n="button.clearAll">入力をクリア</button>
+        <button id="mobileClearAllButton" type="button" class="danger clear-input-button" data-i18n="button.clearAll">入力をクリア</button>
         <button type="button" class="primary" data-go-mode="preview" data-i18n="mobile.nextFinish">② 仕上げへ進む →</button>
       </div>
     </section>
@@ -260,6 +260,10 @@
           <button id="regenerateButton" type="button" title="手動編集を破棄して入力内容から作り直す（Cmd / Ctrl + Option / Alt + R）" data-i18n="button.regenerate" data-i18n-title="button.regenerateTitle">再生成</button>
           <button id="clearPreviewButton" type="button" class="danger" data-i18n="button.delete">消去</button>
         </div>
+        <div class="preview-publish-actions" aria-label="生成操作">
+          <button id="generateButton" type="button" class="primary" title="𝕏 に投稿（Ctrl / ⌘ + Shift + P）" data-i18n="button.post" data-i18n-title="button.postTitle">𝕏 に投稿</button>
+          <button id="clearAllButton" type="button" class="danger clear-input-button" data-i18n="button.clearAll">入力をクリア</button>
+        </div>
       </div>
 
       <p class="hint" data-i18n="preview.countHint">文字数は簡易カウントです。URL短縮や絵文字幅など、X本体の厳密な仕様とは異なる場合があります。</p>
@@ -286,11 +290,6 @@
     <button id="mobilePostButton" type="button" class="flow-action primary"><span class="flow-step">③</span><span data-i18n="mobile.tabPost">𝕏 投稿</span></button>
   </nav>
 
-  <div class="bottom-actions" aria-label="生成操作">
-    <button id="generateButton" type="button" class="primary bottom-action-button" title="𝕏 に投稿（Ctrl / ⌘ + Shift + P）" data-i18n="button.post" data-i18n-title="button.postTitle">𝕏 に投稿</button>
-    <button id="clearAllButton" type="button" class="subtle bottom-action-button" data-i18n="button.clearAll">入力をクリア</button>
-  </div>
-
   <dialog id="manualCopyDialog" class="manual-copy-dialog" aria-labelledby="manualCopyTitle" aria-describedby="manualCopyHelp">
     <h2 id="manualCopyTitle" data-i18n="copy.manualTitle">手動でコピー</h2>
     <p id="manualCopyHelp" data-i18n="copy.manualHelp">自動コピーできませんでした。選択した本文を長押しして「コピー」、または Ctrl／⌘＋C でコピーしてください。</p>
@@ -301,11 +300,11 @@
     </form>
   </dialog>
 
-  <script src="js/i18l.js?v=t07-header-02"></script>
+  <script src="js/i18l.js?v=t07-participant-03"></script>
   <script src="js/language.js?v=1.76"></script>
   <script src="js/perser.js?v=1.76"></script>
-  <script src="js/template.js?v=1.76"></script>
+  <script src="js/template.js?v=t07-participant-01"></script>
   <script src="../../assets/js/tool-header.js?v=t07-header-02"></script>
-  <script src="js/main.js?v=t07-header-02"></script>
+  <script src="js/main.js?v=t07-row-buttons-01"></script>
 </body>
 </html>

@@ -105,6 +105,12 @@
     return mode;
   }
 
+  function participantHeading(data, { style = 'slash', prefix = '', suffix = '', withSlot = false } = {}) {
+    if (data.showParticipantHeading === false || !data.players.length) return [];
+    const text = withSlot ? slotHeaderValue(data) : participantHeaderValue(data, style);
+    return [fixed(prefix), part(TARGET_TYPES.PARTICIPANT_HEADER, text), fixed(suffix), lineBreak()];
+  }
+
   function shouldShowSlot(player) {
     return !['PC/PL', 'PL/PC', '自由'].includes(String(player.slot || ''));
   }
@@ -193,7 +199,7 @@
     return lineJoin([
       sys(data), lineBreak(), fixed('『'), scen(data), fixed('』'), lineBreak(),
       fixed(line + '\n'), ...gmLines(data),
-      part(TARGET_TYPES.PARTICIPANT_HEADER, participantHeaderValue(data)), lineBreak(),
+      ...participantHeading(data),
       ...playerLines(data),
       fixed(line + '\n'), end(data)
     ]);
@@ -204,7 +210,7 @@
     return lineJoin([
       fixed(line + '\n'), sys(data), lineBreak(), fixed('「'), scen(data), fixed('」'), blankLine(),
       ...gmLines(data),
-      part(TARGET_TYPES.PARTICIPANT_HEADER, participantHeaderValue(data)), lineBreak(),
+      ...participantHeading(data),
       ...playerLines(data), lineBreak(),
       end(data), lineBreak(), fixed(line)
     ]);
@@ -215,7 +221,7 @@
     return lineJoin([
       fixed(line + '\n'), sys(data), fixed('『'), scen(data), fixed('』'), lineBreak(),
       ...gmLines(data), lineBreak(),
-      part(TARGET_TYPES.PARTICIPANT_HEADER, slotHeaderValue(data)), lineBreak(),
+      ...participantHeading(data, { withSlot: true }),
       ...playerLines(data, { slotSep: ' ┊ ' }),
       fixed(line + '\n'), end(data)
     ]);
@@ -226,7 +232,7 @@
     return lineJoin([
       fixed(line + '\n'), fixed('　'), sys(data), lineBreak(), fixed('　　'), scen(data), blankLine(),
       ...gmLines(data, { indent: '　', separator: '┊' }),
-      fixed('　'), part(TARGET_TYPES.PARTICIPANT_HEADER, participantHeaderValue(data, 'bar')), lineBreak(),
+      ...participantHeading(data, { prefix: '　', style: 'bar' }),
       ...playerLines(data, { indent: '　', slotSep: ' ', nameSep: ' | ' }),
       fixed('　── '), end(data), fixed(' ──\n'), fixed(line)
     ]);
@@ -237,7 +243,7 @@
     return lineJoin([
       fixed(line + '\n'), fixed('　'), sys(data), lineBreak(), fixed('　『'), scen(data), fixed('』'), lineBreak(), fixed(line + '\n'),
       ...gmLines(data),
-      ...playerLines(data), lineBreak(),
+      ...participantHeading(data), ...playerLines(data), lineBreak(),
       end(data)
     ]);
   }
@@ -248,7 +254,7 @@
       fixed(FRAME_LINES.cornerTop + '\n'), fixed('　'), sys(data), lineBreak(), fixed('　　『'), scen(data), fixed('』'), lineBreak(),
       fixed(FRAME_LINES.cornerBottom), blankLine(),
       ...gmLines(data, { indent: '　' }),
-      ...playerLines(data, { indent: '　' }), lineBreak(),
+      ...participantHeading(data, { prefix: '　' }), ...playerLines(data, { indent: '　' }), lineBreak(),
       end(data)
     ]);
   }
@@ -258,7 +264,7 @@
     return lineJoin([
       sys(data), lineBreak(), fixed(line + '\n'), fixed('【 '), scen(data), fixed(' 】'), blankLine(),
       ...labeledGmLines(data),
-      fixed('｜'), part(TARGET_TYPES.PARTICIPANT_HEADER, participantHeaderValue(data, 'dot')), lineBreak(),
+      ...participantHeading(data, { prefix: '｜', style: 'dot' }),
       ...playerLines(data, { indent: '　', slotSep: ' ' }), lineBreak(),
       fixed(line + '\n'), end(data)
     ]);
@@ -268,7 +274,7 @@
     const out = [fixed('⧉ '), sys(data), lineBreak(), fixed('.　'), scen(data), lineBreak()];
     if (data.author) out.push(fixed('.　'), part(TARGET_TYPES.AUTHOR, data.author), lineBreak());
     out.push(lineBreak(), ...labeledGmLines(data),
-      fixed('｜'), part(TARGET_TYPES.PARTICIPANT_HEADER, participantHeaderValue(data, 'dot')), lineBreak(),
+      ...participantHeading(data, { prefix: '｜', style: 'dot' }),
       ...playerLines(data, { indent: '　', slotSep: ' ' }), lineBreak(),
       fixed('　- '), end(data), fixed(' -'));
     return lineJoin(out);
@@ -277,14 +283,14 @@
   function titleBracketBuild(data) {
     const out = [sys(data), lineBreak(), fixed('◣ '), scen(data), fixed(' ◥'), blankLine()];
     data.gms.forEach(gm => out.push(fixed('- '), ...roleParts(gm, { separator: ' ' }), lineBreak()));
-    out.push(...playerLines(data, { indent: '- ', slotSep: ' ', nameSep: '　' }), lineBreak(), fixed('➤ '), end(data));
+    out.push(...participantHeading(data), ...playerLines(data, { indent: '- ', slotSep: ' ', nameSep: '　' }), lineBreak(), fixed('➤ '), end(data));
     return lineJoin(out);
   }
 
   function ribbonBuild(data) {
     const out = [sys(data), lineBreak(), fixed('‧₊˚ ୨ '), scen(data), fixed(' ୧ ˚₊'), blankLine()];
     data.gms.forEach(gm => out.push(part(TARGET_TYPES.ROLE, gm.role), fixed('…\n　'), part(TARGET_TYPES.GM_NAME, gm.name), lineBreak()));
-    out.push(part(TARGET_TYPES.PARTICIPANT_HEADER, participantHeaderValue(data)), fixed('…\n'),
+    out.push(...participantHeading(data, { suffix: '…' }),
       ...playerLines(data, { indent: '　', slotSep: ' ' }), lineBreak(),
       fixed('‧₊˚ '), end(data), fixed(' ˚₊'));
     return lineJoin(out);
@@ -295,7 +301,7 @@
     return lineJoin([
       fixed(line + '\n'), fixed('　'), sys(data), lineBreak(), fixed('　『'), scen(data), fixed('』'), blankLine(),
       ...gmLines(data, { indent: '　' }),
-      fixed('　'), part(TARGET_TYPES.PARTICIPANT_HEADER, participantHeaderValue(data)), lineBreak(),
+      ...participantHeading(data, { prefix: '　' }),
       ...playerLines(data, { indent: '　' }), lineBreak(),
       fixed('　'), end(data), lineBreak(), fixed(line)
     ]);
@@ -306,7 +312,7 @@
     return lineJoin([
       fixed(line + '\n'), fixed('　'), sys(data), lineBreak(), fixed('　'), scen(data), lineBreak(), fixed(line + '\n'),
       ...gmLines(data),
-      part(TARGET_TYPES.PARTICIPANT_HEADER, participantHeaderValue(data)), lineBreak(),
+      ...participantHeading(data),
       ...playerLines(data), lineBreak(),
       end(data)
     ]);
@@ -317,7 +323,7 @@
     return lineJoin([
       fixed(line + '\n'), fixed(' '), sys(data), lineBreak(), fixed('　◤ '), scen(data), fixed(' ◢'), blankLine(),
       ...gmLines(data, { indent: ' ', separator: ' ' }),
-      fixed(' '), part(TARGET_TYPES.PARTICIPANT_HEADER, participantHeaderValue(data)), lineBreak(),
+      ...participantHeading(data, { prefix: ' ' }),
       ...playerLines(data, { indent: ' ┗ ', slotSep: ' ', nameSep: ' | ' }), lineBreak(),
       fixed(' '), end(data), lineBreak(), fixed(line)
     ]);
@@ -328,7 +334,7 @@
     return lineJoin([
       sys(data), lineBreak(), fixed('⌜ '), scen(data), fixed(' ⌟'), lineBreak(), fixed(line + '\n'),
       ...labeledGmLines(data, { mark: '✧', indent: '　▹' }),
-      fixed('✧'), part(TARGET_TYPES.PARTICIPANT_HEADER, participantHeaderValue(data)), lineBreak(),
+      ...participantHeading(data, { prefix: '✧' }),
       ...playerLines(data, { indent: '　▹', slotSep: ' ' }), lineBreak(),
       fixed('✧'), end(data), lineBreak(), fixed(FRAME_LINES.handwrittenEnd)
     ]);
@@ -338,7 +344,7 @@
     return lineJoin([
       fixed('▮　'), sys(data), fixed('　▮'), blankLine(), fixed('　『 '), scen(data), fixed(' 』'), blankLine(),
       ...gmLines(data, { separator: ' ' }),
-      part(TARGET_TYPES.PARTICIPANT_HEADER, participantHeaderValue(data)), lineBreak(),
+      ...participantHeading(data),
       ...playerLines(data, { indent: '　', slotSep: ' ', nameSep: '｜' }), lineBreak(),
       fixed('▮ '), end(data)
     ]);

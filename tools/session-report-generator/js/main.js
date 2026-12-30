@@ -419,7 +419,7 @@
         <label data-i18n="dynamic.pl">${escapeHtml(t('dynamic.pl'))}</label>
         <input class="pl-name" value="${escapeHtml(pl)}" placeholder="${escapeHtml(t('dynamic.plPlaceholder'))}" data-i18n-placeholder="dynamic.plPlaceholder">
       </div>
-      <button class="danger delete-field" type="button">×</button>
+      <button class="icon-button danger-inline delete-field" type="button" aria-label="${escapeHtml(t('dynamic.delete'))}" data-i18n-aria-label="dynamic.delete">×</button>
     `;
     $('playerContainer').appendChild(row);
     row.querySelector('.player-slot').addEventListener('change', () => {
@@ -483,6 +483,7 @@
       memo: $('memoText')?.value.trim() || '',
       memoPlaceholder: t('misc.memoPlaceholder'),
       nameOrder: $('nameInputOrder')?.value || 'pcpl',
+      showParticipantHeading: $('participantHeadingToggle').getAttribute('aria-pressed') === 'true',
       gms,
       players
     };
@@ -517,7 +518,41 @@
     return `${next.slice(0, start)}${manualSegment}${next.slice(nextEnd)}`;
   }
 
-  function renderPreview(text = null, push = false) {
+  // A heading toggle changes one generated line. Apply that change without moving hand-edited lines.
+  function mergeParticipantHeading(previous, edited, next) {
+    if (!previous || edited === previous) return next;
+    const before = previous.split('\n');
+    const after = next.split('\n');
+    const showing = after.length > before.length;
+    const withHeading = showing ? after : before;
+    const withoutHeading = showing ? before : after;
+    const index = withHeading.findIndex((line, position) => line !== withoutHeading[position]);
+    if (index < 0 || withHeading.length !== withoutHeading.length + 1) {
+      return mergeManualPreviewEdits(previous, edited, next);
+    }
+
+    const lines = edited.split('\n');
+    const heading = withHeading[index];
+    const following = lines.indexOf(withoutHeading[index]);
+    const preceding = lines.lastIndexOf(withoutHeading[index - 1], following < 0 ? lines.length - 1 : following - 1);
+    if (showing) {
+      const position = following >= 0 ? following : preceding >= 0 ? preceding + 1 : Math.min(index, lines.length);
+      if (lines[position - 1] !== heading && lines[position] !== heading) lines.splice(position, 0, heading);
+    } else {
+      const position = following > 0 && lines[following - 1] === heading
+        ? following - 1
+        : lines.indexOf(heading, preceding < 0 ? 0 : preceding + 1);
+      if (position >= 0) lines.splice(position, 1);
+    }
+    return lines.join('\n');
+  }
+
+  function updateParticipantHeadingLabel() {
+    const shown = $('participantHeadingToggle').getAttribute('aria-pressed') === 'true';
+    $('participantHeadingState').textContent = t(shown ? 'player.headingShown' : 'player.headingHidden');
+  }
+
+  function renderPreview(text = null, push = false, mergeEdits = mergeManualPreviewEdits) {
     const preview = $('tweetPreview');
     if (!preview) return;
     if (push) pushHistory();
@@ -525,7 +560,7 @@
     previewUsesSample = text === null && data.usesSample;
     const generated = text !== null ? text : insertAuthorLine(window.ReportTemplate.renderParts(data), data);
     const output = text === null && isPreviewDirty
-      ? mergeManualPreviewEdits(lastGeneratedPreview, preview.value, generated)
+      ? mergeEdits(lastGeneratedPreview, preview.value, generated)
       : generated;
     preview.value = output;
     lastGeneratedPreview = generated;
@@ -858,17 +893,19 @@
   function fitPreviewTextBox() {
     const text = $('tweetPreview');
     const panel = document.querySelector('.preview-panel');
-    const card = document.querySelector('.twitter-card');
-    if (!text || !panel || !card || window.innerWidth <= 920 || manualPreviewHeight) return;
-    const h2 = panel.querySelector('h2')?.offsetHeight || 0;
-    const head = card.querySelector('.tweet-head')?.offsetHeight || 0;
-    const toolbar = card.querySelector('.font-toolbar')?.offsetHeight || 0;
-    const count = card.querySelector('.count-line')?.offsetHeight || 0;
-    const actions = card.querySelector('.preview-actions')?.offsetHeight || 0;
-    const hint = panel.querySelector('.hint')?.offsetHeight || 0;
-    const sampleHint = $('previewSampleHint').offsetHeight;
-    const available = panel.clientHeight - h2 - head - toolbar - count - actions - hint - sampleHint - 54;
-    text.style.height = `${Math.max(140, Math.min(620, available))}px`;
+    const hint = panel.querySelector('.hint');
+    if (isMobileLayout()) return;
+
+    const workspace = panel.closest('.main');
+    const top = workspace.getBoundingClientRect().top + window.scrollY;
+    workspace.style.setProperty('--report-workspace-top', `${Math.ceil(top)}px`);
+    if (manualPreviewHeight) return;
+
+    const paddingBottom = parseFloat(getComputedStyle(panel).paddingBottom);
+    const contentBottom = hint.getBoundingClientRect().bottom - panel.getBoundingClientRect().top
+      + panel.scrollTop - panel.clientTop;
+    const available = panel.clientHeight - paddingBottom - contentBottom + text.offsetHeight;
+    text.style.height = `${Math.max(180, Math.floor(available))}px`;
   }
 
   function bindPreviewResizer() {
@@ -919,6 +956,8 @@
     $('fontVariant').value = 'sansBoldItalic';
     document.querySelectorAll('input[name="suffixChoice"]').forEach(input => { input.checked = input.value === 'none'; });
     $('nameInputOrder').value = 'pcpl';
+    $('participantHeadingToggle').setAttribute('aria-pressed', 'true');
+    updateParticipantHeadingLabel();
     $('gmContainer').innerHTML = '';
     $('playerContainer').innerHTML = '';
     addGM();
@@ -1096,6 +1135,11 @@
   function bindEvents() {
     window.clearAll = resetAll;
     window.addEventListener('resize', fitPreviewTextBox);
+    if ('ResizeObserver' in window) {
+      const layoutObserver = new ResizeObserver(fitPreviewTextBox);
+      layoutObserver.observe(document.querySelector('.report-header-shell'));
+      layoutObserver.observe($('previewSampleHint'));
+    }
     bindHeaderHelpEvents();
 
     document.querySelectorAll('input[name="suffixChoice"]').forEach(input => {
@@ -1123,6 +1167,12 @@
     $('fontVariant').addEventListener('change', () => {
       updateFontToolbarActive();
       previewSelectedStyle();
+    });
+    $('participantHeadingToggle').addEventListener('click', event => {
+      const button = event.currentTarget;
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+      updateParticipantHeadingLabel();
+      renderPreview(null, false, mergeParticipantHeading);
     });
     $('nameInputOrder').addEventListener('change', () => {
       updateNameOrder();
@@ -1309,6 +1359,7 @@
   }
 
   function init() {
+    updateParticipantHeadingLabel();
     bindWorkbenchHeader();
     populateReportStyles();
     populateFontVariants();
@@ -1324,6 +1375,7 @@
     renderPreview();
     handlePendingReportImport();
     document.addEventListener('languagechange', () => {
+      updateParticipantHeadingLabel();
       populateReportStyles();
       populateFontVariants();
       renderFontToolbar();
