@@ -1313,5 +1313,41 @@
     "gridDetail": {
       "ja": "画面・マーカーの\n縦横比をココフォリアで計算"
     }
+  },
+  {
+    "id": "curio",
+    "icon": "🗝️",
+    "status": "available",
+    "category": "scenarioPrep",
+    "badges": [
+      "preSession",
+      "gmSupport",
+      "plSupport"
+    ],
+    "legacyKeywords": [
+      "アイテム",
+      "小物",
+      "証拠",
+      "資料",
+      "素材",
+      "透過PNG",
+      "ゴシックホラー"
+    ],
+    "href": "./tools/curio/",
+    "name": {
+      "ja": "CURIO｜TRPGアイテム素材工房",
+      "en": "CURIO | TRPG Item Icon Studio",
+      "ko": "CURIO | TRPG 아이템 아이콘 공방"
+    },
+    "description": {
+      "ja": "鍵や手紙などのTRPG用アイテム素材を4つの画風から選び、背景や配置を調整して透過PNGやZIPで出力できます。",
+      "en": "Choose TRPG props such as keys and letters in four art styles, adjust the background or placement, and export transparent PNGs or a ZIP.",
+      "ko": "열쇠와 편지 같은 TRPG 아이템을 네 가지 화풍에서 고르고 배경이나 배치를 조정해 투명 PNG 또는 ZIP으로 내보낼 수 있습니다."
+    },
+    "gridDescription": {
+      "ja": "TRPG用の小物素材を作成",
+      "en": "Customize TRPG prop icons",
+      "ko": "TRPG 소품 아이콘 편집"
+    }
   }
 ]
