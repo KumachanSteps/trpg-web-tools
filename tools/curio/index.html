@@ -7,7 +7,7 @@
 <title>CURIO | TRPGアイテム素材工房</title>
 <meta name="description" content="TRPG用のアイコン素材を選び、バックパネルや色をカスタマイズしてPNGで出力できるツール。">
 <link id="curioFavicon" rel="icon" type="image/png" sizes="64x64" href="./brand/curio-deep-space-favicon.png">
-<link rel="stylesheet" href="./style.css?v=3.57.2">
+<link rel="stylesheet" href="./style.css?v=3.57.3">
 <script src="./app.js?v=3.57.2" defer></script>
 </head>
 <body class="theme-deep-space">
@@ -18,26 +18,29 @@
   <div class="app-name"><img id="curioMark" class="curio-icon" src="./brand/curio-deep-space.svg?v=3.15" width="44" height="44" alt=""><h1>CURIO</h1><span class="subtitle" data-i18n="subtitle">TRPGアイテム素材工房</span></div>
   <div class="topbar-actions">
     <nav class="header-tools" aria-label="ヘッダーツール" data-i18n-aria="headerTools">
-      <a class="header-tool" href="../../" aria-label="TRPG WEBツール観測所へ戻る" data-i18n-aria="observatory">
+      <a class="header-tool header-tooltip-anchor" href="../../" aria-label="TRPG WEBツール観測所へ戻る" data-i18n-aria="observatory">
         <img class="observatory-icon observatory-deep-space" src="./brand/observatory-deep-space.png" width="24" height="24" alt="">
         <img class="observatory-icon observatory-dawn" src="./brand/observatory-dawn.png" width="24" height="24" alt="">
+        <span class="header-tooltip" aria-hidden="true" data-i18n="observatory">TRPG WEBツール観測所へ戻る</span>
       </a>
       <button class="header-tool header-guide" type="button" id="openGuide" aria-expanded="false" aria-controls="guidePanel" aria-label="使い方" data-i18n-aria="guide">
         <span class="desktop-help-label" data-i18n="guide">使い方</span>
-        <span class="mobile-help-label" aria-hidden="true">i</span>
+        <svg class="mobile-help-label mobile-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
       </button>
       <button class="header-tool header-rules" type="button" id="openRules" aria-expanded="false" aria-controls="rulesPanel" aria-label="利用ルール" data-i18n-aria="usageRules">
         <span class="desktop-help-label" data-i18n="usageRules">利用ルール</span>
         <span class="mobile-help-label" aria-hidden="true">?</span>
       </button>
-      <a class="header-tool" id="shareCurio" href="https://twitter.com/intent/tweet?text=CURIO&amp;url=https%3A%2F%2Fkumachansteps.github.io%2Ftrpg-web-tools%2Ftools%2Fcurio%2F" target="_blank" rel="noopener noreferrer" aria-label="X / Twitterで共有" data-i18n-aria="shareCurio">
+      <a class="header-tool desktop-share" id="shareCurio" href="https://twitter.com/intent/tweet?text=CURIO&amp;url=https%3A%2F%2Fkumachansteps.github.io%2Ftrpg-web-tools%2Ftools%2Fcurio%2F" target="_blank" rel="noopener noreferrer" aria-label="X / Twitterで共有" data-i18n-aria="shareCurio">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.7 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6Z"/></svg>
       </a>
-      <button class="header-tool desktop-shortcuts" type="button" id="openShortcuts" aria-expanded="false" aria-controls="shortcutsPanel" aria-label="ショートカット" data-i18n-aria="shortcuts">?</button>
+      <button class="header-tool desktop-shortcuts header-tooltip-anchor" type="button" id="openShortcuts" aria-expanded="false" aria-controls="shortcutsPanel" aria-label="ショートカット" data-i18n-aria="shortcuts">?<span class="header-tooltip" aria-hidden="true" data-i18n="shortcuts">ショートカット</span></button>
     </nav>
     <button class="lang-switch" id="langButton" type="button" aria-label="表示言語を切り替え"><span data-lang="ja" class="active">JP</span><span class="pipe">|</span><span data-lang="en">EN</span><span class="pipe">|</span><span data-lang="ko">KR</span></button>
     <button class="theme-toggle" id="themeButton" type="button" role="switch" aria-checked="true" aria-label="深宇宙" title="夜明けに切り替え">
       <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb" id="themeGlyph">☾</span></span>
+      <svg class="mobile-theme-icon mobile-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.7 14.2A8.9 8.9 0 0 1 9.8 3.3 8.9 8.9 0 1 0 20.7 14.2Z"/></svg>
+      <svg class="mobile-theme-icon mobile-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3"/></svg>
     </button>
   </div>
 </header>

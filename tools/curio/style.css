@@ -154,7 +154,7 @@ h1,h2,h3,p{margin:0}h2{font-size:1rem;font-weight:720}h3{font-size:.875rem}a{col
   text-decoration: none;
 }
 .header-guide,.header-rules { padding-inline: 10px; white-space: nowrap; }
-.mobile-help-label { display: none; }
+.mobile-help-label, .mobile-theme-icon, .header-tooltip { display: none; }
 .header-tool:hover { border-color: currentColor; }
 .header-tool:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 /* Inline disclosures occupy page space and leave the editor interactive. */
@@ -219,14 +219,39 @@ h1,h2,h3,p{margin:0}h2{font-size:1rem;font-weight:720}h3{font-size:.875rem}a{col
 @media (max-width: 820px) {
   .app-name .subtitle { display: none; }
 }
-@media (max-width: 680px) {
-  .header-tools { gap: 4px; }
-  .header-tool { min-width: 30px; min-height: 34px; padding-inline: 4px; }
+@media (min-width: 761px) {
+  .topbar { position: relative; z-index: 2; }
+  .header-tooltip-anchor { position: relative; }
+  .header-tooltip {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    z-index: 1;
+    display: block;
+    padding: 5px 9px;
+    border: 1px solid var(--edge);
+    border-radius: 7px;
+    background: var(--panel-base);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    font-size: .8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: opacity .12s ease, visibility .12s ease;
+  }
+  .header-tooltip-anchor:hover .header-tooltip,
+  .header-tooltip-anchor:focus-visible .header-tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
 }
 @media (max-width: 760px) {
-  .desktop-help-label, .desktop-shortcuts { display: none; }
-  .mobile-help-label { display: inline; font-size: 1rem; }
-  .header-guide, .header-rules { padding-inline: 4px; }
+  .desktop-help-label, .desktop-shortcuts, .desktop-share { display: none; }
+  .mobile-help-label { display: inline-block; font-size: 1.15rem; line-height: 1; }
 
   html:has(.mobile-help-dialog[open]) { overflow: hidden; }
   .mobile-help-dialog {
@@ -250,14 +275,6 @@ h1,h2,h3,p{margin:0}h2{font-size:1rem;font-weight:720}h3{font-size:.875rem}a{col
   .mobile-help-dialog ol { margin: 8px 0 0; padding-inline-start: 1.4rem; }
   .mobile-help-dialog li + li { margin-top: 6px; }
 }
-@media (max-width: 480px) {
-  .app .topbar { flex-wrap: wrap; align-content: center; row-gap: 4px; }
-  .app-name { flex: 1 0 100%; }
-  .topbar-actions { flex-wrap: wrap; max-width: 100%; }
-  .header-rules { font-size: .75rem; }
-
-}
-
 .observatory-icon { display: block; width: 24px; height: 24px; object-fit: contain; }
 .theme-deep-space .observatory-dawn,
 .theme-dawn .observatory-deep-space { display: none; }
@@ -300,6 +317,40 @@ h1,h2,h3,p{margin:0}h2{font-size:1rem;font-weight:720}h3{font-size:.875rem}a{col
 .theme-toggle[aria-checked="true"] .theme-toggle-thumb {
   transform: translateX(calc(var(--track-width) - var(--thumb-size) - 6px));
 }
-@media (max-width: 680px) {
-  .theme-toggle { --track-width: 46px; --thumb-size: 22px; min-height: 34px; }
+@media (max-width: 760px) {
+  .topbar {
+    --mobile-header-size: clamp(29px, 9.2vw, 42px);
+    --mobile-header-gap: clamp(3px, 1vw, 6px);
+    gap: var(--mobile-header-gap);
+    padding-inline: 8px;
+  }
+  .topbar .app-name { flex: 0 0 auto; gap: 4px; }
+  .topbar .app-name h1 { font-size: clamp(.9rem, 3.5vw, 1.12rem); }
+  .topbar .curio-icon { width: clamp(25px, 8vw, 34px); height: clamp(25px, 8vw, 34px); }
+  .topbar-actions, .header-tools { gap: var(--mobile-header-gap); }
+  .topbar-actions { margin-inline-start: auto; }
+  .header-tools .header-tool:not(.desktop-share, .desktop-shortcuts), .theme-toggle {
+    width: var(--mobile-header-size);
+    height: var(--mobile-header-size);
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+  }
+  .topbar .lang-switch {
+    gap: 3px;
+    height: var(--mobile-header-size);
+    min-height: 0;
+    padding: 0 clamp(5px, 1.6vw, 10px);
+    font-size: clamp(.68rem, 2.9vw, .82rem);
+  }
+  .header-tools .observatory-icon, .mobile-info-icon, .mobile-theme-icon {
+    width: 66%;
+    height: 66%;
+  }
+  .topbar .theme-toggle { background: var(--accent); color: var(--on-accent); }
+  .topbar .theme-toggle-track { display: none; }
+  .theme-deep-space .mobile-theme-moon, .theme-dawn .mobile-theme-sun { display: block; }
+}
+@media (max-width: 310px) {
+  .topbar { flex-wrap: wrap; padding-block: 5px; }
 }
