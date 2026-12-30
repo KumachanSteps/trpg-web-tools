@@ -42,7 +42,6 @@
   const els = {
     body: document.body,
     title: $('appTitle'),
-    lead: $('appLead'),
     header: document.querySelector('.app-header'),
     portalLink: $('portalLink'),
     controlPanel: $('controlPanel'),
@@ -73,7 +72,6 @@
     footerNote3: $('footerNote3'),
     helpTitle: $('helpTitle'),
     helpList: $('helpList'),
-    helpNotes: $('helpNotes'),
     shortcutTitle: $('shortcutTitle'),
     shortcutGrid: $('shortcutGrid'),
     modeTabs: $('modeTabs'),
@@ -442,7 +440,6 @@
     document.documentElement.lang = d.htmlLang;
     document.title = d.documentTitle;
     els.title.textContent = d.title;
-    els.lead.textContent = d.lead.join('');
     const backLabel = d.backToPortal.replace(/^←\s*/, '');
     els.portalLink.setAttribute('aria-label', backLabel);
     els.portalLink.title = backLabel;
@@ -468,16 +465,14 @@
     document.querySelectorAll('[data-close-drawer]').forEach(btn => btn.setAttribute('aria-label', d.close));
     els.helpTitle.textContent = d.helpTitle;
     els.helpList.innerHTML = '';
-    d.helpSteps.forEach(step => {
-      const p = document.createElement('p');
-      p.textContent = step;
-      els.helpList.appendChild(p);
-    });
-    els.helpNotes.innerHTML = '';
-    d.helpNotes.forEach(note => {
-      const p = document.createElement('p');
-      p.textContent = note;
-      els.helpNotes.appendChild(p);
+    d.helpSteps.forEach(([title, description]) => {
+      const item = document.createElement('li');
+      const heading = document.createElement('strong');
+      const detail = document.createElement('span');
+      heading.textContent = title;
+      detail.textContent = description;
+      item.append(heading, detail);
+      els.helpList.appendChild(item);
     });
     els.rulesTitle.textContent = d.rulesTitle;
     renderRules(d.rules);

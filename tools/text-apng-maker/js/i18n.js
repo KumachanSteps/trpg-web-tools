@@ -63,27 +63,11 @@
       footerNote2: `不具合報告や要望は、Xの <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> 宛のDMにてお送りください。ただし、すべての報告や要望に返信・対応できるとは限りません。`,
       helpTitle: '使い方',
       helpSteps: [
-        '1. 左上で「メッセージ」「トレイラー」「場所・時間」から作りたい演出を選びます。',
-        '2. テンプレートを選ぶと、フォント・色・動きが一括で設定されます（メッセージは「戦闘」「探索・事件」「GM」「シーン・時間」「判定」の分類から選べ、「判定」ではCoC6・CoC7・エモクロア・ダブクロのシステムごとに選べます。カテゴリ・分類・システムを切り替えると、その先頭のテンプレートが選ばれてプレビューされます）。書き換えた文章は、メッセージとトレイラーではテンプレートごとに保存され、場所・時間ではテンプレートを切り替えても残ります。',
-        '3. 「テキスト」「フォント」「動き」「装飾」「背景・配置」のタブで細かく調整します。右側のプレビューはリアルタイムに更新されます。',
-        '4. 動きのカードにマウスを乗せると、その効果の動きを小さなプレビューで確認できます。',
-        '5. 「APNGを書き出す」で背景が透明な動く画像を作成します。フルカラーのまま容量を抑えたいときは「WebPを書き出す」も使えます。「PNG静止画」は再生中なら完成状態を、一時停止中ならその瞬間を保存します。動画編集向けに「連番PNG（ZIP）」も書き出せます。',
-        '6. ココフォリアなどのオンラインセッションツールでは、カットインや前景・パネル画像として使えます。容量はアップロード先の上限（目安5MB）以内に調整してください。'
-      ],
-      helpNotes: [
-        '※ 入力内容はこのブラウザ内（localStorage）にだけ保存され、サーバーには送信されません。',
-        '※ 256色モードは容量が小さく、フルカラーはグラデーションや光彩がより滑らかになります。',
-        '※ 書き出しのループは、テンプレートを選ぶと、そのテンプレートに合わせて設定されます。ふだんは「1回再生」、画面に出したままにすることが多い「GM」と「判定」のテンプレートは「ずっとループ」です。「ずっとループ」のときは、自動入力のファイル名の末尾に「_ループ」がつきます。',
-        '※ プレビュー下の「登場あり」をオフにすると、登場の動きをなくし、最初から全部表示した状態で始まります。',
-        '※ プレビュー下の「退場あり」をオフにすると、登場したあと消えずに終わります。書き出しのループを「1回再生」にすると、最後の状態で止まるAPNGになります（場所のテロップを出したままにしたいときなど）。',
-        '※ ファイル名は、文章や動きの設定から自動で入力されます。書き換えた後は「↺ 自動入力に戻す」で元に戻せます。',
-        '※ 書き出し欄の「まとめて書き出す」で、1行に1つずつ書いた文章を同じデザインでまとめて書き出し、ZIPにできます（場所のテロップやラウンド表示をまとめて作るときなど）。サブテキストは「|」のあとに書きます。',
-        '※ テンプレートの下の「＋ 今の設定を保存」で、今のフォント・色・動き・画像サイズ・文章に名前をつけて「マイテンプレート」に保存でき、次回もワンクリックで呼び出せます。同じ名前で保存すると上書きされ、「×」を2回押すと削除します。マイテンプレートはこのブラウザ内（localStorage）に保存され、「↺ 初期化」では消えません。「ファイルに保存」ですべてのモードの分を1つのファイル（JSON）にまとめると、別のPCやほかのGMのブラウザで「ファイルから追加」から読み込めます（登録したフォントのファイルは含まれないため、相手のブラウザに無いフォントは代わりのフォントで表示されます）。',
-        '※ 容量を抑えるには「FPSを下げる」「画像サイズを小さくする」「表示中の動きをなしにする」「背景を透明にする」が効果的です。',
-        '※ 「フォント」タブの「＋ 自作フォントを登録」で、手持ちのフォントファイル（TTF / OTF / WOFF）を使えます。登録したフォントはこのブラウザ内（IndexedDB）にだけ保存され、次回も「マイフォント」から選べます。一覧の「×」を2回押すと登録を解除します。',
-        '※ 中国語（簡体字）は「フォント」タブの「中国語（簡体字）」の分類にあるフォントで表示されます。日本語・欧文のフォントを選んだ場合も、中国語の文章はそのフォントに近い中国語のフォントで自動的に表示されます。',
-        '※ ハングルは「フォント」タブの「韓国語（ハングル）」の分類にあるフォントで表示されます。日本語・欧文のフォントを選んだ場合も、ハングルの部分はそのフォントに近いハングルのフォントで自動的に表示されます。',
-        '※ 利用するフォントのライセンスはご自身でご確認ください。Google Fonts のフォントは商用利用も可能なオープンライセンスです。'
+        ['作りたい演出を選ぶ', 'カットインなら「メッセージ」、長めの文章なら「トレイラー」、シーンのテロップなら「場所・時間」を選びます。'],
+        ['テンプレートを選ぶ', 'フォント・色・動きがまとめて設定されます。'],
+        ['表示する文字を入力する', '「テキスト」タブで文章を書き換えます。見た目や動きは、必要に応じて各タブで調整できます。'],
+        ['プレビューで確認する', '文字の見やすさと、登場から退場までの動きを確認します。'],
+        ['APNGを保存する', '「APNGを書き出す」を押し、書き出し結果の「ダウンロード」から保存します。']
       ],
       shortcutTitle: 'ショートカット一覧',
       shortcutRows: [
@@ -308,27 +292,11 @@
       footerNote2: `버그 제보나 요청은 X의 <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> 앞으로 DM을 보내 주세요. 다만 모든 제보나 요청에 답장·대응할 수 있는 것은 아닙니다.`,
       helpTitle: '사용법',
       helpSteps: [
-        '1. 왼쪽 위에서 「메시지」 「트레일러」 「장소·시간」 중 만들고 싶은 연출을 고릅니다.',
-        '2. 템플릿을 고르면 폰트·색·움직임이 한 번에 설정됩니다 (메시지는 「전투」 「탐색·사건」 「GM」 「장면·시간」 「판정」 분류에서 고를 수 있고, 「판정」에서는 CoC6·CoC7·에모크로아·더블크로스 시스템별로 고를 수 있습니다. 카테고리·분류·시스템을 바꾸면 그 첫 번째 템플릿이 선택되어 미리보기됩니다). 고쳐 쓴 문장은 메시지와 트레일러에서는 템플릿마다 저장되고, 장소·시간에서는 템플릿을 바꿔도 남습니다.',
-        '3. 「텍스트」 「폰트」 「움직임」 「장식」 「배경·배치」 탭에서 세세하게 조정합니다. 오른쪽 미리보기는 실시간으로 갱신됩니다.',
-        '4. 움직임 카드에 마우스를 올리면 그 효과의 움직임을 작은 미리보기로 확인할 수 있습니다.',
-        '5. 「APNG 내보내기」로 배경이 투명한 움직이는 이미지를 만듭니다. 풀 컬러를 유지하면서 용량을 줄이고 싶을 때는 「WebP 내보내기」도 쓸 수 있습니다. 「PNG 정지 이미지」는 재생 중이면 완성 상태를, 일시 정지 중이면 그 순간을 저장합니다. 영상 편집용으로 「연번 PNG (ZIP)」도 내보낼 수 있습니다.',
-        '6. 코코포리아 등 온라인 세션 툴에서는 컷인이나 전경·패널 이미지로 사용할 수 있습니다. 용량은 업로드할 곳의 상한 (기준 5MB) 이내로 조정해 주세요.'
-      ],
-      helpNotes: [
-        '※ 입력 내용은 이 브라우저 안 (localStorage)에만 저장되며 서버로 전송되지 않습니다.',
-        '※ 256색 모드는 용량이 작고, 풀 컬러는 그라데이션이나 광채가 더 매끄럽습니다.',
-        '※ 내보내기의 루프는 템플릿을 고르면 그 템플릿에 맞춰 설정됩니다. 보통은 「1회 재생」이고, 화면에 띄워 두는 경우가 많은 「GM」과 「판정」 템플릿은 「계속 반복」입니다. 「계속 반복」일 때는 파일 이름 끝에 「_루프」가 붙습니다.',
-        '※ 미리보기 아래의 「등장 있음」을 끄면 등장 움직임 없이 처음부터 전부 표시된 상태로 시작합니다.',
-        '※ 미리보기 아래의 「퇴장 있음」을 끄면 등장한 뒤 사라지지 않고 끝납니다. 내보내기의 루프를 「1회 재생」으로 하면 마지막 상태에서 멈추는 APNG가 됩니다 (장소 자막을 띄워 둔 채로 두고 싶을 때 등).',
-        '※ 파일 이름은 문장이나 움직임 설정에서 자동으로 입력됩니다. 고쳐 쓴 뒤에는 「↺ 자동 입력으로 되돌리기」로 되돌릴 수 있습니다.',
-        '※ 내보내기 칸의 「한꺼번에 내보내기」로 한 줄에 하나씩 쓴 문장을 같은 디자인으로 한꺼번에 내보내 ZIP으로 만들 수 있습니다 (장소 자막이나 라운드 표시를 한꺼번에 만들 때 등). 서브 텍스트는 「|」 뒤에 씁니다.',
-        '※ 템플릿 아래의 「＋ 현재 설정 저장」으로 현재 글꼴·색·움직임·이미지 크기·문장에 이름을 붙여 「마이 템플릿」에 저장하고, 다음에도 클릭 한 번으로 불러올 수 있습니다. 같은 이름으로 저장하면 덮어쓰고, 「×」를 두 번 누르면 삭제합니다. 마이 템플릿은 이 브라우저 안(localStorage)에 저장되며 「↺ 초기화」로는 지워지지 않습니다. 「파일로 저장」으로 모든 모드의 템플릿을 하나의 파일(JSON)로 묶으면, 다른 PC나 다른 GM의 브라우저에서 「파일에서 추가」로 불러올 수 있습니다 (등록한 글꼴 파일은 포함되지 않으므로, 상대 브라우저에 없는 글꼴은 대체 글꼴로 표시됩니다).',
-        '※ 용량을 줄이려면 「FPS 낮추기」 「이미지 크기 줄이기」 「표시 중 움직임 없음으로 하기」 「배경을 투명하게 하기」가 효과적입니다.',
-        '※ 「폰트」 탭의 「＋ 직접 만든 폰트 등록」으로 가지고 있는 폰트 파일 (TTF / OTF / WOFF)을 사용할 수 있습니다. 등록한 폰트는 이 브라우저 안 (IndexedDB)에만 저장되며 다음에도 「마이 폰트」에서 고를 수 있습니다. 목록의 「×」를 두 번 누르면 등록이 해제됩니다.',
-        '※ 중국어 (간체)는 「폰트」 탭의 「중국어 (간체)」 분류에 있는 폰트로 표시됩니다. 일본어·영문 폰트를 고른 경우에도, 중국어 문장은 그 폰트와 비슷한 중국어 폰트로 자동 표시됩니다.',
-        '※ 한글은 「폰트」 탭의 「한글」 분류에 있는 폰트로 표시됩니다. 일본어·영문 폰트를 고른 경우에도, 한글 부분은 그 폰트와 비슷한 한글 폰트로 자동 표시됩니다.',
-        '※ 사용하는 폰트의 라이선스는 직접 확인해 주세요. Google Fonts의 폰트는 상업적 이용도 가능한 오픈 라이선스입니다.'
+        ['만들 연출 고르기', '컷인은 「메시지」, 긴 문장은 「트레일러」, 장면 자막은 「장소·시간」을 고릅니다.'],
+        ['템플릿 고르기', '폰트, 색, 움직임이 한 번에 설정됩니다.'],
+        ['표시할 문구 입력하기', '「텍스트」 탭에서 문구를 바꿉니다. 필요에 따라 각 탭에서 모양과 움직임을 조정할 수 있습니다.'],
+        ['미리보기로 확인하기', '글자가 잘 읽히는지, 등장부터 퇴장까지 움직임이 어떤지 확인합니다.'],
+        ['APNG 저장하기', '「APNG 내보내기」를 누른 뒤 내보내기 결과에서 「다운로드」를 누릅니다.']
       ],
       shortcutTitle: '단축키 목록',
       shortcutRows: [
@@ -552,27 +520,11 @@
       footerNote2: `Please send bug reports and requests by DM to <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> on X. Not every report or request can be answered or addressed.`,
       helpTitle: 'Guide',
       helpSteps: [
-        '1. Pick a mode at the top left: “Message”, “Trailer”, or “Place & Time”.',
-        '2. Choose a template to set the font, colors, and motion in one click (Message templates are sorted into Combat, Investigation, GM, Scene & Time, and Dice; Dice is further split by system: CoC 6e, CoC 7e, Emoklore, and Double Cross. Switching modes, groups, or systems selects and previews the first template there). Edited text is saved separately for each template in Message and Trailer modes, and stays when you switch templates in Place & Time.',
-        '3. Fine-tune with the Text / Font / Motion / Style / Layout tabs. The preview on the right updates in real time.',
-        '4. Hover over a motion card to see a small animated preview of that effect.',
-        '5. Click “Export APNG” to create a moving image with a transparent background. To keep full color at a smaller size, use “Export WebP”. “PNG still” saves the finished state while playing, or the exact paused moment. A PNG sequence (ZIP) is also available for video editing.',
-        '6. In online session tools such as CCFOLIA, use the file as a cut-in, foreground, or panel image. Keep the file within the upload limit (about 5 MB as a guide).'
-      ],
-      helpNotes: [
-        '* Your settings are stored only in this browser (localStorage) and are never sent to a server.',
-        '* 256-color mode keeps files small; full color renders gradients and glows more smoothly.',
-        '* Choosing a template also sets the export loop: “Play once” for most templates, and “Loop forever” for GM and Dice templates, which usually stay on screen. With “Loop forever”, the automatic file name ends in “_loop”.',
-        '* Turn off "Entrance animation" under the preview to skip the entrance: the text is fully shown from the first frame.',
-        '* Turn off "Exit animation" under the preview to keep the text on screen after it appears. Set the export loop to "Play once" to make an APNG that stops on the final state (e.g. a location caption that stays up).',
-        '* The file name is filled in automatically from your text and motion settings. After editing it, use “↺ Back to auto” to restore it.',
-        '* “Batch export” in the export section exports one text per line with the same design and bundles them in a ZIP (handy for location captions or round titles). Put the sub text after “|”.',
-        '* “+ Save current settings” under the templates saves the current font, colors, motion, image size, and text under a name in “My templates”, so you can bring them back in one click next time. Saving with the same name overwrites it, and pressing “×” twice deletes it. My templates are stored only in this browser (localStorage) and are kept when you use “↺ Reset”. “Save to file” bundles the templates of all modes into one file (JSON), which you can load on another PC or in another GM’s browser with “Add from file” (font files you added aren’t included, so fonts missing in that browser are shown with a substitute font).',
-        '* To reduce file size: lower the FPS, use a smaller image size, set the hold motion to none, or keep the background transparent.',
-        '* Use “+ Add your own font” in the Font tab to use your own font files (TTF / OTF / WOFF). Added fonts are saved only in this browser (IndexedDB) and stay under “My Fonts” next time. Press “×” twice in the list to remove one.',
-        '* Simplified Chinese uses the fonts in the “Chinese (Simplified)” group of the Font tab. With a Japanese or Latin font, Chinese text is shown automatically in a similar Chinese font.',
-        '* Hangul uses the fonts in the “Korean (Hangul)” group of the Font tab. With a Japanese or Latin font, Hangul is shown automatically in a similar Korean font.',
-        '* Please check the license of any font you use. Google Fonts are open-licensed and can be used commercially.'
+        ['Choose an effect', 'Select “Message” for a cut-in, “Trailer” for longer text, or “Place & Time” for a scene caption.'],
+        ['Choose a template', 'The template sets the font, colors, and motion in one go.'],
+        ['Enter your text', 'Edit the wording in the “Text” tab. Use the other tabs to adjust the appearance and motion as needed.'],
+        ['Check the preview', 'Make sure the text is easy to read and check the animation from entrance to exit.'],
+        ['Save your APNG', 'Click “Export APNG”, then use “Download” in the export result to save the file.']
       ],
       shortcutTitle: 'Keyboard shortcuts',
       shortcutRows: [
@@ -796,27 +748,11 @@
       footerNote2: `问题反馈或需求请通过X私信 <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a>。但无法保证回复或处理所有反馈与需求。`,
       helpTitle: '使用说明',
       helpSteps: [
-        '1. 在左上方从“消息”“预告片”“地点·时间”中选择想制作的演出。',
-        '2. 选择模板后，字体、颜色和动画会一次性设置好（“消息”可从“战斗”“探索·事件”“GM”“场景·时间”“检定”分类中选择，“检定”还可按CoC6、CoC7、Emoklore、双重十字的规则系统选择。切换类别、分类或规则系统时，会选中并预览其中第一个模板）。改写的文字在“消息”和“预告片”中按模板分别保存，在“地点·时间”中切换模板后也会保留。',
-        '3. 在“文本”“字体”“动画”“装饰”“背景·布局”选项卡中进行细节调整。右侧预览会实时更新。',
-        '4. 将鼠标悬停在动画卡片上，可通过小预览查看该效果的动作。',
-        '5. 点击“导出APNG”即可制作背景透明的动态图像。想在保持全彩的同时减小体积时，也可以使用“导出WebP”。“PNG静态图”在播放中保存完成状态，暂停时保存当下的画面。也可以导出用于视频剪辑的“PNG序列（ZIP）”。',
-        '6. 在CCFOLIA等在线跑团工具中，可用作切入画面、前景或面板图像。请将文件大小控制在上传上限（约5MB）以内。'
-      ],
-      helpNotes: [
-        '※ 输入内容只保存在此浏览器内（localStorage），不会发送到服务器。',
-        '※ 256色模式文件较小，全彩模式的渐变和光晕更平滑。',
-        '※ 选择模板后，导出的循环方式会按该模板自动设置。通常为“播放一次”，常常停留在画面上的“GM”和“检定”模板为“无限循环”。“无限循环”时，自动填写的文件名末尾会加上“_循环”。',
-        '※ 关闭预览下方的“登场动画”，将取消登场动作，从一开始就完整显示。',
-        '※ 关闭预览下方的“退场动画”，文字登场后不会消失。将导出的循环设为“播放一次”，即可得到停在最后状态的APNG（例如想让地点字幕一直显示时）。',
-        '※ 文件名会根据文字和动画设置自动填写。改写后可用“↺ 恢复自动填写”还原。',
-        '※ 在导出栏的“批量导出”中，每行写一段文字，即可用同一设计批量导出并打包为ZIP（例如批量制作地点字幕或回合标题）。副文本写在“|”之后。',
-        '※ 用模板下方的“＋ 保存当前设置”，可为当前的字体、颜色、动效、图像尺寸和文字命名并保存到“我的模板”，下次一键即可调用。用相同名称保存会覆盖，连按两次“×”即可删除。我的模板只保存在此浏览器中（localStorage），“↺ 重置”不会删除它们。用“保存为文件”可将所有模式的模板合并为一个文件（JSON），在其他电脑或其他 GM 的浏览器中通过“从文件添加”读取（不包含已添加的字体文件，对方浏览器中没有的字体将以替代字体显示）。',
-        '※ 想减小文件大小，可以“降低FPS”“缩小图像尺寸”“将显示中的动作设为无”“使用透明背景”。',
-        '※ 在“字体”选项卡中点击“＋ 添加自己的字体”，可使用自己的字体文件（TTF / OTF / WOFF）。添加的字体只保存在此浏览器内（IndexedDB），下次也可从“我的字体”中选择。在列表中按两次“×”即可移除。',
-        '※ 中文会使用“字体”选项卡中“中文（简体）”分类的字体显示。选择日文或西文字体时，中文文字也会自动以风格相近的中文字体显示。',
-        '※ 韩文会使用“字体”选项卡中“韩文”分类的字体显示。选择日文或西文字体时，韩文部分也会自动以风格相近的韩文字体显示。',
-        '※ 请自行确认所用字体的许可。Google Fonts 的字体为可商用的开源许可。'
+        ['选择要制作的演出', '切入画面选“消息”，较长的文字选“预告片”，场景字幕选“地点·时间”。'],
+        ['选择模板', '模板会一次性设置字体、颜色和动画。'],
+        ['输入要显示的文字', '在“文本”选项卡中修改文字。可按需在各选项卡中调整外观和动画。'],
+        ['检查预览', '确认文字是否清晰易读，并查看从登场到退场的动画。'],
+        ['保存 APNG', '点击“导出APNG”，然后在导出结果中点击“下载”保存文件。']
       ],
       shortcutTitle: '快捷键一览',
       shortcutRows: [

@@ -369,11 +369,15 @@ body.is-dark .theme-toggle-thumb::before {
   font-weight: 900;
 }
 
-.guide-list, .guide-notes { display: grid; gap: 7px; }
-.guide-notes { margin-top: 10px; }
-
-.guide-list p, .guide-notes p {
+.guide-list {
+  display: grid;
+  gap: 7px;
   margin: 0;
+  padding: 0;
+  list-style: decimal inside;
+}
+
+.guide-list li {
   padding: 9px 12px;
   border: 1px solid var(--line);
   border-radius: 13px;
@@ -382,8 +386,8 @@ body.is-dark .theme-toggle-thumb::before {
   line-height: 1.5;
 }
 
-.guide-list p { font-weight: 700; }
-.guide-notes p { color: var(--muted); }
+.guide-list li::marker { font-weight: 700; }
+.guide-list li > span { display: block; }
 
 .shortcut-grid {
   display: grid;
