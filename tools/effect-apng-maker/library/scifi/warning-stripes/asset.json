@@ -1,0 +1,74 @@
+{
+  "id": "scifi.warning-stripes",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-30",
+  "order": 6,
+  "category": "scifi",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.08,
+  "name": {
+    "ja": "警告の縞",
+    "en": "Hazard stripes",
+    "ko": "경고 줄무늬",
+    "zh": "警示条纹"
+  },
+  "desc": {
+    "ja": "上下の帯に赤い斜線が流れ、枠と画面の縁が 1 秒ごとに脈打つ。中央は空いているので立ち絵と重ねやすい。つなぎ目なくループする。",
+    "en": "Red diagonal stripes flow along the top and bottom while the frame and screen edges pulse once a second. The centre stays clear for standing art. Loops seamlessly.",
+    "ko": "위아래 띠에 붉은 사선이 흐르고 프레임과 화면 가장자리가 1초마다 맥동한다. 가운데가 비어 있어 스탠딩과 겹치기 쉽다. 이음매 없이 루프한다.",
+    "zh": "上下条带中红色斜纹流动，边框与画面边缘每秒脉动一次。中央留空，便于叠放立绘，无缝循环。"
+  },
+  "tags": [
+    "警告",
+    "アラート",
+    "非常事態",
+    "赤",
+    "ループ",
+    "縞",
+    "枠",
+    "ハザード",
+    "hazard",
+    "stripes",
+    "frame",
+    "warning",
+    "alert",
+    "emergency",
+    "loop",
+    "경고",
+    "경보",
+    "警报"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 2,
+    "min": 2,
+    "max": 6
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

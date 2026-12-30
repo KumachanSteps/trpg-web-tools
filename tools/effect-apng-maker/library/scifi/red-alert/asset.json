@@ -1,0 +1,72 @@
+{
+  "id": "scifi.red-alert",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-30",
+  "order": 4,
+  "category": "scifi",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.1,
+  "name": {
+    "ja": "赤い警告光",
+    "en": "Red alert pulse",
+    "ko": "붉은 경고광",
+    "zh": "红色警示光"
+  },
+  "desc": {
+    "ja": "画面全体が均一な赤い光で 1 秒ごとに脈打つ。すばやく明るくなり、ゆっくり引く。つなぎ目なくループする。",
+    "en": "The whole screen pulses with even red light once a second: quick to brighten, slow to fade. Loops seamlessly.",
+    "ko": "화면 전체가 균일한 붉은빛으로 1초마다 맥동한다. 빠르게 밝아지고 천천히 가라앉으며 이음매 없이 루프한다.",
+    "zh": "整个画面以均匀的红光每秒脉动一次，迅速变亮、缓缓褪去，无缝循环。"
+  },
+  "tags": [
+    "警告",
+    "アラート",
+    "非常事態",
+    "赤",
+    "ループ",
+    "フラッシュ",
+    "点滅",
+    "flash",
+    "pulse",
+    "warning",
+    "alert",
+    "emergency",
+    "loop",
+    "경고",
+    "경보",
+    "警报"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 2,
+    "min": 1,
+    "max": 6
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      640,
+      360
+    ],
+    "fps": 24,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
