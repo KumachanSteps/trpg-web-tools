@@ -1317,7 +1317,7 @@
   {
     "id": "curio",
     "icon": "🗝️",
-    "status": "available",
+    "status": "production",
     "category": "scenarioPrep",
     "badges": [
       "preSession",
@@ -1333,7 +1333,7 @@
       "透過PNG",
       "ゴシックホラー"
     ],
-    "href": "./tools/curio/",
+    "href": "",
     "name": {
       "ja": "CURIO｜TRPGアイテム素材工房",
       "en": "CURIO | TRPG Item Icon Studio",
