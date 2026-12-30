@@ -17,7 +17,48 @@
     ]
   },
   "transparent": true,
-  "params": [],
+  "params": [
+    {
+      "key": "design",
+      "type": "select",
+      "label": {
+        "ja": "デザイン",
+        "en": "Design",
+        "ko": "디자인",
+        "zh": "样式"
+      },
+      "default": "pentagram",
+      "options": [
+        {
+          "value": "pentagram",
+          "label": {
+            "ja": "五芒星",
+            "en": "Pentagram",
+            "ko": "오망성",
+            "zh": "五芒星"
+          }
+        },
+        {
+          "value": "elder",
+          "label": {
+            "ja": "旧き印（炎）",
+            "en": "Elder Sign (ember)",
+            "ko": "옛 표식(불꽃)",
+            "zh": "旧印（火焰）"
+          }
+        },
+        {
+          "value": "elder-blood",
+          "label": {
+            "ja": "旧き印（血の赤）",
+            "en": "Elder Sign (blood red)",
+            "ko": "옛 표식(핏빛)",
+            "zh": "旧印（血红）"
+          }
+        }
+      ]
+    }
+  ],
   "license": {
     "type": "original",
     "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
@@ -32,10 +73,10 @@
     "zh": "诅咒刻印"
   },
   "desc": {
-    "ja": "五芒星の紋様が線を引くように焼きつき、赤くくすぶって、煙と火の粉を残してゆっくり消える。",
-    "en": "A pentagram seal burns itself in stroke by stroke, smoulders red, and slowly fades with smoke and embers.",
-    "ko": "오망성 문양이 선을 긋듯 새겨지고 붉게 그을리다가 연기와 불티를 남기고 천천히 사라진다.",
-    "zh": "五芒星纹样如笔画般烙印浮现，泛着暗红余烬，留下烟与火星后缓缓消散。"
+    "ja": "五芒星の紋様が線を引くように焼きつき、赤くくすぶって、煙と火の粉を残してゆっくり消える。「旧き印」は、文字の輪と星が刻まれたあと、燃え上がる瞬間に中央の瞳が見開く。",
+    "en": "A pentagram seal burns itself in stroke by stroke, smoulders red, and slowly fades with smoke and embers. The Elder Sign designs carve a ring of script and a star, then the central eye snaps open as it flares.",
+    "ko": "오망성 문양이 선을 긋듯 새겨지고 붉게 그을리다가 연기와 불티를 남기고 천천히 사라진다. ‘옛 표식’은 문자 고리와 별이 새겨진 뒤, 타오르는 순간 중앙의 눈이 번쩍 뜨인다.",
+    "zh": "五芒星纹样如笔画般烙印浮现，泛着暗红余烬，留下烟与火星后缓缓消散。“旧印”在文字环与星形刻出后，于燃起的瞬间睁开中央之眼。"
   },
   "tags": [
     "呪い",
@@ -50,7 +91,13 @@
     "저주",
     "각인",
     "诅咒",
-    "刻印"
+    "刻印",
+    "旧き印",
+    "エルダーサイン",
+    "瞳",
+    "Elder Sign",
+    "eye",
+    "血"
   ],
   "duration": {
     "default": 2.2,
@@ -64,5 +111,13 @@
     ],
     "fps": 20,
     "colors": 128
+  },
+  "durationBy": {
+    "param": "design",
+    "values": {
+      "pentagram": 2.2,
+      "elder": 2.4,
+      "elder-blood": 2.4
+    }
   }
 }
