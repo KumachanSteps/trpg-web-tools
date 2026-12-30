@@ -340,6 +340,7 @@ function createToolCard(tool, index) {
   const effectiveHref = getToolHref(tool);
   const isDisabled = !effectiveHref || (!isDeveloperMode && tool.status === "idea");
   const isDevelopment = tool.status === "production";
+  const hasDevelopmentPreview = isDevelopment && !isDisabled;
   const tagName = isDeveloperMode || isDisabled ? "article" : "a";
 
   const toolName = getLocalizedValue(tool.name);
@@ -391,7 +392,7 @@ function createToolCard(tool, index) {
     card.draggable = true;
   }
 
-  if (isDevelopment) {
+  if (hasDevelopmentPreview) {
     card.setAttribute("data-hover-message", developmentPreviewText);
   }
 
@@ -456,7 +457,7 @@ function createToolCard(tool, index) {
     }
 
     ${
-      isDevelopment
+      hasDevelopmentPreview
         ? `<div class="tool-hover-message">${escapeHtml(developmentPreviewText)}</div>`
         : ""
     }

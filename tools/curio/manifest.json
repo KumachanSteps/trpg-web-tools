@@ -4559,19 +4559,47 @@
         },
         {
           "style": "gothic-horror",
-          "asset": "assets/1920s/gothic-horror/newspaper-1920s.webp",
-          "thumbnail": "thumbnails/1920s/gothic-horror/newspaper-1920s.webp",
+          "asset": "assets/updates/v3.57/1920s/gothic-horror/newspaper-1920s.webp",
+          "thumbnail": "thumbnails/updates/v3.57/1920s/gothic-horror/newspaper-1920s.webp",
           "states": [
             {
-              "id": "bloodied",
+              "asset": "assets/updates/v3.57/1920s/gothic-horror/bloodied/newspaper-1920s.webp",
+              "thumbnail": "thumbnails/updates/v3.57/1920s/gothic-horror/bloodied/newspaper-1920s.webp",
               "format": "png",
-              "asset": "assets/states/bloodied/1920s/gothic-horror/newspaper-1920s.webp",
-              "thumbnail": "thumbnails/states/bloodied/1920s/gothic-horror/newspaper-1920s.webp",
-              "sourceVersion": "v3.5",
-              "sha256": "2c73bd1e9f86f979196c4dc3894e1677a0a462cff8f2ca29af0c127a0871464b",
-              "sourcePngSha256": "5931180a5f46d32248bf64afcc32acfe16f1623184910ed09dfe4fe5c5b27dea"
+              "sourceVersion": "v3.57",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "4503935708ec46f3b0bd03c56f4febc70b9de252733b819dd0378a1e121e3ce7",
+              "id": "bloodied",
+              "sha256": "a7afe16eaa4cd9f83a45dbcb13d4b5290e383d01312f0bf095c489f2efa4e793"
+            },
+            {
+              "asset": "assets/updates/v3.57/1920s/gothic-horror/damaged/newspaper-1920s.webp",
+              "thumbnail": "thumbnails/updates/v3.57/1920s/gothic-horror/damaged/newspaper-1920s.webp",
+              "format": "png",
+              "sourceVersion": "v3.57",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "2f10d2c3bdcffc0fe3514b05614990516eaaf5528bc51660554b911dce4107e3",
+              "id": "damaged",
+              "sha256": "8a2d1ab43a78845ba96392c77bb59017ef90c423060fa2801fe4d755c587ad7d"
+            },
+            {
+              "asset": "assets/updates/v3.57/1920s/gothic-horror/combined/damaged/newspaper-1920s.webp",
+              "thumbnail": "thumbnails/updates/v3.57/1920s/gothic-horror/combined/damaged/newspaper-1920s.webp",
+              "format": "png",
+              "sourceVersion": "v3.57",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "653cb114e89dbf2a179675577f385e77cf79411fb545ed628c8336c920024525",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "sha256": "19b7fed944afc2d1dacd8e40721cbcbaf342fbe67990b1893dd2d452a56c4e4c"
             }
-          ]
+          ],
+          "format": "png",
+          "sourceVersion": "v3.57",
+          "renderMode": "monochrome",
+          "sourcePngSha256": "b343d340704063fa76577aa9953bf878b12de8c2c8b6d78cf97cd582378ed641",
+          "sha256": "21132c6b73e32187da0bdada84a355edee5b020a3aba2747d0b4bd4cbc6256ff"
         },
         {
           "style": "silhouette",
@@ -14677,7 +14705,7 @@
     }
   ],
   "bloodiedVersion": "v3.49",
-  "assetVersion": "v3.56",
+  "assetVersion": "v3.57",
   "categoryOrder": [
     "access",
     "money",
@@ -14736,6 +14764,7 @@
     "gothicBenchmark": "v3.53",
     "gothicAccess": "v3.54",
     "gothicMoneyTransit": "v3.55",
-    "gothicDocumentStack1920s": "v3.56"
+    "gothicDocumentStack1920s": "v3.56",
+    "gothicNewspaper1920s": "v3.57"
   }
 }
