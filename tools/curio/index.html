@@ -7,8 +7,8 @@
 <title>CURIO | TRPGアイテム素材工房</title>
 <meta name="description" content="TRPG用のアイコン素材を選び、バックパネルや色をカスタマイズしてPNGで出力できるツール。">
 <link id="curioFavicon" rel="icon" type="image/png" sizes="64x64" href="./brand/curio-deep-space-favicon.png">
-<link rel="stylesheet" href="./style.css?v=3.57.1">
-<script src="./app.js?v=3.57.1" defer></script>
+<link rel="stylesheet" href="./style.css?v=3.57.2">
+<script src="./app.js?v=3.57.2" defer></script>
 </head>
 <body class="theme-deep-space">
 <div class="background-space" aria-hidden="true"></div>
@@ -23,14 +23,17 @@
         <img class="observatory-icon observatory-dawn" src="./brand/observatory-dawn.png" width="24" height="24" alt="">
       </a>
       <button class="header-tool header-guide" type="button" id="openGuide" aria-expanded="false" aria-controls="guidePanel" aria-label="使い方" data-i18n-aria="guide">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6v14M3 4h4a5 5 0 0 1 5 2 5 5 0 0 1 5-2h4v14h-4a5 5 0 0 0-5 2 5 5 0 0 0-5-2H3Z"/></svg>
-        <span data-i18n="guide">使い方</span>
+        <span class="desktop-help-label" data-i18n="guide">使い方</span>
+        <span class="mobile-help-label" aria-hidden="true">i</span>
       </button>
-      <button class="header-tool header-rules" type="button" id="openRules" aria-expanded="false" aria-controls="rulesPanel" data-i18n="usageRules">利用ルール</button>
+      <button class="header-tool header-rules" type="button" id="openRules" aria-expanded="false" aria-controls="rulesPanel" aria-label="利用ルール" data-i18n-aria="usageRules">
+        <span class="desktop-help-label" data-i18n="usageRules">利用ルール</span>
+        <span class="mobile-help-label" aria-hidden="true">?</span>
+      </button>
       <a class="header-tool" id="shareCurio" href="https://twitter.com/intent/tweet?text=CURIO&amp;url=https%3A%2F%2Fkumachansteps.github.io%2Ftrpg-web-tools%2Ftools%2Fcurio%2F" target="_blank" rel="noopener noreferrer" aria-label="X / Twitterで共有" data-i18n-aria="shareCurio">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.7 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6Z"/></svg>
       </a>
-      <button class="header-tool" type="button" id="openShortcuts" aria-expanded="false" aria-controls="shortcutsPanel" aria-label="ショートカット" data-i18n-aria="shortcuts">?</button>
+      <button class="header-tool desktop-shortcuts" type="button" id="openShortcuts" aria-expanded="false" aria-controls="shortcutsPanel" aria-label="ショートカット" data-i18n-aria="shortcuts">?</button>
     </nav>
     <button class="lang-switch" id="langButton" type="button" aria-label="表示言語を切り替え"><span data-lang="ja" class="active">JP</span><span class="pipe">|</span><span data-lang="en">EN</span><span class="pipe">|</span><span data-lang="ko">KR</span></button>
     <button class="theme-toggle" id="themeButton" type="button" role="switch" aria-checked="true" aria-label="深宇宙" title="夜明けに切り替え">
@@ -208,6 +211,7 @@
   <p><span data-i18n="footerUsage">出力した素材の使用条件とクレジットは、利用ルールをご確認ください。</span> <a id="footerRules" href="#rulesPanel" data-i18n="usageRules">利用ルール</a> <span aria-hidden="true">·</span> <a href="../../terms.html" data-i18n="footerTerms">観測所の利用規約</a></p>
   <p><span data-i18n="footerFeedback">不具合報告やご要望は</span> <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer" data-i18n="footerContact">Xの @KumachanSteps</a> <span data-i18n="footerFeedbackEnd">へDMでお送りください。</span></p>
 </footer>
+<dialog class="mobile-help-dialog" id="mobileHelpDialog"></dialog>
 <div id="toast" class="toast" role="status" hidden></div>
 <div class="backdrop" id="drawerBackdrop" hidden></div>
 </div>

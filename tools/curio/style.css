@@ -154,7 +154,7 @@ h1,h2,h3,p{margin:0}h2{font-size:1rem;font-weight:720}h3{font-size:.875rem}a{col
   text-decoration: none;
 }
 .header-guide,.header-rules { padding-inline: 10px; white-space: nowrap; }
-.header-guide svg { display: none; }
+.mobile-help-label { display: none; }
 .header-tool:hover { border-color: currentColor; }
 .header-tool:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 /* Inline disclosures occupy page space and leave the editor interactive. */
@@ -222,8 +222,33 @@ h1,h2,h3,p{margin:0}h2{font-size:1rem;font-weight:720}h3{font-size:.875rem}a{col
 @media (max-width: 680px) {
   .header-tools { gap: 4px; }
   .header-tool { min-width: 30px; min-height: 34px; padding-inline: 4px; }
-  .header-guide span { display: none; }
-  .header-guide svg { display: block; }
+}
+@media (max-width: 760px) {
+  .desktop-help-label, .desktop-shortcuts { display: none; }
+  .mobile-help-label { display: inline; font-size: 1rem; }
+  .header-guide, .header-rules { padding-inline: 4px; }
+
+  html:has(.mobile-help-dialog[open]) { overflow: hidden; }
+  .mobile-help-dialog {
+    width: min(35rem, calc(100% - 24px));
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+  }
+  .mobile-help-dialog::backdrop { background: rgb(7 15 26 / 70%); }
+  .mobile-help-dialog .header-panel-body {
+    max-height: calc(100dvh - max(24px, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .mobile-help-dialog ol { margin: 8px 0 0; padding-inline-start: 1.4rem; }
+  .mobile-help-dialog li + li { margin-top: 6px; }
 }
 @media (max-width: 480px) {
   .app .topbar { flex-wrap: wrap; align-content: center; row-gap: 4px; }
