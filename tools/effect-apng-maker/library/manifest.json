@@ -12919,6 +12919,76 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-30",
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "transparent": true,
+   "params": [],
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "id": "combat.curse-sigil",
+   "order": 34,
+   "poster": 0.6,
+   "name": {
+    "ja": "呪いの刻印",
+    "en": "Curse sigil",
+    "ko": "저주의 각인",
+    "zh": "诅咒刻印"
+   },
+   "desc": {
+    "ja": "五芒星の紋様が線を引くように焼きつき、赤くくすぶって、煙と火の粉を残してゆっくり消える。",
+    "en": "A pentagram seal burns itself in stroke by stroke, smoulders red, and slowly fades with smoke and embers.",
+    "ko": "오망성 문양이 선을 긋듯 새겨지고 붉게 그을리다가 연기와 불티를 남기고 천천히 사라진다.",
+    "zh": "五芒星纹样如笔画般烙印浮现，泛着暗红余烬，留下烟与火星后缓缓消散。"
+   },
+   "tags": [
+    "呪い",
+    "刻印",
+    "五芒星",
+    "魔法陣",
+    "クトゥルフ",
+    "curse",
+    "sigil",
+    "pentagram",
+    "occult",
+    "저주",
+    "각인",
+    "诅咒",
+    "刻印"
+   ],
+   "duration": {
+    "default": 2.2,
+    "min": 1.4,
+    "max": 4
+   },
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "path": "combat/curse-sigil",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "scifi.binary-rain",
    "version": 1,
    "status": "test",
