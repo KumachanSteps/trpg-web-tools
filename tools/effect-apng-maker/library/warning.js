@@ -1,4 +1,4 @@
-// 警告（文字なし）：TK 新規アセット #16。t は秒、どれも 2 秒で継ぎ目なくつながる
+// 警告（文字なし）：TK 新規アセット #16。t は秒。hazardOpen だけは一度きりの演出で、ほかは 2 秒で継ぎ目なくつながる
 const TAU = Math.PI * 2, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), pulse = (t, p) => { const x = ((t / p) % 1 + 1) % 1; return x < .12 ? x / .12 : Math.pow(1 - (x - .12) / .88, 1.6); };
 const R = (a, h = 0) => `rgba(${255},${28 + 150 * h | 0},${24 + 120 * h | 0},${a})`;
 function glow(c, b, col, f) { c.save(); c.shadowBlur = b; c.shadowColor = col; f(); c.restore(); }
@@ -56,4 +56,39 @@ export function holo(c, W, H, t, mark = true) {
   if (gl > 0) { const n = 18, bh = H / n; for (let i = 0; i < n; i++) { const q = Math.sin(i * 12.9 + Math.floor(t % 1 * 30 + .01) * 7.3) , d = Math.abs(q) > .55 ? q * 16 * u * gl : 0; c.drawImage(o, 0, i * bh, W, bh, d, i * bh, W, bh); } } else c.drawImage(o, 0, 0);
   c.globalAlpha = .5; c.drawImage(o, 0, sy, W, 10 * u, 6 * u, sy, W, 10 * u); c.restore();
   c.save(); c.beginPath(); c.arc(cx, cy, 158 * u, 0, TAU); c.clip(); c.fillStyle = 'rgba(0,0,0,.14)'; for (let j = 0; j < H; j += 4 * u) c.fillRect(0, j, W, 1.3 * u); c.restore();
+}
+// A の別版：回転灯が 1 つだけ。上の中央から 2 本の光が左右へ振れ、床をなめる
+export function beaconOne(c, W, H, t) {
+  const u = H / 540, x0 = W / 2, y0 = 26 * u, a = t / 2 * TAU, len = 980 * u, hit = Math.pow(Math.abs(Math.cos(a)), 10), f = .5 + .5 * hit;
+  edge(c, W, H, .45 + .4 * hit, .42);
+  for (const s of [0, Math.PI]) { const th = a + s, face = Math.cos(th), dir = Math.sin(th), ang = Math.PI / 2 - dir * 1.25, sp = .13 + .16 * Math.abs(face), al = .2 + .55 * Math.pow(.35 + .65 * Math.abs(dir), 2) * (face > 0 ? 1 : .6);
+    for (let k = 16; k > 0; k--) { const q = sp * 1.25 * k / 16, g = c.createRadialGradient(x0, y0, 6 * u, x0, y0, len); g.addColorStop(0, R(al * .19, .4)); g.addColorStop(.3, R(al * .1, .1)); g.addColorStop(1, R(0)); c.fillStyle = g; c.beginPath(); c.moveTo(x0, y0); c.arc(x0, y0, len, ang - q, ang + q); c.closePath(); c.fill(); } }
+  const r = (130 + 130 * hit) * u; let g = c.createRadialGradient(x0, y0, 0, x0, y0, r); g.addColorStop(0, `rgba(255,228,210,${f})`); g.addColorStop(.08, R(f, .55)); g.addColorStop(.24, R(.45 * f)); g.addColorStop(1, R(0)); c.fillStyle = g; c.fillRect(x0 - r, y0 - r, r * 2, r * 2);
+  const l = (200 + 300 * hit) * u; g = c.createLinearGradient(x0 - l, 0, x0 + l, 0); g.addColorStop(0, R(0)); g.addColorStop(.5, R(.8 * f, .5)); g.addColorStop(1, R(0)); c.fillStyle = g; c.fillRect(x0 - l, y0 - u, l * 2, 2 * u);
+}
+// B の別版：画面の中央に縞の帯が描かれ、上下に開いて枠になる。4 秒、最後は画面の外へ抜ける
+const eo = x => 1 - Math.pow(1 - cl(x), 3), eio = x => { x = cl(x); return x < .5 ? 8 * x ** 4 : 1 - 8 * (1 - x) ** 4; };
+export function hazardOpen(c, W, H, t, T = 4) {
+  const u = H / 540, h = 36 * u, P = h * 1.7, OPEN = 1.05, line = eo(t / .28), tall = eo((t - .2) / .2), op = eio((t - OPEN) / .5), out = eio((t - (T - .4)) / .4);
+  const p = t < OPEN ? Math.exp(-Math.max(0, t - .82) * 5) * (t > .82) : pulse(t - OPEN - .1, 1), a = .6 + .4 * p, m = 26 * u;
+  edge(c, W, H, (.35 * tall * (1 - op) + (.35 + .5 * p) * op) * (1 - out), .26);
+  // 開いた瞬間のすき間から赤い光がもれる
+  const yT = (H / 2 - h) * (1 - op) + m * op - (m + h + 20 * u) * out, yB = H - yT - h, gap = yB - yT - h, q = Math.max(0, op > 0 ? 1 - (t - OPEN) / .85 : 0);
+  if (q > 0 && gap > 1) { const g = c.createLinearGradient(0, yT + h, 0, yB), k = .62 * q * q; g.addColorStop(0, R(k, .3)); g.addColorStop(.5, R(k * .45)); g.addColorStop(1, R(k, .3)); c.fillStyle = g; c.fillRect(0, yT + h, W, gap); }
+  // 斜線：左から 1 本ずつ下から上へ引かれ、描き終わると流れ出す。開くと上下で逆向きに流れる
+  const s1 = Math.max(0, t - .8), v = Math.min(s1, OPEN - .8), w = Math.max(0, t - OPEN), wob = w * w / (w + .3), half = tall * h;
+  for (const [y, d] of [[yT, 1], [yB, -1]]) { const top = d > 0, y0 = top ? y + h - half : y;
+    if (half > .5) { c.save(); c.beginPath(); c.rect(W / 2 - W / 2 * line, y0, W * line, half); c.clip(); c.fillStyle = 'rgba(14,2,3,.88)'; c.fillRect(0, y, W, h);
+      const off = v * 1 + wob * d, base = ((off % 1) + 1) % 1 * P - (top ? 0 : h), sh = Math.floor(off);
+      for (let i = -3; i < W / P + 3; i++) { const x = i * P + base, k = cl((t - .3 - .38 * cl((i - (sh)) * P / W)) / .13); if (k <= 0) continue;
+        const b = top ? cl(k * 2 - 1) : cl(k * 2), g = c.createLinearGradient(0, y, 0, y + h); const G = z => R((.55 + .42 * a) * (1 - z) + (.4 + .3 * a) * z, .12 * (1 - z) + .6 * (1 - k)); g.addColorStop(0, G(top ? 0 : .5 * (1 - op))); g.addColorStop(1, G(top ? .5 + .5 * op : 1)); c.fillStyle = g; c.beginPath(); c.moveTo(x, y + h); c.lineTo(x + P * .5, y + h); c.lineTo(x + P * .5 + h * b, y + h - h * b); c.lineTo(x + h * b, y + h - h * b); c.fill(); }
+      c.fillStyle = 'rgba(0,0,0,.16)'; for (let j = y; j < y + h; j += 3) c.fillRect(0, j, W, 1); c.restore(); }
+    // 帯の両わきの光る線。中央で先に 1 本の線として走る
+    const L = W / 2 * line; glow(c, 16 * u * a, R(.8), () => { c.strokeStyle = R(cl(a + (1 - tall) * .4), .25 + .6 * (1 - tall)); c.lineWidth = (1.6 + 1.4 * (1 - tall)) * u; const e = 5 * u * tall; for (const yy of op > 0 ? [y - e, y + h + e] : [top ? y0 - e : y + half + e]) { c.beginPath(); c.moveTo(W / 2 - L, yy); c.lineTo(W / 2 + L, yy); c.stroke(); } }); }
+  if (line < 1 && t > 0) for (const s of [-1, 1]) { const x = W / 2 + s * W / 2 * line, g = c.createRadialGradient(x, H / 2, 0, x, H / 2, 46 * u); g.addColorStop(0, 'rgba(255,230,215,.95)'); g.addColorStop(.2, R(.7, .4)); g.addColorStop(1, R(0)); c.fillStyle = g; c.fillRect(x - 50 * u, H / 2 - 50 * u, 100 * u, 100 * u); }
+  // 開くのに合わせて枠が広がり、点滅してつく
+  const fr = cl((t - OPEN - .32) / .3), on = fr * (fr < 1 && Math.sin(t * 90) < -.2 ? .35 : 1) * (1 - cl(out * 2)); if (on <= 0) return;
+  c.save(); c.globalAlpha = on; const x = 30 * u, y1 = Math.max(yT, m) + h + 24 * u, n = 54 * u, e = 12 * u;
+  glow(c, 12 * u, R(.9), () => { c.strokeStyle = R(a, .3); for (const s of [0, 1]) for (const z of [0, 1]) { c.save(); c.translate(s ? W : 0, z ? H : 0); c.scale(s ? -1 : 1, z ? -1 : 1); c.lineWidth = 2.4 * u; c.beginPath(); c.moveTo(x, y1 + n); c.lineTo(x, y1 + e); c.lineTo(x + e, y1); c.lineTo(x + n * 1.7, y1); c.stroke(); c.lineWidth = 5 * u; c.beginPath(); c.moveTo(x, y1 + n + 10 * u); c.lineTo(x, y1 + n + 26 * u); c.stroke(); c.restore(); } });
+  const N = 11, lit = t % 1 * N; for (const s of [0, 1]) for (let i = 0; i < N; i++) { const d = ((lit - i) % N + N) % N, k = Math.exp(-d * .55), yy = H / 2 + (i - (N - 1) / 2) * 13 * u; c.fillStyle = R(.18 + .8 * k, .5 * k); c.fillRect(s ? W - x - 9 * u : x, yy - 3 * u, 9 * u, 6 * u); } c.restore();
 }
