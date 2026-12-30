@@ -8,7 +8,7 @@
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="preload" as="image" href="../../assets/img/observatory-dawn.png" />
   <link rel="preload" as="image" href="../../assets/img/observatory-deep-space.png" />
-  <link rel="stylesheet" href="css/report_gen_style.css?v=t07-mobile-row-actions" />
+  <link rel="stylesheet" href="css/report_gen_style.css?v=t07-mobile-footer" />
   <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-20" />
   <link rel="stylesheet" href="../../assets/css/tool-controls.css?v=20261217-t05-19" />
   <script async src="../../assets/js/analytics.js"></script>
@@ -278,7 +278,7 @@
     </section>
   </main>
 
-  <footer class="tool-footer-note">
+  <footer class="tool-footer-note" id="reportFooter">
     <h2 data-i18n="footer.title">利用上の注意</h2>
     <p data-i18n="footer.body1">
       本ツールは、開発者 @KumachanSteps による個人制作の非公式TRPG支援ツールです。
@@ -290,6 +290,11 @@
     </p>
     <p class="report-version">v1.76 · <time datetime="2026-10-07">2026.10.07</time></p>
   </footer>
+  <template id="reportFooterDisclosure">
+    <details>
+      <summary><span data-i18n="footer.title">利用上の注意</span></summary>
+    </details>
+  </template>
 
   <nav id="mobileFlowBar" class="mobile-flow-bar" aria-label="作成の流れ" data-i18n-aria-label="mobile.flow">
     <button type="button" class="flow-tab" data-mode="input" aria-pressed="true"><span class="flow-step">①</span><span data-i18n="mobile.tabInput">入力</span></button>
@@ -313,6 +318,6 @@
   <script src="js/perser.js?v=1.76"></script>
   <script src="js/template.js?v=t07-participant-01"></script>
   <script src="../../assets/js/tool-header.js?v=t07-header-02"></script>
-  <script src="js/main.js?v=t07-mobile-row-actions"></script>
+  <script src="js/main.js?v=t07-mobile-footer"></script>
 </body>
 </html>

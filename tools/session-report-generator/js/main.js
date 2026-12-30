@@ -1364,7 +1364,29 @@
     });
   }
 
+  function bindFooterNotice() {
+    const footer = $('reportFooter');
+    const version = footer.querySelector('.report-version');
+    const paragraphs = [...footer.querySelectorAll('p[data-i18n]')];
+    const notice = $('reportFooterDisclosure').content.firstElementChild.cloneNode(true);
+    const compact = window.matchMedia('(max-width: 920px)');
+    const update = () => {
+      if (compact.matches) {
+        notice.querySelector('span').textContent = t('footer.title');
+        notice.open = false;
+        notice.append(...paragraphs);
+        version.before(notice);
+      } else if (notice.isConnected) {
+        for (const paragraph of paragraphs) version.before(paragraph, ' ');
+        notice.remove();
+      }
+    };
+    update();
+    compact.addEventListener('change', update);
+  }
+
   function init() {
+    bindFooterNotice();
     updateParticipantHeadingLabel();
     bindWorkbenchHeader();
     populateReportStyles();

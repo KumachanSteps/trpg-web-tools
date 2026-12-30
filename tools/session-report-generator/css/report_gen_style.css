@@ -323,6 +323,89 @@ body.report-page .maker-header .maker-title-icon {
 
 .tool-footer-note .report-version::before { content: none; }
 
+@media (max-width: 920px) {
+  .tool-footer-note:has(details) {
+    position: relative;
+    padding: 0;
+    text-align: start;
+    opacity: 1;
+  }
+
+  .tool-footer-note:has(details) h2 { display: none; }
+
+  .tool-footer-note details {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--report-field-bg);
+  }
+
+  .tool-footer-note summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 11px 11.5em;
+    position: relative;
+    list-style: none;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+
+  .tool-footer-note summary::-webkit-details-marker { display: none; }
+
+  .tool-footer-note summary::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 13px;
+    width: 6px;
+    height: 6px;
+    border: solid var(--report-header-accent);
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  .tool-footer-note details[open] summary::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  .tool-footer-note summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+
+  .tool-footer-note details p {
+    display: block;
+    margin: 0;
+    padding: 8px 11px 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .tool-footer-note details p:first-of-type { border-top: 1px solid var(--line); }
+  .tool-footer-note details p:last-of-type { padding-bottom: 11px; }
+  .tool-footer-note details p+p::before { content: none; }
+
+  .tool-footer-note:has(details) .report-version {
+    position: absolute;
+    inset-block-start: 1px;
+    inset-inline-end: 28px;
+    display: flex;
+    align-items: center;
+    gap: .25em;
+    height: 44px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+}
+
 @media (max-width: 760px) {
   body.report-page {
     padding-block-start: 8px;
