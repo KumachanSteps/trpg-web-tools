@@ -1149,6 +1149,12 @@
       });
     });
 
+    $('mobileAddGm').addEventListener('click', () => addGM());
+    $('mobileDeleteGm').addEventListener('click', () => {
+      const gmContainer = $('gmContainer');
+      gmContainer.querySelector('.row:first-child .danger-inline')?.click();
+      if (!gmContainer.firstElementChild) $('mobileAddGm').focus();
+    });
     $('addPlayerButton').addEventListener('click', () => addPlayer());
     $('generateButton').addEventListener('click', postToX);
     $('clearAllButton').addEventListener('click', confirmResetAll);

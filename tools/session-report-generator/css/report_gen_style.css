@@ -545,6 +545,90 @@ body.report-page.is-dark {
 
 .participant-row .delete-field { justify-self: end; }
 
+.gm-mobile-actions { display: none; }
+
+@media (max-width: 920px) {
+  .input-panel { --row-icon-size: max(34px, 2.125rem); }
+
+  .input-panel :is(.gm-section, .player-section) .icon-button { font-size: 16px; }
+
+  .gm-section .section-head {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .gm-controls,
+  .gm-mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .gm-controls { justify-content: space-between; }
+  .gm-mobile-actions { flex-shrink: 0; }
+  .gm-controls .suffix-checks {
+    flex-wrap: nowrap;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .gm-controls .suffix-checks label {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .gm-controls .suffix-checks input { flex-shrink: 0; margin: 0; }
+  .gm-controls .suffix-checks label span { overflow-wrap: anywhere; }
+
+  .gm-section:has(#gmContainer:empty) #mobileDeleteGm,
+  .gm-section #gmContainer .row:first-child > .icon-button {
+    display: none;
+  }
+
+  .gm-section .row {
+    grid-template-columns: minmax(0, 1fr) repeat(2, var(--row-icon-size));
+  }
+
+  .gm-section .row > div { grid-column: 1 / -1; }
+  .gm-section .row > .add-inline { grid-column: 2; }
+
+  .participant-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .participant-controls :is(.participant-container, .participant-row:last-child) {
+    display: contents;
+  }
+
+  .participant-controls :is(.participant-row, .participant-row:last-child > div) {
+    grid-column: 1 / -1;
+  }
+
+  .participant-controls .btns {
+    grid-column: 1;
+    order: 5;
+    margin-top: 0;
+  }
+
+  .participant-row:last-child > .delete-field {
+    grid-column: 2;
+    order: 6;
+  }
+
+  #addPlayerButton {
+    min-block-size: var(--row-icon-size);
+    padding-block: 4px;
+    font-size: 13px;
+  }
+}
+
 @media (min-width: 921px) {
   .input-panel :is(.gm-section, .player-section) .icon-button {
     margin-block-end: calc((var(--row-control-size) - var(--row-icon-size)) / 2);

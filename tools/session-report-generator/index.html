@@ -8,7 +8,7 @@
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="preload" as="image" href="../../assets/img/observatory-dawn.png" />
   <link rel="preload" as="image" href="../../assets/img/observatory-deep-space.png" />
-  <link rel="stylesheet" href="css/report_gen_style.css?v=t07-row-buttons-02" />
+  <link rel="stylesheet" href="css/report_gen_style.css?v=t07-mobile-row-actions" />
   <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-20" />
   <link rel="stylesheet" href="../../assets/css/tool-controls.css?v=20261217-t05-19" />
   <script async src="../../assets/js/analytics.js"></script>
@@ -164,11 +164,17 @@
       <section class="section gm-section" aria-label="GM情報">
         <div class="section-head">
           <label data-i18n="gm.title">GM / KP / DL / その他</label>
-          <div class="suffix-checks" aria-label="敬称">
-            <span data-i18n="gm.honorific">敬称</span>
-            <label><input type="checkbox" name="suffixChoice" value="none" checked /><span data-i18n="gm.none">なし</span></label>
-            <label><input type="checkbox" name="suffixChoice" value="様" /><span data-i18n="gm.sama">〇〇様</span></label>
-            <label><input type="checkbox" name="suffixChoice" value="さん" /><span data-i18n="gm.san">〇〇さん</span></label>
+          <div class="gm-controls">
+            <div class="suffix-checks" aria-label="敬称">
+              <span data-i18n="gm.honorific">敬称</span>
+              <label><input type="checkbox" name="suffixChoice" value="none" checked /><span data-i18n="gm.none">なし</span></label>
+              <label><input type="checkbox" name="suffixChoice" value="様" /><span data-i18n="gm.sama">〇〇様</span></label>
+              <label><input type="checkbox" name="suffixChoice" value="さん" /><span data-i18n="gm.san">〇〇さん</span></label>
+            </div>
+            <div class="gm-mobile-actions">
+              <button id="mobileAddGm" class="icon-button add-inline" type="button" aria-label="進行役を追加" data-i18n-aria-label="dynamic.addGm">＋</button>
+              <button id="mobileDeleteGm" class="icon-button danger-inline" type="button" aria-label="削除" data-i18n-aria-label="dynamic.delete">×</button>
+            </div>
           </div>
         </div>
         <div id="gmContainer" data-default-rows="1"></div>
@@ -193,9 +199,11 @@
           </div>
         </div>
 
-        <div id="playerContainer" class="participant-container" data-default-rows="1"></div>
-        <div class="btns">
-          <button id="addPlayerButton" type="button" data-i18n="player.add">＋ 参加者を追加</button>
+        <div class="participant-controls">
+          <div id="playerContainer" class="participant-container" data-default-rows="1"></div>
+          <div class="btns">
+            <button id="addPlayerButton" type="button" data-i18n="player.add">＋ 参加者を追加</button>
+          </div>
         </div>
         <p class="hint" data-i18n="player.hint2">先頭の枠が PC/PL・PL/PC の場合はその順で出力します。PC1・HO1 は各行に表示します。</p>
       </section>
@@ -305,6 +313,6 @@
   <script src="js/perser.js?v=1.76"></script>
   <script src="js/template.js?v=t07-participant-01"></script>
   <script src="../../assets/js/tool-header.js?v=t07-header-02"></script>
-  <script src="js/main.js?v=t07-row-buttons-01"></script>
+  <script src="js/main.js?v=t07-mobile-row-actions"></script>
 </body>
 </html>
