@@ -7,12 +7,13 @@
 <title>CURIO | TRPGアイテム素材工房</title>
 <meta name="description" content="TRPG用のアイコン素材を選び、バックパネルや色をカスタマイズしてPNGで出力できるツール。">
 <link id="curioFavicon" rel="icon" type="image/png" sizes="64x64" href="./brand/curio-deep-space-favicon.png">
-<link rel="stylesheet" href="./style.css?v=3.55.1">
-<script src="./app.js?v=3.57" defer></script>
+<link rel="stylesheet" href="./style.css?v=3.57.1">
+<script src="./app.js?v=3.57.1" defer></script>
 </head>
 <body class="theme-deep-space">
 <div class="background-space" aria-hidden="true"></div>
 <div class="app">
+<div class="app-main">
 <header class="topbar">
   <div class="app-name"><img id="curioMark" class="curio-icon" src="./brand/curio-deep-space.svg?v=3.15" width="44" height="44" alt=""><h1>CURIO</h1><span class="subtitle" data-i18n="subtitle">TRPGアイテム素材工房</span></div>
   <div class="topbar-actions">
@@ -21,46 +22,78 @@
         <img class="observatory-icon observatory-deep-space" src="./brand/observatory-deep-space.png" width="24" height="24" alt="">
         <img class="observatory-icon observatory-dawn" src="./brand/observatory-dawn.png" width="24" height="24" alt="">
       </a>
-      <button class="header-tool header-guide" type="button" id="openGuide" aria-haspopup="dialog" aria-expanded="false" aria-controls="guideDialog" aria-label="使い方" data-i18n-aria="guide">
+      <button class="header-tool header-guide" type="button" id="openGuide" aria-expanded="false" aria-controls="guidePanel" aria-label="使い方" data-i18n-aria="guide">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 6v14M3 4h4a5 5 0 0 1 5 2 5 5 0 0 1 5-2h4v14h-4a5 5 0 0 0-5 2 5 5 0 0 0-5-2H3Z"/></svg>
         <span data-i18n="guide">使い方</span>
       </button>
+      <button class="header-tool header-rules" type="button" id="openRules" aria-expanded="false" aria-controls="rulesPanel" data-i18n="usageRules">利用ルール</button>
       <a class="header-tool" id="shareCurio" href="https://twitter.com/intent/tweet?text=CURIO&amp;url=https%3A%2F%2Fkumachansteps.github.io%2Ftrpg-web-tools%2Ftools%2Fcurio%2F" target="_blank" rel="noopener noreferrer" aria-label="X / Twitterで共有" data-i18n-aria="shareCurio">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.7 5.6 22H2.4l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6Z"/></svg>
       </a>
-      <button class="header-tool" type="button" id="openShortcuts" aria-haspopup="dialog" aria-expanded="false" aria-controls="shortcutsDialog" aria-label="ショートカット" data-i18n-aria="shortcuts">?</button>
+      <button class="header-tool" type="button" id="openShortcuts" aria-expanded="false" aria-controls="shortcutsPanel" aria-label="ショートカット" data-i18n-aria="shortcuts">?</button>
     </nav>
     <button class="lang-switch" id="langButton" type="button" aria-label="表示言語を切り替え"><span data-lang="ja" class="active">JP</span><span class="pipe">|</span><span data-lang="en">EN</span><span class="pipe">|</span><span data-lang="ko">KR</span></button>
     <button class="theme-toggle" id="themeButton" type="button" role="switch" aria-checked="true" aria-label="深宇宙" title="夜明けに切り替え">
       <span class="theme-toggle-track" aria-hidden="true"><span class="theme-toggle-thumb" id="themeGlyph">☾</span></span>
     </button>
   </div>
-<dialog class="header-dialog" id="guideDialog" aria-labelledby="guideTitle">
-  <form method="dialog">
-    <h2 id="guideTitle" data-i18n="guide">使い方</h2>
-    <button type="submit" aria-label="閉じる" data-i18n-aria="close">×</button>
-  </form>
-  <ol>
-    <li data-i18n="guideFind">キーワード・画風・時代・カテゴリで絞り込み、素材を選びます。</li>
-    <li data-i18n="guideStates">破損・血痕のチェックや状態メニューで差分を確認します。両方のチェックで複合差分を絞り込めます。</li>
-    <li data-i18n="guideExport">背景や配置を調整し、プレビューのPNG・透過PNG・元の素材を出力します。複数選択するとZIPで一括出力できます。</li>
-  </ol>
-</dialog>
-<dialog class="header-dialog" id="shortcutsDialog" aria-labelledby="shortcutsTitle">
-  <form method="dialog">
-    <h2 id="shortcutsTitle" data-i18n="shortcuts">ショートカット</h2>
-    <button type="submit" aria-label="閉じる" data-i18n-aria="close">×</button>
-  </form>
-  <dl>
-    <dt><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></dt>
-    <dd data-i18n="shortcutTab">次・前の操作項目に移動</dd>
-    <dt><kbd>Enter</kbd> / <kbd>Space</kbd></dt>
-    <dd data-i18n="shortcutActivate">選択中のボタンを操作</dd>
-    <dt><kbd>Esc</kbd></dt>
-    <dd data-i18n="shortcutEscape">ダイアログやサイドパネルを閉じる</dd>
-  </dl>
-</dialog>
 </header>
+<div class="header-panels">
+  <section class="header-panel" id="guidePanel" aria-labelledby="guideTitle" inert>
+    <div class="header-panel-clip"><div class="header-panel-body">
+      <div class="header-panel-heading">
+        <h2 id="guideTitle" data-i18n="guide">使い方</h2>
+        <button class="header-panel-close" type="button" aria-label="閉じる" data-i18n-aria="close">×</button>
+      </div>
+      <ol>
+        <li data-i18n="guideFind">キーワード・画風・時代・カテゴリで絞り込み、素材を選びます。</li>
+        <li data-i18n="guideStates">破損・血痕のチェックや状態メニューで差分を確認します。両方のチェックで複合差分を絞り込めます。</li>
+        <li data-i18n="guideExport">背景や配置を調整し、プレビューのPNG・透過PNG・元の素材を出力します。複数選択するとZIPで一括出力できます。</li>
+      </ol>
+    </div></div>
+  </section>
+  <section class="header-panel" id="rulesPanel" aria-labelledby="rulesTitle" inert>
+    <div class="header-panel-clip"><div class="header-panel-body">
+      <div class="header-panel-heading">
+        <h2 id="rulesTitle" tabindex="-1" data-i18n="usageRules">利用ルール</h2>
+        <button class="header-panel-close" type="button" aria-label="閉じる" data-i18n-aria="close">×</button>
+      </div>
+      <p class="rules-badge" data-i18n="usageBadge">商用利用OK・頒布時クレジット</p>
+      <div class="rules-grid">
+        <div class="rules-item">
+          <h3 data-i18n="usageAllowed">作品での利用</h3>
+          <p data-i18n="usageWorks">CURIOから出力した素材は、TRPGシナリオ、ルームデータ、配信、動画、ゲームなどで使えます。加工や、有料・無料を問わず作品への同梱が可能です。事前の申請や報告は不要です。</p>
+        </div>
+        <div class="rules-item">
+          <h3 data-i18n="usageStandalone">素材単体の配布</h3>
+          <p data-i18n="usageNoStandalone">素材そのものを主目的として再配布・販売することは、加工の有無を問わずご遠慮ください。素材集や素材パックへの収録も含みます。</p>
+        </div>
+      </div>
+      <div class="rules-item credit-box">
+        <h3 data-i18n="creditHeading">クレジット</h3>
+        <p data-i18n="creditRequest">公開・頒布・収益化する作品に使用する場合は、クレジットの記載をお願いします。有料作品にも使えます。</p>
+        <div class="credit-actions">
+          <code id="creditText">CURIO / くま。 TRPG WEBツール観測所</code>
+          <button class="header-tool" id="copyCredit" type="button" data-i18n="copyCredit">コピー</button>
+        </div>
+        <p class="rules-note" data-i18n="creditPlacement">作品説明、配布ページ、Readme、動画・配信の概要欄など、利用者が確認できる場所に記載してください。個人的なセッションや非公開での使用では不要です。</p>
+      </div>
+    </div></div>
+  </section>
+  <section class="header-panel" id="shortcutsPanel" aria-labelledby="shortcutsTitle" inert>
+    <div class="header-panel-clip"><div class="header-panel-body">
+      <div class="header-panel-heading">
+        <h2 id="shortcutsTitle" data-i18n="shortcuts">ショートカット</h2>
+        <button class="header-panel-close" type="button" aria-label="閉じる" data-i18n-aria="close">×</button>
+      </div>
+      <dl class="shortcut-list">
+        <div><dt><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></dt><dd data-i18n="shortcutTab">次・前の操作項目に移動</dd></div>
+        <div><dt><kbd>Enter</kbd> / <kbd>Space</kbd></dt><dd data-i18n="shortcutActivate">選択中のボタンを操作</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd data-i18n="shortcutEscape">開いている案内やサイドパネルを閉じる</dd></div>
+      </dl>
+    </div></div>
+  </section>
+</div>
 <main class="workspace">
   <aside class="panel filters" id="filterPanel">
     <div class="panel-heading"><h2 data-i18n="filter">素材検索</h2><button id="closeFilters" class="icon-button mobile-only" aria-label="閉じる" data-i18n-aria="close">×</button></div>
@@ -168,6 +201,13 @@
     </div>
   </aside>
 </main>
+</div>
+<footer class="site-footer" aria-labelledby="footerTitle">
+  <h2 id="footerTitle" data-i18n="footerTitle">利用上の注意</h2>
+  <p><a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> <span data-i18n="footerAbout">による個人制作の非公式TRPG支援ツールです。画像の加工と書き出しはブラウザ内で行います。</span></p>
+  <p><span data-i18n="footerUsage">出力した素材の使用条件とクレジットは、利用ルールをご確認ください。</span> <a id="footerRules" href="#rulesPanel" data-i18n="usageRules">利用ルール</a> <span aria-hidden="true">·</span> <a href="../../terms.html" data-i18n="footerTerms">観測所の利用規約</a></p>
+  <p><span data-i18n="footerFeedback">不具合報告やご要望は</span> <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer" data-i18n="footerContact">Xの @KumachanSteps</a> <span data-i18n="footerFeedbackEnd">へDMでお送りください。</span></p>
+</footer>
 <div id="toast" class="toast" role="status" hidden></div>
 <div class="backdrop" id="drawerBackdrop" hidden></div>
 </div>
