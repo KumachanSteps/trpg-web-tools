@@ -1,0 +1,75 @@
+{
+  "id": "scifi.warning-beacon-single",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-30",
+  "order": 6,
+  "category": "scifi",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.12,
+  "name": {
+    "ja": "警告灯（中央に 1 灯）",
+    "en": "Emergency beacon (single)",
+    "ko": "경고등 (중앙 1개)",
+    "zh": "警示灯（中央单灯）"
+  },
+  "desc": {
+    "ja": "上の中央に回転灯が 1 つ。2 本の赤い光が左右へ振れて画面をなめる。つなぎ目なくループする。",
+    "en": "One rotating beacon at the top centre. Two red beams swing out to both sides and back across the screen. Loops seamlessly.",
+    "ko": "위쪽 중앙에 회전 경고등이 하나. 두 줄기 붉은 빛이 좌우로 흔들리며 화면을 훑는다. 이음매 없이 루프한다.",
+    "zh": "上方中央一盏旋转警示灯，两道红光向左右摆动扫过画面。无缝循环。"
+  },
+  "tags": [
+    "警告",
+    "アラート",
+    "非常事態",
+    "赤",
+    "ループ",
+    "回転灯",
+    "パトランプ",
+    "非常灯",
+    "beacon",
+    "siren light",
+    "warning",
+    "alert",
+    "emergency",
+    "loop",
+    "경고",
+    "경보",
+    "警报",
+    "中央",
+    "single"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 2,
+    "min": 2,
+    "max": 6
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

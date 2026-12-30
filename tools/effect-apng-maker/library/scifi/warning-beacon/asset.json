@@ -1,0 +1,73 @@
+{
+  "id": "scifi.warning-beacon",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-30",
+  "order": 5,
+  "category": "scifi",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.15,
+  "name": {
+    "ja": "警告灯",
+    "en": "Emergency beacons",
+    "ko": "경고등",
+    "zh": "警示灯"
+  },
+  "desc": {
+    "ja": "左右の赤い回転灯が、光の筋で画面をなめるように照らす。こちらを向く瞬間に強く光る。つなぎ目なくループする。",
+    "en": "Two rotating red lights sweep their beams across the scene and flare as they face the viewer. Loops seamlessly.",
+    "ko": "좌우의 붉은 회전등이 빛줄기로 화면을 훑고, 이쪽을 향하는 순간 강하게 빛난다. 이음매 없이 루프한다.",
+    "zh": "左右两盏红色旋转灯以光束扫过画面，朝向观者的瞬间强烈闪耀，无缝循环。"
+  },
+  "tags": [
+    "警告",
+    "アラート",
+    "非常事態",
+    "赤",
+    "ループ",
+    "回転灯",
+    "パトランプ",
+    "非常灯",
+    "beacon",
+    "siren light",
+    "warning",
+    "alert",
+    "emergency",
+    "loop",
+    "경고",
+    "경보",
+    "警报"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 2,
+    "min": 2,
+    "max": 6
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

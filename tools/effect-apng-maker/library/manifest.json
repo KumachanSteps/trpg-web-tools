@@ -13330,6 +13330,461 @@
    "poster": 0.5,
    "path": "scifi/terminal",
    "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "scifi.red-alert",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-30",
+   "order": 4,
+   "category": "scifi",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.1,
+   "name": {
+    "ja": "赤い警告光",
+    "en": "Red alert pulse",
+    "ko": "붉은 경고광",
+    "zh": "红色警示光"
+   },
+   "desc": {
+    "ja": "画面全体が均一な赤い光で 1 秒ごとに脈打つ。すばやく明るくなり、ゆっくり引く。つなぎ目なくループする。",
+    "en": "The whole screen pulses with even red light once a second: quick to brighten, slow to fade. Loops seamlessly.",
+    "ko": "화면 전체가 균일한 붉은빛으로 1초마다 맥동한다. 빠르게 밝아지고 천천히 가라앉으며 이음매 없이 루프한다.",
+    "zh": "整个画面以均匀的红光每秒脉动一次，迅速变亮、缓缓褪去，无缝循环。"
+   },
+   "tags": [
+    "警告",
+    "アラート",
+    "非常事態",
+    "赤",
+    "ループ",
+    "フラッシュ",
+    "点滅",
+    "flash",
+    "pulse",
+    "warning",
+    "alert",
+    "emergency",
+    "loop",
+    "경고",
+    "경보",
+    "警报"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 1,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 24,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "scifi/red-alert",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "scifi.warning-beacon",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-30",
+   "order": 5,
+   "category": "scifi",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.15,
+   "name": {
+    "ja": "警告灯",
+    "en": "Emergency beacons",
+    "ko": "경고등",
+    "zh": "警示灯"
+   },
+   "desc": {
+    "ja": "左右の赤い回転灯が、光の筋で画面をなめるように照らす。こちらを向く瞬間に強く光る。つなぎ目なくループする。",
+    "en": "Two rotating red lights sweep their beams across the scene and flare as they face the viewer. Loops seamlessly.",
+    "ko": "좌우의 붉은 회전등이 빛줄기로 화면을 훑고, 이쪽을 향하는 순간 강하게 빛난다. 이음매 없이 루프한다.",
+    "zh": "左右两盏红色旋转灯以光束扫过画面，朝向观者的瞬间强烈闪耀，无缝循环。"
+   },
+   "tags": [
+    "警告",
+    "アラート",
+    "非常事態",
+    "赤",
+    "ループ",
+    "回転灯",
+    "パトランプ",
+    "非常灯",
+    "beacon",
+    "siren light",
+    "warning",
+    "alert",
+    "emergency",
+    "loop",
+    "경고",
+    "경보",
+    "警报"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 2,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "scifi/warning-beacon",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "scifi.warning-beacon-single",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-30",
+   "order": 6,
+   "category": "scifi",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.12,
+   "name": {
+    "ja": "警告灯（中央に 1 灯）",
+    "en": "Emergency beacon (single)",
+    "ko": "경고등 (중앙 1개)",
+    "zh": "警示灯（中央单灯）"
+   },
+   "desc": {
+    "ja": "上の中央に回転灯が 1 つ。2 本の赤い光が左右へ振れて画面をなめる。つなぎ目なくループする。",
+    "en": "One rotating beacon at the top centre. Two red beams swing out to both sides and back across the screen. Loops seamlessly.",
+    "ko": "위쪽 중앙에 회전 경고등이 하나. 두 줄기 붉은 빛이 좌우로 흔들리며 화면을 훑는다. 이음매 없이 루프한다.",
+    "zh": "上方中央一盏旋转警示灯，两道红光向左右摆动扫过画面。无缝循环。"
+   },
+   "tags": [
+    "警告",
+    "アラート",
+    "非常事態",
+    "赤",
+    "ループ",
+    "回転灯",
+    "パトランプ",
+    "非常灯",
+    "beacon",
+    "siren light",
+    "warning",
+    "alert",
+    "emergency",
+    "loop",
+    "경고",
+    "경보",
+    "警报",
+    "中央",
+    "single"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 2,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "scifi/warning-beacon-single",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "scifi.warning-stripes",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-30",
+   "order": 7,
+   "category": "scifi",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.08,
+   "name": {
+    "ja": "警告の縞",
+    "en": "Hazard stripes",
+    "ko": "경고 줄무늬",
+    "zh": "警示条纹"
+   },
+   "desc": {
+    "ja": "上下の帯に赤い斜線が流れ、枠と画面の縁が 1 秒ごとに脈打つ。中央は空いているので立ち絵と重ねやすい。つなぎ目なくループする。",
+    "en": "Red diagonal stripes flow along the top and bottom while the frame and screen edges pulse once a second. The centre stays clear for standing art. Loops seamlessly.",
+    "ko": "위아래 띠에 붉은 사선이 흐르고 프레임과 화면 가장자리가 1초마다 맥동한다. 가운데가 비어 있어 스탠딩과 겹치기 쉽다. 이음매 없이 루프한다.",
+    "zh": "上下条带中红色斜纹流动，边框与画面边缘每秒脉动一次。中央留空，便于叠放立绘，无缝循环。"
+   },
+   "tags": [
+    "警告",
+    "アラート",
+    "非常事態",
+    "赤",
+    "ループ",
+    "縞",
+    "枠",
+    "ハザード",
+    "hazard",
+    "stripes",
+    "frame",
+    "warning",
+    "alert",
+    "emergency",
+    "loop",
+    "경고",
+    "경보",
+    "警报"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 2,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "scifi/warning-stripes",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "scifi.warning-stripes-open",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-30",
+   "order": 8,
+   "category": "scifi",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.36,
+   "name": {
+    "ja": "警告の縞（中央から開く）",
+    "en": "Hazard stripes (opening)",
+    "ko": "경고 줄무늬 (중앙에서 열림)",
+    "zh": "警示条纹（从中央展开）"
+   },
+   "desc": {
+    "ja": "中央に光の線が走って帯になり、赤い斜線が左から描かれる。帯が上下に割れて開き、赤い光とともに枠になる。最後は画面の外へ抜けて消える。",
+    "en": "A line of light shoots across the centre and becomes a band, and red stripes are drawn from the left. The band splits and opens to the top and bottom with a red flash to form a frame, then slides off screen.",
+    "ko": "중앙에 빛의 선이 달려 띠가 되고, 붉은 사선이 왼쪽부터 그려진다. 띠가 위아래로 갈라져 열리며 붉은 빛과 함께 프레임이 되고, 마지막에는 화면 밖으로 사라진다.",
+    "zh": "中央划过一道光线并展开成条带，红色斜纹从左侧逐条画出。条带上下分开，伴随红光形成边框，最后滑出画面。"
+   },
+   "tags": [
+    "警告",
+    "アラート",
+    "非常事態",
+    "赤",
+    "縞",
+    "枠",
+    "ハザード",
+    "hazard",
+    "stripes",
+    "frame",
+    "warning",
+    "alert",
+    "emergency",
+    "경고",
+    "경보",
+    "警报",
+    "開く",
+    "登場",
+    "open",
+    "intro"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once",
+     "loop"
+    ]
+   },
+   "duration": {
+    "default": 4,
+    "min": 3,
+    "max": 8
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 24,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "scifi/warning-stripes-open",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "scifi.warning-sign",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-30",
+   "order": 9,
+   "category": "scifi",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.15,
+   "name": {
+    "ja": "警告標識（ホログラム）",
+    "en": "Hologram warning sign",
+    "ko": "경고 표지(홀로그램)",
+    "zh": "警告标志（全息）"
+   },
+   "desc": {
+    "ja": "中央に三角の警告標識が浮かび、周りの輪が回る。1 秒ごとに脈打って一瞬乱れる。つなぎ目なくループする。",
+    "en": "A triangular warning sign floats in the centre with turning rings around it, pulsing and glitching briefly once a second. Loops seamlessly.",
+    "ko": "중앙에 삼각 경고 표지가 떠오르고 주위의 고리가 회전한다. 1초마다 맥동하며 순간 흐트러진다. 이음매 없이 루프한다.",
+    "zh": "三角警告标志浮现于中央，周围圆环旋转，每秒脉动并瞬间紊乱，无缝循环。"
+   },
+   "tags": [
+    "警告",
+    "アラート",
+    "非常事態",
+    "赤",
+    "ループ",
+    "標識",
+    "ホログラム",
+    "三角",
+    "hologram",
+    "sign",
+    "warning",
+    "alert",
+    "emergency",
+    "loop",
+    "경고",
+    "경보",
+    "警报"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 2,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "scifi/warning-sign",
+   "thumb": "thumb.webp?v=1"
   }
  ]
 }

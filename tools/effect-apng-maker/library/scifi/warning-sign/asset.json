@@ -1,0 +1,73 @@
+{
+  "id": "scifi.warning-sign",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-30",
+  "order": 9,
+  "category": "scifi",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.15,
+  "name": {
+    "ja": "警告標識（ホログラム）",
+    "en": "Hologram warning sign",
+    "ko": "경고 표지(홀로그램)",
+    "zh": "警告标志（全息）"
+  },
+  "desc": {
+    "ja": "中央に三角の警告標識が浮かび、周りの輪が回る。1 秒ごとに脈打って一瞬乱れる。つなぎ目なくループする。",
+    "en": "A triangular warning sign floats in the centre with turning rings around it, pulsing and glitching briefly once a second. Loops seamlessly.",
+    "ko": "중앙에 삼각 경고 표지가 떠오르고 주위의 고리가 회전한다. 1초마다 맥동하며 순간 흐트러진다. 이음매 없이 루프한다.",
+    "zh": "三角警告标志浮现于中央，周围圆环旋转，每秒脉动并瞬间紊乱，无缝循环。"
+  },
+  "tags": [
+    "警告",
+    "アラート",
+    "非常事態",
+    "赤",
+    "ループ",
+    "標識",
+    "ホログラム",
+    "三角",
+    "hologram",
+    "sign",
+    "warning",
+    "alert",
+    "emergency",
+    "loop",
+    "경고",
+    "경보",
+    "警报"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 2,
+    "min": 2,
+    "max": 6
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
