@@ -309,6 +309,7 @@ function createDeveloperEditor(tool) {
 }
 
 const orbitalToolIconIds = new Set([
+  "curio",
   "indoor-map-maker",
   "text-apng-maker",
   "haikei-motion-maker",
