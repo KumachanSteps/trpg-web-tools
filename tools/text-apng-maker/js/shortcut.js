@@ -15,7 +15,7 @@
 
   document.addEventListener('keydown', event => {
     const api = window.TextApngMakerApi;
-    if (!api) return;
+    if (!api || event.target.closest?.('dialog[open]')) return;
     if (event.key === 'Escape') {
       // マイテンプレートの名前の欄 → 使い方などの説明 → プレビューの順に閉じる・止める
       if ((api.closeMySave && api.closeMySave()) || api.closeDrawers() || api.stopPreview()) event.preventDefault();

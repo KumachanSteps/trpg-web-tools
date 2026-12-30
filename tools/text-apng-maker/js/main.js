@@ -12,8 +12,9 @@
   const ICONS = window.TextApngIcons;
   const { ControlPanel, setPath, FX_LABELS, OPT, SCHEMA } = window.TextApngControls;
 
-  const VERSION = 'v1.14';
+  const VERSION = 'v1.15';
   const STORAGE_KEY = 'textApngMaker.v1';
+  const MOBILE_GUIDE_KEY = 'textApngMakerMobileGuideSeen';
   const LANG_KEY = 'textApngMakerLang';
   const LANGS = ['ja', 'ko', 'en', 'zh'];
   const THEME_KEY = 'textApngMakerTheme';
@@ -59,6 +60,7 @@
     helpBtn: $('helpBtn'),
     helpLabel: $('helpLabel'),
     helpHeaderActions: $('helpHeaderActions'),
+    mobilePanel: $('mobilePanel'),
     shortcutBtn: $('shortcutBtn'),
     themeBtn: $('themeBtn'),
     helpDrawer: $('helpDrawer'),
@@ -157,6 +159,10 @@
     clearResultBtn: $('clearResultBtn'),
     toastHost: $('toastHost'),
     footerTitle: $('footerTitle'),
+    footerDisclosure: $('footerDisclosure'),
+    footerSummary: $('footerSummary'),
+    footerNotes: $('footerNotes'),
+    footerVersion: $('footerVersion'),
     footerNote1: $('footerNote1'),
     footerNote2: $('footerNote2')
   };
@@ -451,8 +457,7 @@
     els.helpBtn.setAttribute('aria-label', d.help);
     els.helpBtn.title = d.help;
     els.rulesLabel.textContent = d.rulesBtn;
-    els.shortcutBtn.setAttribute('aria-label', d.shortcuts);
-    els.shortcutBtn.title = d.shortcuts;
+    syncDrawerButtons();
     els.langSwitcher.setAttribute('aria-label', d.langGroup);
     if (els.shareLink) els.shareLink.setAttribute('aria-label', d.shareLabel);
     if (els.shareLink) els.shareLink.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(`${d.shareText} ${location.origin.startsWith('http') ? location.href.split('#')[0] : 'https://kumachansteps.github.io/trpg-web-tools/tools/text-apng-maker/'}`)}`;
@@ -474,7 +479,6 @@
       item.append(heading, detail);
       els.helpList.appendChild(item);
     });
-    els.rulesTitle.textContent = d.rulesTitle;
     renderRules(d.rules);
     els.shortcutTitle.textContent = d.shortcutTitle;
     els.shortcutGrid.innerHTML = '';
@@ -552,6 +556,7 @@
     els.clearResultBtn.textContent = d.clear;
     els.resultRule.innerHTML = d.resultRule;
     els.footerTitle.textContent = d.footerTitle;
+    els.footerSummary.textContent = d.footerTitle;
     els.footerNote1.innerHTML = d.footerNote1;
     els.footerNote2.innerHTML = d.footerNote2;
     els.footerNote3.innerHTML = d.footerNote3;
@@ -614,10 +619,10 @@
     navigator.clipboard.writeText(r.credit).then(() => toast(r.copied, 'success', 2200), fail);
   }
 
-  // 書き出し結果やフッターの「利用ルール」から開く（ページ上部のドロワーまで移動する）
+  // 書き出し結果やフッターの「利用ルール」から開く
   function openRules() {
     if (els.rulesDrawer.hidden) toggleDrawer(els.rulesDrawer);
-    els.rulesDrawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!isPhone()) els.rulesDrawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ================= テーマ ================= */
@@ -2287,32 +2292,80 @@
 
   /* ================= ドロワー ================= */
 
-  function drawerPairs() {
-    return [[els.helpDrawer, els.helpBtn], [els.rulesDrawer, els.rulesBtn], [els.shortcutDrawer, els.shortcutBtn]];
+  const drawers = [els.helpDrawer, els.rulesDrawer, els.shortcutDrawer];
+
+  function syncDrawerButtons() {
+    const mobile = isPhone();
+    const d = dict();
+    const questionDrawer = mobile ? els.rulesDrawer : els.shortcutDrawer;
+    const questionLabel = mobile ? d.mobileRulesTitle : d.shortcuts;
+    els.rulesTitle.textContent = mobile ? d.mobileRulesTitle : d.rulesTitle;
+    els.shortcutBtn.setAttribute('aria-label', questionLabel);
+    els.shortcutBtn.title = questionLabel;
+    [
+      [els.helpBtn, els.helpDrawer, mobile],
+      [els.rulesBtn, els.rulesDrawer, false],
+      [els.shortcutBtn, questionDrawer, mobile]
+    ].forEach(([btn, drawer, modal]) => {
+      btn.setAttribute('aria-controls', drawer.id);
+      btn.setAttribute('aria-expanded', String(!drawer.hidden));
+      if (modal) btn.setAttribute('aria-haspopup', 'dialog');
+      else btn.removeAttribute('aria-haspopup');
+    });
   }
 
   function toggleDrawer(drawer) {
     const open = drawer.hidden;
-    drawerPairs().forEach(([d]) => { d.hidden = true; });
-    drawer.hidden = !open;
-    drawerPairs().forEach(([d, btn]) => btn.setAttribute('aria-expanded', String(!d.hidden)));
-    layoutStage();
-    // スマートフォン：開いた説明はページの上にあるので、シートを閉じてそこまで移動する
-    if (open && isPhone()) {
-      setSheet('peek');
-      drawer.style.scrollMarginTop = `${Math.ceil(els.header.getBoundingClientRect().height) + 12}px`;
-      drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    closeDrawers();
+    if (!open) return;
+    drawer.hidden = false;
+    if (isPhone()) {
+      els.mobilePanel.setAttribute('aria-labelledby', drawer.querySelector('h2').id);
+      drawer.after(els.mobilePanel);
+      els.mobilePanel.append(drawer, els.toastHost);
+      els.mobilePanel.showModal();
     }
+    syncDrawerButtons();
+    layoutStage();
   }
 
   function closeDrawers() {
-    const wasOpen = drawerPairs().some(([d]) => !d.hidden);
-    drawerPairs().forEach(([d, btn]) => {
-      d.hidden = true;
-      btn.setAttribute('aria-expanded', 'false');
-    });
-    if (wasOpen) layoutStage();
-    return wasOpen;
+    const openDrawer = drawers.find(drawer => !drawer.hidden);
+    if (!openDrawer) return false;
+    if (els.mobilePanel.open) {
+      els.mobilePanel.close();
+      els.mobilePanel.before(openDrawer);
+      els.footerTitle.closest('footer').before(els.toastHost);
+    }
+    openDrawer.hidden = true;
+    syncDrawerButtons();
+    layoutStage();
+    return true;
+  }
+
+  function showFirstMobileGuide() {
+    if (!isPhone()) return;
+    try {
+      if (localStorage.getItem(MOBILE_GUIDE_KEY)) return;
+      localStorage.setItem(MOBILE_GUIDE_KEY, '1');
+    } catch (error) {
+      // 保存できない環境では自動表示を繰り返さない
+      return;
+    }
+    toggleDrawer(els.helpDrawer);
+  }
+
+  function syncFooterLayout() {
+    const mobile = isPhone();
+    els.footerDisclosure.hidden = !mobile;
+    els.footerTitle.hidden = mobile;
+    if (mobile) {
+      els.footerDisclosure.open = false;
+      els.footerDisclosure.querySelector('summary').append(els.footerVersion);
+      els.footerDisclosure.append(els.footerNotes);
+    } else {
+      els.footerDisclosure.after(els.footerNotes, els.footerVersion);
+    }
   }
 
   /* ================= 初期化 ================= */
@@ -2379,7 +2432,11 @@
       if (target.hasAttribute('data-copy-credit')) copyCredit();
       else openRules();
     });
-    els.shortcutBtn.addEventListener('click', () => toggleDrawer(els.shortcutDrawer));
+    els.shortcutBtn.addEventListener('click', () => toggleDrawer(isPhone() ? els.rulesDrawer : els.shortcutDrawer));
+    els.mobilePanel.addEventListener('cancel', event => {
+      event.preventDefault();
+      closeDrawers();
+    });
     document.querySelectorAll('[data-close-drawer]').forEach(btn => btn.addEventListener('click', closeDrawers));
     els.themeBtn.addEventListener('click', toggleTheme);
     els.modeTabs.querySelectorAll('[data-mode]').forEach(btn => btn.addEventListener('click', () => setMode(btn.dataset.mode)));
@@ -2670,6 +2727,9 @@
     els.controlPanel.addEventListener('focusout', () => setTimeout(measureSheet, 320));
     if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(els.header);
     const onChange = () => {
+      closeDrawers();
+      syncDrawerButtons();
+      syncFooterLayout();
       if (isPhone()) {
         setSheet(sheet.state);
       } else {
@@ -2707,6 +2767,8 @@
   bindBatch();
   bindMyTemplates();
   const workbenchHeader = window.WorkbenchHeader.init(els.header, els.helpHeaderActions, els.rulesBtn);
+  $('headerVersion').textContent = VERSION;
+  $('footerVersionNumber').textContent = VERSION;
   bindEvents();
   setPreviewBg(app.previewBg);
   els.body.dataset.mode = app.mode;
@@ -2719,6 +2781,7 @@
   syncTabs();
   applyLanguage();
   bindPhoneLayout();
+  syncFooterLayout();
   layoutStage();
   prepare();
   view.time = view.prepared ? view.prepared.timeline.posterTime : 0;
@@ -2726,5 +2789,6 @@
   // 登録したフォントファイルを読み戻したら、一覧（マイフォント）を更新する
   F.restoreSaved().then(loaded => { if (loaded.length && app.tab === 'font') panel.render(app.tab, els.settingsBody); });
   play();
+  showFirstMobileGuide();
   track('tool_open', { mode: app.mode });
 })();

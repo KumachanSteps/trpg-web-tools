@@ -23,6 +23,7 @@
       shortcuts: 'ショートカット',
       rulesBtn: '利用ルール',
       rulesTitle: '利用ルール',
+      mobileRulesTitle: '利用規約',
       // 生成物の利用ルール（かんたん版）。詳細版は terms.html。文言を変えるときは terms.html も合わせて直す
       rules: {
         intro: '本メーカーで生成したAPNG画像は、TRPGセッション・配信・動画・ゲームなどの素材として使用できます。使用にあたっての申請・報告は不要です。',
@@ -253,6 +254,7 @@
       shortcuts: '단축키',
       rulesBtn: '이용 규칙',
       rulesTitle: '이용 규칙',
+      mobileRulesTitle: '이용 약관',
       rules: {
         intro: '이 메이커로 생성한 APNG 이미지는 TRPG 세션·방송·영상·게임 등의 소재로 사용할 수 있습니다. 사용할 때 신청이나 보고는 필요하지 않습니다.',
         allowTitle: '허용',
@@ -481,6 +483,7 @@
       shortcuts: 'Shortcuts',
       rulesBtn: 'Usage rules',
       rulesTitle: 'Usage rules',
+      mobileRulesTitle: 'Terms of use',
       rules: {
         intro: 'APNG images made with this tool can be used as assets in TRPG sessions, streams, videos, games, and more. No application or notice is needed.',
         allowTitle: 'Allowed',
@@ -709,6 +712,7 @@
       shortcuts: '快捷键',
       rulesBtn: '使用规则',
       rulesTitle: '使用规则',
+      mobileRulesTitle: '使用条款',
       rules: {
         intro: '使用本工具生成的APNG图像，可作为TRPG跑团、直播、视频、游戏等的素材使用。使用时无需申请或报告。',
         allowTitle: '允许',
