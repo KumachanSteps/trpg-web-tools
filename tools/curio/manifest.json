@@ -2545,6 +2545,72 @@
           "sha256": "a57e435cefb2c1993de642141e98d5a699c768c65b0c08690e943636e366f3a2",
           "sourcePngSha256": "62aff7aaea6ea3487891aa81ef6ff3cd620d7229730ffe9cec81041794a28408",
           "sourceVersion": "v3.36"
+        },
+        {
+          "style": "gothic-horror",
+          "asset": "assets/updates/v3.56/1920s/gothic-horror/document-stack-1920s.webp",
+          "thumbnail": "thumbnails/updates/v3.56/1920s/gothic-horror/document-stack-1920s.webp",
+          "format": "png",
+          "sourceVersion": "v3.56",
+          "renderMode": "monochrome",
+          "sourcePngSha256": "9894d56b8dbe63bc3ef0eb8e705b53144eafa7bef626428140f5a3733be32b17",
+          "sha256": "41b7e774115e93a52c5d9a31f76018ce5bab41d24fa27062031b258ec657aca1",
+          "states": [
+            {
+              "asset": "assets/updates/v3.56/1920s/gothic-horror/bloodied/document-stack-1920s.webp",
+              "thumbnail": "thumbnails/updates/v3.56/1920s/gothic-horror/bloodied/document-stack-1920s.webp",
+              "format": "png",
+              "sourceVersion": "v3.56",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "7a0a37622bb4997fbe9cd6f0892b2bec2db1d90a0becc1624170974db635580c",
+              "id": "bloodied",
+              "sha256": "590c8fe7ddfc8717dae28a39cd1e1baa9617bff10782be2fb1065c0abafc6acd"
+            },
+            {
+              "asset": "assets/updates/v3.56/1920s/gothic-horror/burnt/document-stack-1920s.webp",
+              "thumbnail": "thumbnails/updates/v3.56/1920s/gothic-horror/burnt/document-stack-1920s.webp",
+              "format": "png",
+              "sourceVersion": "v3.56",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "8a1fce239d65483952ab1e074f1e1fa33da9e4367269fbfc982156a9ab455708",
+              "id": "burnt",
+              "sha256": "0c72b39436e2ed5f8a4965e940245b7d06215403017fbacb2fa1e2cdce1ba466"
+            },
+            {
+              "asset": "assets/updates/v3.56/1920s/gothic-horror/combined/burnt/document-stack-1920s.webp",
+              "thumbnail": "thumbnails/updates/v3.56/1920s/gothic-horror/combined/burnt/document-stack-1920s.webp",
+              "format": "png",
+              "sourceVersion": "v3.56",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "0dd51458826d72f4ed1e573d4ca41878f4004f79e41e918a12dfaab2ad05fe98",
+              "id": "burnt-bloodied",
+              "group": "combined",
+              "damageId": "burnt",
+              "sha256": "2aab4b7c4d3961f0f9a8a0e284cb276bce745eeb109384327a6e1d074f5d7f7d"
+            },
+            {
+              "asset": "assets/updates/v3.56/1920s/gothic-horror/torn/document-stack-1920s.webp",
+              "thumbnail": "thumbnails/updates/v3.56/1920s/gothic-horror/torn/document-stack-1920s.webp",
+              "format": "png",
+              "sourceVersion": "v3.56",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "5604308724808d66160fdcec07881234899824ae0eb122da4394acaa27669209",
+              "id": "torn",
+              "sha256": "d97fbb7225ce7aae231bf764485bf8ea50c5d4151f16aa622df99bbff678687e"
+            },
+            {
+              "asset": "assets/updates/v3.56/1920s/gothic-horror/combined/torn/document-stack-1920s.webp",
+              "thumbnail": "thumbnails/updates/v3.56/1920s/gothic-horror/combined/torn/document-stack-1920s.webp",
+              "format": "png",
+              "sourceVersion": "v3.56",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "dd76e45450c4d8524f47b9511ad726d093c57091ac21598ec8f55217f0067bf8",
+              "id": "torn-bloodied",
+              "group": "combined",
+              "damageId": "torn",
+              "sha256": "5fd986df4fdd202bf4203c75dcfc60cc51832f4a7721cbfe067bb99bb13c8eeb"
+            }
+          ]
         }
       ]
     },
@@ -14611,7 +14677,7 @@
     }
   ],
   "bloodiedVersion": "v3.49",
-  "assetVersion": "v3.55",
+  "assetVersion": "v3.56",
   "categoryOrder": [
     "access",
     "money",
@@ -14669,6 +14735,7 @@
     "evidenceFinalIllustration": "v3.52",
     "gothicBenchmark": "v3.53",
     "gothicAccess": "v3.54",
-    "gothicMoneyTransit": "v3.55"
+    "gothicMoneyTransit": "v3.55",
+    "gothicDocumentStack1920s": "v3.56"
   }
 }
