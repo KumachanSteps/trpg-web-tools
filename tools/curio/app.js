@@ -82,7 +82,7 @@ const L={
  flashlightDamage:['破損・レンズ割れとへこみ','Cracked lens & dents','렌즈 균열·찌그러짐'],
  transparentDownload:['透過PNG','Transparent PNG','투명 PNG'],
  panelDownload:['プレビューのPNG','Preview PNG','미리보기 PNG'],
- system:['システム','System','시스템'],illustration:['イラスト','Illustration','일러스트'],'gothic-horror':['ゴシックホラー','Gothic Horror','고딕 호러'],silhouette:['シルエット','Silhouette','실루엣'],'deep-space':['深宇宙','Deep Space','심우주'],dawn:['夜明け','Dawn','새벽'],switchTheme:['テーマ切り替え','Switch theme','테마 변경'],close:['閉じる','Close','닫기'],background:['背景','Background','배경'],checker:['透過チェッカー','Transparency checker','투명 체크무늬'],style:['画風','Art style','화풍'],favorite:['お気に入り','Favorite','즐겨찾기'],iconPreview:['アイコンプレビュー','Icon preview','아이콘 미리보기'],subtitle:['TRPGアイテム素材工房','TRPG Item Icon Studio','TRPG 아이템 아이콘 공방'],filter:['素材検索','Filters','검색 필터'],searchLabel:['キーワード','Keyword','키워드'],searchPlaceholder:['名前・タグで検索','Search names or tags','이름・태그 검색'],categories:['カテゴリ','Categories','카테고리'],thumbBg:['一覧の背景','Thumbnail background','썸네일 배경'],auto:['自動','Auto','자동'],light:['白','Light','밝게'],dark:['黒','Dark','어둡게'],favorites:['お気に入りのみ','Favorites only','즐겨찾기만'],library:['素材ライブラリ','Asset library','소재 라이브러리'],selectVisible:['表示中を選択','Select visible','표시 전체 선택'],deselectVisible:['表示中を解除','Deselect visible','표시 선택 해제'],loading:['素材を読み込み中…','Loading assets…','소재 불러오는 중…'],selected:['点選択中','selected','개 선택'],clear:['解除','Clear','해제'],batch:['ZIP一括出力','Export ZIP','ZIP 일괄 출력'],editor:['カスタマイズ','Customize','편집'],reset:['リセット','Reset','초기화'],preview:['プレビュー','Preview','미리보기'],artwork:['アイコン','Artwork','아이콘'],iconColor:['アイコン色','Icon color','아이콘 색'],hue:['色相','Hue','색조'],saturation:['彩度','Saturation','채도'],brightness:['明度','Brightness','명도'],stroke:['線幅','Stroke width','선 굵기'],scale:['サイズ','Size','크기'],rotate:['回転','Rotation','회전'],positionX:['X位置','X position','X 위치'],positionY:['Y位置','Y position','Y 위치'],flip:['左右反転','Flip','좌우 반전'],backpanel:['バックパネル','Back panel','배경 패널'],shape:['形状','Shape','모양'],rounded:['角丸','Rounded','둥근 사각형'],square:['正方形','Square','정사각형'],circle:['円形','Circle','원형'],hex:['六角形','Hexagon','육각형'],diamond:['ひし形','Diamond','마름모'],pin:['マップピン','Map pin','지도 핀'],panelColor:['背景色','Panel color','배경색'],opacity:['背景不透明度','Panel opacity','배경 투명도'],frame:['フレーム','Frame','프레임'],frameColor:['フレーム色','Frame color','프레임 색'],frameWidth:['フレーム幅','Frame width','프레임 굵기'],effects:['効果','Effects','효과'],shadow:['ドロップシャドウ','Drop shadow','그림자'],shadowBlur:['ぼかし','Blur','흐림'],resolution:['出力サイズ','Output size','출력 크기'],download:['PNGダウンロード','Download PNG','PNG 다운로드'],original:['元の素材をダウンロード','Download original asset','원본 소재 다운로드'],all:['すべて','All','전체'],noResults:['条件に合う素材がありません。','No assets match your filters.','조건에 맞는 소재가 없습니다.'],evidence:['書類・記録','Documents & records','서류·기록'],electronics:['電子機器・通信','Electronics & communication','전자기기·통신'],daily:['日用品・携行品','Everyday & carry','일상용품·휴대품'],weapons:['武器・防具','Weapons & armor','무기・방어구'],occult:['魔術・怪異','Occult','마술・괴이'],medical:['医療・研究','Medical & research','의료·연구'],assets:['素材','assets','소재'],working:['出力中…','Exporting…','출력 중…'],done:['ダウンロードを開始しました','Download started','다운로드 시작'],failed:['出力に失敗しました。もう一度お試しください。','Export failed. Please try again.','출력에 실패했습니다. 다시 시도하세요.'],loadFailed:['素材を読み込めませんでした。再読み込みしてください。','Could not load assets. Please refresh.','소재를 불러오지 못했습니다. 새로고침하세요.'],transparent:['透過','Transparent','투명'],minimal:['シンプル','Minimal','심플'],nebula:['星雲','Nebula','성운'],gothic:['ゴシック','Gothic','고딕'],parchment:['古紙','Parchment','고문서'],arcane:['魔術','Arcane','마법'],terminal:['端末','Terminal','터미널'],medallion:['メダル','Medallion','메달'],industrial:['工業','Industrial','산업'],mapPin:['マップピン','Map pin','지도 핀']
+ system:['システム','System','시스템'],illustration:['イラスト','Illustration','일러스트'],'gothic-horror':['ゴシックホラー','Gothic Horror','고딕 호러'],silhouette:['シルエット','Silhouette','실루엣'],'deep-space':['深宇宙','Deep Space','심우주'],dawn:['夜明け','Dawn','새벽'],switchTheme:['テーマ切り替え','Switch theme','테마 변경'],close:['閉じる','Close','닫기'],background:['背景','Background','배경'],checker:['透過チェッカー','Transparency checker','투명 체크무늬'],style:['画風','Art style','화풍'],favorite:['お気に入り','Favorite','즐겨찾기'],iconPreview:['アイコンプレビュー','Icon preview','아이콘 미리보기'],subtitle:['TRPGアイテム素材工房','TRPG Item Icon Studio','TRPG 아이템 아이콘 공방'],filter:['素材検索','Filters','검색 필터'],searchLabel:['キーワード','Keyword','키워드'],searchPlaceholder:['名前・タグで検索','Search names or tags','이름・태그 검색'],categories:['カテゴリ','Categories','카테고리'],thumbBg:['一覧の背景','Thumbnail background','썸네일 배경'],auto:['自動','Auto','자동'],light:['白','Light','밝게'],dark:['黒','Dark','어둡게'],favorites:['お気に入りのみ','Favorites only','즐겨찾기만'],library:['素材ライブラリ','Asset library','소재 라이브러리'],selectVisible:['表示中を選択','Select visible','표시 전체 선택'],deselectVisible:['表示中を解除','Deselect visible','표시 선택 해제'],loading:['素材を読み込み中…','Loading assets…','소재 불러오는 중…'],selected:['点選択中','selected','개 선택'],clear:['解除','Clear','해제'],batch:['ZIP一括出力','Export ZIP','ZIP 일괄 출력'],editor:['カスタマイズ','Customize','편집'],reset:['リセット','Reset','초기화'],preview:['プレビュー','Preview','미리보기'],artwork:['アイコン','Artwork','아이콘'],iconColor:['アイコン色','Icon color','아이콘 색'],hue:['色相','Hue','색조'],saturation:['彩度','Saturation','채도'],brightness:['明度','Brightness','명도'],stroke:['線幅','Stroke width','선 굵기'],scale:['サイズ','Size','크기'],rotate:['回転','Rotation','회전'],positionX:['X位置','X position','X 위치'],positionY:['Y位置','Y position','Y 위치'],flip:['左右反転','Flip','좌우 반전'],backpanel:['バックパネル','Back panel','배경 패널'],shape:['形状','Shape','모양'],rounded:['角丸','Rounded','둥근 사각형'],square:['正方形','Square','정사각형'],circle:['円形','Circle','원형'],hex:['六角形','Hexagon','육각형'],diamond:['ひし形','Diamond','마름모'],pin:['マップピン','Map pin','지도 핀'],panelColor:['背景色','Panel color','배경색'],opacity:['背景不透明度','Panel opacity','배경 투명도'],frame:['フレーム','Frame','프레임'],frameColor:['フレーム色','Frame color','프레임 색'],frameWidth:['フレーム幅','Frame width','프레임 굵기'],effects:['効果','Effects','효과'],shadow:['ドロップシャドウ','Drop shadow','그림자'],shadowBlur:['ぼかし','Blur','흐림'],resolution:['出力サイズ','Output size','출력 크기'],download:['PNGダウンロード','Download PNG','PNG 다운로드'],original:['元の素材をダウンロード','Download original asset','원본 소재 다운로드'],all:['すべて','All','전체'],noResults:['条件に合う素材がありません。','No assets match your filters.','조건에 맞는 소재가 없습니다.'],evidence:['書類・記録','Documents & records','서류·기록'],electronics:['電子機器・通信','Electronics & communication','전자기기·통신'],daily:['日用品・携行品','Everyday & carry','일상용품·휴대품'],weapons:['武器・防具','Weapons & armor','무기・방어구'],occult:['魔術・怪異','Occult','마술・괴이'],medical:['医療・研究','Medical & research','의료·연구'],assets:['素材','assets','소재'],working:['出力中…','Exporting…','출력 중…'],done:['ダウンロードを開始しました','Download started','다운로드 시작'],failed:['出力に失敗しました。もう一度お試しください。','Export failed. Please try again.','출력에 실패했습니다. 다시 시도하세요.'],loadFailed:['素材を読み込めませんでした。再読み込みしてください。','Could not load assets. Please refresh.','소재를 불러오지 못했습니다. 새로고침하세요.'],transparent:['透過','Transparent','투명'],minimal:['シンプル','Minimal','심플'],nebula:['星雲','Nebula','성운'],gothic:['ゴシック','Gothic','고딕'],parchment:['古紙','Parchment','고문서'],horror:['ホラー','Horror','호러'],industrial:['工業','Industrial','산업'],mapPin:['マップピン','Map pin','지도 핀']
 };
 let lang=readStorage('curio-lang','ja'),theme=readStorage('curio-theme','deep-space');
 if(!['ja','en','ko'].includes(lang))lang='ja';if(!['dawn','deep-space'].includes(theme))theme='deep-space';
@@ -90,19 +90,30 @@ const lngIndex=()=>['ja','en','ko'].indexOf(lang);const tr=k=>L[k]?.[lngIndex()]
 const KO={'key':'열쇠','id-card':'신분증','smartphone':'스마트폰','notebook':'수첩','laptop':'노트북','documents':'서류','flashlight':'손전등','handgun':'권총','knife':'나이프','grimoire':'마도서','camera':'카메라','newspaper':'신문','photo':'사진','wallet':'지갑','usb-drive':'USB 메모리','voice-recorder':'녹음기','first-aid-kit':'구급상자','watch':'손목시계','medicine-bottle':'약병','padlock':'자물쇠'};
 function readStorage(k,def){try{return JSON.parse(localStorage.getItem(k)??localStorage.getItem(k.replace(/^curio-/,'artifact-')))??def}catch{return def}}
 function writeStorage(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
-const P=[
-{id:'transparent',shape:'rounded',color:'#26384d',frameColor:'#9ebce4',frame:false},
-{id:'minimal',shape:'rounded',color:'#26384d',frameColor:'#8aa8d3',frame:true},
-{id:'nebula',shape:'rounded',color:'#243b68',frameColor:'#a0c7ff',frame:true},
-{id:'gothic',shape:'square',color:'#231b24',frameColor:'#bb9b72',frame:true},
-{id:'parchment',shape:'square',color:'#c4a378',frameColor:'#705036',frame:true},
-{id:'arcane',shape:'circle',color:'#312745',frameColor:'#c2a7ec',frame:true},
-{id:'terminal',shape:'hex',color:'#153d42',frameColor:'#6bc4cc',frame:true},
-{id:'medallion',shape:'circle',color:'#35302a',frameColor:'#e0be76',frame:true},
-{id:'industrial',shape:'square',color:'#3c4655',frameColor:'#bbc3ca',frame:true},
-{id:'mapPin',shape:'pin',color:'#384d70',frameColor:'#ebf4ff',frame:true},
+const panelPresets = [
+  { id: 'transparent', shape: 'rounded', color: '#303946', frameColor: '#788593', frame: false },
+  { id: 'minimal', shape: 'rounded', color: '#303946', frameColor: '#788593', frame: false },
+  { id: 'horror', shape: 'rounded', color: '#4a3039', frameColor: '#976e77', frame: false },
+  { id: 'gothic', shape: 'square', color: '#524555', frameColor: '#c4a981', frame: true },
+  { id: 'industrial', shape: 'square', color: '#465259', frameColor: '#a0aeb2', frame: true },
+  { id: 'parchment', shape: 'square', color: '#cdb48e', frameColor: '#897053', frame: false },
+  { id: 'nebula', shape: 'rounded', color: '#303b60', frameColor: '#8596c2', frame: false },
+  { id: 'mapPin', shape: 'pin', color: '#375874', frameColor: '#a8c9df', frame: true },
 ];
-const defaultState=()=>({preset:'nebula',shape:'rounded',panelColor:'#243b68',frameColor:'#a0c7ff',frame:true,frameWidth:2,opacity:100,iconColor:'#eaf2ff',hue:0,saturation:100,brightness:100,stroke:3.2,scale:100,rotate:0,posX:0,posY:0,flip:false,shadow:false,shadowBlur:5,resolution:512});
+const defaultPanel = panelPresets.find(preset => preset.id === 'minimal');
+
+function panelSettings(preset) {
+  return {
+    preset: preset.id, shape: preset.shape, panelColor: preset.color,
+    frameColor: preset.frameColor, frame: preset.frame, opacity: 100,
+  };
+}
+
+const defaultState = () => ({
+  ...panelSettings(defaultPanel), frameWidth: 1, iconColor: '#f0f3ff', hue: 0, saturation: 100,
+  brightness: 100, stroke: 3.2, scale: 100, rotate: 0, posX: 0, posY: 0,
+  flip: false, shadow: false, shadowBlur: 5, resolution: 512,
+});
 let settings=defaultState(),manifest=null,variants=[],active=null,category='all',style='illustration',query='',bgMode='auto',favOnly=false,chosen=new Set(),favorites=new Set(readStorage('curio-favorites',[])),busy=false;
 let toastTimer,drawSeq=0;
 const PALETTE=['#000000','#ffffff','#eaf2ff','#e5c182','#d57c7c','#86c4b5','#91b9ff','#c8aedf'];
@@ -422,25 +433,119 @@ function updateActive() {
 function shapePath(ctx,shape){let p=new Path2D();if(shape==='circle'){p.arc(50,50,43,0,Math.PI*2)}else if(shape==='hex'){p.moveTo(50,5);p.lineTo(89,27);p.lineTo(89,73);p.lineTo(50,95);p.lineTo(11,73);p.lineTo(11,27);p.closePath()}else if(shape==='diamond'){p.moveTo(50,5);p.lineTo(95,50);p.lineTo(50,95);p.lineTo(5,50);p.closePath()}else if(shape==='pin'){p.moveTo(50,95);p.bezierCurveTo(42,85,10,61,10,42);p.bezierCurveTo(10,20,27,5,50,5);p.bezierCurveTo(73,5,90,20,90,42);p.bezierCurveTo(90,61,58,85,50,95);p.closePath()}else if(shape==='square')p.rect(6,6,88,88);else p.roundRect(6,6,88,88,13);return p}
 function shade(hex,amount){let rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));return 'rgb('+rgb.map(x=>Math.round(Math.min(255,Math.max(0,x+(amount>0?255-x:x)*amount)))).join(',')+')'}
 function seeded(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
-function lines(ctx,points){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()}
-function diamond(ctx,x,y,r){ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();ctx.fill()}
-function drawPanel(ctx,n,s){if(s.preset==='transparent')return;ctx.save();ctx.scale(n/100,n/100);let path=shapePath(ctx,s.shape),kind=s.preset;ctx.save();ctx.clip(path);ctx.globalAlpha=s.opacity/100;
-let gradient=ctx.createRadialGradient(40,25,5,50,62,70);gradient.addColorStop(0,shade(s.panelColor,kind==='parchment'?.35:.18));gradient.addColorStop(1,shade(s.panelColor,kind==='parchment'?-.20:-.38));ctx.fillStyle=kind==='minimal'?s.panelColor:gradient;ctx.fillRect(0,0,100,100);
-const rnd=seeded(83);ctx.strokeStyle=s.frameColor;ctx.fillStyle=s.frameColor;ctx.lineWidth=.6;
-if(kind==='nebula'){let glow=ctx.createRadialGradient(24,20,1,24,20,55);glow.addColorStop(0,'#a398e766');glow.addColorStop(1,'#0000');ctx.fillStyle=glow;ctx.fillRect(0,0,100,100);ctx.fillStyle=s.frameColor;for(let i=0;i<65;i++){let x=rnd()*100,y=rnd()*100,r=.15+rnd()*.55;ctx.globalAlpha=s.opacity/100*(.25+rnd()*.6);ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=s.opacity/100*.32;ctx.save();ctx.translate(50,50);ctx.rotate(-.55);ctx.beginPath();ctx.ellipse(0,0,43,17,0,0,Math.PI*2);ctx.stroke();ctx.restore()}
-if(kind==='gothic'){ctx.globalAlpha=s.opacity/100*.72;ctx.strokeRect(10,10,80,80);ctx.strokeRect(14,14,72,72);for(let [x,y,dx,dy] of [[13,13,1,1],[87,13,-1,1],[13,87,1,-1],[87,87,-1,-1]]){diamond(ctx,x,y,3.5);lines(ctx,[[x+dx*3,y],[x+dx*14,y],[x+dx*8,y+dy*5],[x,y+dy*14],[x,y+dy*3]]);ctx.beginPath();ctx.arc(x+dx*5,y+dy*5,2,0,7);ctx.stroke()}}
-if(kind==='parchment'){ctx.globalAlpha=s.opacity/100*.11;ctx.fillStyle='#4e321c';for(let i=0;i<1700;i++){let x=rnd()*100,y=rnd()*100;ctx.fillRect(x,y,.15+rnd()*.4,.15+rnd()*.5)}ctx.globalAlpha=s.opacity/100*.38;ctx.strokeStyle=s.frameColor;ctx.setLineDash([1,1.4]);ctx.strokeRect(11,11,78,78);ctx.setLineDash([])}
-if(kind==='arcane'){ctx.globalAlpha=s.opacity/100*.42;ctx.beginPath();ctx.arc(50,50,36,0,7);ctx.stroke();ctx.beginPath();ctx.arc(50,50,30,0,7);ctx.stroke();for(let a=0;a<12;a++){let angle=a*Math.PI/6;lines(ctx,[[50+Math.cos(angle)*33,50+Math.sin(angle)*33],[50+Math.cos(angle)*38,50+Math.sin(angle)*38]])}for(let offset of [0,Math.PI]){let pts=[];for(let j=0;j<4;j++)pts.push([50+30*Math.cos(offset+j*2*Math.PI/3-Math.PI/2),50+30*Math.sin(offset+j*2*Math.PI/3-Math.PI/2)]);lines(ctx,pts)}}
-if(kind==='terminal'){ctx.globalAlpha=s.opacity/100*.15;for(let y=8;y<96;y+=3){lines(ctx,[[0,y],[100,y]])}ctx.globalAlpha=s.opacity/100*.9;ctx.lineWidth=1.3;for(let [x,y,dx,dy] of [[15,15,1,1],[85,15,-1,1],[15,85,1,-1],[85,85,-1,-1]])lines(ctx,[[x+dx*14,y],[x,y],[x,y+dy*14]])}
-if(kind==='medallion'){ctx.globalAlpha=s.opacity/100*.7;for(let r of [35,38,40]){ctx.beginPath();ctx.arc(50,50,r,0,7);ctx.stroke()}for(let i=0;i<24;i++){let a=i*Math.PI/12;lines(ctx,[[50+Math.cos(a)*37,50+Math.sin(a)*37],[50+Math.cos(a)*40,50+Math.sin(a)*40]])}}
-if(kind==='industrial'){ctx.globalAlpha=s.opacity/100*.55;ctx.strokeRect(11,11,78,78);for(let [x,y] of [[14,14],[86,14],[14,86],[86,86]]){ctx.fillStyle=shade(s.panelColor,-.5);ctx.beginPath();ctx.arc(x,y,3.3,0,7);ctx.fill();ctx.stroke();lines(ctx,[[x-1.5,y],[x+1.5,y]])}ctx.globalAlpha=s.opacity/100*.10;for(let y=20;y<83;y+=4)lines(ctx,[[0,y],[100,y]])}
-if(kind==='mapPin'){ctx.globalAlpha=s.opacity/100*.6;ctx.beginPath();ctx.arc(50,41,33,0,7);ctx.stroke()}
-ctx.restore();if(s.frame){ctx.strokeStyle=s.frameColor;ctx.lineWidth=s.frameWidth;ctx.lineJoin='round';ctx.stroke(path)}ctx.restore()}
-function renderPresets(){let box=$('panelPresets');box.replaceChildren();for(let p of P){let b=button(null,'preset',() => {
-  if (settings.preset !== p.id) trackCurio('curio_preset_select', { panel_preset: p.id });
-  applyPreset(p.id);
-});b.setAttribute('aria-pressed',String(settings.preset===p.id));b.setAttribute('aria-label',tr(p.id));let c=document.createElement('canvas');c.width=100;c.height=100;let ctx=c.getContext('2d');drawPanel(ctx,100,{...defaultState(),preset:p.id,shape:p.shape,panelColor:p.color,frameColor:p.frameColor,frame:p.frame});let t=document.createElement('span');t.textContent=tr(p.id);b.append(c,t);box.append(b)}}
-function applyPreset(id){let p=P.find(x=>x.id===id);Object.assign(settings,{preset:p.id,shape:p.shape,panelColor:p.color,frameColor:p.frameColor,frame:p.frame,opacity:100});if(active&&active.style.id!=='illustration'){settings.iconColor=id==='transparent'?(active.style.id==='gothic-horror'?'#ffffff':'#000000'):id==='parchment'?'#211b12':'#f0f3ff'}renderPresets();syncControls();renderPreview()}
+function drawPanel(ctx, size, settings) {
+  const { preset, shape, panelColor, frameColor, frame, frameWidth, opacity } = settings;
+  if (preset === 'transparent') return;
+
+  ctx.save();
+  ctx.scale(size / 100, size / 100);
+  const path = shapePath(ctx, shape);
+  ctx.save();
+  ctx.clip(path);
+
+  const background = ctx.createRadialGradient(50, 43, 6, 50, 50, 61);
+  background.addColorStop(0, shade(panelColor, preset === 'parchment' ? .14 : .07));
+  background.addColorStop(.72, panelColor);
+  background.addColorStop(1, shade(panelColor, preset === 'horror' ? -.42 : -.19));
+  ctx.fillStyle = preset === 'minimal' || preset === 'mapPin' ? panelColor : background;
+  const alpha = opacity / 100;
+  ctx.globalAlpha = alpha;
+  ctx.fillRect(0, 0, 100, 100);
+
+  const random = seeded(83);
+  ctx.fillStyle = frameColor;
+  ctx.strokeStyle = frameColor;
+
+  if (preset === 'gothic' || preset === 'industrial') {
+    const gothic = preset === 'gothic';
+    ctx.globalAlpha = alpha * (gothic ? .55 : .4);
+    ctx.lineWidth = .55;
+    // Only add details near the corners to keep the center clear.
+    for (const [x, y, dx, dy] of [[12, 12, 1, 1], [88, 12, -1, 1], [12, 88, 1, -1], [88, 88, -1, -1]]) {
+      ctx.beginPath();
+      if (gothic) {
+        ctx.moveTo(x, y + dy * 7);
+        ctx.lineTo(x, y);
+        ctx.lineTo(x + dx * 7, y);
+        ctx.stroke();
+      } else {
+        ctx.arc(x, y, 1.1, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    }
+  } else if (preset === 'parchment') {
+    ctx.globalAlpha = alpha * .14;
+    for (let i = 0; i < 170; i++) {
+      const x = random() * 100;
+      const y = random() * 100;
+      ctx.fillRect(x, y, .35 + random() * .55, .28);
+    }
+  } else if (preset === 'nebula') {
+    const glow = ctx.createRadialGradient(28, 72, 2, 28, 72, 44);
+    glow.addColorStop(0, frameColor);
+    glow.addColorStop(1, frameColor + '00');
+    ctx.fillStyle = glow;
+    ctx.globalAlpha = alpha * .22;
+    ctx.fillRect(0, 0, 100, 100);
+    ctx.fillStyle = frameColor;
+    ctx.globalAlpha = alpha * .52;
+    for (let i = 0; i < 18; i++) {
+      const x = random() * 100;
+      const y = random() * 100;
+      if (Math.hypot(x - 50, y - 50) < 29) continue;
+      ctx.beginPath();
+      ctx.arc(x, y, .22 + random() * .38, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+  }
+
+  ctx.restore();
+  if (frame) {
+    ctx.strokeStyle = frameColor;
+    ctx.lineWidth = frameWidth;
+    ctx.lineJoin = 'round';
+    ctx.stroke(path);
+  }
+  ctx.restore();
+}
+
+function renderPresets() {
+  const box = $('panelPresets');
+  box.replaceChildren();
+  for (const preset of panelPresets) {
+    const label = tr(preset.id);
+    const control = button(null, 'preset', () => {
+      if (settings.preset !== preset.id) {
+        trackCurio('curio_preset_select', { panel_preset: preset.id });
+      }
+      applyPreset(preset);
+    });
+    control.setAttribute('aria-pressed', String(settings.preset === preset.id));
+    control.setAttribute('aria-label', label);
+    const thumbnail = document.createElement('canvas');
+    thumbnail.width = thumbnail.height = 100;
+    thumbnail.setAttribute('aria-hidden', 'true');
+    drawPanel(thumbnail.getContext('2d'), 100, { ...panelSettings(preset), frameWidth: 1 });
+    const caption = document.createElement('span');
+    caption.textContent = label;
+    control.append(thumbnail, caption);
+    box.append(control);
+  }
+}
+
+function applyPreset(preset) {
+  Object.assign(settings, panelSettings(preset));
+  if (active && active.style.id !== 'illustration') {
+    if (preset.id === 'transparent') {
+      settings.iconColor = active.style.id === 'gothic-horror' ? '#ffffff' : '#000000';
+    } else {
+      settings.iconColor = preset.id === 'parchment' ? '#241d18' : '#f0f3ff';
+    }
+  }
+  renderPresets();
+  syncControls();
+  renderPreview();
+}
 function paletteRender(id,colors,prop){let box=$(id);box.replaceChildren();for(let color of colors){let b=button(null,'',()=>{settings[prop]=color;syncControls();renderPreview()});b.style.setProperty('--swatch',color);b.setAttribute('aria-label',color);b.dataset.color=color;box.append(b)}}
 const fields=['iconColor','panelColor','frameColor','shape','hue','saturation','brightness','stroke','scale','rotate','posX','posY','opacity','frame','frameWidth','shadow','shadowBlur','resolution'];
 const rangeOutputs={hue:'°',saturation:'%',brightness:'%',stroke:'',scale:'%',rotate:'°',opacity:'%',frameWidth:'%',shadowBlur:'%'};
