@@ -93,7 +93,7 @@ function writeStorage(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}
 const panelPresets = [
   { id: 'transparent', shape: 'rounded', color: '#303946', frameColor: '#788593', frame: false },
   { id: 'minimal', shape: 'rounded', color: '#303946', frameColor: '#788593', frame: true },
-  { id: 'horror', shape: 'rounded', color: '#4a3039', frameColor: '#976e77', frame: true },
+  { id: 'horror', shape: 'rounded', color: '#38252a', frameColor: '#81585b', frame: true },
   { id: 'gothic', shape: 'square', color: '#524555', frameColor: '#c4a981', frame: true },
   { id: 'industrial', shape: 'square', color: '#465259', frameColor: '#a0aeb2', frame: true },
   { id: 'parchment', shape: 'square', color: '#cdb48e', frameColor: '#897053', frame: true },
