@@ -3443,6 +3443,41 @@ body.is-dark .maker-header .maker-title-icon {
   border-color: currentColor;
 }
 
+@media (width <= 900px) {
+  .app-shell > .maker-header.workbench-header .header-actions #shortcutBtn,
+  #shortcutDrawer { display: none; }
+
+  #helpHeaderActions { flex-wrap: wrap; gap: 8px; }
+
+  #helpHeaderActions .lang-choice-button[aria-pressed="true"] {
+    background: transparent;
+    box-shadow: none;
+    color: var(--blue-deep);
+  }
+
+  body.is-dark #helpHeaderActions .lang-choice-button[aria-pressed="true"] { color: #9cc8ff; }
+
+  #helpHeaderActions #themeBtn {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    background: #fff0c2;
+    color: #623700;
+  }
+
+  body.is-dark #helpHeaderActions #themeBtn {
+    background: #9cc8ff;
+    color: #112a4e;
+  }
+
+  #helpHeaderActions #themeBtn[aria-checked="false"] .maker-theme-moon,
+  #helpHeaderActions #themeBtn[aria-checked="true"] .maker-theme-sun { display: none; }
+}
+
 @media (min-width: 1181px) and (max-height: 740px) {
   .preview-panel {
     gap: 8px;

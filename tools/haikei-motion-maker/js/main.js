@@ -53,11 +53,22 @@
   };
 
   const xShareLink = document.getElementById('xShareLink');
+  const helpHeaderActions = document.getElementById('helpHeaderActions');
+  const compactHeader = window.matchMedia('(width <= 900px)');
   const workbenchHeader = window.WorkbenchHeader.init(
     document.querySelector('.maker-header'),
-    document.getElementById('helpHeaderActions'),
+    helpHeaderActions,
     xShareLink
   );
+
+  function placeCompactHeaderSettings() {
+    if (compactHeader.matches) {
+      helpHeaderActions.prepend(els.languageSwitcher, els.themeBtn);
+    }
+  }
+
+  placeCompactHeaderSettings();
+  compactHeader.addEventListener('change', () => requestAnimationFrame(placeCompactHeaderSettings));
 
   const ctx = els.previewCanvas.getContext('2d');
   const analytics = window.ToolAnalytics || null;

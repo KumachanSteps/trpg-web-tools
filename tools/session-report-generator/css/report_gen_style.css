@@ -226,6 +226,84 @@ body{min-height:100vh;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Se
 
 .manual-copy-dialog::backdrop { background: rgb(15 23 42 / .45); }
 
+.report-usage-panel {
+  --usage-surface: #fff;
+  --usage-card: #f2f7fd;
+  --usage-accent: #165487;
+  --usage-icon-bg: #e4f0fc;
+  padding: 0;
+  background: var(--usage-surface);
+}
+
+.report-usage-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 4px;
+  background: var(--usage-surface);
+}
+
+.report-usage-heading h2 { margin: 0; font-size: 1.125rem; }
+
+.report-usage-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--usage-icon-bg);
+  color: var(--usage-accent);
+}
+
+.report-usage-close:hover { background: var(--usage-icon-bg); box-shadow: inset 0 0 0 1px currentColor; }
+.report-usage-close svg { width: 21px; height: 21px; }
+.report-usage-body { padding: 0 16px 16px; }
+.report-usage-body .report-usage-intro { margin: 0 0 12px; font-size: .875rem; line-height: 1.6; }
+
+.report-usage-panel .report-usage-steps {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.report-usage-steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--usage-card);
+}
+
+.report-usage-number {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--usage-icon-bg);
+  color: var(--usage-accent);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-usage-steps strong { display: block; color: var(--text); font-size: .875rem; }
+.report-usage-steps p { margin: 2px 0 0; font-size: .8125rem; line-height: 1.55; }
+
+@media (width <= 920px) {
+  .app-shell > .maker-header.workbench-header .header-actions #shortcutBtn,
+  #shortcutPanel { display: none; }
+}
+
+@media (min-width: 921px) {
+  .report-usage-panel .report-usage-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .manual-copy-dialog h2 {
   margin: 0 0 8px;
   font-size: 1.2rem;
@@ -256,7 +334,8 @@ body{min-height:100vh;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Se
 
 .manual-copy-actions button { min-height: 44px; }
 
-.manual-copy-dialog :is(button, textarea):focus-visible {
+.manual-copy-dialog :is(button, textarea):focus-visible,
+.report-usage-close:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
@@ -323,89 +402,6 @@ body.report-page .maker-header .maker-title-icon {
 
 .tool-footer-note .report-version::before { content: none; }
 
-@media (max-width: 920px) {
-  .tool-footer-note:has(details) {
-    position: relative;
-    padding: 0;
-    text-align: start;
-    opacity: 1;
-  }
-
-  .tool-footer-note:has(details) h2 { display: none; }
-
-  .tool-footer-note details {
-    display: block;
-    border: 1px solid var(--line);
-    border-radius: 13px;
-    background: var(--report-field-bg);
-  }
-
-  .tool-footer-note summary {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding-inline: 11px 11.5em;
-    position: relative;
-    list-style: none;
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 750;
-    line-height: 1.3;
-    cursor: pointer;
-  }
-
-  .tool-footer-note summary::-webkit-details-marker { display: none; }
-
-  .tool-footer-note summary::after {
-    content: "";
-    position: absolute;
-    inset-inline-end: 13px;
-    width: 6px;
-    height: 6px;
-    border: solid var(--report-header-accent);
-    border-width: 0 1.5px 1.5px 0;
-    transform: translateY(-2px) rotate(45deg);
-  }
-
-  .tool-footer-note details[open] summary::after {
-    transform: translateY(2px) rotate(225deg);
-  }
-
-  .tool-footer-note summary:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 2px;
-    border-radius: 12px;
-  }
-
-  .tool-footer-note details p {
-    display: block;
-    margin: 0;
-    padding: 8px 11px 0;
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.65;
-  }
-
-  .tool-footer-note details p:first-of-type { border-top: 1px solid var(--line); }
-  .tool-footer-note details p:last-of-type { padding-bottom: 11px; }
-  .tool-footer-note details p+p::before { content: none; }
-
-  .tool-footer-note:has(details) .report-version {
-    position: absolute;
-    inset-block-start: 1px;
-    inset-inline-end: 28px;
-    display: flex;
-    align-items: center;
-    gap: .25em;
-    height: 44px;
-    margin: 0;
-    color: var(--muted);
-    font-size: 11px;
-    white-space: nowrap;
-    pointer-events: none;
-  }
-}
-
 @media (max-width: 760px) {
   body.report-page {
     padding-block-start: 8px;
@@ -433,6 +429,13 @@ body.report-page.is-dark {
   border-color: var(--line);
   background: #101d30;
   color: var(--text);
+}
+
+.report-page.is-dark .report-usage-panel {
+  --usage-surface: #101d30;
+  --usage-card: #18283c;
+  --usage-accent: #aad4ff;
+  --usage-icon-bg: #253f59;
 }
 
 .report-page.is-dark :is(.header-help-panel dl div, .live-peek, .live-peek-body, .font-toolbar, .font-chip, .ascii-preview-panel, .ascii-buttons button) {

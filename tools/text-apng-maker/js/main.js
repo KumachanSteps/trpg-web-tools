@@ -622,7 +622,7 @@
   // 書き出し結果やフッターの「利用ルール」から開く
   function openRules() {
     if (els.rulesDrawer.hidden) toggleDrawer(els.rulesDrawer);
-    if (!isPhone()) els.rulesDrawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!mobileHeaderQuery.matches) els.rulesDrawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ================= テーマ ================= */
@@ -2295,7 +2295,7 @@
   const drawers = [els.helpDrawer, els.rulesDrawer, els.shortcutDrawer];
 
   function syncDrawerButtons() {
-    const mobile = isPhone();
+    const mobile = mobileHeaderQuery.matches;
     const d = dict();
     const questionDrawer = mobile ? els.rulesDrawer : els.shortcutDrawer;
     const questionLabel = mobile ? d.mobileRulesTitle : d.shortcuts;
@@ -2319,7 +2319,7 @@
     closeDrawers();
     if (!open) return;
     drawer.hidden = false;
-    if (isPhone()) {
+    if (mobileHeaderQuery.matches) {
       els.mobilePanel.setAttribute('aria-labelledby', drawer.querySelector('h2').id);
       drawer.after(els.mobilePanel);
       els.mobilePanel.append(drawer, els.toastHost);
@@ -2344,7 +2344,7 @@
   }
 
   function showFirstMobileGuide() {
-    if (!isPhone()) return;
+    if (!mobileHeaderQuery.matches) return;
     try {
       if (localStorage.getItem(MOBILE_GUIDE_KEY)) return;
       localStorage.setItem(MOBILE_GUIDE_KEY, '1');
@@ -2356,7 +2356,7 @@
   }
 
   function syncFooterLayout() {
-    const mobile = isPhone();
+    const mobile = mobileHeaderQuery.matches;
     els.footerDisclosure.hidden = !mobile;
     els.footerTitle.hidden = mobile;
     if (mobile) {
@@ -2432,7 +2432,7 @@
       if (target.hasAttribute('data-copy-credit')) copyCredit();
       else openRules();
     });
-    els.shortcutBtn.addEventListener('click', () => toggleDrawer(isPhone() ? els.rulesDrawer : els.shortcutDrawer));
+    els.shortcutBtn.addEventListener('click', () => toggleDrawer(mobileHeaderQuery.matches ? els.rulesDrawer : els.shortcutDrawer));
     els.mobilePanel.addEventListener('cancel', event => {
       event.preventDefault();
       closeDrawers();
@@ -2508,6 +2508,7 @@
    * - 設定パネル：プレビューの上に重なる、下から引き出すシート。peek（帯だけ）・half（プレビューと再生ボタンの下まで）・full の3段階
    * - 書き出し：プレビューの下（ページを下へスクロールした先）。シートの帯の「書き出し ↓」からも移動できる */
 
+  const mobileHeaderQuery = window.matchMedia('(max-width: 900px)');
   const phoneQuery = window.matchMedia('(max-width: 760px)');
   // 小さいスマートフォン（幅 430px 以下）：選択肢・見出しの文言を短くする（applyLanguage と設定パネルの画像サイズ）
   const compactQuery = window.matchMedia('(max-width: 430px)');
@@ -2727,9 +2728,6 @@
     els.controlPanel.addEventListener('focusout', () => setTimeout(measureSheet, 320));
     if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(els.header);
     const onChange = () => {
-      closeDrawers();
-      syncDrawerButtons();
-      syncFooterLayout();
       if (isPhone()) {
         setSheet(sheet.state);
       } else {
@@ -2781,6 +2779,12 @@
   syncTabs();
   applyLanguage();
   bindPhoneLayout();
+  mobileHeaderQuery.addEventListener('change', () => {
+    closeDrawers();
+    syncDrawerButtons();
+    syncFooterLayout();
+    layoutStage();
+  });
   syncFooterLayout();
   layoutStage();
   prepare();

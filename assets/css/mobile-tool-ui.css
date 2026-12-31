@@ -1,0 +1,116 @@
+[data-mobile-tool-layout] .app-shell > .maker-header.workbench-header .header-actions #shortcutBtn,
+[data-mobile-tool-layout] #shortcutDrawer,
+[data-mobile-tool-layout] #shortcutPanel,
+.mobile-tool-footer,
+.mobile-tool-rules-button[hidden],
+[data-mobile-version-only] { display: none; }
+
+.mobile-tool-rules-button {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: clamp(31px, 5vw, 36px);
+  height: clamp(31px, 5vw, 36px);
+  padding: 0;
+  border: 1px solid var(--workbench-edge);
+  border-radius: 50%;
+  background: var(--workbench-control);
+  color: var(--workbench-ink);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.mobile-tool-dialog {
+  width: min(540px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #8196ad;
+  border-radius: 18px;
+  background: #fff;
+  color: #182941;
+}
+
+.is-dark .mobile-tool-dialog { background: #101d30; color: #edf5ff; border-color: #617793; }
+.mobile-tool-dialog::backdrop { background: rgb(15 23 42 / .48); }
+
+.mobile-tool-dialog-content > :is(.drawer, .report-usage-panel) {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.mobile-tool-dialog .report-usage-heading { position: sticky; top: 0; z-index: 1; }
+.mobile-tool-dialog-content > .drawer > h2 { padding-inline-end: 44px; }
+.mobile-tool-simple-rules { position: relative; padding: 18px 20px; }
+.mobile-tool-simple-rules h2 { margin: 0 44px 12px 0; font-size: 1.125rem; }
+.mobile-tool-simple-rules p { margin: 0; font-size: .875rem; line-height: 1.65; }
+
+[data-mobile-tool-layout] footer[data-mobile-tool-footer]:has(.mobile-tool-footer) {
+  padding: 0;
+  text-align: start;
+  opacity: 1;
+}
+[data-mobile-tool-layout] footer[data-mobile-tool-footer] > :is(h2, [data-footer-stamp]) { display: none; }
+[data-mobile-tool-layout] footer[data-mobile-tool-footer] .mobile-tool-footer { display: block; }
+[data-mobile-tool-layout] footer[data-mobile-tool-footer] .notice-desktop { display: none; }
+[data-mobile-tool-layout] footer[data-mobile-tool-footer] .notice-mobile { display: block; }
+
+footer[data-mobile-tool-footer] :is(.mobile-tool-footer, .notice-mobile) > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 12px;
+  list-style: none;
+  font-size: .75rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+footer[data-mobile-tool-footer] :is(.mobile-tool-footer, .notice-mobile) summary::-webkit-details-marker { display: none; }
+footer[data-mobile-tool-footer] :is(.mobile-tool-footer, .notice-mobile) > summary::after {
+  position: static;
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+footer[data-mobile-tool-footer] :is(.mobile-tool-footer, .notice-mobile)[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.mobile-tool-footer-meta {
+  margin-inline-start: auto;
+  font-size: .6875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.mobile-tool-footer { border: 1px solid var(--line); border-radius: 13px; background: var(--panel, var(--report-field-bg)); }
+.legal-footer .mobile-tool-footer { border: 0; background: transparent; }
+.mobile-tool-footer-body { padding: 8px 12px 12px; border-top: 1px solid var(--line); }
+footer .mobile-tool-footer-body > p { display: block; margin: 3px 0; font-size: .75rem; line-height: 1.65; }
+footer .mobile-tool-footer-body > p::before { content: none !important; }
+
+[data-mobile-tool-layout] .maker-help-version { display: none; }
+.mobile-tool-simple-rules .drawer-close {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #e4f0fc;
+  color: #165487;
+  font-size: 1.25rem;
+}
+.is-dark .mobile-tool-simple-rules .drawer-close { background: #253f59; color: #aad4ff; }

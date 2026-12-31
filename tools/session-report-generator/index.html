@@ -8,12 +8,13 @@
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="preload" as="image" href="../../assets/img/observatory-dawn.png" />
   <link rel="preload" as="image" href="../../assets/img/observatory-deep-space.png" />
-  <link rel="stylesheet" href="css/report_gen_style.css?v=t07-mobile-footer" />
+  <link rel="stylesheet" href="css/report_gen_style.css?v=mobile-tool-ui" />
   <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-20" />
   <link rel="stylesheet" href="../../assets/css/tool-controls.css?v=20261217-t05-19" />
   <script async src="../../assets/js/analytics.js"></script>
+  <link rel="stylesheet" href="../../assets/css/mobile-tool-ui.css?v=1" />
 </head>
-<body class="maker-page report-page">
+<body data-mobile-tool-width="920" data-mobile-tool-help="usagePanel" class="maker-page report-page">
   <div class="app-shell report-header-shell">
     <header class="app-header maker-header workbench-header">
       <div class="title-block">
@@ -64,14 +65,34 @@
       </div>
     </header>
     <div class="header-help-panels" aria-live="polite">
-      <section id="usagePanel" class="header-help-panel" hidden>
-        <h2 data-i18n="usage.title">使い方</h2>
-        <ol>
-          <li data-i18n="usage.step1">① 入力：テンプレートを選び、システム、シナリオ名、KP / GM / DL、PC / PL、ENDなどを入力します。</li>
-          <li data-i18n="usage.step2">② 仕上げ：プレビューで文字スタイルや装飾を選び、本文を直接編集します。</li>
-          <li data-i18n="usage.step3">③ 投稿：「コピー」または「𝕏 に投稿」から投稿画面を開きます。</li>
-          <li data-i18n="usage.step4">スマートフォンでは下部のバーで「① 入力」「② 仕上げ」を切り替えます。入力中も上部のライブプレビューで仕上がりを確認できます。</li>
-        </ol>
+      <section id="usagePanel" class="header-help-panel report-usage-panel" hidden>
+        <div class="report-usage-heading">
+          <h2 id="usageTitle" data-i18n="usage.title">使い方</h2>
+          <button id="reportUsageClose" class="report-usage-close" type="button" aria-label="閉じる" data-i18n-aria-label="copy.close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <div class="report-usage-body">
+          <p class="report-usage-intro" data-i18n="usage.intro">セッション後の卓報告を、読みやすく投稿しやすい形に整えるツールです。</p>
+          <ol class="report-usage-steps" role="list">
+            <li>
+              <span class="report-usage-number" aria-hidden="true">1</span>
+              <div><strong data-i18n="usage.step1Title">テンプレートを選ぶ</strong><p data-i18n="usage.step1">「テンプレート（囲み装飾）」から、見出しや区切り線の好みに合う書式を選びます。</p></div>
+            </li>
+            <li>
+              <span class="report-usage-number" aria-hidden="true">2</span>
+              <div><strong data-i18n="usage.step2Title">卓の情報を入力する</strong><p data-i18n="usage.step2">シナリオ名、GM・KP、PC・PL、結果や感想を入力します。スマホでは上部のライブプレビューで、入力しながら仕上がりを確認できます。</p></div>
+            </li>
+            <li>
+              <span class="report-usage-number" aria-hidden="true">3</span>
+              <div><strong data-i18n="usage.step3Title">プレビューで仕上げる</strong><p data-i18n="usage.step3">スマホでは下部の「② 仕上げ」へ。文字スタイルや装飾を選び、本文も直接編集できます。</p></div>
+            </li>
+            <li>
+              <span class="report-usage-number" aria-hidden="true">4</span>
+              <div><strong data-i18n="usage.step4Title">コピー・投稿する</strong><p data-i18n="usage.step4">「コピー」で完成した本文をコピーできます。Xで投稿する場合は「𝕏 投稿」で投稿画面を開きます。</p></div>
+            </li>
+          </ol>
+        </div>
       </section>
       <section id="shortcutPanel" class="header-help-panel" hidden>
         <h2 data-i18n="shortcuts.title">ショートカット</h2>
@@ -278,7 +299,7 @@
     </section>
   </main>
 
-  <footer class="tool-footer-note" id="reportFooter">
+  <footer data-mobile-tool-footer class="tool-footer-note" id="reportFooter">
     <h2 data-i18n="footer.title">利用上の注意</h2>
     <p data-i18n="footer.body1">
       本ツールは、開発者 @KumachanSteps による個人制作の非公式TRPG支援ツールです。
@@ -288,13 +309,8 @@
       不具合報告や要望は、Xの @KumachanSteps 宛のDMにてお送りください。
       ただし、すべての報告や要望に返信・対応できるとは限りません。
     </p>
-    <p class="report-version">v1.77 · <time datetime="2026-12-29">2026.12.29</time></p>
+    <p class="report-version" data-footer-stamp>v1.77 · <time datetime="2026-12-29">2026.12.29</time></p>
   </footer>
-  <template id="reportFooterDisclosure">
-    <details>
-      <summary><span data-i18n="footer.title">利用上の注意</span></summary>
-    </details>
-  </template>
 
   <nav id="mobileFlowBar" class="mobile-flow-bar" aria-label="作成の流れ" data-i18n-aria-label="mobile.flow">
     <button type="button" class="flow-tab" data-mode="input" aria-pressed="true"><span class="flow-step">①</span><span data-i18n="mobile.tabInput">入力</span></button>
@@ -313,11 +329,12 @@
     </form>
   </dialog>
 
-  <script src="js/i18l.js?v=t07-participant-03"></script>
+  <script src="js/i18l.js?v=usage-guide-cards"></script>
   <script src="js/language.js?v=1.76"></script>
   <script src="js/perser.js?v=1.76"></script>
   <script src="js/template.js?v=t07-participant-01"></script>
   <script src="../../assets/js/tool-header.js?v=t07-header-02"></script>
-  <script src="js/main.js?v=t07-mobile-footer"></script>
+  <script src="../../assets/js/mobile-tool-ui.js?v=1"></script>
+  <script src="js/main.js?v=mobile-tool-ui"></script>
 </body>
 </html>

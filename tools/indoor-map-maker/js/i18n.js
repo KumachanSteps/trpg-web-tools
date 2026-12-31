@@ -9,7 +9,8 @@
     },
     eyebrow: 'TRPG WEBツール観測所',
     title: 'TRPG室内図メーカー',
-    lead: '探索シーンで使う室内の見取り図を作成します。テンプレートから始めて、部屋・ドア・窓・家具を置き、PL用とGM用の画像を書き出せます。',
+    headerLead: ['テンプレートから室内の見取り図を作成。', '部屋や家具を置き、PL用・GM用に書き出せます。'],
+    themeLabel: 'ナイトモード',
     portal: '←TRPG WEBツール観測所',
     share: 'X / Twitterで共有',
     shareText: 'TRPG室内図メーカー｜TRPG WEBツール観測所 で見取り図を作成しました',
@@ -45,20 +46,11 @@
     themeDark: 'ナイトモード（クリックでライトモード）',
     close: '閉じる',
     helpItems: [
-      '1. 「テンプレート」から間取りを選ぶか、「新規」で白紙から始めます。',
-      '2. 左の「部屋」から種類を選んでキャンバスをドラッグすると部屋ができます。隣り合う部屋の間には内壁、外側には外壁が自動でつきます。',
-      '3. 「ドア・窓」を選んで壁に近づけると吸い付きます。クリックで設置。ドアはカーソルのある側に開きます。',
-      '4. 「家具・小物」はクリックで選んでから置くか、キャンバスへドラッグします。壁の近くでは背中を壁に向けてぴったり付きます。',
-      '5. 選んだものは右のパネルで名前・大きさ・向き・色を変えられます。部屋を動かすと中の家具やドアも一緒に動きます（Altキーを押しながらで部屋だけ）。',
-      '6. 「GM専用」にした家具・隠し扉は、PL表示と PL用の書き出しには出ません。GM専用の部屋は壁の枠だけが見え、中は灰色で伏せられます（中の家具なども隠れます）。選んだときに出る目のボタンで切り替えられます。部屋ごとにPL向けの別名もつけられます。',
-      '7. 「隠し手がかり」にした家具・文字（虫めがねの印）は、キャンバス右上の「隠し手がかり ON/OFF」で表示を切り替えられます。GM/PL表示とは別なので、PLに部屋の中は見せつつ、手がかりだけ伏せておけます。テンプレートは「隠し手がかり入りで読み込む」で、手がかりを置いた版になります。',
-      '8. 「画像を書き出す」でPNGを保存します。1マス = 0.5m。ココフォリアなどのマップ画像にそのまま使えます。',
-      '9. コマを置いて動かすときは、何も選んでいない状態の右パネル（マップ設定）で「コマ用の方眼を表示」をオンにし、方眼の大きさを選びます。書き出した画像にも方眼が入ります。'
-    ],
-    helpNotes: [
-      '作業内容はこのブラウザに自動で保存されます。別の端末で続きを作るときは「保存」でファイル（.trpgmap.json）に書き出し、「開く」で読み込んでください。',
-      'テンプレートの部屋名は、読み込んだときの言語で入ります。',
-      '作成した見取り図は無料で使えます。個人利用の範囲を超えるとき（配信・頒布・販売など）はクレジットの記載をお願いします。詳しくはヘッダーの「利用ルール」をご覧ください。'
+      '1. 「テンプレート」で間取りを選ぶか、「新規」で白紙から始めます。',
+      '2. 「部屋」を選んでキャンバスに描き、間取りを作ります。',
+      '3. ドア・窓・家具を配置し、選択したものの名前や大きさを調整します。',
+      '4. 「PL表示」に切り替え、GM専用の部屋や隠し手がかりの見え方を確認します。',
+      '5. 「保存」で編集用ファイルを残し、「画像を書き出す」でPL用・GM用のPNGを作ります。'
     ],
     shortcutRows: [
       ['V', '選択ツール'],
@@ -301,7 +293,8 @@
     },
     eyebrow: 'TRPG Web Tool Observatory',
     title: 'TRPG Indoor Map Maker',
-    lead: 'Make indoor floor plans for investigation scenes. Start from a template, place rooms, doors, windows and furniture, and export separate images for players and the GM.',
+    headerLead: ['Build indoor maps from a template.', 'Place rooms and furniture, then export PL and GM maps.'],
+    themeLabel: 'Night mode',
     portal: '← TRPG Web Tool Observatory',
     share: 'Share on X / Twitter',
     shareText: 'I made a floor plan with TRPG Indoor Map Maker | TRPG Web Tool Observatory',
@@ -336,20 +329,11 @@
     themeDark: 'Night mode (click for light mode)',
     close: 'Close',
     helpItems: [
-      '1. Pick a layout from Templates, or press New to start from a blank map.',
-      '2. Choose a room type on the left and drag on the canvas. Shared walls become interior walls and outer edges become exterior walls automatically.',
-      '3. Pick a door or window and move it near a wall: it snaps into place. Click to place it. Doors swing toward the side your cursor is on.',
-      '4. Click a furniture piece and then click the map, or drag it onto the canvas. Near a wall it turns its back to the wall and sits flush.',
-      '5. Edit the name, size, direction and color of the selection in the right panel. Moving a room also moves the furniture and doors inside it (hold Alt to move the room alone).',
-      '6. Furniture and secret doors marked GM only are hidden in Player view and in player exports. A GM-only room shows only its walls, with the inside grayed out and its contents hidden. Toggle it with the eye button that appears when you select something. Rooms can also have a separate player-facing name.',
-      '7. Furniture and text marked as a hidden clue (magnifier mark) can be shown or hidden with the Hidden clues ON/OFF button at the top right of the canvas. It works separately from the GM/Player view, so players can see inside a room while the clues stay hidden. Turn on "Load with hidden clues" in Templates to get a version with clues placed.',
-      '8. Export saves a PNG. One cell is 0.5 m, so the image works directly as a map in VTTs such as CCFOLIA.',
-      '9. To place and move tokens, turn on "Show token grid" in Map settings (the right panel when nothing is selected) and pick a grid square size. The grid is also drawn on exported images.'
-    ],
-    helpNotes: [
-      'Your work is saved automatically in this browser. To continue on another device, use Save to download a .trpgmap.json file and Open to load it.',
-      'Template room names use the language that was active when you loaded the template.',
-      'Maps you make are free to use. If your use goes beyond personal use (streams, distribution, sales), please include the credit. See Usage rules in the header for details.'
+      '1. Choose a layout in Templates, or select New to start with a blank map.',
+      '2. Select a room type and draw it on the canvas to build the layout.',
+      '3. Place doors, windows, and furniture. Select an item to rename or resize it.',
+      '4. Switch to Player view to check how GM-only rooms and hidden clues appear.',
+      '5. Save an editable project file, or use Export to create player or GM PNGs.'
     ],
     shortcutRows: [
       ['V', 'Select tool'],
@@ -592,7 +576,8 @@
     },
     eyebrow: 'TRPG WEB 툴 관측소',
     title: 'TRPG 실내 지도 메이커',
-    lead: '탐색 장면에서 쓸 실내 평면도를 만듭니다. 템플릿에서 시작해 방·문·창문·가구를 배치하고, PL용과 GM용 이미지를 따로 내보낼 수 있습니다.',
+    headerLead: ['템플릿으로 실내 지도를 만듭니다.', '방과 가구를 놓고 PL용·GM용으로 내보냅니다.'],
+    themeLabel: '나이트 모드',
     portal: '←TRPG WEB 툴 관측소',
     share: 'X / Twitter로 공유',
     shareText: 'TRPG 실내 지도 메이커｜TRPG WEB 툴 관측소 로 평면도를 만들었습니다',
@@ -627,20 +612,11 @@
     themeDark: '나이트 모드 (클릭하면 라이트 모드)',
     close: '닫기',
     helpItems: [
-      '1. 「템플릿」에서 구조를 고르거나 「새로 만들기」로 빈 지도에서 시작합니다.',
-      '2. 왼쪽 「방」에서 종류를 고르고 캔버스를 드래그하면 방이 생깁니다. 맞닿은 방 사이에는 내벽, 바깥쪽에는 외벽이 자동으로 생깁니다.',
-      '3. 「문·창문」을 고르고 벽에 가까이 가져가면 달라붙습니다. 클릭하면 설치됩니다. 문은 커서가 있는 쪽으로 열립니다.',
-      '4. 「가구·소품」은 클릭해서 고른 뒤 배치하거나 캔버스로 드래그합니다. 벽 근처에서는 등을 벽에 대고 딱 붙습니다.',
-      '5. 선택한 것은 오른쪽 패널에서 이름·크기·방향·색을 바꿀 수 있습니다. 방을 옮기면 안의 가구와 문도 함께 움직입니다(Alt를 누르면 방만).',
-      '6. 「GM 전용」으로 한 가구·비밀문은 PL 보기와 PL용 이미지에 나오지 않습니다. GM 전용 방은 벽 테두리만 보이고 안은 회색으로 가려집니다(안의 가구 등도 숨겨집니다). 선택하면 나오는 눈 버튼으로 바꿀 수 있습니다. 방마다 PL에게 보일 이름을 따로 붙일 수도 있습니다.',
-      '7. 「숨은 단서」로 지정한 가구·문자(돋보기 표시)는 캔버스 오른쪽 위의 「숨은 단서 ON/OFF」로 표시를 바꿀 수 있습니다. GM/PL 보기와 별개라서, PL에게 방 안은 보여 주면서 단서만 감춰 둘 수 있습니다. 템플릿은 「숨은 단서 포함으로 불러오기」를 켜면 단서를 배치한 버전이 됩니다.',
-      '8. 「이미지 내보내기」로 PNG를 저장합니다. 1칸 = 0.5m. 코코포리아 등의 맵 이미지로 바로 쓸 수 있습니다.',
-      '9. 말을 놓고 움직일 때는, 아무것도 선택하지 않은 상태의 오른쪽 패널(맵 설정)에서 「말 이동용 격자 표시」를 켜고 격자 크기를 고르세요. 내보낸 이미지에도 격자가 들어갑니다.'
-    ],
-    helpNotes: [
-      '작업 내용은 이 브라우저에 자동 저장됩니다. 다른 기기에서 이어서 만들 때는 「저장」으로 파일(.trpgmap.json)을 내려받고 「열기」로 불러오세요.',
-      '템플릿의 방 이름은 불러올 때의 언어로 들어갑니다.',
-      '만든 평면도는 무료로 쓸 수 있습니다. 개인 이용의 범위를 넘을 때(방송·배포·판매 등)는 크레디트를 기재해 주세요. 자세한 내용은 헤더의 「이용 규칙」을 확인해 주세요.'
+      '1. 「템플릿」에서 평면도를 고르거나 「새로 만들기」로 빈 지도에서 시작합니다.',
+      '2. 「방」에서 종류를 선택하고 캔버스에 그려 평면도를 만듭니다.',
+      '3. 문·창문·가구를 배치하고, 선택한 항목의 이름이나 크기를 조정합니다.',
+      '4. 「PL 보기」로 전환해 GM 전용 방과 숨겨진 단서가 어떻게 보이는지 확인합니다.',
+      '5. 「저장」으로 편집 파일을 남기고, 이미지 내보내기로 PL용·GM용 PNG를 만듭니다.'
     ],
     shortcutRows: [
       ['V', '선택 도구'],

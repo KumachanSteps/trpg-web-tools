@@ -6,6 +6,11 @@
 
   const M = window.IMM;
   const I18N = window.IMM_I18N;
+  const workbenchHeader = window.WorkbenchHeader.init(
+    document.querySelector('.workbench-header'),
+    document.getElementById('helpHeaderActions'),
+    document.getElementById('mapHeaderSecondary')
+  );
 
   const VERSION = 'v1.15';
   const STORAGE_KEY = 'indoorMapMaker.v1';
@@ -93,7 +98,6 @@
     helpDrawer: $('helpDrawer'),
     shortcutDrawer: $('shortcutDrawer'),
     helpList: $('helpList'),
-    helpNotes: $('helpNotes'),
     shortcutGrid: $('shortcutGrid'),
     libTabs: $('libTabs'),
     libBody: $('libBody'),
@@ -224,8 +228,6 @@
     });
     els.helpList.innerHTML = '';
     d.helpItems.forEach(text => els.helpList.appendChild(h('p', null, text)));
-    els.helpNotes.innerHTML = '';
-    d.helpNotes.forEach(text => els.helpNotes.appendChild(h('p', null, text)));
     renderRules(d.rules);
     els.shortcutGrid.innerHTML = '';
     d.shortcutRows.forEach(([keys, text]) => {
@@ -248,6 +250,7 @@
     });
     const url = location.protocol.startsWith('http') ? location.href.split('#')[0] : PUBLIC_URL;
     els.shareLink.href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(`${d.shareText} ${url}`)}`;
+    workbenchHeader.setLead(d.headerLead);
     syncThemeButton();
     renderLibrary();
     renderProps(true);
@@ -318,12 +321,9 @@
 
   function syncThemeButton() {
     const dark = els.body.classList.contains('is-dark');
-    const thumb = els.themeBtn.querySelector('.theme-toggle-thumb');
-    if (thumb) thumb.textContent = dark ? '☾' : '☀️';
-    const label = dark ? t('themeDark') : t('themeLight');
-    els.themeBtn.setAttribute('aria-label', label);
-    els.themeBtn.title = label;
-    els.themeBtn.setAttribute('aria-pressed', String(dark));
+    els.themeBtn.setAttribute('aria-label', t('themeLabel'));
+    els.themeBtn.title = dark ? t('themeDark') : t('themeLight');
+    els.themeBtn.setAttribute('aria-checked', String(dark));
   }
 
   function initTheme() {
@@ -3267,7 +3267,14 @@
     }));
     els.helpBtn.addEventListener('click', () => toggleDrawer(els.helpDrawer));
     els.shortcutBtn.addEventListener('click', () => toggleDrawer(els.shortcutDrawer));
-    els.rulesBtn.addEventListener('click', () => toggleDrawer(els.rulesDrawer));
+    els.rulesBtn.addEventListener('click', () => {
+      const fromHelp = els.helpDrawer.contains(els.rulesBtn);
+      toggleDrawer(els.rulesDrawer);
+      if (fromHelp && !els.rulesDrawer.hidden) {
+        els.rulesDrawer.scrollIntoView({ block: 'start' });
+        els.rulesDrawer.querySelector('[data-close-drawer]').focus({ preventScroll: true });
+      }
+    });
     // フッター・書き出しの「利用ルール」「クレジットをコピー」
     document.addEventListener('click', event => {
       const target = event.target.closest('[data-open-rules], [data-copy-credit]');

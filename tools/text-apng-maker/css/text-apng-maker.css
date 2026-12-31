@@ -1619,26 +1619,7 @@ body.is-exporting .settings-body { pointer-events: none; opacity: 0.7; }
   h1 { font-size: 1.4rem; }
 }
 
-/* ---------- スマートフォン：ヘッダーをたたみ、設定は下から引き出すシート、プレビューは背景に ---------- */
-
-@media (max-width: 760px) {
-  .maker-shell {
-    gap: 10px;
-    padding: 8px max(8px, env(safe-area-inset-right)) calc(var(--sheet-peek, 64px) + 16px) max(8px, env(safe-area-inset-left));
-  }
-
-  .maker-header {
-    position: sticky;
-    top: 6px;
-  }
-
-  body.is-header-compact .app-shell > .maker-header.workbench-header {
-    padding-block: 2px;
-  }
-
-  /* 入力欄は16px以上に（iOS は16px未満の入力欄にフォーカスすると画面を拡大するため） */
-  :is(.text-input, .select-input, .number-input), .number-box .number-input, .compact-field :is(.select-input, .number-input, .text-input) { font-size: 16px; }
-
+@media (max-width: 900px) {
   .maker-page .maker-help-actions { display: none; }
 
   html:has(.maker-dialog[open]) { overflow: hidden; }
@@ -1710,6 +1691,27 @@ body.is-exporting .settings-body { pointer-events: none; opacity: 0.7; }
     padding: 8px 11px 11px;
     border-top: 1px solid var(--line);
   }
+}
+
+/* ---------- スマートフォン：ヘッダーをたたみ、設定は下から引き出すシート、プレビューは背景に ---------- */
+
+@media (max-width: 760px) {
+  .maker-shell {
+    gap: 10px;
+    padding: 8px max(8px, env(safe-area-inset-right)) calc(var(--sheet-peek, 64px) + 16px) max(8px, env(safe-area-inset-left));
+  }
+
+  .maker-header {
+    position: sticky;
+    top: 6px;
+  }
+
+  body.is-header-compact .app-shell > .maker-header.workbench-header {
+    padding-block: 2px;
+  }
+
+  /* 入力欄は16px以上に（iOS は16px未満の入力欄にフォーカスすると画面を拡大するため） */
+  :is(.text-input, .select-input, .number-input), .number-box .number-input, .compact-field :is(.select-input, .number-input, .text-input) { font-size: 16px; }
 
   /* プレビュー（背景）：見出しは省き、背景の切り替えは1行に */
   .workspace { display: block; }

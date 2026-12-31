@@ -8,11 +8,12 @@
   <title>背景モーションメーカー｜TRPG WEBツール観測所</title>
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
-  <link rel="stylesheet" href="./css/motion-maker-style.css?v=t06-image-info-01" />
+  <link rel="stylesheet" href="./css/motion-maker-style.css?v=compact-help-01" />
   <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261230-maker-tooltip" />
   <link rel="stylesheet" href="../../assets/css/tool-controls.css?v=20261217-t05-19" />
+  <link rel="stylesheet" href="../../assets/css/mobile-tool-ui.css?v=1" />
 </head>
-<body class="maker-page">
+<body data-mobile-tool-width="900" data-mobile-tool-help="helpDrawer" class="maker-page">
   <div class="app-shell">
     <header class="app-header maker-header workbench-header maker-header-hover">
       <div class="title-block">
@@ -68,7 +69,7 @@
         <p>4. 通常は24FPS出力がおすすめです。より滑らかさが欲しい場合は30FPSや60FPSを試してください。</p>
       </div>
       <div id="helpHeaderActions" class="maker-help-actions">
-        <small>v1.10 / 2026.12.10</small>
+        <small class="maker-help-version">v1.10 / 2026.12.10</small>
       </div>
     </section>
 
@@ -284,14 +285,14 @@
 
     <div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
 
-    <footer class="legal-footer">
+    <footer data-mobile-tool-footer class="legal-footer">
       <div class="notice-desktop">
         <h2>利用上の注意</h2>
         <p>本ツールは、開発者 <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> による個人制作の非公式TRPG支援ツールです。 各TRPGシステム、シナリオ、外部サービスの利用規約・権利表記については、利用者自身でご確認ください。</p>
         <p>不具合報告や要望は、Xの <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> 宛のDMにてお送りください。 ただし、すべての報告や要望に返信・対応できるとは限りません。</p>
       </div>
       <details class="notice-mobile">
-        <summary id="mobileNoticeTitle">利用上の注意</summary>
+        <summary><span id="mobileNoticeTitle">利用上の注意</span><span class="mobile-tool-footer-meta">v1.10 · <time datetime="2026-12-10">2026.12.10</time></span></summary>
         <div class="notice-mobile-body">
           <p>個人制作の非公式TRPGツールです。各システム・シナリオ・外部サービスの規約と権利表記をご確認ください。</p>
           <p>不具合・要望はXの <a href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> へDMで。返信・対応はお約束できません。</p>
@@ -305,8 +306,9 @@
   <script src="./js/analytics.js"></script>
   <script src="../../assets/js/tool-header.js?v=20261230-maker-tooltip"></script>
   <script src="./js/i18n-zh.js?v=t06-image-info-01"></script>
-  <script src="./js/main.js?v=t06-image-info-01"></script>
+  <script src="./js/main.js?v=compact-help-01"></script>
   <script src="./js/shortcut.js?v=20261217-t05-13"></script>
   <script src="./js/script.js"></script>
+  <script src="../../assets/js/mobile-tool-ui.js?v=1"></script>
 </body>
 </html>

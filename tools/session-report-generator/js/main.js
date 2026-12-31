@@ -6,6 +6,7 @@
   const REPORT_PENDING_IMPORT_KEY = 'trpgWebTools.sessionReportGenerator.pendingImport';
   const THEME_STORAGE_KEY = 'sessionReportGeneratorTheme';
   const LIVE_PEEK_COLLAPSED_KEY = 'trpgWebTools.sessionReportGenerator.livePeekCollapsed';
+  const REPORT_VISITED_KEY = 'trpgWebTools.sessionReportGenerator.visited';
   const mobileQuery = window.matchMedia('(max-width: 920px)');
   const isMobileLayout = () => mobileQuery.matches;
   const DEFAULT_REPORT_STYLE = 'line-sandwich';
@@ -1074,13 +1075,33 @@
     });
   }
 
+  function shouldShowFirstVisitGuide() {
+    try {
+      const storage = window.localStorage;
+      if (storage.getItem(REPORT_VISITED_KEY) !== null) return false;
+      const alreadyVisited = [
+        THEME_STORAGE_KEY,
+        LIVE_PEEK_COLLAPSED_KEY,
+        REPORT_PENDING_IMPORT_KEY,
+        'sessionReportGeneratorLanguage'
+      ].some(key => storage.getItem(key) !== null);
+      storage.setItem(REPORT_VISITED_KEY, '1');
+      return isMobileLayout() && !alreadyVisited;
+    } catch {
+      // The visit cannot be remembered reliably when site storage is unavailable.
+      return false;
+    }
+  }
+
   function bindHeaderHelpEvents() {
     const usageButton = $('helpBtn');
     const shortcutButton = $('shortcutBtn');
 
-    if (usageButton) {
-      usageButton.addEventListener('click', () => toggleHeaderPanel('usagePanel', 'helpBtn'));
-    }
+    usageButton.addEventListener('click', () => toggleHeaderPanel('usagePanel', 'helpBtn'));
+    $('reportUsageClose').addEventListener('click', () => {
+      closeHeaderPanels();
+      usageButton.focus({ preventScroll: true });
+    });
 
     if (shortcutButton) {
       shortcutButton.addEventListener('click', () => toggleHeaderPanel('shortcutPanel', 'shortcutBtn'));
@@ -1094,7 +1115,7 @@
       }
 
       // ?（テキスト欄以外で）: ショートカットパネルの開閉
-      if (event.key === '?' && !event.metaKey && !event.ctrlKey && !event.altKey && !isTypingTarget(event.target)) {
+      if (!isMobileLayout() && event.key === '?' && !event.metaKey && !event.ctrlKey && !event.altKey && !isTypingTarget(event.target)) {
         event.preventDefault();
         toggleHeaderPanel('shortcutPanel', 'shortcutBtn');
         return;
@@ -1364,29 +1385,8 @@
     });
   }
 
-  function bindFooterNotice() {
-    const footer = $('reportFooter');
-    const version = footer.querySelector('.report-version');
-    const paragraphs = [...footer.querySelectorAll('p[data-i18n]')];
-    const notice = $('reportFooterDisclosure').content.firstElementChild.cloneNode(true);
-    const compact = window.matchMedia('(max-width: 920px)');
-    const update = () => {
-      if (compact.matches) {
-        notice.querySelector('span').textContent = t('footer.title');
-        notice.open = false;
-        notice.append(...paragraphs);
-        version.before(notice);
-      } else if (notice.isConnected) {
-        for (const paragraph of paragraphs) version.before(paragraph, ' ');
-        notice.remove();
-      }
-    };
-    update();
-    compact.addEventListener('change', update);
-  }
-
   function init() {
-    bindFooterNotice();
+    const showFirstVisitGuide = shouldShowFirstVisitGuide();
     updateParticipantHeadingLabel();
     bindWorkbenchHeader();
     populateReportStyles();
@@ -1401,6 +1401,7 @@
     bindEvents();
     bindMobileFlow();
     renderPreview();
+    if (showFirstVisitGuide) window.MobileToolUi.openHelp();
     handlePendingReportImport();
     document.addEventListener('languagechange', () => {
       updateParticipantHeadingLabel();
