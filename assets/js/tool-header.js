@@ -1,6 +1,73 @@
 (() => {
   'use strict';
 
+  function bindMakerTooltips(header) {
+    const languageNames = { ja: '日本語', en: 'English', ko: '한국어', zh: '简体中文' };
+    const controls = [...header.querySelectorAll('.header-actions a, .header-actions button')];
+    const titles = new WeakMap();
+    const tooltip = document.createElement('span');
+    tooltip.className = 'maker-header-tooltip';
+    tooltip.setAttribute('aria-hidden', 'true');
+    tooltip.hidden = true;
+    header.appendChild(tooltip);
+    let active = null;
+
+    function rememberTitle(control) {
+      const title = control.getAttribute('title');
+      if (title === null) return;
+      titles.set(control, title);
+      control.removeAttribute('title');
+    }
+
+    function showTooltip(control) {
+      const label = languageNames[control.dataset.langChoice] || titles.get(control) ||
+        control.getAttribute('aria-label') || control.textContent.trim();
+      if (!label) return;
+      active = control;
+      tooltip.textContent = label;
+      tooltip.hidden = false;
+      const { left, width, bottom } = control.getBoundingClientRect();
+      const tooltipWidth = tooltip.offsetWidth;
+      const x = Math.min(Math.max(left + (width - tooltipWidth) / 2, 8), document.documentElement.clientWidth - tooltipWidth - 8);
+      tooltip.style.left = `${x}px`;
+      tooltip.style.top = `${bottom + 6}px`;
+    }
+
+    function hideTooltip() {
+      active = null;
+      tooltip.hidden = true;
+    }
+
+    const observer = new MutationObserver(records => {
+      for (const { target } of records) {
+        rememberTitle(target);
+        if (target === active) showTooltip(target);
+      }
+    });
+    for (const control of controls) {
+      rememberTitle(control);
+      observer.observe(control, { attributes: true, attributeFilter: ['title', 'aria-label'] });
+      control.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') showTooltip(control);
+      });
+      control.addEventListener('pointerleave', () => {
+        if (active === control) hideTooltip();
+      });
+      control.addEventListener('focus', () => {
+        if (control.matches(':focus-visible')) showTooltip(control);
+      });
+      control.addEventListener('blur', () => {
+        if (active === control) hideTooltip();
+      });
+      control.addEventListener('click', hideTooltip);
+    }
+    window.addEventListener('resize', hideTooltip);
+    window.addEventListener('scroll', hideTooltip, { passive: true });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') hideTooltip();
+    }, true);
+  }
+
   function init(header, drawerActions, secondaryAction) {
     const lead = header.querySelector('#headerLead');
     const description = lead.parentElement;
@@ -37,6 +104,7 @@
       fitLead();
     }
 
+    if (header.classList.contains('maker-header-hover')) bindMakerTooltips(header);
     arrangeActions();
     desktop.addEventListener('change', arrangeActions);
     if ('ResizeObserver' in window) {
