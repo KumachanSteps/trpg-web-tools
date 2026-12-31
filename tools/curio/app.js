@@ -92,12 +92,12 @@ function readStorage(k,def){try{return JSON.parse(localStorage.getItem(k)??local
 function writeStorage(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 const panelPresets = [
   { id: 'transparent', shape: 'rounded', color: '#303946', frameColor: '#788593', frame: false },
-  { id: 'minimal', shape: 'rounded', color: '#303946', frameColor: '#788593', frame: false },
-  { id: 'horror', shape: 'rounded', color: '#4a3039', frameColor: '#976e77', frame: false },
+  { id: 'minimal', shape: 'rounded', color: '#303946', frameColor: '#788593', frame: true },
+  { id: 'horror', shape: 'rounded', color: '#4a3039', frameColor: '#976e77', frame: true },
   { id: 'gothic', shape: 'square', color: '#524555', frameColor: '#c4a981', frame: true },
   { id: 'industrial', shape: 'square', color: '#465259', frameColor: '#a0aeb2', frame: true },
-  { id: 'parchment', shape: 'square', color: '#cdb48e', frameColor: '#897053', frame: false },
-  { id: 'nebula', shape: 'rounded', color: '#303b60', frameColor: '#8596c2', frame: false },
+  { id: 'parchment', shape: 'square', color: '#cdb48e', frameColor: '#897053', frame: true },
+  { id: 'nebula', shape: 'rounded', color: '#303b60', frameColor: '#8596c2', frame: true },
   { id: 'mapPin', shape: 'pin', color: '#375874', frameColor: '#a8c9df', frame: true },
 ];
 const defaultPanel = panelPresets.find(preset => preset.id === 'minimal');
