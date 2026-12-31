@@ -650,3 +650,20 @@ body.is-dark .app-shell > .maker-header #themeBtn {
     justify-items: start;
   }
 }
+
+@media (hover: hover) {
+  body .app-shell > .maker-header-hover.workbench-header :is(#portalLink, #helpBtn, #rulesBtn, #shortcutBtn):hover {
+    border-color: var(--workbench-accent);
+    background: var(--workbench-selected);
+    color: var(--workbench-accent);
+  }
+
+  body .app-shell > .maker-header-hover.workbench-header .lang-choice-button:hover {
+    background: var(--workbench-selected);
+  }
+
+  body .app-shell > .maker-header-hover.workbench-header #themeBtn:hover {
+    border-color: var(--workbench-accent);
+    background: color-mix(in srgb, var(--maker-theme-track) 80%, var(--workbench-accent));
+  }
+}
