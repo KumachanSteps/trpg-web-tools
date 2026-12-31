@@ -18,6 +18,8 @@ const L={
  creditCopied:['クレジットをコピーしました','Credit copied','출처를 복사했습니다'],
  creditCopyFailed:['クレジットの文字を選択してコピーしてください','Select and copy the credit text','출처 문구를 선택해서 복사해 주세요'],
  footerTitle:['利用上の注意','Usage notes','이용 안내'],
+ footerAnalytics:['利用状況の把握のため、Google Analyticsで素材の選択や書き出しなどの操作を計測しています。検索語や画像は送信しません。','Google Analytics measures actions such as selecting and exporting assets. Search terms and images are kept in your browser.','Google Analytics로 소재 선택 및 내보내기 등의 사용 현황을 측정합니다. 검색어와 이미지는 브라우저에만 남습니다.'],
+ footerPrivacy:['プライバシー','Privacy','개인정보 처리방침'],
  footerAbout:['による個人制作の非公式TRPG支援ツールです。画像の加工と書き出しはブラウザ内で行います。','created this unofficial TRPG tool. Image editing and export run in your browser.','가 개인적으로 제작한 비공식 TRPG 지원 도구입니다. 이미지 편집과 내보내기는 브라우저에서 처리됩니다.'],
  footerUsage:['出力した素材の使用条件とクレジットは、利用ルールをご確認ください。','See the usage rules for output permissions and credit.','소재 사용 조건과 출처 표기 방법은 이용 규칙을 확인해 주세요.'],
  footerTerms:['観測所の利用規約','Observatory terms','관측소 이용 약관'],
@@ -136,6 +138,37 @@ const selectedState = variant => {
     ?? candidates[0];
 };
 const selectedEdition = variant => ({ ...variant, ...selectedState(variant) });
+
+function trackCurio(eventName, params) {
+  try {
+    window.gtag?.('event', eventName, { tool_id: 'curio', ...params });
+  } catch {
+    // The editor and downloads must work even when analytics is unavailable.
+  }
+}
+
+function assetAnalytics(edition) {
+  return {
+    asset_id: edition.item.id,
+    asset_category: edition.item.category,
+    asset_era: edition.item.era,
+    asset_style: edition.style.id,
+    asset_state: edition.id ?? 'normal',
+  };
+}
+
+function trackFilter(filterType, filterValue) {
+  trackCurio('curio_filter_change', { filter_type: filterType, filter_value: filterValue });
+}
+
+function trackExport(edition, mode, format, options) {
+  const params = { ...assetAnalytics(edition), export_mode: mode, output_format: format };
+  if (options) {
+    params.panel_preset = mode === 'transparent' ? 'transparent' : options.preset;
+    params.output_size = String(options.resolution);
+  }
+  trackCurio('curio_asset_export', params);
+}
 const batchVariants = () => variants.filter(v => chosen.has(v.key) && matchesCondition(v));
 
 function stateName(variant, state) {
@@ -172,9 +205,9 @@ function setTheme(){document.body.className='theme-'+theme;updateThemeLabel();$(
 function translate(){document.documentElement.lang=lang;document.title='CURIO | '+tr('subtitle');qs('[data-i18n]').forEach(el=>el.textContent=tr(el.dataset.i18n));qs('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',tr(el.dataset.i18nAria)));updateThemeLabel();qs('[data-lang]').forEach(el=>el.classList.toggle('active',el.dataset.lang===lang));$('search').placeholder=tr('searchPlaceholder');$('langButton').setAttribute('aria-label',lang==='ja'?'表示言語 JP。ENに切り替え':lang==='en'?'Language EN. Switch to KR':'표시 언어 KR. JP로 전환');if(manifest){renderCategories();renderTabs();renderGallery();renderPresets();syncControls();updateActive();updateSelection()}writeStorage('curio-lang',lang)}
 function button(txt,cls,fn){let el=document.createElement('button');el.type='button';el.className=cls;if(txt!==null)el.textContent=txt;if(fn)el.addEventListener('click',fn);return el}
 function catalogCategories(){return [...new Set([...(manifest.categoryOrder??[]),...manifest.items.map(i=>i.category)])]}
-function renderCategories(){let box=$('categoryList');box.replaceChildren();const cats=['all',...catalogCategories()];for(let id of cats){let count=id==='all'?manifest.items.length:manifest.items.filter(i=>i.category===id).length;if(!count)continue;let b=button(null,'category-button',()=>{category=id;renderCategories();renderGallery();$('gallery').scrollTop=0;closeDrawers()});b.setAttribute('aria-pressed',String(category===id));let t=document.createElement('span');t.textContent=tr(id);let n=document.createElement('small');n.textContent=count;b.append(t,n);box.append(b)}}
+function renderCategories(){let box=$('categoryList');box.replaceChildren();const cats=['all',...catalogCategories()];for(let id of cats){let count=id==='all'?manifest.items.length:manifest.items.filter(i=>i.category===id).length;if(!count)continue;let b=button(null,'category-button',()=>{if(category!==id)trackFilter('category',id);category=id;renderCategories();renderGallery();$('gallery').scrollTop=0;closeDrawers()});b.setAttribute('aria-pressed',String(category===id));let t=document.createElement('span');t.textContent=tr(id);let n=document.createElement('small');n.textContent=count;b.append(t,n);box.append(b)}}
 const styleName=s=>L[s.id]?tr(s.id):s.name;
-function renderTabs(){let box=$('styleTabs');box.replaceChildren();for(let s of [{id:'all',name:tr('all')},...manifest.styles]){let b=button(styleName(s),'',()=>{style=s.id;renderTabs();renderGallery()});b.setAttribute('aria-pressed',String(style===s.id));box.append(b)}}
+function renderTabs(){let box=$('styleTabs');box.replaceChildren();for(let s of [{id:'all',name:tr('all')},...manifest.styles]){let b=button(styleName(s),'',()=>{if(style!==s.id)trackFilter('style',s.id);style=s.id;renderTabs();renderGallery()});b.setAttribute('aria-pressed',String(style===s.id));box.append(b)}}
 function visibleVariants(){let q=query.toLocaleLowerCase().trim();return variants.filter(v=>(style==='all'||style===v.style.id)&&(eraFilter==='all'||v.item.era===eraFilter)&&(category==='all'||v.item.category===category)&&matchesCondition(v)&&(!favOnly||favorites.has(v.key))&&(!q||[v.item.id,itemName(v.item),v.item.name.ja,v.item.name.en,KO[v.item.legacyId ?? v.item.id],tr(v.item.era),tr(v.item.category),...(L[v.item.category]??[]),v.style.name,...(L[v.style.id]??[]),...v.item.tags].join(' ').toLocaleLowerCase().includes(q)))}
 function thumbBackground(v){if(bgMode==='auto')return v.style.id==='gothic-horror'?'#252d36':v.style.id==='illustration'?'#b4bdc8':'#e9edf2';if(bgMode==='dark')return '#162236';if(bgMode==='light')return '#eef1f5';return 'conic-gradient(#bcc5cf 25%,#e4e9ef 0 50%,#bcc5cf 0 75%,#e4e9ef 0) 0 0 / 14px 14px'}
 const cardPreviews = new Map();
@@ -266,6 +299,7 @@ function buildAssetCard(variant) {
   main.addEventListener('click', event => {
     if (event.detail && hovered) setCardCondition(variant, stateFor(hovered));
     selectAsset(variant, true);
+    trackCurio('curio_asset_select', assetAnalytics(selectedEdition(variant)));
   });
 
   if (options.length > 1 || conditionFiltering()) {
@@ -273,6 +307,7 @@ function buildAssetCard(variant) {
       const selector = button(tr(option.label), 'card-condition', () => {
         setCardCondition(variant, stateFor(option));
         selectAsset(variant, false);
+        trackCurio('curio_asset_state', assetAnalytics(selectedEdition(variant)));
       });
       if (isCase) selector.title = stateName(variant, option.id);
       if (option.id === 'combined') selector.title = stateName(variant, stateFor(option)?.id);
@@ -401,7 +436,10 @@ if(kind==='medallion'){ctx.globalAlpha=s.opacity/100*.7;for(let r of [35,38,40])
 if(kind==='industrial'){ctx.globalAlpha=s.opacity/100*.55;ctx.strokeRect(11,11,78,78);for(let [x,y] of [[14,14],[86,14],[14,86],[86,86]]){ctx.fillStyle=shade(s.panelColor,-.5);ctx.beginPath();ctx.arc(x,y,3.3,0,7);ctx.fill();ctx.stroke();lines(ctx,[[x-1.5,y],[x+1.5,y]])}ctx.globalAlpha=s.opacity/100*.10;for(let y=20;y<83;y+=4)lines(ctx,[[0,y],[100,y]])}
 if(kind==='mapPin'){ctx.globalAlpha=s.opacity/100*.6;ctx.beginPath();ctx.arc(50,41,33,0,7);ctx.stroke()}
 ctx.restore();if(s.frame){ctx.strokeStyle=s.frameColor;ctx.lineWidth=s.frameWidth;ctx.lineJoin='round';ctx.stroke(path)}ctx.restore()}
-function renderPresets(){let box=$('panelPresets');box.replaceChildren();for(let p of P){let b=button(null,'preset',()=>applyPreset(p.id));b.setAttribute('aria-pressed',String(settings.preset===p.id));b.setAttribute('aria-label',tr(p.id));let c=document.createElement('canvas');c.width=100;c.height=100;let ctx=c.getContext('2d');drawPanel(ctx,100,{...defaultState(),preset:p.id,shape:p.shape,panelColor:p.color,frameColor:p.frameColor,frame:p.frame});let t=document.createElement('span');t.textContent=tr(p.id);b.append(c,t);box.append(b)}}
+function renderPresets(){let box=$('panelPresets');box.replaceChildren();for(let p of P){let b=button(null,'preset',() => {
+  if (settings.preset !== p.id) trackCurio('curio_preset_select', { panel_preset: p.id });
+  applyPreset(p.id);
+});b.setAttribute('aria-pressed',String(settings.preset===p.id));b.setAttribute('aria-label',tr(p.id));let c=document.createElement('canvas');c.width=100;c.height=100;let ctx=c.getContext('2d');drawPanel(ctx,100,{...defaultState(),preset:p.id,shape:p.shape,panelColor:p.color,frameColor:p.frameColor,frame:p.frame});let t=document.createElement('span');t.textContent=tr(p.id);b.append(c,t);box.append(b)}}
 function applyPreset(id){let p=P.find(x=>x.id===id);Object.assign(settings,{preset:p.id,shape:p.shape,panelColor:p.color,frameColor:p.frameColor,frame:p.frame,opacity:100});if(active&&active.style.id!=='illustration'){settings.iconColor=id==='transparent'?(active.style.id==='gothic-horror'?'#ffffff':'#000000'):id==='parchment'?'#211b12':'#f0f3ff'}renderPresets();syncControls();renderPreview()}
 function paletteRender(id,colors,prop){let box=$(id);box.replaceChildren();for(let color of colors){let b=button(null,'',()=>{settings[prop]=color;syncControls();renderPreview()});b.style.setProperty('--swatch',color);b.setAttribute('aria-label',color);b.dataset.color=color;box.append(b)}}
 const fields=['iconColor','panelColor','frameColor','shape','hue','saturation','brightness','stroke','scale','rotate','posX','posY','opacity','frame','frameWidth','shadow','shadowBlur','resolution'];
@@ -438,6 +476,7 @@ async function exportOne(transparent) {
     const canvas = await compose(edition, options, options.resolution, !transparent);
     const suffix = '_' + options.resolution + (transparent ? '_transparent' : '');
     saveBlob(await toBlob(canvas), fileName(edition, suffix, 'png'));
+    trackExport(edition, transparent ? 'transparent' : 'edited', 'png', options);
     toast(tr('done'));
   } catch (error) {
     console.error(error);
@@ -465,7 +504,9 @@ async function original() {
       if (!response.ok) throw Error('Original load failed');
       blob = await response.blob();
     }
-    saveBlob(blob, fileName(edition, '', formatOf(edition)));
+    const format = formatOf(edition);
+    saveBlob(blob, fileName(edition, '', format));
+    trackExport(edition, 'original', format);
     toast(tr('done'));
   } catch (error) {
     console.error(error);
@@ -480,7 +521,34 @@ function crc32(a){let c=0xffffffff;for(let x of a)c=CRC[(c^x)&255]^(c>>>8);retur
 function zipFile(files){let enc=new TextEncoder(),parts=[],central=[],offset=0,centralLen=0;for(let f of files){let name=enc.encode(f.name),data=f.data,crc=crc32(data);let l=new Uint8Array(30+name.length),lv=new DataView(l.buffer);lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x800,true);lv.setUint16(12,0x21,true);lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);lv.setUint16(26,name.length,true);l.set(name,30);parts.push(l,data);
 let c=new Uint8Array(46+name.length),cv=new DataView(c.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x800,true);cv.setUint16(14,0x21,true);cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,name.length,true);cv.setUint32(42,offset,true);c.set(name,46);central.push(c);offset+=l.length+data.length;centralLen+=c.length}
 let end=new Uint8Array(22),ev=new DataView(end.buffer);ev.setUint32(0,0x06054b50,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,centralLen,true);ev.setUint32(16,offset,true);return new Blob([...parts,...central,end],{type:'application/zip'})}
-async function exportBatch(){if(busy)return;let list=batchVariants().map(selectedEdition),s={...settings};if(!list.length)return;setBusy(true);try{let files=[];for(let i=0;i<list.length;i++){let v=list[i];$('batchDownload').textContent=(i+1)+' / '+list.length;let c=await compose(v,s,s.resolution),blob=await toBlob(c);files.push({name:fileName(v,'_'+s.resolution,'png'),data:new Uint8Array(await blob.arrayBuffer())})}saveBlob(zipFile(files),'CURIO-'+list.length+'-icons.zip');toast(tr('done'))}catch(e){console.error(e);toast(tr('failed'))}finally{setBusy(false)}}
+async function exportBatch() {
+  if (busy) return;
+  const editions = batchVariants().map(selectedEdition);
+  const options = { ...settings };
+  if (!editions.length) return;
+  setBusy(true);
+  try {
+    const files = [];
+    for (const [index, edition] of editions.entries()) {
+      $('batchDownload').textContent = (index + 1) + ' / ' + editions.length;
+      const canvas = await compose(edition, options, options.resolution);
+      const blob = await toBlob(canvas);
+      files.push({
+        name: fileName(edition, '_' + options.resolution, 'png'),
+        data: new Uint8Array(await blob.arrayBuffer()),
+      });
+    }
+    saveBlob(zipFile(files), 'CURIO-' + editions.length + '-icons.zip');
+    trackCurio('curio_batch_export', { batch_size: editions.length });
+    for (const edition of editions) trackExport(edition, 'batch', 'png', options);
+    toast(tr('done'));
+  } catch (error) {
+    console.error(error);
+    toast(tr('failed'));
+  } finally {
+    setBusy(false);
+  }
+}
 function openDrawer(id){closeDrawers();$(id).classList.add('drawer-open');$('drawerBackdrop').hidden=false}
 function closeDrawers(){$('filterPanel').classList.remove('drawer-open');$('editorPanel').classList.remove('drawer-open');$('drawerBackdrop').hidden=true}
 function wireHeaderTools() {
@@ -584,22 +652,26 @@ function wireConditions() {
     control.addEventListener('click', () => {
       if (eraFilter === control.dataset.era) return;
       eraFilter = control.dataset.era;
+      trackFilter('era', eraFilter);
       for (const button of eraButtons) button.setAttribute('aria-pressed', String(button === control));
       if (manifest) renderGallery();
     });
   }
   $('damageOnly').addEventListener('change', event => {
     damageOnly = event.target.checked;
+    trackFilter('damage', damageOnly ? 'on' : 'off');
     if (manifest) renderGallery();
   });
   $('bloodiedOnly').addEventListener('change', event => {
     bloodiedOnly = event.target.checked;
+    trackFilter('bloodied', bloodiedOnly ? 'on' : 'off');
     if (manifest) renderGallery();
   });
   $('assetState').addEventListener('change', event => {
     if (!active) return;
     const condition = eligibleStates(active).find(state => state.id === event.target.value);
     setCardCondition(active, condition);
+    trackCurio('curio_asset_state', assetAnalytics(selectedEdition(active)));
     updateActive();
     $('assetState').focus();
     renderPreview();
