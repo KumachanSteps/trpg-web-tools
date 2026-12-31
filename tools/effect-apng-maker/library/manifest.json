@@ -12919,119 +12919,7 @@
    "thumb": "thumb.webp?v=1"
   },
   {
-   "version": 1,
-   "status": "test",
-   "added": "2026-12-30",
-   "category": "combat",
-   "kind": "procedural",
-   "type": "effect",
-   "priority": "P1",
-   "origin": "TK",
-   "use": [
-    "overlay"
-   ],
-   "playback": {
-    "default": "once",
-    "allowed": [
-     "once"
-    ]
-   },
-   "transparent": true,
-   "params": [
-    {
-     "key": "design",
-     "type": "select",
-     "label": {
-      "ja": "デザイン",
-      "en": "Design",
-      "ko": "디자인",
-      "zh": "样式"
-     },
-     "default": "eye",
-     "options": [
-      {
-       "value": "eye",
-       "label": {
-        "ja": "燃える瞳",
-        "en": "Burning eye",
-        "ko": "불타는 눈",
-        "zh": "燃烧之眼"
-       }
-      },
-      {
-       "value": "pentagram",
-       "label": {
-        "ja": "五芒星",
-        "en": "Pentagram",
-        "ko": "오망성",
-        "zh": "五芒星"
-       }
-      }
-     ]
-    }
-   ],
-   "license": {
-    "type": "original",
-    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
-   },
-   "id": "combat.curse-sigil",
-   "order": 34,
-   "poster": 0.46,
-   "name": {
-    "ja": "呪いの刻印",
-    "en": "Curse sigil",
-    "ko": "저주의 각인",
-    "zh": "诅咒刻印"
-   },
-   "desc": {
-    "ja": "文字の輪と星が炎の色で刻まれ、燃え上がる瞬間に中央の瞳が見開く。赤くくすぶって、煙と火の粉を残して消える。五芒星の紋様も選べる。",
-    "en": "A ring of script and a star are carved in ember light, and the central eye snaps open as they flare. The seal smoulders and fades with smoke and embers. A pentagram design is also available.",
-    "ko": "문자 고리와 별이 불꽃빛으로 새겨지고, 타오르는 순간 중앙의 눈이 번쩍 뜨인다. 붉게 그을리다 연기와 불티를 남기고 사라진다. 오망성 문양도 고를 수 있다.",
-    "zh": "文字环与星形以火焰之色刻出，燃起的瞬间中央之眼睁开，随后泛着余烬，留下烟与火星消散。也可选择五芒星纹样。"
-   },
-   "tags": [
-    "呪い",
-    "刻印",
-    "五芒星",
-    "魔法陣",
-    "クトゥルフ",
-    "curse",
-    "sigil",
-    "pentagram",
-    "occult",
-    "저주",
-    "각인",
-    "诅咒",
-    "刻印",
-    "瞳",
-    "eye",
-    "炎"
-   ],
-   "duration": {
-    "default": 2.4,
-    "min": 1.4,
-    "max": 4
-   },
-   "budget": {
-    "size": [
-     960,
-     540
-    ],
-    "fps": 20,
-    "colors": 128
-   },
-   "durationBy": {
-    "param": "design",
-    "values": {
-     "eye": 2.4,
-     "pentagram": 2.2
-    }
-   },
-   "path": "combat/curse-sigil",
-   "thumb": "thumb.webp?v=1"
-  },
-  {
-   "version": 1,
+   "version": 2,
    "status": "test",
    "added": "2026-12-30",
    "category": "combat",
@@ -13054,6 +12942,108 @@
     "type": "original",
     "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
    },
+   "id": "combat.curse-sigil",
+   "order": 34,
+   "poster": 0.46,
+   "name": {
+    "ja": "呪いの刻印",
+    "en": "Curse sigil",
+    "ko": "저주의 각인",
+    "zh": "诅咒刻印"
+   },
+   "desc": {
+    "ja": "五芒星の紋様が炎の色で線を引くように刻まれ、燃え上がる。赤くくすぶって、煙と火の粉を残して消える。",
+    "en": "A pentagram seal is carved stroke by stroke in ember light and flares up. It smoulders red and fades with smoke and embers.",
+    "ko": "오망성 문양이 불꽃빛으로 선을 긋듯 새겨지고 타오른다. 붉게 그을리다 연기와 불티를 남기고 사라진다.",
+    "zh": "五芒星纹样以火焰之色逐笔刻出并燃起，随后泛着余烬，留下烟与火星消散。"
+   },
+   "tags": [
+    "呪い",
+    "刻印",
+    "五芒星",
+    "魔法陣",
+    "クトゥルフ",
+    "curse",
+    "sigil",
+    "pentagram",
+    "occult",
+    "저주",
+    "각인",
+    "诅咒",
+    "炎"
+   ],
+   "duration": {
+    "default": 2.2,
+    "min": 1.4,
+    "max": 4
+   },
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "path": "combat/curse-sigil",
+   "thumb": "thumb.webp?v=2"
+  },
+  {
+   "version": 2,
+   "status": "test",
+   "added": "2026-12-30",
+   "category": "combat",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "tone",
+     "type": "select",
+     "label": {
+      "ja": "色",
+      "en": "Colour",
+      "ko": "색",
+      "zh": "颜色"
+     },
+     "default": "blood",
+     "options": [
+      {
+       "value": "blood",
+       "label": {
+        "ja": "血の赤",
+        "en": "Blood red",
+        "ko": "핏빛",
+        "zh": "血红"
+       }
+      },
+      {
+       "value": "ember",
+       "label": {
+        "ja": "炎",
+        "en": "Flame",
+        "ko": "불꽃",
+        "zh": "火焰"
+       }
+      }
+     ]
+    }
+   ],
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
    "id": "combat.elder-sign",
    "order": 35,
    "poster": 0.46,
@@ -13064,10 +13054,10 @@
     "zh": "旧印"
    },
    "desc": {
-    "ja": "文字の輪と星が血の赤で刻まれ、燃え上がる瞬間に中央の瞳が見開く。暗い赤にくすぶって、煙と火の粉を残して消える。",
-    "en": "A ring of script and a star are carved in blood red, and the central eye snaps open as they flare. The sign smoulders dark red and fades with smoke and embers.",
-    "ko": "문자 고리와 별이 핏빛으로 새겨지고, 타오르는 순간 중앙의 눈이 번쩍 뜨인다. 검붉게 그을리다 연기와 불티를 남기고 사라진다.",
-    "zh": "文字环与星形以血红刻出，燃起的瞬间中央之眼睁开，随后泛着暗红余烬，留下烟与火星消散。"
+    "ja": "文字の輪と星が刻まれ、燃え上がる瞬間に中央の瞳が見開く。くすぶって、煙と火の粉を残して消える。色は血の赤と炎から選べる。",
+    "en": "A ring of script and a star are carved in glowing light, and the central eye snaps open as they flare. The sign smoulders and fades with smoke and embers. Choose blood red or flame.",
+    "ko": "문자 고리와 별이 새겨지고, 타오르는 순간 중앙의 눈이 번쩍 뜨인다. 그을리다 연기와 불티를 남기고 사라진다. 색은 핏빛과 불꽃 중에서 고를 수 있다.",
+    "zh": "文字环与星形逐渐刻出，燃起的瞬间中央之眼睁开，随后泛着余烬，留下烟与火星消散。颜色可选血红或火焰。"
    },
    "tags": [
     "旧き印",
@@ -13082,7 +13072,9 @@
     "eye",
     "blood",
     "옛 표식",
-    "旧印"
+    "旧印",
+    "炎",
+    "flame"
    ],
    "duration": {
     "default": 2.4,
@@ -13098,7 +13090,7 @@
     "colors": 128
    },
    "path": "combat/elder-sign",
-   "thumb": "thumb.webp?v=1"
+   "thumb": "thumb.webp?v=2"
   },
   {
    "id": "scifi.binary-rain",
