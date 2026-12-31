@@ -82,7 +82,7 @@ const L={
  flashlightDamage:['破損・レンズ割れとへこみ','Cracked lens & dents','렌즈 균열·찌그러짐'],
  transparentDownload:['透過PNG','Transparent PNG','투명 PNG'],
  panelDownload:['プレビューのPNG','Preview PNG','미리보기 PNG'],
- system:['システム','System','시스템'],illustration:['イラスト','Illustration','일러스트'],'gothic-horror':['ゴシックホラー','Gothic Horror','고딕 호러'],silhouette:['シルエット','Silhouette','실루엣'],'deep-space':['深宇宙','Deep Space','심우주'],dawn:['夜明け','Dawn','새벽'],switchTheme:['テーマ切り替え','Switch theme','테마 변경'],close:['閉じる','Close','닫기'],background:['背景','Background','배경'],checker:['透過チェッカー','Transparency checker','투명 체크무늬'],style:['画風','Art style','화풍'],favorite:['お気に入り','Favorite','즐겨찾기'],iconPreview:['アイコンプレビュー','Icon preview','아이콘 미리보기'],subtitle:['TRPGアイテム素材工房','TRPG Item Icon Studio','TRPG 아이템 아이콘 공방'],filter:['素材検索','Filters','검색 필터'],searchLabel:['キーワード','Keyword','키워드'],searchPlaceholder:['名前・タグで検索','Search names or tags','이름・태그 검색'],categories:['カテゴリ','Categories','카테고리'],thumbBg:['一覧の背景','Thumbnail background','썸네일 배경'],auto:['自動','Auto','자동'],light:['白','Light','밝게'],dark:['黒','Dark','어둡게'],favorites:['お気に入りのみ','Favorites only','즐겨찾기만'],library:['素材ライブラリ','Asset library','소재 라이브러리'],selectVisible:['表示中を選択','Select visible','표시 전체 선택'],deselectVisible:['表示中を解除','Deselect visible','표시 선택 해제'],loading:['素材を読み込み中…','Loading assets…','소재 불러오는 중…'],selected:['点選択中','selected','개 선택'],clear:['解除','Clear','해제'],batch:['ZIP一括出力','Export ZIP','ZIP 일괄 출력'],editor:['カスタマイズ','Customize','편집'],reset:['リセット','Reset','초기화'],preview:['プレビュー','Preview','미리보기'],artwork:['アイコン','Artwork','아이콘'],iconColor:['アイコン色','Icon color','아이콘 색'],hue:['色相','Hue','색조'],saturation:['彩度','Saturation','채도'],brightness:['明度','Brightness','명도'],stroke:['線幅','Stroke width','선 굵기'],scale:['サイズ','Size','크기'],rotate:['回転','Rotation','회전'],positionX:['X位置','X position','X 위치'],positionY:['Y位置','Y position','Y 위치'],flip:['左右反転','Flip','좌우 반전'],backpanel:['バックパネル','Back panel','배경 패널'],shape:['形状','Shape','모양'],rounded:['角丸','Rounded','둥근 사각형'],square:['正方形','Square','정사각형'],circle:['円形','Circle','원형'],hex:['六角形','Hexagon','육각형'],diamond:['ひし形','Diamond','마름모'],pin:['マップピン','Map pin','지도 핀'],panelColor:['背景色','Panel color','배경색'],opacity:['背景不透明度','Panel opacity','배경 투명도'],frame:['フレーム','Frame','프레임'],frameColor:['フレーム色','Frame color','프레임 색'],frameWidth:['フレーム幅','Frame width','프레임 굵기'],effects:['効果','Effects','효과'],shadow:['ドロップシャドウ','Drop shadow','그림자'],shadowBlur:['ぼかし','Blur','흐림'],resolution:['出力サイズ','Output size','출력 크기'],download:['PNGダウンロード','Download PNG','PNG 다운로드'],original:['元の素材をダウンロード','Download original asset','원본 소재 다운로드'],all:['すべて','All','전체'],noResults:['条件に合う素材がありません。','No assets match your filters.','조건에 맞는 소재가 없습니다.'],evidence:['書類・記録','Documents & records','서류·기록'],electronics:['電子機器・通信','Electronics & communication','전자기기·통신'],daily:['日用品・携行品','Everyday & carry','일상용품·휴대품'],weapons:['武器・防具','Weapons & armor','무기・방어구'],occult:['魔術・怪異','Occult','마술・괴이'],medical:['医療・研究','Medical & research','의료·연구'],assets:['素材','assets','소재'],working:['出力中…','Exporting…','출력 중…'],done:['ダウンロードを開始しました','Download started','다운로드 시작'],failed:['出力に失敗しました。もう一度お試しください。','Export failed. Please try again.','출력에 실패했습니다. 다시 시도하세요.'],loadFailed:['素材を読み込めませんでした。再読み込みしてください。','Could not load assets. Please refresh.','소재를 불러오지 못했습니다. 새로고침하세요.'],transparent:['透過','Transparent','투명'],minimal:['シンプル','Minimal','심플'],nebula:['星雲','Nebula','성운'],gothic:['ゴシック','Gothic','고딕'],parchment:['古紙','Parchment','고문서'],horror:['ホラー','Horror','호러'],industrial:['工業','Industrial','산업'],mapPin:['マップピン','Map pin','지도 핀']
+ system:['システム','System','시스템'],illustration:['イラスト','Illustration','일러스트'],'gothic-horror':['ゴシックホラー','Gothic Horror','고딕 호러'],silhouette:['シルエット','Silhouette','실루엣'],'deep-space':['深宇宙','Deep Space','심우주'],dawn:['夜明け','Dawn','새벽'],switchTheme:['テーマ切り替え','Switch theme','테마 변경'],close:['閉じる','Close','닫기'],background:['背景','Background','배경'],checker:['透過チェッカー','Transparency checker','투명 체크무늬'],style:['画風','Art style','화풍'],favorite:['お気に入り','Favorite','즐겨찾기'],iconPreview:['アイコンプレビュー','Icon preview','아이콘 미리보기'],subtitle:['TRPGアイテム素材工房','TRPG Item Icon Studio','TRPG 아이템 아이콘 공방'],filter:['素材検索','Filters','검색 필터'],searchLabel:['キーワード','Keyword','키워드'],searchPlaceholder:['名前・タグで検索','Search names or tags','이름・태그 검색'],categories:['カテゴリ','Categories','카테고리'],thumbBg:['一覧の背景','Thumbnail background','썸네일 배경'],auto:['自動','Auto','자동'],light:['白','Light','밝게'],dark:['黒','Dark','어둡게'],favorites:['お気に入りのみ','Favorites only','즐겨찾기만'],library:['素材ライブラリ','Asset library','소재 라이브러리'],selectVisible:['表示中を選択','Select visible','표시 전체 선택'],deselectVisible:['表示中を解除','Deselect visible','표시 선택 해제'],loading:['素材を読み込み中…','Loading assets…','소재 불러오는 중…'],selected:['点選択中','selected','개 선택'],clear:['解除','Clear','해제'],batch:['ZIP一括出力','Export ZIP','ZIP 일괄 출력'],editor:['カスタマイズ','Customize','편집'],reset:['リセット','Reset','초기화'],preview:['プレビュー','Preview','미리보기'],artwork:['アイコン','Artwork','아이콘'],iconColor:['アイコン色','Icon color','아이콘 색'],hue:['色相','Hue','색조'],saturation:['彩度','Saturation','채도'],brightness:['明度','Brightness','명도'],stroke:['線幅','Stroke width','선 굵기'],scale:['サイズ','Size','크기'],rotate:['回転','Rotation','회전'],positionX:['X位置','X position','X 위치'],positionY:['Y位置','Y position','Y 위치'],flip:['左右反転','Flip','좌우 반전'],backpanel:['バックパネル','Back panel','배경 패널'],shape:['形状','Shape','모양'],rounded:['角丸','Rounded','둥근 사각형'],square:['正方形','Square','정사각형'],circle:['円形','Circle','원형'],hex:['六角形','Hexagon','육각형'],diamond:['ひし形','Diamond','마름모'],pin:['マップピン','Map pin','지도 핀'],panelColor:['背景色','Panel color','배경색'],opacity:['背景不透明度','Panel opacity','배경 투명도'],frame:['フレーム','Frame','프레임'],frameColor:['フレーム色','Frame color','프레임 색'],frameWidth:['フレーム幅','Frame width','프레임 굵기'],effects:['効果','Effects','효과'],shadow:['ドロップシャドウ','Drop shadow','그림자'],shadowBlur:['ぼかし','Blur','흐림'],resolution:['出力サイズ','Output size','출력 크기'],download:['PNGダウンロード','Download PNG','PNG 다운로드'],original:['元の素材をダウンロード','Download original asset','원본 소재 다운로드'],all:['すべて','All','전체'],noResults:['条件に合う素材がありません。','No assets match your filters.','조건에 맞는 소재가 없습니다.'],evidence:['書類・記録','Documents & records','서류·기록'],electronics:['電子機器・通信','Electronics & communication','전자기기·통신'],daily:['日用品・携行品','Everyday & carry','일상용품·휴대품'],weapons:['武器・防具','Weapons & armor','무기・방어구'],occult:['魔術・怪異','Occult','마술・괴이'],medical:['医療・研究','Medical & research','의료·연구'],assets:['素材','assets','소재'],working:['出力中…','Exporting…','출력 중…'],done:['ダウンロードを開始しました','Download started','다운로드 시작'],failed:['出力に失敗しました。もう一度お試しください。','Export failed. Please try again.','출력에 실패했습니다. 다시 시도하세요.'],loadFailed:['素材を読み込めませんでした。再読み込みしてください。','Could not load assets. Please refresh.','소재를 불러오지 못했습니다. 새로고침하세요.'],transparent:['透過','Transparent','투명'],minimal:['シンプル','Minimal','심플'],nebula:['星雲','Nebula','성운'],antique:['アンティーク','Antique','앤티크'],parchment:['古紙','Parchment','고문서'],horror:['ホラー','Horror','호러'],industrial:['工業','Industrial','산업'],mapPin:['マップピン','Map pin','지도 핀']
 };
 let lang=readStorage('curio-lang','ja'),theme=readStorage('curio-theme','deep-space');
 if(!['ja','en','ko'].includes(lang))lang='ja';if(!['dawn','deep-space'].includes(theme))theme='deep-space';
@@ -94,8 +94,8 @@ const panelPresets = [
   { id: 'transparent', shape: 'rounded', color: '#303946', frameColor: '#788593', frame: false },
   { id: 'minimal', shape: 'rounded', color: '#303946', frameColor: '#788593', frame: true },
   { id: 'horror', shape: 'rounded', color: '#38252a', frameColor: '#81585b', frame: true },
-  { id: 'gothic', shape: 'square', color: '#524555', frameColor: '#c4a981', frame: true },
-  { id: 'industrial', shape: 'square', color: '#465259', frameColor: '#a0aeb2', frame: true },
+  { id: 'antique', shape: 'square', color: '#55483b', frameColor: '#bca173', frame: true },
+  { id: 'industrial', shape: 'square', color: '#383e43', frameColor: '#879196', frame: true },
   { id: 'parchment', shape: 'square', color: '#cdb48e', frameColor: '#897053', frame: true },
   { id: 'nebula', shape: 'rounded', color: '#303b60', frameColor: '#8596c2', frame: true },
   { id: 'mapPin', shape: 'pin', color: '#375874', frameColor: '#a8c9df', frame: true },
@@ -456,22 +456,26 @@ function drawPanel(ctx, size, settings) {
   ctx.fillStyle = frameColor;
   ctx.strokeStyle = frameColor;
 
-  if (preset === 'gothic' || preset === 'industrial') {
-    const gothic = preset === 'gothic';
-    ctx.globalAlpha = alpha * (gothic ? .55 : .4);
-    ctx.lineWidth = .55;
-    // Only add details near the corners to keep the center clear.
-    for (const [x, y, dx, dy] of [[12, 12, 1, 1], [88, 12, -1, 1], [12, 88, 1, -1], [88, 88, -1, -1]]) {
+  if (preset === 'antique' && frame && shape === 'square') {
+    // An inset brass line and short stepped corners echo an old display case.
+    ctx.globalAlpha = alpha * .5;
+    ctx.lineWidth = .48;
+    ctx.strokeRect(10, 10, 80, 80);
+    for (const [x, y, dx, dy] of [[13, 13, 1, 1], [87, 13, -1, 1], [13, 87, 1, -1], [87, 87, -1, -1]]) {
       ctx.beginPath();
-      if (gothic) {
-        ctx.moveTo(x, y + dy * 7);
-        ctx.lineTo(x, y);
-        ctx.lineTo(x + dx * 7, y);
-        ctx.stroke();
-      } else {
-        ctx.arc(x, y, 1.1, 0, 2 * Math.PI);
-        ctx.fill();
-      }
+      ctx.moveTo(x, y + dy * 9);
+      ctx.lineTo(x, y + dy * 4);
+      ctx.lineTo(x + dx * 4, y + dy * 4);
+      ctx.lineTo(x + dx * 4, y);
+      ctx.lineTo(x + dx * 9, y);
+      ctx.stroke();
+    }
+  } else if (preset === 'industrial') {
+    ctx.globalAlpha = alpha * .4;
+    for (const [x, y] of [[12, 12], [88, 12], [12, 88], [88, 88]]) {
+      ctx.beginPath();
+      ctx.arc(x, y, 1.1, 0, 2 * Math.PI);
+      ctx.fill();
     }
   } else if (preset === 'parchment') {
     ctx.globalAlpha = alpha * .14;
