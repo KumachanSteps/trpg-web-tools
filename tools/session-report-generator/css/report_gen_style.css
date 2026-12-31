@@ -295,6 +295,15 @@ body{min-height:100vh;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Se
 .report-usage-steps strong { display: block; color: var(--text); font-size: .875rem; }
 .report-usage-steps p { margin: 2px 0 0; font-size: .8125rem; line-height: 1.55; }
 
+.report-usage-format {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.report-usage-format strong { color: var(--text); font-size: .875rem; }
+.report-usage-format p { margin: 3px 0 0; line-height: 1.6; }
+
 @media (width <= 920px) {
   .app-shell > .maker-header.workbench-header .header-actions #shortcutBtn,
   #shortcutPanel { display: none; }
@@ -583,6 +592,45 @@ body.report-page.is-dark {
 .input-panel {
   --row-control-size: max(46px, calc(1.4rem + 22px));
   --row-icon-size: calc(var(--row-control-size) * .95);
+}
+
+.report-format-presets {
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.report-format-presets > summary {
+  min-height: 40px;
+  padding: 9px 12px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.report-format-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  padding: 0 10px 10px;
+}
+
+.report-format-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 6px;
+  margin: 0;
+}
+
+.report-format-row :is(input, select, button) { min-height: 44px; }
+.report-format-row button:disabled { opacity: .5; cursor: default; }
+.report-format-status { margin: 0 10px 10px; }
+.report-format-status:empty { margin: 0; }
+
+@media (width <= 1100px) {
+  .report-format-controls { grid-template-columns: minmax(0, 1fr); }
 }
 
 .input-panel :is(.gm-section .row, .participant-row) :is(input, select) {

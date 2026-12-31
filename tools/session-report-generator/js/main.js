@@ -4,6 +4,7 @@
   const $ = id => document.getElementById(id);
   const t = (key, vars = {}) => window.REPORT_GEN_LANGUAGE?.t(key, vars) || key;
   const REPORT_PENDING_IMPORT_KEY = 'trpgWebTools.sessionReportGenerator.pendingImport';
+  const FORMAT_PRESETS_KEY = 'trpgWebTools.sessionReportGenerator.formatPresets.v1';
   const THEME_STORAGE_KEY = 'sessionReportGeneratorTheme';
   const LIVE_PEEK_COLLAPSED_KEY = 'trpgWebTools.sessionReportGenerator.livePeekCollapsed';
   const REPORT_VISITED_KEY = 'trpgWebTools.sessionReportGenerator.visited';
@@ -1153,6 +1154,117 @@
     });
   }
 
+  function readFormatPresets() {
+    const presets = JSON.parse(localStorage.getItem(FORMAT_PRESETS_KEY) ?? '[]');
+    if (!Array.isArray(presets) || presets.some(preset => typeof preset?.name !== 'string' || !preset.name)) {
+      throw new Error('Invalid format presets');
+    }
+    return presets;
+  }
+
+  function bindFormatPresets() {
+    const controls = $('formatPresets');
+    const nameField = $('formatName');
+    const list = $('savedFormat');
+    const apply = $('applyFormatButton');
+    const status = $('formatStatus');
+    const reportStyle = $('reportStyle');
+    const fontVariant = $('fontVariant');
+    const nameOrder = $('nameInputOrder');
+    const heading = $('participantHeadingToggle');
+    const suffixChoices = [...document.querySelectorAll('input[name="suffixChoice"]')];
+
+    function setStatus(key, vars) {
+      status.textContent = t(key, vars);
+    }
+
+    function refreshList(selected = list.value) {
+      list.length = 1;
+      try {
+        for (const { name } of readFormatPresets()) list.add(new Option(name, name));
+      } catch {
+        setStatus('format.storageError');
+      }
+      list.value = selected;
+      if (list.selectedIndex < 0) list.selectedIndex = 0;
+      apply.disabled = !list.value;
+    }
+
+    // Editing or choosing a preset is separate from editing the report form.
+    for (const type of ['input', 'change']) {
+      controls.addEventListener(type, event => event.stopPropagation());
+    }
+    list.addEventListener('change', () => { apply.disabled = !list.value; });
+
+    $('saveFormatForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = nameField.value.trim();
+      if (!name) {
+        setStatus('format.enterName');
+        nameField.focus();
+        return;
+      }
+      try {
+        const presets = readFormatPresets();
+        const existing = presets.findIndex(preset => preset.name === name);
+        if (existing >= 0 && !window.confirm(t('format.replace', { name }))) return;
+        const preset = {
+          name,
+          style: reportStyle.value,
+          font: fontVariant.value,
+          suffix: getSuffix(),
+          order: nameOrder.value,
+          showHeading: heading.getAttribute('aria-pressed') === 'true'
+        };
+        if (existing < 0) presets.push(preset);
+        else presets[existing] = preset;
+        localStorage.setItem(FORMAT_PRESETS_KEY, JSON.stringify(presets));
+        nameField.value = '';
+        refreshList(name);
+        setStatus('format.saved', { name });
+      } catch {
+        setStatus('format.storageError');
+      }
+    });
+
+    apply.addEventListener('click', () => {
+      const name = list.value;
+      let preset;
+      try {
+        preset = readFormatPresets().find(item => item.name === name);
+      } catch {
+        setStatus('format.storageError');
+        return;
+      }
+
+      const matchesOption = (select, value) => [...select.options].some(option => option.value === value);
+      if (!preset || !matchesOption(reportStyle, preset.style) ||
+          !matchesOption(fontVariant, preset.font) || !matchesOption(nameOrder, preset.order) ||
+          !suffixChoices.some(input => input.value === preset.suffix) || typeof preset.showHeading !== 'boolean') {
+        setStatus('format.unavailable');
+        return;
+      }
+
+      const keepEditedText = isPreviewDirty || $('tweetPreview').value !== lastGeneratedPreview;
+      reportStyle.value = preset.style;
+      fontVariant.value = preset.font;
+      nameOrder.value = preset.order;
+      heading.setAttribute('aria-pressed', String(preset.showHeading));
+      suffixChoices.forEach(input => { input.checked = input.value === preset.suffix; });
+      updateNameOrder();
+      updateParticipantHeadingLabel();
+      updateFontToolbarActive();
+      syncPreviewStyleSelect();
+      if (!keepEditedText) renderPreview();
+      setStatus(keepEditedText ? 'format.appliedKeepingText' : 'format.applied', { name });
+    });
+
+    window.addEventListener('storage', event => {
+      if (event.key === FORMAT_PRESETS_KEY || event.key === null) refreshList();
+    });
+    refreshList();
+  }
+
   function bindEvents() {
     window.clearAll = resetAll;
     window.addEventListener('resize', fitPreviewTextBox);
@@ -1399,6 +1511,7 @@
     updateCustomSystemInput();
     bindPreviewResizer();
     bindEvents();
+    bindFormatPresets();
     bindMobileFlow();
     renderPreview();
     if (showFirstVisitGuide) window.MobileToolUi.openHelp();

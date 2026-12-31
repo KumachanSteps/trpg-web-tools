@@ -8,7 +8,7 @@
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="preload" as="image" href="../../assets/img/observatory-dawn.png" />
   <link rel="preload" as="image" href="../../assets/img/observatory-deep-space.png" />
-  <link rel="stylesheet" href="css/report_gen_style.css?v=mobile-tool-ui" />
+  <link rel="stylesheet" href="css/report_gen_style.css?v=t08-format-guide" />
   <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261217-t05-20" />
   <link rel="stylesheet" href="../../assets/css/tool-controls.css?v=20261217-t05-19" />
   <script async src="../../assets/js/analytics.js"></script>
@@ -92,6 +92,10 @@
               <div><strong data-i18n="usage.step4Title">コピー・投稿する</strong><p data-i18n="usage.step4">「コピー」で完成した本文をコピーできます。Xで投稿する場合は「𝕏 投稿」で投稿画面を開きます。</p></div>
             </li>
           </ol>
+          <aside class="report-usage-format">
+            <strong data-i18n="usage.formatTitle">よく使う書式を保存する</strong>
+            <p data-i18n="usage.format">入力パネルの「マイ書式」で、囲み・文字スタイル・敬称・PC/PLの順序・見出し表示に名前を付けて保存できます。同じブラウザーで「呼び出す」を押すと、入力や編集済み本文を保ったまま設定を復元できます。</p>
+          </aside>
         </div>
       </section>
       <section id="shortcutPanel" class="header-help-panel" hidden>
@@ -140,6 +144,29 @@
             <select id="fontVariant"></select>
           </div>
         </div>
+
+        <details id="formatPresets" class="report-format-presets">
+          <summary data-i18n="format.title">マイ書式</summary>
+          <div class="report-format-controls">
+            <form id="saveFormatForm" class="report-format-row">
+              <div class="field-block">
+                <label for="formatName" data-i18n="format.name">書式名</label>
+                <input id="formatName" type="text" maxlength="60" required>
+              </div>
+              <button type="submit" class="subtle" data-i18n="format.save">保存</button>
+            </form>
+            <div class="report-format-row">
+              <div class="field-block">
+                <label for="savedFormat" data-i18n="format.savedFormats">保存済みの書式</label>
+                <select id="savedFormat">
+                  <option value="" data-i18n="format.choose">書式を選ぶ</option>
+                </select>
+              </div>
+              <button id="applyFormatButton" type="button" class="subtle" data-i18n="format.apply" disabled>呼び出す</button>
+            </div>
+          </div>
+          <p id="formatStatus" class="hint report-format-status" role="status"></p>
+        </details>
 
         <div class="grid-2 stacked-grid">
           <div class="field-block">
@@ -329,12 +356,12 @@
     </form>
   </dialog>
 
-  <script src="js/i18l.js?v=usage-guide-cards"></script>
+  <script src="js/i18l.js?v=t08-format-guide"></script>
   <script src="js/language.js?v=1.76"></script>
   <script src="js/perser.js?v=1.76"></script>
   <script src="js/template.js?v=t07-participant-01"></script>
   <script src="../../assets/js/tool-header.js?v=t07-header-02"></script>
   <script src="../../assets/js/mobile-tool-ui.js?v=1"></script>
-  <script src="js/main.js?v=mobile-tool-ui"></script>
+  <script src="js/main.js?v=t08-format-presets"></script>
 </body>
 </html>
