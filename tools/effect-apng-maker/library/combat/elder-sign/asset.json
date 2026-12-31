@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "status": "test",
   "added": "2026-12-30",
   "category": "combat",
@@ -17,7 +17,39 @@
     ]
   },
   "transparent": true,
-  "params": [],
+  "params": [
+    {
+      "key": "tone",
+      "type": "select",
+      "label": {
+        "ja": "色",
+        "en": "Colour",
+        "ko": "색",
+        "zh": "颜色"
+      },
+      "default": "blood",
+      "options": [
+        {
+          "value": "blood",
+          "label": {
+            "ja": "血の赤",
+            "en": "Blood red",
+            "ko": "핏빛",
+            "zh": "血红"
+          }
+        },
+        {
+          "value": "ember",
+          "label": {
+            "ja": "炎",
+            "en": "Flame",
+            "ko": "불꽃",
+            "zh": "火焰"
+          }
+        }
+      ]
+    }
+  ],
   "license": {
     "type": "original",
     "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
@@ -32,10 +64,10 @@
     "zh": "旧印"
   },
   "desc": {
-    "ja": "文字の輪と星が血の赤で刻まれ、燃え上がる瞬間に中央の瞳が見開く。暗い赤にくすぶって、煙と火の粉を残して消える。",
-    "en": "A ring of script and a star are carved in blood red, and the central eye snaps open as they flare. The sign smoulders dark red and fades with smoke and embers.",
-    "ko": "문자 고리와 별이 핏빛으로 새겨지고, 타오르는 순간 중앙의 눈이 번쩍 뜨인다. 검붉게 그을리다 연기와 불티를 남기고 사라진다.",
-    "zh": "文字环与星形以血红刻出，燃起的瞬间中央之眼睁开，随后泛着暗红余烬，留下烟与火星消散。"
+    "ja": "文字の輪と星が刻まれ、燃え上がる瞬間に中央の瞳が見開く。くすぶって、煙と火の粉を残して消える。色は血の赤と炎から選べる。",
+    "en": "A ring of script and a star are carved in glowing light, and the central eye snaps open as they flare. The sign smoulders and fades with smoke and embers. Choose blood red or flame.",
+    "ko": "문자 고리와 별이 새겨지고, 타오르는 순간 중앙의 눈이 번쩍 뜨인다. 그을리다 연기와 불티를 남기고 사라진다. 색은 핏빛과 불꽃 중에서 고를 수 있다.",
+    "zh": "文字环与星形逐渐刻出，燃起的瞬间中央之眼睁开，随后泛着余烬，留下烟与火星消散。颜色可选血红或火焰。"
   },
   "tags": [
     "旧き印",
@@ -50,7 +82,9 @@
     "eye",
     "blood",
     "옛 표식",
-    "旧印"
+    "旧印",
+    "炎",
+    "flame"
   ],
   "duration": {
     "default": 2.4,
