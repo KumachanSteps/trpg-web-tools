@@ -20,6 +20,10 @@
   let manualPreviewHeight = null;
   let isPreviewDirty = false;
   let lastGeneratedPreview = '';
+  let previewTemplate = 'none';
+  let previewFont = 'none';
+  let manuallyTyped = false;
+  let usedDecoration = false;
   let previewUsesSample = false;
   let copyInProgress = false;
 
@@ -76,6 +80,36 @@
     sword_world_25: 'ソード・ワールド2.5',
     futari_sousa: 'フタリソウサ'
   };
+
+  function trackReportUsage(event, parameters) {
+    if (location.origin !== 'https://kumachansteps.github.io' || typeof window.gtag !== 'function') return;
+    try {
+      window.gtag('event', event, { tool_id: 'session_report_generator', ...parameters });
+    } catch {
+      // A tracking failure must not interrupt editing, copying, or posting.
+    }
+  }
+
+  function reportOutputMetrics() {
+    const system = $('systemSelect').value;
+    const filled = field => Boolean(field.value.trim());
+    const present = id => filled($(id)) ? 'yes' : 'no';
+    const playerCount = [...document.querySelectorAll('#playerContainer .participant-row')].filter(row =>
+      filled(row.querySelector('.pc-name')) || filled(row.querySelector('.pl-name'))
+    ).length;
+
+    return {
+      system_id: Object.hasOwn(SYSTEM_NAMES, system) ? system : 'custom',
+      pl_count: playerCount >= 8 ? '8_plus' : String(playerCount),
+      has_scenario_title: present('scenarioTitle'),
+      has_end_name: present('resultText'),
+      has_impression: present('memoText'),
+      template_id: previewTemplate,
+      font_style_id: previewFont,
+      manual_edit_used: manuallyTyped ? 'yes' : 'no',
+      decoration_used: usedDecoration ? 'yes' : 'no'
+    };
+  }
 
   function cp(ch, start, base) {
     return base === null ? ch : String.fromCodePoint(base + ch.charCodeAt(0) - start);
@@ -272,6 +306,11 @@
         button.addEventListener('click', () => {
           if (groupData.mode === 'wrap') wrapPreviewSelection(item.open, item.close);
           else insertDecorationAtPreviewCursor(value, { ownLine: groupData.mode === 'line' });
+          usedDecoration = true;
+          trackReportUsage('session_report_decoration', {
+            decoration_group: groupKey,
+            decoration_label: item.label
+          });
         });
         buttons.appendChild(button);
       });
@@ -561,6 +600,8 @@
     const data = collectData(true);
     previewUsesSample = text === null && data.usesSample;
     const generated = text !== null ? text : insertAuthorLine(window.ReportTemplate.renderParts(data), data);
+    previewTemplate = text === null ? data.style : 'none';
+    previewFont = text === null ? data.fontVariant : 'none';
     const output = text === null && isPreviewDirty
       ? mergeEdits(lastGeneratedPreview, preview.value, generated)
       : generated;
@@ -678,6 +719,10 @@
     pushHistory();
     $('tweetPreview').value = '';
     isPreviewDirty = true;
+    manuallyTyped = false;
+    usedDecoration = false;
+    previewTemplate = 'none';
+    previewFont = 'none';
     lastPreviewSelection = { start: 0, end: 0 };
     updateCount();
     $('tweetPreview').focus();
@@ -719,6 +764,7 @@
       return;
     }
 
+    const metrics = reportOutputMetrics();
     copyInProgress = true;
     try {
       let copied = false;
@@ -732,6 +778,11 @@
       }
 
       if (copied || copyWithSelection(text)) {
+        trackReportUsage('session_report_output', {
+          ...metrics,
+          output_action: 'copy',
+          output_result: copied ? 'clipboard' : 'selection'
+        });
         showToast(t('dynamic.copyDone'));
         return;
       }
@@ -739,6 +790,7 @@
       $('manualCopyText').value = text;
       dialog.showModal();
       selectManualCopyText();
+      trackReportUsage('session_report_output', { ...metrics, output_action: 'copy', output_result: 'manual_prompt' });
     } finally {
       copyInProgress = false;
     }
@@ -753,6 +805,7 @@
       return;
     }
     window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    trackReportUsage('session_report_output', { ...reportOutputMetrics(), output_action: 'x_composer', output_result: 'requested' });
   }
 
   function tweetLength(text) {
@@ -971,6 +1024,8 @@
     manualPreviewHeight = null;
     $('tweetPreview').style.height = '';
     isPreviewDirty = false;
+    manuallyTyped = false;
+    usedDecoration = false;
     isResetting = false;
     updateFontToolbarActive();
     renderPreview('');
@@ -1038,6 +1093,8 @@
   function regeneratePreview() {
     pushHistory();
     isPreviewDirty = false;
+    manuallyTyped = false;
+    usedDecoration = false;
     renderPreview();
     if (isMobileLayout()) {
       showToast(t('dynamic.regenerated'), 1600);
@@ -1332,6 +1389,7 @@
     preview.addEventListener('beforeinput', pushHistory);
     preview.addEventListener('input', () => {
       isPreviewDirty = true;
+      manuallyTyped = true;
       savePreviewSelection();
       updateCount();
     });
