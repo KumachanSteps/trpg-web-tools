@@ -80,12 +80,39 @@
           }
         },
         {
+          "value": "white",
+          "label": {
+            "ja": "白",
+            "en": "White",
+            "ko": "흰색",
+            "zh": "白"
+          }
+        },
+        {
           "value": "gold",
           "label": {
             "ja": "金",
             "en": "Gold",
             "ko": "금색",
             "zh": "金"
+          }
+        },
+        {
+          "value": "red",
+          "label": {
+            "ja": "赤",
+            "en": "Red",
+            "ko": "빨강",
+            "zh": "红"
+          }
+        },
+        {
+          "value": "violet",
+          "label": {
+            "ja": "紫",
+            "en": "Violet",
+            "ko": "보라",
+            "zh": "紫"
           }
         }
       ]

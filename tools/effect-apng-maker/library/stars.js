@@ -28,10 +28,15 @@ function meteor1(c, m, k) { const { x, y, ang, L, dur, w, b, C } = m; if (k <= 0
   q.putImageData(im, 0, 0); c.save(); c.globalCompositeOperation = 'lighter'; c.imageSmoothingQuality = 'high'; c.translate(x, y); c.rotate(ang); c.drawImage(o, 0, -bw);
   if (alive) { const lg = light(hd); spark(c, hd * L, 0, w * (13 + 19 * lg), C[1], cl(lg * b * 1.05), 0); }
   c.restore(); }
-const HUE = { teal: [[70, 210, 190], [150, 232, 235], [255, 226, 180]], blue: [[90, 120, 255], [150, 195, 255], [226, 236, 255]], gold: [[255, 120, 60], [255, 190, 110], [255, 236, 190]] };
-// 3：流星ひとつ（一度きり）
-export function prepMet(W, H, hue = 'teal', dir = 'left', len = 1) { const u = H / 540, x = .86 * W, y = .06 * H, X = .17 * W, Y = .70 * H; const f = dir === 'right' ? -1 : 1, k = (1 - len) / 2, x0 = x + (X - x) * k, y0 = y + (Y - y) * k; return { m: { x: f < 0 ? W - x0 : x0, y: y0, ang: Math.atan2(Y - y, (X - x) * f), L: Math.hypot(X - x, Y - y) * len, dur: .95, w: 4.1 * u, b: 1, C: HUE[hue] } }; }
-export const drawMet = (c, s, t) => meteor1(c, s.m, t - .1);
+const HUE = { teal: [[70, 210, 190], [150, 232, 235], [255, 226, 180]], blue: [[90, 120, 255], [150, 195, 255], [226, 236, 255]], gold: [[255, 120, 60], [255, 190, 110], [255, 236, 190]], white: [[170, 190, 220], [225, 235, 255], [255, 250, 240]], violet: [[120, 80, 255], [190, 150, 255], [240, 220, 255]], red: [[200, 30, 40], [255, 95, 80], [255, 200, 160]] };
+// 3：流星（1〜3 本）。2 本目からは少し小さく、時間と位置をずらして同じ向きに流す。METT は数ごとの一巡の秒数
+const PATH = { left: [.86, .06, .17, .70], right: [.14, .06, .83, .70], west: [.92, .27, .10, .37], east: [.08, .27, .90, .37], down: [.53, .03, .47, .80] };
+export const METT = { 1: 2.5, 2: 3.3, 3: 4 };
+export function prepMet(W, H, hue = 'teal', dir = 'left', len = 1, n = 1) { const u = H / 540, [a, b, c, d] = PATH[dir], x = a * W, y = b * H, dx = c * W - x, dy = d * H - y, D = Math.hypot(dx, dy), ang = Math.atan2(dy, dx), M = [];
+  // [始まる時刻, 長さ, 太さ, 明るさ, 横へのずれ, 進む向きへのずれ, 角度]
+  for (const [t0, l, w, br, side, on, da] of [[.1, 1, 1, 1, 0, 0, 0], [.85, .68, .78, .8, .19, .04, .025], [1.55, .56, .66, .68, -.17, -.05, -.02]].slice(0, n)) { const L = D * l * len, mx = x + dx * (.5 + on) - dy / D * side * H, my = y + dy * (.5 + on) + dx / D * side * H, g = ang + da; M.push({ t0, x: mx - Math.cos(g) * L / 2, y: my - Math.sin(g) * L / 2, ang: g, L, dur: .95 * (.6 + .4 * l), w: 4.1 * u * w, b: br, C: HUE[hue] }); }
+  return { M }; }
+export function drawMet(c, s, t) { for (const m of s.M) meteor1(c, m, t - m.t0); }
 // 4：流星群。空の一点（放射点）から四方へ流れる。ループ
 export function prepShower(W, H, hue = 'teal', N = 22, loop = true, seed = 1) { const r = rng(30 + seed), u = H / 540, RX = .66 * W, RY = -.22 * H, M = []; for (let i = 0; i < N; i++) { const th = .32 + (i * .618 % 1) * 2.45, a = th, d0 = (.34 + .34 * r()) * H, big = i % 7 === 2, k = big ? 1 : .32 + .35 * r(); M.push({ t0: (loop ? D4 : D4 - 2.1) * (i + .7 * r()) / N, x: RX + Math.cos(a) * d0, y: RY + Math.sin(a) * d0, ang: a, L: Math.min((big ? 360 : 150 + 170 * r()) * u * (d0 / H + .35), Math.abs((.74 * H - RY - Math.sin(a) * d0) / Math.sin(a))), dur: big ? .8 : .42 + .25 * r(), w: (big ? 2.9 : 1.5 + .7 * r()) * u, b: k, C: HUE[hue] }); } return { M, loop }; }
 export function drawShower(c, s, t) { for (const m of s.M) for (const z of s.loop ? [-1, 0] : [0]) meteor1(c, m, t - m.t0 - z * D4); }
