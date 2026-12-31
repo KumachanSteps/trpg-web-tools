@@ -82,7 +82,7 @@ const L={
  flashlightDamage:['破損・レンズ割れとへこみ','Cracked lens & dents','렌즈 균열·찌그러짐'],
  transparentDownload:['透過PNG','Transparent PNG','투명 PNG'],
  panelDownload:['プレビューのPNG','Preview PNG','미리보기 PNG'],
- system:['システム','System','시스템'],illustration:['イラスト','Illustration','일러스트'],'gothic-horror':['ゴシックホラー','Gothic Horror','고딕 호러'],silhouette:['シルエット','Silhouette','실루엣'],'deep-space':['深宇宙','Deep Space','심우주'],dawn:['夜明け','Dawn','새벽'],switchTheme:['テーマ切り替え','Switch theme','테마 변경'],close:['閉じる','Close','닫기'],background:['背景','Background','배경'],checker:['透過チェッカー','Transparency checker','투명 체크무늬'],style:['画風','Art style','화풍'],favorite:['お気に入り','Favorite','즐겨찾기'],iconPreview:['アイコンプレビュー','Icon preview','아이콘 미리보기'],subtitle:['TRPGアイテム素材工房','TRPG Item Icon Studio','TRPG 아이템 아이콘 공방'],filter:['素材検索','Filters','검색 필터'],searchLabel:['キーワード','Keyword','키워드'],searchPlaceholder:['名前・タグで検索','Search names or tags','이름・태그 검색'],categories:['カテゴリ','Categories','카테고리'],thumbBg:['一覧の背景','Thumbnail background','썸네일 배경'],auto:['自動','Auto','자동'],light:['白','Light','밝게'],dark:['黒','Dark','어둡게'],favorites:['お気に入りのみ','Favorites only','즐겨찾기만'],library:['素材ライブラリ','Asset library','소재 라이브러리'],selectVisible:['表示中を選択','Select visible','표시 전체 선택'],deselectVisible:['表示中を解除','Deselect visible','표시 선택 해제'],loading:['素材を読み込み中…','Loading assets…','소재 불러오는 중…'],selected:['点選択中','selected','개 선택'],clear:['解除','Clear','해제'],batch:['ZIP一括出力','Export ZIP','ZIP 일괄 출력'],editor:['カスタマイズ','Customize','편집'],reset:['リセット','Reset','초기화'],preview:['プレビュー','Preview','미리보기'],artwork:['アイコン','Artwork','아이콘'],iconColor:['アイコン色','Icon color','아이콘 색'],hue:['色相','Hue','색조'],saturation:['彩度','Saturation','채도'],brightness:['明度','Brightness','명도'],stroke:['線幅','Stroke width','선 굵기'],scale:['サイズ','Size','크기'],rotate:['回転','Rotation','회전'],positionX:['X位置','X position','X 위치'],positionY:['Y位置','Y position','Y 위치'],flip:['左右反転','Flip','좌우 반전'],backpanel:['バックパネル','Back panel','배경 패널'],shape:['形状','Shape','모양'],rounded:['角丸','Rounded','둥근 사각형'],square:['正方形','Square','정사각형'],circle:['円形','Circle','원형'],hex:['六角形','Hexagon','육각형'],diamond:['ひし形','Diamond','마름모'],pin:['マップピン','Map pin','지도 핀'],panelColor:['背景色','Panel color','배경색'],opacity:['背景不透明度','Panel opacity','배경 투명도'],frame:['フレーム','Frame','프레임'],frameColor:['フレーム色','Frame color','프레임 색'],frameWidth:['フレーム幅','Frame width','프레임 굵기'],effects:['効果','Effects','효과'],shadow:['ドロップシャドウ','Drop shadow','그림자'],shadowBlur:['ぼかし','Blur','흐림'],resolution:['出力サイズ','Output size','출력 크기'],download:['PNGダウンロード','Download PNG','PNG 다운로드'],original:['元の素材をダウンロード','Download original asset','원본 소재 다운로드'],all:['すべて','All','전체'],noResults:['条件に合う素材がありません。','No assets match your filters.','조건에 맞는 소재가 없습니다.'],evidence:['書類・記録','Documents & records','서류·기록'],electronics:['電子機器・通信','Electronics & communication','전자기기·통신'],daily:['日用品・携行品','Everyday & carry','일상용품·휴대품'],weapons:['武器・防具','Weapons & armor','무기・방어구'],occult:['魔術・怪異','Occult','마술・괴이'],medical:['医療・研究','Medical & research','의료·연구'],assets:['素材','assets','소재'],working:['出力中…','Exporting…','출력 중…'],done:['ダウンロードを開始しました','Download started','다운로드 시작'],failed:['出力に失敗しました。もう一度お試しください。','Export failed. Please try again.','출력에 실패했습니다. 다시 시도하세요.'],loadFailed:['素材を読み込めませんでした。再読み込みしてください。','Could not load assets. Please refresh.','소재를 불러오지 못했습니다. 새로고침하세요.'],transparent:['透過','Transparent','투명'],minimal:['シンプル','Minimal','심플'],nebula:['星雲','Nebula','성운'],antique:['アンティーク','Antique','앤티크'],parchment:['古紙','Parchment','고문서'],horror:['ホラー','Horror','호러'],industrial:['工業','Industrial','산업'],mapPin:['マップピン','Map pin','지도 핀']
+ system:['システム','System','시스템'],illustration:['イラスト','Illustration','일러스트'],'gothic-horror':['ゴシックホラー','Gothic Horror','고딕 호러'],silhouette:['シルエット','Silhouette','실루엣'],'deep-space':['深宇宙','Deep Space','심우주'],dawn:['夜明け','Dawn','새벽'],switchTheme:['テーマ切り替え','Switch theme','테마 변경'],close:['閉じる','Close','닫기'],background:['背景','Background','배경'],checker:['透過チェッカー','Transparency checker','투명 체크무늬'],style:['画風','Art style','화풍'],favorite:['お気に入り','Favorite','즐겨찾기'],iconPreview:['アイコンプレビュー','Icon preview','아이콘 미리보기'],subtitle:['TRPGアイテム素材工房','TRPG Item Icon Studio','TRPG 아이템 아이콘 공방'],filter:['素材検索','Filters','검색 필터'],searchLabel:['キーワード','Keyword','키워드'],searchPlaceholder:['名前・タグで検索','Search names or tags','이름・태그 검색'],categories:['カテゴリ','Categories','카테고리'],thumbBg:['一覧の背景','Thumbnail background','썸네일 배경'],auto:['自動','Auto','자동'],light:['白','Light','밝게'],dark:['黒','Dark','어둡게'],favorites:['お気に入りのみ','Favorites only','즐겨찾기만'],library:['素材ライブラリ','Asset library','소재 라이브러리'],selectVisible:['表示中を選択','Select visible','표시 전체 선택'],deselectVisible:['表示中を解除','Deselect visible','표시 선택 해제'],loading:['素材を読み込み中…','Loading assets…','소재 불러오는 중…'],selected:['点選択中','selected','개 선택'],clear:['解除','Clear','해제'],batch:['ZIP一括出力','Export ZIP','ZIP 일괄 출력'],editor:['カスタマイズ','Customize','편집'],reset:['リセット','Reset','초기화'],preview:['プレビュー','Preview','미리보기'],artwork:['アイコン','Artwork','아이콘'],iconColor:['アイコン色','Icon color','아이콘 색'],hue:['色相','Hue','색조'],saturation:['彩度','Saturation','채도'],brightness:['明度','Brightness','명도'],stroke:['線幅','Stroke width','선 굵기'],scale:['サイズ','Size','크기'],rotate:['回転','Rotation','회전'],positionX:['X位置','X position','X 위치'],positionY:['Y位置','Y position','Y 위치'],flip:['左右反転','Flip','좌우 반전'],backpanel:['バックパネル','Back panel','배경 패널'],shape:['形状','Shape','모양'],rounded:['角丸','Rounded','둥근 사각형'],square:['正方形','Square','정사각형'],circle:['円形','Circle','원형'],hex:['六角形','Hexagon','육각형'],diamond:['ひし形','Diamond','마름모'],pin:['マップピン','Map pin','지도 핀'],panelColor:['背景色','Panel color','배경색'],opacity:['背景不透明度','Panel opacity','배경 투명도'],frame:['フレーム','Frame','프레임'],frameColor:['フレーム色','Frame color','프레임 색'],frameWidth:['フレーム幅','Frame width','프레임 굵기'],effects:['効果','Effects','효과'],shadow:['ドロップシャドウ','Drop shadow','그림자'],shadowBlur:['ぼかし','Blur','흐림'],resolution:['出力サイズ','Output size','출력 크기'],download:['PNGダウンロード','Download PNG','PNG 다운로드'],original:['元の素材をダウンロード','Download original asset','원본 소재 다운로드'],all:['すべて','All','전체'],noResults:['条件に合う素材がありません。','No assets match your filters.','조건에 맞는 소재가 없습니다.'],evidence:['書類・記録','Documents & records','서류·기록'],electronics:['電子機器・通信','Electronics & communication','전자기기·통신'],daily:['日用品・携行品','Everyday & carry','일상용품·휴대품'],weapons:['武器・防具','Weapons & armor','무기・방어구'],occult:['魔術・怪異','Occult','마술・괴이'],medical:['医療・研究','Medical & research','의료·연구'],assets:['素材','assets','소재'],working:['出力中…','Exporting…','출력 중…'],done:['ダウンロードを開始しました','Download started','다운로드 시작'],failed:['出力に失敗しました。もう一度お試しください。','Export failed. Please try again.','출력에 실패했습니다. 다시 시도하세요.'],loadFailed:['素材を読み込めませんでした。再読み込みしてください。','Could not load assets. Please refresh.','소재를 불러오지 못했습니다. 새로고침하세요.'],transparent:['透過','Transparent','투명'],minimal:['シンプル','Minimal','심플'],nebula:['星雲','Nebula','성운'],antique:['アンティーク','Antique','앤티크'],parchment:['古紙','Parchment','고문서'],horror:['ホラー','Horror','호러'],industrial:['工業','Industrial','산업'],digital:['デジタル','Digital','디지털'],neumorphic:['ニューモフィズム','Neumorphism','뉴모피즘'],bevel:['角落とし','Chamfered','모따기'],folded:['角折れ','Folded corner','접힌 모서리'],mapPin:['マップピン','Map pin','지도 핀']
 };
 let lang=readStorage('curio-lang','ja'),theme=readStorage('curio-theme','deep-space');
 if(!['ja','en','ko'].includes(lang))lang='ja';if(!['dawn','deep-space'].includes(theme))theme='deep-space';
@@ -91,33 +91,80 @@ const KO={'key':'열쇠','id-card':'신분증','smartphone':'스마트폰','note
 function readStorage(k,def){try{return JSON.parse(localStorage.getItem(k)??localStorage.getItem(k.replace(/^curio-/,'artifact-')))??def}catch{return def}}
 function writeStorage(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 const panelPresets = [
-  { id: 'transparent', shape: 'rounded', color: '#303946', frameColor: '#788593', frame: false },
-  { id: 'minimal', shape: 'rounded', color: '#303946', frameColor: '#788593', frame: true },
-  { id: 'horror', shape: 'rounded', color: '#38252a', frameColor: '#81585b', frame: true },
-  { id: 'antique', shape: 'square', color: '#55483b', frameColor: '#bca173', frame: true },
-  { id: 'industrial', shape: 'square', color: '#383e43', frameColor: '#879196', frame: true },
-  { id: 'parchment', shape: 'square', color: '#cdb48e', frameColor: '#897053', frame: true },
-  { id: 'nebula', shape: 'rounded', color: '#303b60', frameColor: '#8596c2', frame: true },
-  { id: 'mapPin', shape: 'pin', color: '#375874', frameColor: '#a8c9df', frame: true },
+  { id: 'transparent', shape: 'rounded' },
+  { id: 'minimal', shape: 'rounded' },
+  { id: 'horror', shape: 'square' },
+  { id: 'antique', shape: 'circle' },
+  { id: 'industrial', shape: 'rounded' },
+  { id: 'parchment', shape: 'folded' },
+  { id: 'digital', shape: 'bevel' },
+  { id: 'nebula', shape: 'rounded' },
+  { id: 'neumorphic', shape: 'rounded' },
+  { id: 'mapPin', shape: 'pin' },
 ];
-const defaultPanel = panelPresets.find(preset => preset.id === 'minimal');
+const defaultPanel = panelPresets[1];
+
+// Palette order: modern illustration, 1920s illustration, gothic, silhouette, system.
+const panelSwatches = [
+  ['#b8c4ce', '#576a7e', '#2c3948', '#e4e8ec', '#5c7c80'],
+  ['#dbc9a5', '#af9b75', '#7c6548', '#4f453a', '#968f7a'],
+  ['#141619', '#313436', '#525659', '#706b61', '#262b3b'],
+  ['#e5e8eb', '#d3c8ae', '#c7d2d8', '#cdd4ea', '#f1eee4'],
+  ['#e2e7ea', '#d2dadd', '#dae8eb', '#f1f2f2', '#bfcad5'],
+];
+const presetColors = {
+  transparent: [['#303946', '#788593']],
+  minimal: [['#b8c4ce', '#617887'], ['#dbc9a5', '#91754e'], ['#232729', '#747d81'], ['#e5e8eb', '#84959b'], ['#e2e7ea', '#7e939e']],
+  horror: [['#555f61', '#a7b2ae'], ['#6e6556', '#c6b28e'], ['#232426', '#959894'], ['#b1b3a9', '#60675c'], ['#aab1ac', '#576461']],
+  antique: [['#a6bcb8', '#9b7a45'], ['#c8ad80', '#9c763f'], ['#292828', '#bca173'], ['#ddc9a2', '#a78951'], ['#ddd0aa', '#9e8151']],
+  industrial: [['#889daa', '#495d68'], ['#a5a18e', '#666652'], ['#383e43', '#879196'], ['#b1c3cc', '#5c747f'], ['#afc2cb', '#546d79']],
+  parchment: [['#d8c9a7', '#97825d'], ['#cdb48e', '#897053'], ['#39332a', '#96784e'], ['#e3d5b3', '#9c8560'], ['#dfcfaa', '#937a58']],
+  digital: [['#7ea8b7', '#29617a'], ['#8fa68f', '#4c6e59'], ['#182d37', '#80b9c2'], ['#b9dce3', '#4c7b87'], ['#b5d9e3', '#467a8b']],
+  nebula: [['#303b60', '#8596c2']],
+  neumorphic: [['#c1cdd4', '#8199a8'], ['#d7c6a6', '#9f8965'], ['#30363d', '#667680'], ['#e0e7ea', '#a0b2bb'], ['#dbe6eb', '#9bafba']],
+  mapPin: [['#89a9bc', '#4d6e84'], ['#bc9e71', '#795c39'], ['#272f39', '#9daeba'], ['#c6dbe6', '#5a768b'], ['#bed5e2', '#517286']],
+};
+
+function paletteIndex(variant) {
+  switch (variant?.style.id) {
+    case 'gothic-horror': return 2;
+    case 'silhouette': return 3;
+    case 'system': return 4;
+    default: return variant?.item.era === '1920s' ? 1 : 0;
+  }
+}
+
+function resolvedColors(state, variant) {
+  const colors = presetColors[state.preset];
+  const [background, frame] = colors[paletteIndex(variant)] ?? colors[0];
+  const panelColor = state.panelColor ?? background;
+  const [red, green, blue] = [1, 3, 5].map(index => parseInt(panelColor.slice(index, index + 2), 16));
+  const darkPanel = .2126 * red + .7152 * green + .0722 * blue < 135;
+  return {
+    panelColor,
+    frameColor: state.frameColor ?? frame,
+    iconColor: state.iconColor ?? (state.preset === 'transparent'
+      ? (variant?.style.id === 'gothic-horror' ? '#ffffff' : '#000000')
+      : (darkPanel ? '#f0f3ff' : '#14191c')),
+  };
+}
 
 function panelSettings(preset) {
   return {
-    preset: preset.id, shape: preset.shape, panelColor: preset.color,
-    frameColor: preset.frameColor, frame: preset.frame, opacity: 100,
+    preset: preset.id, shape: preset.shape, panelColor: null,
+    frameColor: null, iconColor: null, frame: preset.id !== 'transparent', opacity: 100,
   };
 }
 
 const defaultState = () => ({
-  ...panelSettings(defaultPanel), frameWidth: 1, iconColor: '#f0f3ff', hue: 0, saturation: 100,
+  ...panelSettings(defaultPanel), frameWidth: 1, hue: 0, saturation: 100,
   brightness: 100, stroke: 3.2, scale: 100, rotate: 0, posX: 0, posY: 0,
   flip: false, shadow: false, shadowBlur: 5, resolution: 512,
 });
 let settings=defaultState(),manifest=null,variants=[],active=null,category='all',style='illustration',query='',bgMode='auto',favOnly=false,chosen=new Set(),favorites=new Set(readStorage('curio-favorites',[])),busy=false;
 let toastTimer,drawSeq=0;
 const PALETTE=['#000000','#ffffff','#eaf2ff','#e5c182','#d57c7c','#86c4b5','#91b9ff','#c8aedf'];
-const PANEL_COLORS=['#26384d','#243b68','#50313b','#29453d','#312745','#c4a378','#16191e','#f1f2f5'];
+let displayedPalette = -1;
 const itemName=item=>lang==='ko'?(item.name.ko??KO[item.legacyId ?? item.id]??item.name.en):item.name[lang]??item.name.en;
 let eraFilter = 'all';
 let damageOnly = false;
@@ -404,8 +451,17 @@ function updateCards(){for(let card of qs('.asset-card')){let k=card.dataset.key
 function updateSelection(){const count=batchVariants().length;$('selectedCount').textContent=count;$('clearSelection').disabled=!chosen.size;$('batchDownload').disabled=!count||busy;let visible=visibleVariants();$('selectVisible').disabled=!visible.length;$('selectVisible').textContent=visible.length&&visible.every(v=>chosen.has(v.key))?tr('deselectVisible'):tr('selectVisible')}
 function toggleSelected(k){chosen.has(k)?chosen.delete(k):chosen.add(k);updateCards();updateSelection()}
 function toggleFavorite(k){favorites.has(k)?favorites.delete(k):favorites.add(k);writeStorage('curio-favorites',[...favorites]);if(favOnly)renderGallery();else updateCards();updateActive()}
-function selectAsset(v,open){let old=active?.style.id;active=v;if(old!==v.style.id&&settings.preset==='transparent')settings.iconColor=v.style.id==='gothic-horror'?'#ffffff':'#000000';updateCards();syncControls();updateActive();renderPreview();if(open&&window.innerWidth<=680)openDrawer('editorPanel')}
+function selectAsset(variant, open) {
+  active = variant;
+  updateCards();
+  updateActive();
+  renderPreview();
+  if (open && window.innerWidth <= 680) openDrawer('editorPanel');
+}
+
 function updateActive() {
+  syncPanelSwatches();
+  syncControls();
   if (!active) {
     renderStatePicker();
     $('activeName').textContent = tr('noResults');
@@ -430,16 +486,85 @@ function updateActive() {
   $('downloadOriginal').disabled = busy;
 }
 
-function shapePath(ctx,shape){let p=new Path2D();if(shape==='circle'){p.arc(50,50,43,0,Math.PI*2)}else if(shape==='hex'){p.moveTo(50,5);p.lineTo(89,27);p.lineTo(89,73);p.lineTo(50,95);p.lineTo(11,73);p.lineTo(11,27);p.closePath()}else if(shape==='diamond'){p.moveTo(50,5);p.lineTo(95,50);p.lineTo(50,95);p.lineTo(5,50);p.closePath()}else if(shape==='pin'){p.moveTo(50,95);p.bezierCurveTo(42,85,10,61,10,42);p.bezierCurveTo(10,20,27,5,50,5);p.bezierCurveTo(73,5,90,20,90,42);p.bezierCurveTo(90,61,58,85,50,95);p.closePath()}else if(shape==='square')p.rect(6,6,88,88);else p.roundRect(6,6,88,88,13);return p}
+function shapePath(shape) {
+  const path = new Path2D();
+  switch (shape) {
+    case 'circle':
+      path.arc(50, 50, 44, 0, 2 * Math.PI);
+      break;
+    case 'hex':
+      polygon(path, [[50, 5], [89, 27], [89, 73], [50, 95], [11, 73], [11, 27]]);
+      break;
+    case 'diamond':
+      polygon(path, [[50, 5], [95, 50], [50, 95], [5, 50]]);
+      break;
+    case 'bevel':
+      polygon(path, [[16, 6], [84, 6], [94, 16], [94, 84], [84, 94], [16, 94], [6, 84], [6, 16]]);
+      break;
+    case 'folded':
+      polygon(path, [[6, 6], [73, 6], [94, 27], [94, 94], [6, 94]]);
+      break;
+    case 'pin':
+      path.moveTo(50, 95);
+      path.bezierCurveTo(43, 88, 12, 61, 12, 43);
+      path.bezierCurveTo(12, 22, 29, 6, 50, 6);
+      path.bezierCurveTo(71, 6, 88, 22, 88, 43);
+      path.bezierCurveTo(88, 61, 57, 88, 50, 95);
+      path.closePath();
+      break;
+    case 'square':
+      path.rect(6, 6, 88, 88);
+      break;
+    default:
+      path.roundRect(6, 6, 88, 88, 13);
+  }
+  return path;
+}
+
+function polygon(path, points) {
+  const [[x, y], ...remaining] = points;
+  path.moveTo(x, y);
+  for (const [nextX, nextY] of remaining) path.lineTo(nextX, nextY);
+  path.closePath();
+}
+
 function shade(hex,amount){let rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));return 'rgb('+rgb.map(x=>Math.round(Math.min(255,Math.max(0,x+(amount>0?255-x:x)*amount)))).join(',')+')'}
 function seeded(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function panelStroke(ctx, points) {
+  ctx.beginPath();
+  const [[x, y], ...remaining] = points;
+  ctx.moveTo(x, y);
+  for (const [nextX, nextY] of remaining) ctx.lineTo(nextX, nextY);
+  ctx.stroke();
+}
+
+function panelCircle(ctx, x, y, radius, fill = false) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  if (fill) ctx.fill();
+  else ctx.stroke();
+}
+
+function panelGrain(ctx, color, alpha, density, length) {
+  const random = seeded(83);
+  for (let i = 0; i < density; i++) {
+    const x = random() * 100;
+    const y = random() * 100;
+    const variation = random();
+    ctx.fillStyle = shade(color, i % 2 ? .55 : -.65);
+    ctx.globalAlpha = alpha * (.25 + variation * .75);
+    ctx.fillRect(x, y, .3 + variation * length, .16 + variation * .23);
+  }
+}
+
 function drawPanel(ctx, size, settings) {
   const { preset, shape, panelColor, frameColor, frame, frameWidth, opacity } = settings;
   if (preset === 'transparent') return;
 
+  const alpha = opacity / 100;
   ctx.save();
   ctx.scale(size / 100, size / 100);
-  const path = shapePath(ctx, shape);
+  const path = shapePath(shape);
   ctx.save();
   ctx.clip(path);
 
@@ -448,43 +573,80 @@ function drawPanel(ctx, size, settings) {
   background.addColorStop(.72, panelColor);
   background.addColorStop(1, shade(panelColor, preset === 'horror' ? -.42 : -.19));
   ctx.fillStyle = preset === 'minimal' || preset === 'mapPin' ? panelColor : background;
-  const alpha = opacity / 100;
   ctx.globalAlpha = alpha;
   ctx.fillRect(0, 0, 100, 100);
 
-  const random = seeded(83);
-  ctx.fillStyle = frameColor;
+  const corners = [[12, 12, 1, 1], [88, 12, -1, 1], [12, 88, 1, -1], [88, 88, -1, -1]];
   ctx.strokeStyle = frameColor;
+  ctx.fillStyle = frameColor;
+  ctx.lineWidth = .55;
 
-  if (preset === 'antique' && frame && shape === 'square') {
-    // An inset brass line and short stepped corners echo an old display case.
-    ctx.globalAlpha = alpha * .5;
-    ctx.lineWidth = .48;
-    ctx.strokeRect(10, 10, 80, 80);
-    for (const [x, y, dx, dy] of [[13, 13, 1, 1], [87, 13, -1, 1], [13, 87, 1, -1], [87, 87, -1, -1]]) {
-      ctx.beginPath();
-      ctx.moveTo(x, y + dy * 9);
-      ctx.lineTo(x, y + dy * 4);
-      ctx.lineTo(x + dx * 4, y + dy * 4);
-      ctx.lineTo(x + dx * 4, y);
-      ctx.lineTo(x + dx * 9, y);
-      ctx.stroke();
+  if (preset === 'minimal' && frame && shape === 'rounded') {
+    ctx.globalAlpha = alpha * .64;
+    ctx.strokeStyle = shade(frameColor, .6);
+    ctx.beginPath();
+    ctx.roundRect(9, 9, 82, 82, 10);
+    ctx.stroke();
+  } else if (preset === 'horror' || preset === 'industrial') {
+    const horror = preset === 'horror';
+    panelGrain(ctx, panelColor, alpha * (horror ? .37 : .19), horror ? 1550 : 950, horror ? 3.9 : 2.5);
+    ctx.strokeStyle = frameColor;
+    ctx.fillStyle = frameColor;
+    ctx.globalAlpha = alpha * .8;
+    for (const [x, y, dx, dy] of corners) {
+      if (horror && frame && shape === 'square') {
+        panelStroke(ctx, [[x, y + dy * 7], [x, y], [x + dx * 7, y]]);
+      } else if (!horror && shape === 'rounded') {
+        ctx.fillStyle = shade(frameColor, -.26);
+        panelCircle(ctx, x + dx * 1.5, y + dy * 1.5, 2.1, true);
+        ctx.strokeStyle = shade(frameColor, .45);
+        panelStroke(ctx, [[x + dx * .4, y + dy * 2.3], [x + dx * 2.3, y + dy * .4]]);
+      }
     }
-  } else if (preset === 'industrial') {
-    ctx.globalAlpha = alpha * .4;
-    for (const [x, y] of [[12, 12], [88, 12], [12, 88], [88, 88]]) {
-      ctx.beginPath();
-      ctx.arc(x, y, 1.1, 0, 2 * Math.PI);
-      ctx.fill();
+  } else if (preset === 'antique' && frame && shape === 'circle') {
+    ctx.globalAlpha = alpha * .84;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = shade(frameColor, .3);
+    panelCircle(ctx, 50, 50, 41);
+    ctx.lineWidth = .5;
+    ctx.strokeStyle = frameColor;
+    panelCircle(ctx, 50, 50, 37.5);
+    ctx.fillStyle = shade(frameColor, .42);
+    for (let i = 0; i < 32; i++) {
+      const angle = i * Math.PI / 16;
+      panelCircle(ctx, 50 + 39.6 * Math.cos(angle), 50 + 39.6 * Math.sin(angle), i % 8 ? .45 : 1.05, true);
     }
   } else if (preset === 'parchment') {
-    ctx.globalAlpha = alpha * .14;
-    for (let i = 0; i < 170; i++) {
-      const x = random() * 100;
-      const y = random() * 100;
-      ctx.fillRect(x, y, .35 + random() * .55, .28);
+    panelGrain(ctx, panelColor, alpha * .22, 1350, 2.45);
+    if (shape === 'folded') {
+      ctx.globalAlpha = alpha * .73;
+      ctx.fillStyle = shade(panelColor, -.36);
+      ctx.beginPath();
+      polygon(ctx, [[72, 6], [95, 28], [72, 29]]);
+      ctx.fill();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = shade(panelColor, .54);
+      ctx.beginPath();
+      polygon(ctx, [[73, 6], [94, 27], [73, 27]]);
+      ctx.fill();
+    }
+  } else if (preset === 'digital') {
+    ctx.globalAlpha = alpha * .55;
+    ctx.lineWidth = .72;
+    ctx.strokeStyle = shade(frameColor, .52);
+    ctx.fillStyle = shade(frameColor, .52);
+    panelStroke(ctx, [[13, 17], [23, 17], [27, 21], [35, 21]]);
+    panelStroke(ctx, [[64, 82], [72, 82], [76, 86], [86, 86]]);
+    panelCircle(ctx, 35, 21, .9, true);
+    panelCircle(ctx, 64, 82, .9, true);
+    for (let i = 0; i < 5; i++) panelCircle(ctx, 69 + 3 * i, 14, .65, true);
+    if (frame && shape === 'bevel') {
+      const inset = new Path2D();
+      polygon(inset, [[18, 10], [82, 10], [90, 18], [90, 82], [82, 90], [18, 90], [10, 82], [10, 18]]);
+      ctx.stroke(inset);
     }
   } else if (preset === 'nebula') {
+    const random = seeded(83);
     const glow = ctx.createRadialGradient(28, 72, 2, 28, 72, 44);
     glow.addColorStop(0, frameColor);
     glow.addColorStop(1, frameColor + '00');
@@ -501,6 +663,29 @@ function drawPanel(ctx, size, settings) {
       ctx.arc(x, y, .22 + random() * .38, 0, 2 * Math.PI);
       ctx.fill();
     }
+  } else if (preset === 'neumorphic') {
+    const relief = ctx.createLinearGradient(11, 10, 90, 91);
+    relief.addColorStop(0, shade(panelColor, .72));
+    relief.addColorStop(.47, shade(panelColor, .12));
+    relief.addColorStop(1, shade(frameColor, -.28));
+    ctx.globalAlpha = alpha * .8;
+    ctx.strokeStyle = relief;
+    ctx.lineWidth = 8;
+    ctx.stroke(path);
+  } else if (preset === 'mapPin' && shape === 'pin') {
+    ctx.globalAlpha = alpha * .8;
+    ctx.fillStyle = shade(panelColor, .2);
+    panelCircle(ctx, 50, 42, 28, true);
+    if (frame) {
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = shade(frameColor, .55);
+      panelCircle(ctx, 50, 42, 28);
+      ctx.lineWidth = .55;
+      ctx.strokeStyle = shade(frameColor, -.12);
+      panelCircle(ctx, 50, 42, 25.8);
+    }
+    ctx.fillStyle = shade(frameColor, .55);
+    panelCircle(ctx, 50, 85, 1.25, true);
   }
 
   ctx.restore();
@@ -529,7 +714,8 @@ function renderPresets() {
     const thumbnail = document.createElement('canvas');
     thumbnail.width = thumbnail.height = 100;
     thumbnail.setAttribute('aria-hidden', 'true');
-    drawPanel(thumbnail.getContext('2d'), 100, { ...panelSettings(preset), frameWidth: 1 });
+    const sample = panelSettings(preset);
+    drawPanel(thumbnail.getContext('2d'), 100, { ...sample, ...resolvedColors(sample, active), frameWidth: 1 });
     const caption = document.createElement('span');
     caption.textContent = label;
     control.append(thumbnail, caption);
@@ -539,25 +725,26 @@ function renderPresets() {
 
 function applyPreset(preset) {
   Object.assign(settings, panelSettings(preset));
-  if (active && active.style.id !== 'illustration') {
-    if (preset.id === 'transparent') {
-      settings.iconColor = active.style.id === 'gothic-horror' ? '#ffffff' : '#000000';
-    } else {
-      settings.iconColor = preset.id === 'parchment' ? '#241d18' : '#f0f3ff';
-    }
-  }
   renderPresets();
   syncControls();
   renderPreview();
 }
+
+function syncPanelSwatches() {
+  const index = paletteIndex(active);
+  if (index === displayedPalette) return;
+  displayedPalette = index;
+  paletteRender('panelPalette', panelSwatches[index], 'panelColor');
+  renderPresets();
+}
 function paletteRender(id,colors,prop){let box=$(id);box.replaceChildren();for(let color of colors){let b=button(null,'',()=>{settings[prop]=color;syncControls();renderPreview()});b.style.setProperty('--swatch',color);b.setAttribute('aria-label',color);b.dataset.color=color;box.append(b)}}
 const fields=['iconColor','panelColor','frameColor','shape','hue','saturation','brightness','stroke','scale','rotate','posX','posY','opacity','frame','frameWidth','shadow','shadowBlur','resolution'];
 const rangeOutputs={hue:'°',saturation:'%',brightness:'%',stroke:'',scale:'%',rotate:'°',opacity:'%',frameWidth:'%',shadowBlur:'%'};
-function syncControls(){for(let id of fields){let el=$(id);if(el.type==='checkbox')el.checked=settings[id];else el.value=settings[id];if(rangeOutputs[id]!==undefined)$(id+'Value').textContent=settings[id]+rangeOutputs[id]}$('flip').setAttribute('aria-pressed',String(settings.flip));$('iconHex').textContent=settings.iconColor;$('panelHex').textContent=settings.panelColor;$('frameHex').textContent=settings.frameColor;$('previewDimensions').textContent=settings.resolution+' × '+settings.resolution+' px';$('panelFields').hidden=settings.preset==='transparent';$('frameFields').hidden=!settings.frame;for(let [name,prop] of [['inkPalette','iconColor'],['panelPalette','panelColor']])qs('button',$(name)).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===settings[prop])))}
+function syncControls(){const values={...settings,...resolvedColors(settings,active)};for(let id of fields){let el=$(id);if(el.type==='checkbox')el.checked=values[id];else el.value=values[id];if(rangeOutputs[id]!==undefined)$(id+'Value').textContent=values[id]+rangeOutputs[id]}$('flip').setAttribute('aria-pressed',String(values.flip));$('iconHex').textContent=values.iconColor;$('panelHex').textContent=values.panelColor;$('frameHex').textContent=values.frameColor;$('previewDimensions').textContent=values.resolution+' × '+values.resolution+' px';$('panelFields').hidden=values.preset==='transparent';$('frameFields').hidden=!values.frame;for(let [name,prop] of [['inkPalette','iconColor'],['panelPalette','panelColor']])qs('button',$(name)).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===values[prop])))}
 const imageCache=new Map(),svgCache=new Map();
 function loadImg(url){if(!imageCache.has(url)){imageCache.set(url,new Promise((resolve,reject)=>{let img=new Image();img.onload=()=>resolve(img);img.onerror=()=>{imageCache.delete(url);reject(new Error('Image '+url))};img.src=url}))}return imageCache.get(url)}
 async function loadAsset(v,s){if(v.style.id!=='system'||formatOf(v)!=='svg'||s.stroke===3.2)return loadImg(v.asset);let cacheKey=v.asset+'@'+s.stroke;if(!imageCache.has(cacheKey)){imageCache.set(cacheKey,(async()=>{if(!svgCache.has(v.asset)){let r=await fetch(v.asset);if(!r.ok)throw Error('SVG load failed');svgCache.set(v.asset,await r.text())}let xml=svgCache.get(v.asset).replace(/stroke-width="[^"]*"/g,'stroke-width="'+s.stroke+'"');let url=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));try{return await new Promise((ok,bad)=>{let img=new Image();img.onload=()=>ok(img);img.onerror=bad;img.src=url})}finally{URL.revokeObjectURL(url)}})().catch(e=>{imageCache.delete(cacheKey);throw e}))}return imageCache.get(cacheKey)}
-async function compose(v,s,n,includePanel=true){let canvas=document.createElement('canvas');canvas.width=canvas.height=n;let ctx=canvas.getContext('2d');if(includePanel)drawPanel(ctx,n,s);let img=await loadAsset(v,s);let art=document.createElement('canvas');art.width=art.height=n;let a=art.getContext('2d');a.imageSmoothingQuality='high';if(v.style.id==='illustration')a.filter='hue-rotate('+s.hue+'deg) saturate('+s.saturation+'%) brightness('+s.brightness+'%)';a.drawImage(img,0,0,n,n);a.filter='none';if(v.style.id!=='illustration'&&v.id!=='bloodied'&&v.renderMode!=='monochrome'){a.globalCompositeOperation='source-in';a.fillStyle=s.iconColor;a.fillRect(0,0,n,n)}ctx.save();let pin=s.preset!=='transparent'&&s.shape==='pin';let scale=s.scale/100*(pin?.78:1);ctx.translate(n*(.5+s.posX/100),n*(.5+s.posY/100-(pin?.075:0)));ctx.rotate(s.rotate*Math.PI/180);ctx.scale(s.flip?-scale:scale,scale);if(s.shadow){ctx.shadowColor='#000b';ctx.shadowBlur=n*s.shadowBlur/100;ctx.shadowOffsetY=n*.015}ctx.drawImage(art,-n/2,-n/2,n,n);ctx.restore();return canvas}
+async function compose(v,s,n,includePanel=true){s={...s,...resolvedColors(s,v)};let canvas=document.createElement('canvas');canvas.width=canvas.height=n;let ctx=canvas.getContext('2d');if(includePanel)drawPanel(ctx,n,s);let img=await loadAsset(v,s);let art=document.createElement('canvas');art.width=art.height=n;let a=art.getContext('2d');a.imageSmoothingQuality='high';if(v.style.id==='illustration')a.filter='hue-rotate('+s.hue+'deg) saturate('+s.saturation+'%) brightness('+s.brightness+'%)';a.drawImage(img,0,0,n,n);a.filter='none';if(v.style.id!=='illustration'&&v.id!=='bloodied'&&v.renderMode!=='monochrome'){a.globalCompositeOperation='source-in';a.fillStyle=s.iconColor;a.fillRect(0,0,n,n)}ctx.save();let pin=s.preset!=='transparent'&&s.shape==='pin';let scale=s.scale/100*(pin?(s.preset==='mapPin'?.69:.78):1);ctx.translate(n*(.5+s.posX/100),n*(.5+s.posY/100-(pin?(s.preset==='mapPin'?.09:.075):0)));ctx.rotate(s.rotate*Math.PI/180);ctx.scale(s.flip?-scale:scale,scale);if(s.shadow){ctx.shadowColor='#000b';ctx.shadowBlur=n*s.shadowBlur/100;ctx.shadowOffsetY=n*.015}ctx.drawImage(art,-n/2,-n/2,n,n);ctx.restore();return canvas}
 async function renderPreview(){let seq=++drawSeq;if(!active){$('preview').getContext('2d').clearRect(0,0,512,512);return;}try{let c=await compose(selectedEdition(active),{...settings},512);if(seq!==drawSeq)return;let ctx=$('preview').getContext('2d');ctx.clearRect(0,0,512,512);ctx.drawImage(c,0,0)}catch(e){console.error(e);toast(tr('failed'))}}
 function toast(msg){$('toast').hidden=false;$('toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
 function toBlob(c){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('PNG export failed')),'image/png'))}
@@ -754,7 +941,7 @@ function wireHeaderTools() {
 function wire(){setTheme();$('themeButton').onclick=()=>{theme=theme==='dawn'?'deep-space':'dawn';setTheme()};$('langButton').onclick=()=>{lang=['ja','en','ko'][(lngIndex()+1)%3];translate()};$('search').oninput=e=>{query=e.target.value;renderGallery()};$('onlyFavorites').onclick=()=>{favOnly=!favOnly;$('onlyFavorites').setAttribute('aria-pressed',String(favOnly));renderGallery()};for(let b of qs('[data-bgmode]'))b.onclick=()=>{bgMode=b.dataset.bgmode;for(let el of qs('[data-bgmode]'))el.setAttribute('aria-pressed',String(el===b));renderGallery()};
 $('selectVisible').onclick=()=>{let v=visibleVariants(),all=v.every(a=>chosen.has(a.key));for(let a of v)all?chosen.delete(a.key):chosen.add(a.key);updateCards();updateSelection()};$('clearSelection').onclick=()=>{chosen.clear();updateCards();updateSelection()};$('favoriteActive').onclick=()=>{if(active)toggleFavorite(active.key)};
 for(let id of fields){let el=$(id);el.addEventListener(el.type==='checkbox'||el.type==='number'||el.tagName==='SELECT'?'change':'input',()=>{let value=el.type==='checkbox'?el.checked:el.type==='range'||el.type==='number'||id==='resolution'?Number(el.value):el.value;if(el.type==='number')value=Math.min(Number(el.max),Math.max(Number(el.min),value));settings[id]=value;syncControls();renderPreview()})}
-$('flip').onclick=()=>{settings.flip=!settings.flip;syncControls();renderPreview()};$('reset').onclick=()=>{settings=defaultState();if(active?.style.id==='gothic-horror')settings.iconColor='#ffffff';renderPresets();syncControls();renderPreview()};$('download').onclick=()=>exportOne(false);$('downloadTransparent').onclick=()=>exportOne(true);$('downloadOriginal').onclick=original;$('batchDownload').onclick=exportBatch;$('openFilters').onclick=()=>openDrawer('filterPanel');$('closeFilters').onclick=closeDrawers;$('closeEditor').onclick=closeDrawers;$('drawerBackdrop').onclick=closeDrawers;window.addEventListener('resize',()=>{if(window.innerWidth>900)closeDrawers();else if(window.innerWidth>680&&$('editorPanel').classList.contains('drawer-open'))closeDrawers()});paletteRender('inkPalette',PALETTE,'iconColor');paletteRender('panelPalette',PANEL_COLORS,'panelColor');renderPresets();syncControls();translate()}
+$('flip').onclick=()=>{settings.flip=!settings.flip;syncControls();renderPreview()};$('reset').onclick=()=>{settings=defaultState();renderPresets();syncControls();renderPreview()};$('download').onclick=()=>exportOne(false);$('downloadTransparent').onclick=()=>exportOne(true);$('downloadOriginal').onclick=original;$('batchDownload').onclick=exportBatch;$('openFilters').onclick=()=>openDrawer('filterPanel');$('closeFilters').onclick=closeDrawers;$('closeEditor').onclick=closeDrawers;$('drawerBackdrop').onclick=closeDrawers;window.addEventListener('resize',()=>{if(window.innerWidth>900)closeDrawers();else if(window.innerWidth>680&&$('editorPanel').classList.contains('drawer-open'))closeDrawers()});paletteRender('inkPalette',PALETTE,'iconColor');syncPanelSwatches();syncControls();translate()}
 function wireConditions() {
   const eraButtons = qs('[data-era]', $('eraFilter'));
   for (const control of eraButtons) {
