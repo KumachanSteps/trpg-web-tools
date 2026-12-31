@@ -118,7 +118,7 @@ let settings=defaultState(),manifest=null,variants=[],active=null,category='all'
 let toastTimer,drawSeq=0;
 const PALETTE=['#000000','#ffffff','#eaf2ff','#e5c182','#d57c7c','#86c4b5','#91b9ff','#c8aedf'];
 const PANEL_COLORS=['#26384d','#243b68','#50313b','#29453d','#312745','#c4a378','#16191e','#f1f2f5'];
-const itemName=item=>lang==='ko'?(KO[item.legacyId ?? item.id]??item.name.en):item.name[lang]??item.name.en;
+const itemName=item=>lang==='ko'?(item.name.ko??KO[item.legacyId ?? item.id]??item.name.en):item.name[lang]??item.name.en;
 let eraFilter = 'all';
 let damageOnly = false;
 let bloodiedOnly = false;
@@ -219,7 +219,7 @@ function catalogCategories(){return [...new Set([...(manifest.categoryOrder??[])
 function renderCategories(){let box=$('categoryList');box.replaceChildren();const cats=['all',...catalogCategories()];for(let id of cats){let count=id==='all'?manifest.items.length:manifest.items.filter(i=>i.category===id).length;if(!count)continue;let b=button(null,'category-button',()=>{if(category!==id)trackFilter('category',id);category=id;renderCategories();renderGallery();$('gallery').scrollTop=0;closeDrawers()});b.setAttribute('aria-pressed',String(category===id));let t=document.createElement('span');t.textContent=tr(id);let n=document.createElement('small');n.textContent=count;b.append(t,n);box.append(b)}}
 const styleName=s=>L[s.id]?tr(s.id):s.name;
 function renderTabs(){let box=$('styleTabs');box.replaceChildren();for(let s of [{id:'all',name:tr('all')},...manifest.styles]){let b=button(styleName(s),'',()=>{if(style!==s.id)trackFilter('style',s.id);style=s.id;renderTabs();renderGallery()});b.setAttribute('aria-pressed',String(style===s.id));box.append(b)}}
-function visibleVariants(){let q=query.toLocaleLowerCase().trim();return variants.filter(v=>(style==='all'||style===v.style.id)&&(eraFilter==='all'||v.item.era===eraFilter)&&(category==='all'||v.item.category===category)&&matchesCondition(v)&&(!favOnly||favorites.has(v.key))&&(!q||[v.item.id,itemName(v.item),v.item.name.ja,v.item.name.en,KO[v.item.legacyId ?? v.item.id],tr(v.item.era),tr(v.item.category),...(L[v.item.category]??[]),v.style.name,...(L[v.style.id]??[]),...v.item.tags].join(' ').toLocaleLowerCase().includes(q)))}
+function visibleVariants(){let q=query.toLocaleLowerCase().trim();return variants.filter(v=>(style==='all'||style===v.style.id)&&(eraFilter==='all'||v.item.era===eraFilter)&&(category==='all'||v.item.category===category)&&matchesCondition(v)&&(!favOnly||favorites.has(v.key))&&(!q||[v.item.id,itemName(v.item),v.item.name.ja,v.item.name.en,v.item.name.ko,KO[v.item.legacyId ?? v.item.id],tr(v.item.era),tr(v.item.category),...(L[v.item.category]??[]),v.style.name,...(L[v.style.id]??[]),...v.item.tags].join(' ').toLocaleLowerCase().includes(q)))}
 function thumbBackground(v){if(bgMode==='auto')return v.style.id==='gothic-horror'?'#252d36':v.style.id==='illustration'?'#b4bdc8':'#e9edf2';if(bgMode==='dark')return '#162236';if(bgMode==='light')return '#eef1f5';return 'conic-gradient(#bcc5cf 25%,#e4e9ef 0 50%,#bcc5cf 0 75%,#e4e9ef 0) 0 0 / 14px 14px'}
 const cardPreviews = new Map();
 
@@ -783,5 +783,5 @@ function wireConditions() {
   });
 }
 
-async function init(){wire();wireConditions();wireHeaderTools();try{const r=await fetch('./manifest.json?v=3.57');if(!r.ok)throw Error('Manifest missing');manifest=await r.json();variants=manifest.items.flatMap(item=>item.variants.map(v=>({...v,item,style:manifest.styles.find(s=>s.id===v.style),key:keyOf(item,v.style)})));active=variants.find(v=>v.item.id==='key-modern'&&v.style.id==='illustration')??variants[0];renderCategories();renderTabs();renderGallery();updateActive();syncControls();await renderPreview()}catch(e){console.error(e);$('gallery').textContent=tr('loadFailed')}}
+async function init(){wire();wireConditions();wireHeaderTools();try{const r=await fetch('./manifest.json?v=3.58');if(!r.ok)throw Error('Manifest missing');manifest=await r.json();variants=manifest.items.flatMap(item=>item.variants.map(v=>({...v,item,style:manifest.styles.find(s=>s.id===v.style),key:keyOf(item,v.style)})));active=variants.find(v=>v.item.id==='key-modern'&&v.style.id==='illustration')??variants[0];renderCategories();renderTabs();renderGallery();updateActive();syncControls();await renderPreview()}catch(e){console.error(e);$('gallery').textContent=tr('loadFailed')}}
 init();

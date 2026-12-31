@@ -14702,10 +14702,1271 @@
           ]
         }
       ]
+    },
+    {
+      "id": "cctv-camera-modern",
+      "legacyId": "cctv-camera-modern",
+      "era": "modern",
+      "name": {
+        "ja": "監視カメラ（現代）",
+        "en": "CCTV Camera (Modern)",
+        "ko": "감시 카메라 (현대)"
+      },
+      "category": "electronics",
+      "tags": [
+        "監視",
+        "防犯",
+        "CCTV",
+        "security"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/modern/illustration/damaged/cctv-camera-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/damaged/cctv-camera-modern.webp",
+              "format": "png",
+              "sha256": "1d32919d907dc839684a9357fd3255c7b63470e63266285ddc3e504fbdf18685",
+              "sourcePngSha256": "dd11f56d421d20086a2bb52483c998386231cffc2cc81ec6211fb9cf761f83ae",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/modern/illustration/bloodied/cctv-camera-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/bloodied/cctv-camera-modern.webp",
+              "format": "png",
+              "sha256": "5ce51f1c57a1917c325e8c695571afeabaf22a62e4801c535ba6d2cb87f8a972",
+              "sourcePngSha256": "abdd117d332cffef5c5eaf83f3509fd838e4df38114fb4beca48f5541af5709e",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/modern/illustration/combined/damaged/cctv-camera-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/combined/damaged/cctv-camera-modern.webp",
+              "format": "png",
+              "sha256": "9a85b8f430a2ac59d913161bae9863b98f5b930fa105801fe7fba6325a24e955",
+              "sourcePngSha256": "ea42d377402e24411d7ed47a476ff39d718a39a82ada3b3b574b0e663c1e8393",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/modern/illustration/cctv-camera-modern.webp",
+          "thumbnail": "thumbnails/updates/v3.58/modern/illustration/cctv-camera-modern.webp",
+          "format": "png",
+          "sha256": "e19ab6592f9a6ad9e558917073e959f8650e19791cb8e94d600d5fcd291cd42f",
+          "sourcePngSha256": "fcd674e1b6008690be015fdd100c54f2f14ea46b038bd8087b52a45f1d5be157",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "dome-camera-modern",
+      "legacyId": "dome-camera-modern",
+      "era": "modern",
+      "name": {
+        "ja": "ドーム型監視カメラ（現代）",
+        "en": "Dome CCTV Camera (Modern)",
+        "ko": "돔형 감시 카메라 (현대)"
+      },
+      "category": "electronics",
+      "tags": [
+        "監視",
+        "防犯",
+        "CCTV",
+        "security"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/modern/illustration/damaged/dome-camera-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/damaged/dome-camera-modern.webp",
+              "format": "png",
+              "sha256": "c1e0ddd4aca9ea8d085e29600811958ca18d340505b71445eb3469db774ef5e7",
+              "sourcePngSha256": "78d28192085c5d585b3514b6cead57e4873d5ce202c9120edf2cfbf56f7f869c",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/modern/illustration/bloodied/dome-camera-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/bloodied/dome-camera-modern.webp",
+              "format": "png",
+              "sha256": "b47db0a187d82f3e55c63507589e1d7a51bb9e2653ed028f4e487a9fa9d6b29d",
+              "sourcePngSha256": "1fa41d8ab39b1ff8e0e1f2c58b6f9b7d23768aa22b721815528fd187d8afb61a",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/modern/illustration/combined/damaged/dome-camera-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/combined/damaged/dome-camera-modern.webp",
+              "format": "png",
+              "sha256": "8a952f71d5c93eaeea2a8010ae119a1d1b20339c7127132f355d0e307957506e",
+              "sourcePngSha256": "bc571f9c3e8faa0c1ee84d79c2ab1914d2bb6319bf0aa858e2808098c4ebf722",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/modern/illustration/dome-camera-modern.webp",
+          "thumbnail": "thumbnails/updates/v3.58/modern/illustration/dome-camera-modern.webp",
+          "format": "png",
+          "sha256": "18f65c3f880c24c9d00ec59a8e041592cf98e529b163b3d4ec48cb1e3ee44371",
+          "sourcePngSha256": "34809b5670564bcced25f8aa16b050d4a13d47c752b4c03ccbd9f350537b5db5",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "gps-tracker-modern",
+      "legacyId": "gps-tracker-modern",
+      "era": "modern",
+      "name": {
+        "ja": "GPS発信機（現代）",
+        "en": "GPS Tracker (Modern)",
+        "ko": "GPS 추적기 (현대)"
+      },
+      "category": "electronics",
+      "tags": [
+        "GPS",
+        "追跡",
+        "発信機",
+        "tracker"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/modern/illustration/damaged/gps-tracker-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/damaged/gps-tracker-modern.webp",
+              "format": "png",
+              "sha256": "5e7006cb79e557cd3b1ecea28ce68d4cdc9c34903d289a98fd280f520028977d",
+              "sourcePngSha256": "38cd29e158303661f00e1797ae02a807ac867318001946f38b844e1f000ec21e",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R2"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/modern/illustration/bloodied/gps-tracker-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/bloodied/gps-tracker-modern.webp",
+              "format": "png",
+              "sha256": "35bf73cd5b22c5766509e9a24334eec76c64b14024ebc0d221648f3bdd995cb3",
+              "sourcePngSha256": "0d18b0ceae46ca57bd1705d8936a407cfae69b13b977bb8fb9df6ec3d96126ae",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/modern/illustration/combined/damaged/gps-tracker-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/combined/damaged/gps-tracker-modern.webp",
+              "format": "png",
+              "sha256": "e26c552ebf85653cf71d9660b77a945b06aa55bdeb3754993d09fb92554a5552",
+              "sourcePngSha256": "b635f305ed887376d35026dc29182ec795b52aef1c75b6552dae6ec165409dff",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R2"
+            }
+          ],
+          "asset": "assets/updates/v3.58/modern/illustration/gps-tracker-modern.webp",
+          "thumbnail": "thumbnails/updates/v3.58/modern/illustration/gps-tracker-modern.webp",
+          "format": "png",
+          "sha256": "c5fa5fcd09f54477e4621f86b028e2992762424b39d3dd29109faa1db6a80b39",
+          "sourcePngSha256": "9075c598ebcde016b80626efb23c6b560dc5ab4502adf50c5591f97bba4e8825",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "radio-receiver-modern",
+      "legacyId": "radio-receiver-modern",
+      "era": "modern",
+      "name": {
+        "ja": "受信機（現代）",
+        "en": "Radio Receiver (Modern)",
+        "ko": "무선 수신기 (현대)"
+      },
+      "category": "electronics",
+      "tags": [
+        "無線",
+        "受信機",
+        "通信",
+        "radio"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/modern/illustration/damaged/radio-receiver-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/damaged/radio-receiver-modern.webp",
+              "format": "png",
+              "sha256": "62cd3a851c53bcb6bf4e73aa96a1e050036cdd37adb3db5eb405cb09aa91f97e",
+              "sourcePngSha256": "ef2d0a7ee43dd97f294b2702e5bd515d273b073d7b2437fdd2bbd7b76422aa79",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/modern/illustration/bloodied/radio-receiver-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/bloodied/radio-receiver-modern.webp",
+              "format": "png",
+              "sha256": "284f95b9c5cbd3ab93575520b2f9d0f0f12176f3eefb831e089569a8bab623cc",
+              "sourcePngSha256": "455ccc6758a54c10c60a44e34d2c83eeaf4b0a87a06c6ec371c4172bbc7c6d4a",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/modern/illustration/combined/damaged/radio-receiver-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/combined/damaged/radio-receiver-modern.webp",
+              "format": "png",
+              "sha256": "ac0488529c2ff75076d4f8019a1bac2c47b2ca2ae64f99adf0ff3607e881c593",
+              "sourcePngSha256": "3bdfa3c326c7b8aed5ab8b9dfb57b2eefc0bc3c995839c12077a971d465d4be7",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/modern/illustration/radio-receiver-modern.webp",
+          "thumbnail": "thumbnails/updates/v3.58/modern/illustration/radio-receiver-modern.webp",
+          "format": "png",
+          "sha256": "1aacaa3cfa96b4b3b222d10b3ed16836318a1492cf6bd15e9a1483761261a8f8",
+          "sourcePngSha256": "dd1bd58ff7d4c413d36030acc8ba7a76a479edf5950064e0a3407416364cbb69",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "external-hdd-modern",
+      "legacyId": "external-hdd-modern",
+      "era": "modern",
+      "name": {
+        "ja": "外付けHDD（現代）",
+        "en": "External Hard Drive (Modern)",
+        "ko": "외장 하드 드라이브 (현대)"
+      },
+      "category": "electronics",
+      "tags": [
+        "HDD",
+        "ハードディスク",
+        "記憶装置",
+        "データ",
+        "hard drive"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/modern/illustration/damaged/external-hdd-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/damaged/external-hdd-modern.webp",
+              "format": "png",
+              "sha256": "cdf3db69507f41cd1d033047b35cb255da261c1918d3def5a71c72d2a4798e21",
+              "sourcePngSha256": "7341ababd6ed3e35eb6edc789e9118f479a7cc0f9a2569752632561817ceb91e",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R2"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/modern/illustration/bloodied/external-hdd-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/bloodied/external-hdd-modern.webp",
+              "format": "png",
+              "sha256": "fe5ad11456435804591562020030e613b2760312b4022dafce60ba6b6a831b03",
+              "sourcePngSha256": "dffc57d256aacd56e9310359a8b14eed8cba9c6664c1196ea16aba52e2486bb5",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/modern/illustration/combined/damaged/external-hdd-modern.webp",
+              "thumbnail": "thumbnails/updates/v3.58/modern/illustration/combined/damaged/external-hdd-modern.webp",
+              "format": "png",
+              "sha256": "0e157f0ff9ac828d50728e3c1f9d0a0123c665bceccdccb3b3d46bd1d834e8f6",
+              "sourcePngSha256": "c1aae7816e0de4cb5283be7a59ceb9eec86294e4e5eac9f6da476ac09eb57db9",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R2"
+            }
+          ],
+          "asset": "assets/updates/v3.58/modern/illustration/external-hdd-modern.webp",
+          "thumbnail": "thumbnails/updates/v3.58/modern/illustration/external-hdd-modern.webp",
+          "format": "png",
+          "sha256": "2f941e703069440110314c18008eb0033e316f204219fd2041a0340aeb458142",
+          "sourcePngSha256": "e28827607f1641a3c5498ce5e6d68e6cfae5a6da87eeb862e83278cbad6937a3",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "japanese-scroll",
+      "legacyId": "japanese-scroll",
+      "era": "shared",
+      "name": {
+        "ja": "巻物（和製）",
+        "en": "Japanese Scroll",
+        "ko": "일본식 두루마리"
+      },
+      "category": "occult",
+      "tags": [
+        "巻物",
+        "和製",
+        "伝承",
+        "scroll"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/japanese-scroll.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/japanese-scroll.webp",
+              "format": "png",
+              "sha256": "d43ec30ef53d0b36f197f86444bd283ab34431f7f2e8fddb44e6c38f18b6002c",
+              "sourcePngSha256": "4ce37ed17df8f09c9f76e4c4594bf0984346a43814c9641bd30b2508765e7627",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/japanese-scroll.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/japanese-scroll.webp",
+              "format": "png",
+              "sha256": "06720e67d1d0bae7f229054a10f0c63ca1c62010e657876020867948648cfaf8",
+              "sourcePngSha256": "d0cb71b30340169604cfe087dc6f25955863275b998583662af573b15b425d34",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/japanese-scroll.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/japanese-scroll.webp",
+              "format": "png",
+              "sha256": "c746c01365917550bf619bc6a1d4c0d2d88d640334231eaca83024534615958f",
+              "sourcePngSha256": "8d185af91cf1cd9bda40db746977f666d5e74d46182e4fe10e4b3967788bcc7b",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/japanese-scroll.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/japanese-scroll.webp",
+          "format": "png",
+          "sha256": "b92efd16c9a74b576905875513f3df7a9ceeb54bab1d0ee74cc0d15340a8c2c5",
+          "sourcePngSha256": "b90656fd06526b3143378b0b9d1c588ed2e77765da960eeae80228beae4e7a91",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "japanese-manuscript",
+      "legacyId": "japanese-manuscript",
+      "era": "shared",
+      "name": {
+        "ja": "古文書（和製）",
+        "en": "Japanese Manuscript",
+        "ko": "일본 고문서"
+      },
+      "category": "evidence",
+      "tags": [
+        "古文書",
+        "和製",
+        "資料",
+        "manuscript"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/japanese-manuscript.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/japanese-manuscript.webp",
+              "format": "png",
+              "sha256": "2137164da2b82b99ee32e9895416f399cc5eac92ff0932c8a6435990513d85eb",
+              "sourcePngSha256": "e1f4a851d60d44b62aa1944a034dfcf994897bf43089eee398c5a8b063aa30a6",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/japanese-manuscript.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/japanese-manuscript.webp",
+              "format": "png",
+              "sha256": "49cc2986f17f06447c71e1ef3c7d4addd09d9839219ff4348162fd3a3cd623f1",
+              "sourcePngSha256": "da7e25317087992b64952156b82939a454a44d24509148f4f4841df96961708e",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/japanese-manuscript.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/japanese-manuscript.webp",
+              "format": "png",
+              "sha256": "4049477929b57f48d75edb6d2e3dfc33828ccca91169f0e06f03989e75fd4983",
+              "sourcePngSha256": "cb5b4cdb5a4391b9b9cc688e520d878374806905dbcdafc39d0db85c7f233efe",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/japanese-manuscript.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/japanese-manuscript.webp",
+          "format": "png",
+          "sha256": "6667996e6cc15702a4f1a8456793df595f30c4a20a86134c14e7252e41ef78c9",
+          "sourcePngSha256": "65290df128d723b8fcba8d21410e0c0924a4cf5d528ff7e749b6e5930f8980f1",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "ofuda",
+      "legacyId": "ofuda",
+      "era": "shared",
+      "name": {
+        "ja": "御札",
+        "en": "Ofuda Talisman",
+        "ko": "오후다 부적"
+      },
+      "category": "occult",
+      "tags": [
+        "御札",
+        "お札",
+        "護符",
+        "talisman"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/ofuda.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/ofuda.webp",
+              "format": "png",
+              "sha256": "d7d8ac911d8a11f4dcd11c96d7f0dd5806281623a8c16c6fd1a6be8b3c578df3",
+              "sourcePngSha256": "76f93732595147ae810858f644474af24c8663b03a82e36b7d4b4cbab03f53dc",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/ofuda.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/ofuda.webp",
+              "format": "png",
+              "sha256": "9c6d3c5504fcdb818d4c4d02538d65a9b1a4eb97737cf00dd4471a3fcc7dfbca",
+              "sourcePngSha256": "05d9c199c32003e64d087928af1ed2bb2e90c7f520e00508fd91e4ba0c7917e3",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/ofuda.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/ofuda.webp",
+              "format": "png",
+              "sha256": "080428f010eb92b3d567616d05fa07d9751b403654a250d8ed5c9e977e98a738",
+              "sourcePngSha256": "d9514c3b9aa925c35530db85a2e9d89cfd75c17f1bec98077999b8210f6faca9",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/ofuda.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/ofuda.webp",
+          "format": "png",
+          "sha256": "50c183c165214ba1ba7002f11e82124b4b58e0d07f794c1153fe1e07b0ff7b1e",
+          "sourcePngSha256": "c7fa6a298cd66f4cfa757e379f6d737682e2c52fdf3a2942f176e45a308fe4d4",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "omamori",
+      "legacyId": "omamori",
+      "era": "shared",
+      "name": {
+        "ja": "御守り",
+        "en": "Omamori Amulet",
+        "ko": "오마모리 부적"
+      },
+      "category": "occult",
+      "tags": [
+        "御守り",
+        "お守り",
+        "神社",
+        "amulet"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/omamori.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/omamori.webp",
+              "format": "png",
+              "sha256": "eb3119ddee4556b2eee5b75225dd3089dfba6087ef56dde037da4fc79d65fe58",
+              "sourcePngSha256": "8069c2c6fca2260fc1d0257a6878934213f385fee58c167ef4f4d849e4427cd8",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/omamori.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/omamori.webp",
+              "format": "png",
+              "sha256": "37577d777e04cafc1496855d54e58aa001d1f8009167170403aafc48b50a7842",
+              "sourcePngSha256": "dc4ff33c621cfcba9545d0ac6444574381a3e2cf1768c564b67ba890682e0c0b",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/omamori.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/omamori.webp",
+              "format": "png",
+              "sha256": "f545503a6ad3a7777276499fdcc392b2011dea61759566d7fa09c692ced6821f",
+              "sourcePngSha256": "9853ba69624771c43f39f66f8c9f2f53500cb8294e19b02afcd72b189e5d277e",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/omamori.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/omamori.webp",
+          "format": "png",
+          "sha256": "8cb2eacf62eb42ce078cf97aa062a3ba169f56143086e6b62fef3fbd218d4321",
+          "sourcePngSha256": "03b14fb59c24683f3e4988f1824a7b2e7fa20391b485999cd01b084d79512767",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "magatama",
+      "legacyId": "magatama",
+      "era": "shared",
+      "name": {
+        "ja": "勾玉",
+        "en": "Magatama Bead",
+        "ko": "곡옥"
+      },
+      "category": "occult",
+      "tags": [
+        "勾玉",
+        "宝玉",
+        "伝承",
+        "magatama"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/magatama.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/magatama.webp",
+              "format": "png",
+              "sha256": "0ad4ef74969cd055de5b26d22acc377459434e6aa1cd5cc0cd33bd01974ec0ce",
+              "sourcePngSha256": "9c0912358c5f8247cfcf17a346bdab0c09ea9d52250878f0c14c7544abba561e",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/magatama.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/magatama.webp",
+              "format": "png",
+              "sha256": "4a4b6339673288981f53cd580a3dc9e6e1631b9c75cfab1033f3ba0fe81e2a46",
+              "sourcePngSha256": "17962b4db240d1cd9fd5c4abebf404c06dfccae2baa975deb286f831ffeca390",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/magatama.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/magatama.webp",
+              "format": "png",
+              "sha256": "c1706409442e2d934f8075f628860f789f80edf40da52d2315c8b69c956efda7",
+              "sourcePngSha256": "63f1283340ae69a422fd76aacaaa5fa43bbb8a0dca1a4551ef289ae742b680c5",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/magatama.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/magatama.webp",
+          "format": "png",
+          "sha256": "306339786b7fb80ae4ad43af35d19dec8334a6c4203a01aba9fa5dd46c6f02c9",
+          "sourcePngSha256": "e06a2c2545e141bbf192cb50093f479148beeb5ff760c07fc7c957cdeb423f1a",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "kagura-suzu",
+      "legacyId": "kagura-suzu",
+      "era": "shared",
+      "name": {
+        "ja": "神楽鈴",
+        "en": "Kagura Bells",
+        "ko": "가구라 방울"
+      },
+      "category": "occult",
+      "tags": [
+        "神楽鈴",
+        "鈴",
+        "神社",
+        "bells"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/kagura-suzu.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/kagura-suzu.webp",
+              "format": "png",
+              "sha256": "31281330f6c2b96bc2bced8e8ce02496701e353180653c73f890b6263ba4beb1",
+              "sourcePngSha256": "266259c4c9258bd56c558fd19b84979c0edd55bed3bd47eb1eefdb5fcebd1fe7",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R2"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/kagura-suzu.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/kagura-suzu.webp",
+              "format": "png",
+              "sha256": "9a147a61850a2a7fd9e74d11c06d949b6fee7d5172a760d6c4c8d4e43e0c6c3a",
+              "sourcePngSha256": "6727615d05e37b200751c675d94bc66b0e6d4ad952e0fd734a907fdb9bc13bf3",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/kagura-suzu.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/kagura-suzu.webp",
+              "format": "png",
+              "sha256": "45209cc5cd32676b8e15551f344beb7800f5a2c699802d1e790d2a54f7988ea3",
+              "sourcePngSha256": "a9cb4d60b70505bf7ee60981d3e9824b4c0a1a920454db6ba0342788395a6b86",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R2"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/kagura-suzu.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/kagura-suzu.webp",
+          "format": "png",
+          "sha256": "9f148358d0834602a82adffce788ce63a5641257492c4c08aefe1ca1e06deedb",
+          "sourcePngSha256": "b8c54b95d39dca01da42b14c6e5d307395eddbe7f4b6d7f0db1aed525a2482c5",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "bronze-mirror",
+      "legacyId": "bronze-mirror",
+      "era": "shared",
+      "name": {
+        "ja": "古い銅鏡",
+        "en": "Ancient Bronze Mirror",
+        "ko": "오래된 청동 거울"
+      },
+      "category": "occult",
+      "tags": [
+        "銅鏡",
+        "古鏡",
+        "儀式",
+        "mirror"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/bronze-mirror.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/bronze-mirror.webp",
+              "format": "png",
+              "sha256": "5a15cc1ac8c9d1e195763abbe5d2b240d267bf2fea8d96c6f69ab2addc408205",
+              "sourcePngSha256": "bca720eeb5dcc1d33e9259bf6602184965ab50ec56c364293c126d3107fa8904",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/bronze-mirror.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/bronze-mirror.webp",
+              "format": "png",
+              "sha256": "78ccb1a158871904de6ac1d72158e7615185f2682778fc47bb368846fe342519",
+              "sourcePngSha256": "dd4bee4e2d576215d41279f8b57f5e29d512abbce45efa1bbaac4de44550fd2e",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/bronze-mirror.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/bronze-mirror.webp",
+              "format": "png",
+              "sha256": "e9153809c512682ef85b9b7c7f709652f590751222686bae9996f141c2e17c31",
+              "sourcePngSha256": "cd7f9da733cf096dd950d356152ea7214869587a2e75e665cd72727ee02a91df",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/bronze-mirror.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bronze-mirror.webp",
+          "format": "png",
+          "sha256": "8a85625a00c498feb60583caf32a4c2e5a74de82cba6ef39c0e2b718b1a9ad33",
+          "sourcePngSha256": "ad5f65dbf97a1fce48d8df4d8c31dae553d57cf0afb21a2e681fda99221f4b3c",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "sealed-kiribako",
+      "legacyId": "sealed-kiribako",
+      "era": "shared",
+      "name": {
+        "ja": "封印された桐箱",
+        "en": "Sealed Paulownia Box",
+        "ko": "봉인된 오동나무 상자"
+      },
+      "category": "occult",
+      "tags": [
+        "桐箱",
+        "封印",
+        "木箱",
+        "box"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/sealed-kiribako.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/sealed-kiribako.webp",
+              "format": "png",
+              "sha256": "f3274265b1d1af881daec2909d5ceb0360b0f48ee2d957290f1ca409c681db51",
+              "sourcePngSha256": "04ab857ad0cdbe9d5881232cdf0abe308b508f1a6aeaf4def31d29c1432da48a",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/sealed-kiribako.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/sealed-kiribako.webp",
+              "format": "png",
+              "sha256": "0a13ef1181ba35ff5a05f060ff3f1701c7aab31732a8658a277da92136dc0de9",
+              "sourcePngSha256": "acaf0e160b64a389b741cbd8b165ea7bd0bc84c2c423b79e9693bc7bd7950026",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/sealed-kiribako.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/sealed-kiribako.webp",
+              "format": "png",
+              "sha256": "4859a4e268962110874da519bc7193877632922b652f945a782c327aed31be6c",
+              "sourcePngSha256": "c114721683c3c1b15702c5a3b9eb6e0ed1ee7581affa16c962e65d6167f7dadd",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/sealed-kiribako.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/sealed-kiribako.webp",
+          "format": "png",
+          "sha256": "d4258418f00ebe26f54e363cdc591193c6aa957d9ee97d50e04da371118c0614",
+          "sourcePngSha256": "826277fe4747dba34164621cbc4c2f0c7e3fd22121dfc78cfd7199e6b2fe50a8",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "shining-trapezohedron",
+      "legacyId": "shining-trapezohedron",
+      "era": "shared",
+      "name": {
+        "ja": "輝くトラペゾヘドロン",
+        "en": "Shining Trapezohedron",
+        "ko": "빛나는 트라페조헤드론"
+      },
+      "category": "occult",
+      "tags": [
+        "トラペゾヘドロン",
+        "神話",
+        "異界",
+        "trapezohedron"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/shining-trapezohedron.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/shining-trapezohedron.webp",
+              "format": "png",
+              "sha256": "989e5838a929113b42b82b9d38ab0875d88685a77d8cd38aa8acac4eee92499c",
+              "sourcePngSha256": "96554cb12d8045ffe22bf6f6134b8cc4411c039aec34a6dbc875e61cc1e4d2b8",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/shining-trapezohedron.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/shining-trapezohedron.webp",
+              "format": "png",
+              "sha256": "87bbfbe8e4d752a4b2abe31b3fd5eed8544e66123a699e9b6aaa2855f7254aa4",
+              "sourcePngSha256": "b61319e55af5faf55757a7833dccc228eeebed6db84657893a5fc04f4b123b53",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/shining-trapezohedron.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/shining-trapezohedron.webp",
+              "format": "png",
+              "sha256": "d0c2d788199ae0d7a003b53ca8d748bf0a128e124610ff24e4b8e5a4cd290470",
+              "sourcePngSha256": "923030f26c88136ac2b2031810d513877ad4ffdd22e514468d98ba12eaf50fdd",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/shining-trapezohedron.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/shining-trapezohedron.webp",
+          "format": "png",
+          "sha256": "6da6fda2dc5fd154729b6c4abd041a2a344f04a686dd030d46e7b7052a0af5c2",
+          "sourcePngSha256": "c3d4a0d44b3df00f52a6126a9725cb5bc1f3615f754d70154a94af24bf2b3a45",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "dream-crystallizer",
+      "legacyId": "dream-crystallizer",
+      "era": "shared",
+      "name": {
+        "ja": "金色の卵（夢のクリスタライザー）",
+        "en": "Golden Egg (Dream Crystallizer)",
+        "ko": "황금 알 (꿈의 결정체)"
+      },
+      "category": "occult",
+      "tags": [
+        "金色の卵",
+        "夢",
+        "クリスタライザー",
+        "egg"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/dream-crystallizer.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/dream-crystallizer.webp",
+              "format": "png",
+              "sha256": "9651443cec589a9281b89417de45300f07069994790ae02faf7abafb969111b6",
+              "sourcePngSha256": "d60b4c5383218583760dd88e6e2b8a4e4f851ccb1bed7ed3610484792db2721f",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/dream-crystallizer.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/dream-crystallizer.webp",
+              "format": "png",
+              "sha256": "6f7f15cb7f92df050f1c383dcdd1f19b4bf61a3542898f183a9e9f612811ccfa",
+              "sourcePngSha256": "b08422e196e2264b8492074e3f54886c8093b92d1e7f3de24bfe87c4e78d810f",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/dream-crystallizer.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/dream-crystallizer.webp",
+              "format": "png",
+              "sha256": "b27fe6efe801fc5a241ef8150082003420affa9ff336d6526685b76f91760a15",
+              "sourcePngSha256": "6261b2fac9546c452fe38809ec780a2e8fbc3287dbe692c7694c635a10d93b78",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/dream-crystallizer.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/dream-crystallizer.webp",
+          "format": "png",
+          "sha256": "da65e572b62ddc4dec7b399887a951593d854968452ea6b3dbb0ef4522c129ed",
+          "sourcePngSha256": "e8665635479b82ca1ebee15f72a3e690ceb5ac85978962d8be8115f1de6850b6",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "elder-sign-stone",
+      "legacyId": "elder-sign-stone",
+      "era": "shared",
+      "name": {
+        "ja": "旧き印の石",
+        "en": "Elder Sign Stone",
+        "ko": "고대의 표식이 새겨진 돌"
+      },
+      "category": "occult",
+      "tags": [
+        "旧き印",
+        "石",
+        "神話",
+        "elder sign"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/elder-sign-stone.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/elder-sign-stone.webp",
+              "format": "png",
+              "sha256": "4ba87d9532a27341fda4a19f09f38eac3ddfbeb82211e8e5750309351f92e225",
+              "sourcePngSha256": "23d320a55d491b18d6a439cf2cb2d4a7432169b91c79b24d8ef15e80c5a7020b",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/elder-sign-stone.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/elder-sign-stone.webp",
+              "format": "png",
+              "sha256": "d9a748ef0a196756a2de7568046bf98b3eae561c34e1267c0c32e4d6d55745fa",
+              "sourcePngSha256": "7556e6fe1f638868f8748cdffdd2e1cf5f75bda72d353d32cefeea34f9cfd3d5",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/elder-sign-stone.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/elder-sign-stone.webp",
+              "format": "png",
+              "sha256": "39e0a5eff225ada91c0f4fcf95f9868c8b7e6b63e41b23bb510f06e779de9bbe",
+              "sourcePngSha256": "19b6462331d8396dbcec23257266b0cfbe27e512050545863e8e68ad85f50782",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/elder-sign-stone.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/elder-sign-stone.webp",
+          "format": "png",
+          "sha256": "92abe6881667711ab1437e36bb47fbda26efe674098eadd45d958079c1369375",
+          "sourcePngSha256": "27958a1de07b0c007dd9363c5e19e81d2e536db379772c4c4a43b4787eb44420",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "eldritch-idol",
+      "legacyId": "eldritch-idol",
+      "era": "shared",
+      "name": {
+        "ja": "邪神の小像",
+        "en": "Eldritch Idol",
+        "ko": "사신의 작은 조각상"
+      },
+      "category": "occult",
+      "tags": [
+        "邪神",
+        "小像",
+        "彫像",
+        "idol"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/eldritch-idol.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/eldritch-idol.webp",
+              "format": "png",
+              "sha256": "7b7da56399d28efccc13bdc5df4ac775258b8820902ae547ceef66c0efa93bb2",
+              "sourcePngSha256": "b759f86eb4707754c36a3fd7ed92137dbe49259988bc9431e9753917436a7f91",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/eldritch-idol.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/eldritch-idol.webp",
+              "format": "png",
+              "sha256": "fd82af0aa005f68c99f932b9cd78ca8789ebf923a9d8d573284164ede9239c85",
+              "sourcePngSha256": "8d7666e4d5ea9c6f653838051967d33b3014b18d7018a60796b847bec194bde3",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/eldritch-idol.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/eldritch-idol.webp",
+              "format": "png",
+              "sha256": "850fbd4333b5ae86d85177c654ee6a7c551c4d41011a2c0e7235f49aac58b48e",
+              "sourcePngSha256": "431f74c0d4521256efb20ff5b8b13acdfdb1504b9ab2fbd87716829f375c1467",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/eldritch-idol.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/eldritch-idol.webp",
+          "format": "png",
+          "sha256": "5d013a3f37abab6e3feefefbcb4254e112cc7251c58c7bbbe546e2de456a9817",
+          "sourcePngSha256": "7eaef3e40c475fa779b483ce5da7d28fe139aababd91a39af6cf420e03d20164",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "unknown-meteorite",
+      "legacyId": "unknown-meteorite",
+      "era": "shared",
+      "name": {
+        "ja": "未知の隕石",
+        "en": "Unknown Meteorite",
+        "ko": "미지의 운석"
+      },
+      "category": "occult",
+      "tags": [
+        "隕石",
+        "宇宙",
+        "鉱石",
+        "meteorite"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/unknown-meteorite.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/unknown-meteorite.webp",
+              "format": "png",
+              "sha256": "63807b8323d1362c8ca0de7adbc453e23c140a3e6411d47fee6f9b2d2795d31a",
+              "sourcePngSha256": "761f5baf3b20dc58cf660ffde5be3938ad680ae0c26a053d4d1d03336be85587",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/unknown-meteorite.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/unknown-meteorite.webp",
+              "format": "png",
+              "sha256": "7befb0787e8a36edc6817db025ab220e656d886cee85bd2a8a62788588d9dba4",
+              "sourcePngSha256": "ad858f2aa9154a0a144cb3f7874c07eee8c65013134f22c4096ec37ba969c9b7",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/unknown-meteorite.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/unknown-meteorite.webp",
+              "format": "png",
+              "sha256": "28807ed9d5e42bfdc6b6362e47887b14940874be7dd0d655ecb46a306353e5e9",
+              "sourcePngSha256": "4cca44d074eed3257954ea49d7faa4049ea5595d9c0fd6d28e0b944c74300009",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/unknown-meteorite.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/unknown-meteorite.webp",
+          "format": "png",
+          "sha256": "dcbfc5f1d9549b9789af52224cd513a4ac623ddfb7a31f9f4defa577b58f2810",
+          "sourcePngSha256": "c4ba1b1c0456a5f4ae9c3e39d17a78917802910ec0e31b3eca8a3987603d6a03",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "eldritch-specimen-jar",
+      "legacyId": "eldritch-specimen-jar",
+      "era": "shared",
+      "name": {
+        "ja": "異形の標本瓶",
+        "en": "Eldritch Specimen Jar",
+        "ko": "이형의 표본 병"
+      },
+      "category": "occult",
+      "tags": [
+        "標本瓶",
+        "異形",
+        "怪異",
+        "specimen"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/eldritch-specimen-jar.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/eldritch-specimen-jar.webp",
+              "format": "png",
+              "sha256": "93f7ac0b90d0713857fbd8ea74f17a3b628f629a56a13caa462dbb1ed3e701ed",
+              "sourcePngSha256": "3c1486ed1cd1b39ed155d10c91895b35e7d9e4110ed6e6fcf923326c8a7c49b9",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/eldritch-specimen-jar.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/eldritch-specimen-jar.webp",
+              "format": "png",
+              "sha256": "f59c717d96c1a019091db819a9d641164e042d2a9a46c39f0946707aed247435",
+              "sourcePngSha256": "aac3b72aae8bb034c5cc446a51fa212f8ae5af751480ca2501379c58034cae75",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/eldritch-specimen-jar.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/eldritch-specimen-jar.webp",
+              "format": "png",
+              "sha256": "e1d03063060236d0583e02edade7fa4f5cb48b4c992c850d73ec65ea42bb5f69",
+              "sourcePngSha256": "a87eb57bf556ecd5ffdf6911a6ff6a2d11e9a48db318ebded34b937c46445fad",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/eldritch-specimen-jar.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/eldritch-specimen-jar.webp",
+          "format": "png",
+          "sha256": "ed370c4c2d45336488b9e9b811217ed1262942884c3894763e3b45aa0e9317a9",
+          "sourcePngSha256": "df57d8d645556ba7355667a8e8020816eb16eecff0928ddeebf115e8eab2c23c",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
+    },
+    {
+      "id": "mysterious-armillary",
+      "legacyId": "mysterious-armillary",
+      "era": "shared",
+      "name": {
+        "ja": "謎の天球儀",
+        "en": "Mysterious Armillary Sphere",
+        "ko": "수수께끼의 혼천의"
+      },
+      "category": "occult",
+      "tags": [
+        "天球儀",
+        "星",
+        "観測",
+        "armillary"
+      ],
+      "variants": [
+        {
+          "style": "illustration",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/damaged/mysterious-armillary.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/damaged/mysterious-armillary.webp",
+              "format": "png",
+              "sha256": "b4bb81cae4918915ceb6180e47fd7478b21984476de74d590182c44e673cd2a8",
+              "sourcePngSha256": "396d79ef03e891896d3599b3ffb7119eb7e19c72b430c6d3abb7ee606cbb12eb",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R2"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.58/shared/illustration/bloodied/mysterious-armillary.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/bloodied/mysterious-armillary.webp",
+              "format": "png",
+              "sha256": "a2b54efc7a4e38f708aff032268cf70a4827a0c8833c1dad51334130b796a3ac",
+              "sourcePngSha256": "b53369426afeb438fbdd1b2b97b82ad04b5a79e321dcfd44a63d26a259891e13",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R1"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.58/shared/illustration/combined/damaged/mysterious-armillary.webp",
+              "thumbnail": "thumbnails/updates/v3.58/shared/illustration/combined/damaged/mysterious-armillary.webp",
+              "format": "png",
+              "sha256": "637d5364b32f66672ae9069398f1e608c0525208893a61ebe7cd4dd5f6cbf23b",
+              "sourcePngSha256": "4c96660e61596cce46673b722141d890405dade1d38c6675ff0be5740ec10677",
+              "sourceVersion": "v3.58",
+              "sourceRevision": "R2"
+            }
+          ],
+          "asset": "assets/updates/v3.58/shared/illustration/mysterious-armillary.webp",
+          "thumbnail": "thumbnails/updates/v3.58/shared/illustration/mysterious-armillary.webp",
+          "format": "png",
+          "sha256": "54bfe52fdc747ed52608d67cabca630c880bbdb808a4607898ce307157dbff2e",
+          "sourcePngSha256": "f5f88540484983dce398d6675b8642ffb61b867ea0337013ae300d707e71e5ea",
+          "sourceVersion": "v3.58",
+          "sourceRevision": "R3.3"
+        }
+      ]
     }
   ],
   "bloodiedVersion": "v3.49",
-  "assetVersion": "v3.57",
+  "assetVersion": "v3.58",
   "categoryOrder": [
     "access",
     "money",
@@ -14717,7 +15978,7 @@
     "weapons",
     "occult"
   ],
-  "catalogVersion": "v3.47",
+  "catalogVersion": "v3.58",
   "combinedVersion": "v3.52",
   "approvedVersions": {
     "ticket": "v3.23",
@@ -14765,6 +16026,7 @@
     "gothicAccess": "v3.54",
     "gothicMoneyTransit": "v3.55",
     "gothicDocumentStack1920s": "v3.56",
-    "gothicNewspaper1920s": "v3.57"
+    "gothicNewspaper1920s": "v3.57",
+    "collection20IllustrationStates": "R3.3 / R1 + R2"
   }
 }
