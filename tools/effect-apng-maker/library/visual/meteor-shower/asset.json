@@ -1,0 +1,120 @@
+{
+  "id": "visual.meteor-shower",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 12,
+  "category": "visual",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.5,
+  "name": {
+    "ja": "流星群",
+    "en": "Meteor shower",
+    "ko": "유성우",
+    "zh": "流星雨"
+  },
+  "desc": {
+    "ja": "空の一点から四方へ、流星が次々に流れて消える。背景は透過。つなぎ目なくループする。",
+    "en": "Meteors streak out one after another from a single point in the sky. Transparent background. Loops seamlessly.",
+    "ko": "하늘의 한 점에서 사방으로 유성이 잇달아 흐르며 사라진다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "流星从天空一点向四方接连划过消失。背景透明，无缝循环。"
+  },
+  "tags": [
+    "流星群",
+    "流星",
+    "流れ星",
+    "夜空",
+    "ループ",
+    "meteor shower",
+    "shooting stars",
+    "유성우",
+    "流星雨"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 4,
+    "min": 3,
+    "max": 8
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "hue",
+      "type": "select",
+      "label": {
+        "ja": "色",
+        "en": "Colour",
+        "ko": "색",
+        "zh": "颜色"
+      },
+      "default": "teal",
+      "options": [
+        {
+          "value": "teal",
+          "label": {
+            "ja": "青緑",
+            "en": "Teal",
+            "ko": "청록",
+            "zh": "青绿"
+          }
+        },
+        {
+          "value": "blue",
+          "label": {
+            "ja": "青",
+            "en": "Blue",
+            "ko": "파랑",
+            "zh": "蓝"
+          }
+        },
+        {
+          "value": "gold",
+          "label": {
+            "ja": "金",
+            "en": "Gold",
+            "ko": "금색",
+            "zh": "金"
+          }
+        }
+      ]
+    },
+    {
+      "key": "count",
+      "type": "range",
+      "label": {
+        "ja": "流星の数",
+        "en": "Number of meteors",
+        "ko": "유성의 수",
+        "zh": "流星数量"
+      },
+      "min": 6,
+      "max": 40,
+      "step": 1,
+      "default": 22
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

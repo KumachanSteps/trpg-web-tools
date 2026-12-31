@@ -1,0 +1,114 @@
+{
+  "id": "visual.star-field",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 10,
+  "category": "visual",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.3,
+  "name": {
+    "ja": "煌めく星々",
+    "en": "Twinkling stars",
+    "ko": "반짝이는 별들",
+    "zh": "璀璨群星"
+  },
+  "desc": {
+    "ja": "色と明るさの違う星が、ばらばらに瞬く。背景は透過なので、夜空や流星と重ねられる。つなぎ目なくループする。",
+    "en": "Stars of different colours and brightness twinkle on their own rhythm. Transparent, so it layers over a night sky or meteors. Loops seamlessly.",
+    "ko": "색과 밝기가 다른 별들이 제각각 반짝인다. 배경이 투명해 밤하늘이나 유성과 겹칠 수 있다. 이음매 없이 루프한다.",
+    "zh": "颜色与亮度各异的星星各自闪烁。背景透明，可叠加在夜空或流星上。无缝循环。"
+  },
+  "tags": [
+    "星",
+    "星空",
+    "夜空",
+    "きらめき",
+    "瞬き",
+    "ループ",
+    "stars",
+    "starry sky",
+    "twinkle",
+    "별",
+    "밤하늘",
+    "星空"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 4,
+    "min": 4,
+    "max": 8
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "count",
+      "type": "range",
+      "label": {
+        "ja": "星の数",
+        "en": "Number of stars",
+        "ko": "별의 수",
+        "zh": "星星数量"
+      },
+      "min": 100,
+      "max": 800,
+      "step": 20,
+      "default": 420
+    },
+    {
+      "key": "area",
+      "type": "select",
+      "label": {
+        "ja": "範囲",
+        "en": "Area",
+        "ko": "범위",
+        "zh": "范围"
+      },
+      "default": "sky",
+      "options": [
+        {
+          "value": "sky",
+          "label": {
+            "ja": "空の部分だけ（上側）",
+            "en": "Sky only (upper part)",
+            "ko": "하늘 부분만 (위쪽)",
+            "zh": "仅天空（上部）"
+          }
+        },
+        {
+          "value": "full",
+          "label": {
+            "ja": "画面全体",
+            "en": "Whole screen",
+            "ko": "화면 전체",
+            "zh": "整个画面"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

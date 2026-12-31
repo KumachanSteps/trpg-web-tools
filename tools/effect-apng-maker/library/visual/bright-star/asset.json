@@ -1,0 +1,101 @@
+{
+  "id": "visual.bright-star",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 9,
+  "category": "visual",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.12,
+  "name": {
+    "ja": "輝く星",
+    "en": "Shining star",
+    "ko": "빛나는 별",
+    "zh": "闪耀之星"
+  },
+  "desc": {
+    "ja": "大きな星が 1 つ、光の筋を伸ばしながら瞬く。背景は透過。つなぎ目なくループする。",
+    "en": "A single large star twinkles, its rays stretching and shrinking. Transparent background. Loops seamlessly.",
+    "ko": "커다란 별 하나가 빛줄기를 뻗으며 반짝인다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "一颗大星伸展着光芒闪烁。背景透明，无缝循环。"
+  },
+  "tags": [
+    "星",
+    "きらめき",
+    "輝き",
+    "光",
+    "ループ",
+    "star",
+    "twinkle",
+    "sparkle",
+    "별",
+    "반짝임",
+    "星星",
+    "闪光"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 4,
+    "min": 2,
+    "max": 8
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "color",
+      "type": "color",
+      "label": {
+        "ja": "色",
+        "en": "Colour",
+        "ko": "색",
+        "zh": "颜色"
+      },
+      "default": "#96beff",
+      "swatches": [
+        "#96beff",
+        "#ffffff",
+        "#ffd08a",
+        "#ff9a8a",
+        "#c8a0ff"
+      ]
+    },
+    {
+      "key": "size",
+      "type": "range",
+      "label": {
+        "ja": "大きさ",
+        "en": "Size",
+        "ko": "크기",
+        "zh": "大小"
+      },
+      "min": 0.3,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 1
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 20,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

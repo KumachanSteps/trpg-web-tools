@@ -22,6 +22,7 @@ const CATEGORIES = [
   { id: 'horror', name: { ja: 'ホラー', en: 'Horror', ko: '호러', zh: '恐怖' } },
   { id: 'visual', name: { ja: '視覚効果', en: 'Visual effects', ko: '시각 효과', zh: '视觉效果' } },
   { id: 'magic', name: { ja: '魔法・神秘', en: 'Magic', ko: '마법·신비', zh: '魔法·神秘' } },
+  { id: 'mythos', name: { ja: '神話・異界', en: 'Mythos & otherworld', ko: '신화·이계', zh: '神话·异界' } },
   { id: 'combat', name: { ja: '戦闘', en: 'Combat', ko: '전투', zh: '战斗' } },
   { id: 'ambience', name: { ja: '環境・場所', en: 'Ambience', ko: '환경·장소', zh: '环境·场所' } },
   { id: 'emotion', name: { ja: '感情・コミカル', en: 'Emotion & comedy', ko: '감정·코믹', zh: '情感·搞笑' } },
