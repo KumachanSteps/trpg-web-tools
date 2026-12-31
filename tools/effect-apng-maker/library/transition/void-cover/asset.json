@@ -1,0 +1,68 @@
+{
+  "id": "transition.void-cover",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 16,
+  "category": "transition",
+  "kind": "procedural",
+  "type": "transition",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.52,
+  "name": {
+    "ja": "虚空に呑まれる",
+    "en": "Swallowed by the void",
+    "ko": "허공에 삼켜짐",
+    "zh": "被虚空吞没"
+  },
+  "desc": {
+    "ja": "画面の縁から星の虚空がしみ出し、全体を覆う。現れるときは中央から虚空が引いて次の場面が見える。覆い終わりは「星の海」の最初の絵と同じなので、続けて使える。",
+    "en": "A starry void seeps in from the edges until it covers the screen. When revealing, it draws back from the centre to show the next scene. The covered frame matches the first frame of “Sea of stars”, so the two can be chained.",
+    "ko": "화면 가장자리에서 별의 허공이 스며 나와 전체를 덮는다. 나타날 때는 중앙에서 허공이 물러나며 다음 장면이 보인다. 다 덮인 그림은 ‘별의 바다’의 첫 그림과 같아 이어서 쓸 수 있다.",
+    "zh": "星之虚空从画面边缘渗出，直至覆盖全屏。显现时虚空从中央退去，露出下一个场景。完全覆盖时的画面与“星之海”的第一帧相同，可连续使用。"
+  },
+  "tags": [
+    "虚空",
+    "宇宙",
+    "星",
+    "侵食",
+    "神話",
+    "クトゥルフ",
+    "void",
+    "space",
+    "stars",
+    "cosmic",
+    "허공",
+    "우주"
+  ],
+  "use": [
+    "transition"
+  ],
+  "playback": {
+    "default": "once",
+    "allowed": [
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 2,
+    "min": 1,
+    "max": 5
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 20,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

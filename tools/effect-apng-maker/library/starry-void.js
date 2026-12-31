@@ -1,0 +1,74 @@
+// 星の虚空（TK 2026-12-31、新規アセット #17）：星の海・虚空の侵食・虚空に呑まれる（場面転換）・黒い星。t は秒、LOOP 秒でつながる
+export const TAU = Math.PI * 2, cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+export function rng(s) { return () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const PERM = (() => { const r = rng(77), a = new Float32Array(65536); for (let i = 0; i < a.length; i++) a[i] = r(); return a; })();
+export const hsh = (i, j) => PERM[((i & 255) << 8) | (j & 255)];
+function vn(x, y) { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u = u * u * u * (u * (u * 6 - 15) + 10); v = v * v * v * (v * (v * 6 - 15) + 10); const a = hsh(i, j), b = hsh(i + 1, j), c = hsh(i, j + 1), d = hsh(i + 1, j + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
+export function fbm(x, y, o = 5) { let s = 0, a = .5, n = 0; for (let k = 0; k < o; k++) { s += a * vn(x, y); n += a; a *= .52; const q = x * 1.62 - y * 1.18 + 13.7; y = x * 1.18 + y * 1.62 + 7.3; x = q; } return s / n; }
+const rid = (x, y, o) => 1 - Math.abs(fbm(x, y, o) * 2 - 1);
+// 星雲：帯状の光、暗い塵の筋、冷たい青緑と紫
+function neb(x, y, m, out) { // x,y は高さを 1 とした座標
+  const wx = fbm(x * 1.5 + 3, y * 1.5 + 9, 4) - .5, wy = fbm(x * 1.5 + 21, y * 1.5 - 4, 4) - .5, X = x + wx * .75, Y = y + wy * .75;
+  const d = (y - .5) * .86 + (x - .89) * .42 + wx * .34, band = Math.exp(-d * d * m.band), c = fbm(X * 2.3, Y * 2.3, 6), c2 = fbm(X * 3.7 + 40, Y * 3.7 + 11, 6), du = ss(.70, .97, rid(X * 2.1 + 60, Y * 2.1, 6)) * band;
+  let L = Math.pow(cl(c * 1.55 - .36), 2) * (.20 + 1.15 * band) + band * .16; L *= 1 - .86 * du; const h = cl((c2 - .5) * 3.2 + .5), w = Math.pow(cl(L * 1.15 - .28), 1.7);
+  out[0] = 3 + L * (30 + 74 * h) + w * 132; out[1] = 5 + L * (72 - 20 * h) + w * 126; out[2] = 11 + L * (104 + 30 * h) + w * 140; out[3] = L; out[4] = du;
+}
+function starCol(r) { const q = r(); return q < .55 ? [205, 222, 255] : q < .8 ? [255, 250, 240] : q < .93 ? [255, 222, 178] : [255, 180, 140]; }
+export function stars(c, W, H, seed, n, dens, big = 1) { const r = rng(seed), u = H / 540; c.save(); c.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) { const x = r() * W, y = r() * H, m = Math.pow(r(), 60), C = starCol(r), k = dens ? dens(x / H, y / H) : 1, z = r(); if (z > k) continue; const R0 = (.42 + 1.25 * m) * u, a = .22 + .5 * r() ** 2 + .5 * m;
+    c.fillStyle = `rgba(${C},${cl(a)})`; c.beginPath(); c.arc(x, y, R0, 0, TAU); c.fill(); if (m > .25) star(c, x, y, (m * 9 + 3) * u * big, C, .75 * m + .1, m > .62); } c.restore(); }
+function star(c, x, y, R, C, a, spike) { let g = c.createRadialGradient(x, y, 0, x, y, R * 1.8); g.addColorStop(0, `rgba(${C},${a})`); g.addColorStop(.12, `rgba(${C},${a * .45})`); g.addColorStop(.4, `rgba(${C},${a * .1})`); g.addColorStop(1, `rgba(${C},0)`); c.fillStyle = g; c.fillRect(x - R * 2, y - R * 2, R * 4, R * 4);
+  c.fillStyle = `rgba(255,255,255,${cl(a * 1.3)})`; c.beginPath(); c.arc(x, y, R * .13, 0, TAU); c.fill();
+  if (spike) for (const q of [0, 1]) { const L = R * 2.4; g = q ? c.createLinearGradient(x, y - L, x, y + L) : c.createLinearGradient(x - L, y, x + L, y); g.addColorStop(0, `rgba(${C},0)`); g.addColorStop(.5, `rgba(${C},${a * .8})`); g.addColorStop(1, `rgba(${C},0)`); c.fillStyle = g; const w = Math.max(.7, R * .05); q ? c.fillRect(x - w / 2, y - L, w, L * 2) : c.fillRect(x - L, y - w / 2, L * 2, w); } }
+export function px(W, H, f, nz = 1.4) { const o = new OffscreenCanvas(W, H), x = o.getContext('2d'), im = x.createImageData(W, H), d = im.data, p = [0, 0, 0, 0, 0]; for (let j = 0, n = 0; j < H; j++) for (let i = 0; i < W; i++, n += 4) { f(i, j, p); const q = (hsh(i * 7 + j, j * 13 + i) - .5) * nz; d[n] = p[0] + q; d[n + 1] = p[1] + q; d[n + 2] = p[2] + q; d[n + 3] = p[3] * 255; } x.putImageData(im, 0, 0); return o; }
+function sky(W, H, m) { const t = [0, 0, 0, 0, 0], o = px(W, H, (i, j, p) => { neb(i / H + (m.ox || 0), j / H + (m.oy || 0), m, t); const g = m.gain || 1; p[0] = t[0] * g; p[1] = t[1] * g; p[2] = t[2] * g; p[3] = 1; }), c = o.getContext('2d');
+  stars(c, W, H, m.seed || 5, m.n || 5200, (x, y) => { neb(x + (m.ox || 0), y + (m.oy || 0), m, t); return cl(.22 + t[3] * 1.5) * (1 - .85 * t[4]); }, m.big || 1); return o; }
+export const SEEP = { band: 3.2, ox: 1.7, oy: .4, gain: 1.05, seed: 9, n: 480, zoom: .07 }, SEA = { band: 9, ox: 0, oy: 0, gain: 1, seed: 5, n: 560, zoom: .10 };
+export const LOOP = 4, fr = x => x - Math.floor(x), tri = q => 1 - Math.abs(2 * q - 1);
+const mk = (W, H) => new OffscreenCanvas(W, H);
+// 星雲だけの絵（星は別に描く）と、奥から近づく星
+function prepSky(W, H, m) { const t = [0, 0, 0, 0, 0], k = 1.12, w = Math.round(W * k / 1.5), h = Math.round(H * k / 1.5), img = px(w, h, (i, j, p) => { neb((i / h - (W / H) / 2) * k + W / H / 2 + m.ox, (j / h - .5) * k + .5 + m.oy, m, t); p[0] = t[0] * m.gain; p[1] = t[1] * m.gain; p[2] = t[2] * m.gain; p[3] = 1; }, 0);
+  const r = rng(m.seed), S = []; for (let i = 0; i < m.n; i++) { const M = Math.pow(r(), 34); S.push({ x: (r() - .5) * 2.6, y: (r() - .5) * 1.7, z: r(), m: M, C: starCol(r), a: .3 + .5 * r() ** 2, p: r() * TAU, f: 1 + (r() * 3 | 0) }); }
+  const far = mk(W, H); stars(far.getContext('2d'), W, H, m.seed + 3, 2600, null); return { W, H, img, S, far, m }; }
+function drawSky(c, s, t, T) { const { W, H, img, S, far, m } = s, u = H / 540; c.save(); c.imageSmoothingQuality = 'high';
+  for (const [q, first] of [[fr(t / T), 1], [fr(t / T + .5), 0]]) { const z = 1 + m.zoom * q, w = W * 1.0 * z * 1.02, h = H * z * 1.02; c.globalAlpha = first ? 1 : 1 - tri(fr(t / T)); c.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); }
+  c.globalAlpha = .55; c.globalCompositeOperation = 'lighter'; c.drawImage(far, 0, 0); c.globalAlpha = 1;
+  // 星は 1 つずつ奥で現れ、近づきながら外へ流れ、薄れて消える
+  for (const p of S) { const q = fr(p.z + t / T), d = 1.45 - .5 * q, a0 = ss(0, .3, q) * (1 - ss(.72, 1, q)), x = W / 2 + p.x / d * H * .8, y = H / 2 + p.y / d * H * .8; if (x < -30 || y < -30 || x > W + 30 || y > H + 30 || a0 <= 0) continue;
+    const tw = .82 + .18 * Math.sin(t / T * TAU * p.f + p.p), R0 = (.4 + 1.3 * p.m) * u * (.7 + .5 * q), a = cl((p.a + .5 * p.m) * a0 * tw); c.fillStyle = `rgba(${p.C},${a})`; c.beginPath(); c.arc(x, y, R0, 0, TAU); c.fill(); if (p.m > .25) star(c, x, y, (p.m * 8 + 3) * u * (.7 + .5 * q), p.C, (.75 * p.m + .1) * a0 * tw, p.m > .62); }
+  c.restore(); }
+// A
+export function prepSea(W, H) { return prepSky(W, H, SEA); }
+export const drawSea = (c, s, t) => drawSky(c, s, t, LOOP);
+// B：open 0（まだ部屋）→1（広がりきった）
+export function prepSeep(W, H, sk = SEEP) { const s = prepSky(W, H, sk), w = W / 2 | 0, h = H / 2 | 0, N = w * h, A = W / H, base = new Float32Array(N), wx = new Float32Array(N), wy = new Float32Array(N), v = new Float32Array(N);
+  for (let j = 0, n = 0; j < h; j++) for (let i = 0; i < w; i++, n++) { const x = i / h, y = j / h; wx[n] = fbm(x * 2.2 + 5, y * 2.2, 4) - .5; wy[n] = fbm(x * 2.2, y * 2.2 + 31, 4) - .5; base[n] = Math.pow(Math.abs((x - A / 2) / (A * .5)) ** 2.6 + Math.abs((y - .47) / .5) ** 2.6, 1 / 2.6); v[n] = ss(.3, .7, fbm(x * 2 + 9, y * 2, 3)); }
+  return { s, w, h, base, wx, wy, v, m: mk(w, h), r: mk(w, h), l: mk(W, H) }; }
+export function drawSeep(c, o, t, open = 1, off = .80 + (1 - open) * .95) { const { s, w, h, base, wx, wy, v } = o, { W, H } = s, xm = o.m.getContext('2d'), xr = o.r.getContext('2d'), im = xm.createImageData(w, h), ir = xr.createImageData(w, h), a = t / LOOP * TAU, c1 = Math.cos(a), s1 = Math.sin(a) , br = 1 + .18 * Math.sin(a);
+  for (let j = 0, n = 0; j < h; j++) for (let i = 0; i < w; i++, n++) { const e = base[n] - off; if (e < -.72) continue; if (e > .75) { im.data[n * 4 + 3] = 255; continue; } const x = i / h, y = j / h, X = x * 2.4 + wx[n] * (1.5 + .5 * c1) + .10 * c1, Y = y * 2.4 + wy[n] * (1.5 + .5 * s1) + .10 * s1, f = e + (fbm(X, Y, 5) - .5) * .85 + (rid(x * 3.4 + wx[n] * 2 + .16 * s1, y * 3.4 + wy[n] * 2 - .16 * c1, 4) - .6) * .16 + .015 * s1;
+    im.data[n * 4 + 3] = 255 * Math.pow(ss(-.13, .17, f), 1.25); const k = Math.exp(-(((f - .03) / .055) ** 2)), q = Math.exp(-(((f - .015) / .014) ** 2)), V = v[n], g = n * 4; ir.data[g] = 70 + 60 * V + 60 * q; ir.data[g + 1] = 130 - 40 * V + 70 * q; ir.data[g + 2] = 190 + 50 * q; ir.data[g + 3] = 255 * cl((k * .20 + q * .20 * V) * br * (1 + 1.6 * cl(1 - open))); }
+  xm.putImageData(im, 0, 0); xr.putImageData(ir, 0, 0); const L = o.l.getContext('2d'); L.globalCompositeOperation = 'source-over'; L.clearRect(0, 0, W, H); drawSky(L, s, t, LOOP); L.globalCompositeOperation = 'destination-in'; L.imageSmoothingQuality = 'high'; L.drawImage(o.m, 0, 0, W, H); c.drawImage(o.l, 0, 0); c.imageSmoothingQuality = 'high'; c.drawImage(o.r, 0, 0, W, H); }
+// C：光の道すじは最初に一度だけ計算し、毎コマは円盤の模様と背景だけを引き直す
+const HOLES = new Map(); // 計算が重いので、同じ大きさなら使い回す
+export function prepHole(W, H) { const k = `${W}x${H}`; if (!HOLES.has(k)) { if (HOLES.size > 1) HOLES.delete(HOLES.keys().next().value); HOLES.set(k, traceHole(W, H)); } return HOLES.get(k); }
+function traceHole(W, H) { const TW = 1600, TH = 800, m = { band: 2.2, ox: .3, oy: 0, seed: 21, n: 5200, gain: .62, big: .6 }, tex = sky(TW, TH, m).getContext('2d').getImageData(0, 0, TW, TH).data;
+  const D = 20.5, el = .135, f = 1.55, cyy = .47, roll = -.2, ce = Math.cos(el), se = Math.sin(el), cr = Math.cos(roll), sr = Math.sin(roll), RI = 2.7, RO = 9.5, NR = 256, NP = 2048, den = new Float32Array(NR * NP);
+  for (let a = 0; a < NR; a++) { const k = (a + .5) / NR, r = RI + k * (RO - RI), en = ss(0, .05, k) * Math.pow(1 - k, 1.7), ring = fbm(r * 3.1 + 5, 0, 4) * .5; for (let b = 0; b < NP; b++) { const sw = b / NP * TAU + 7.5 / Math.pow(r, .9); den[a * NP + b] = en * Math.pow(cl((ring + fbm(Math.cos(sw) * 2.2 + r * 1.9, Math.sin(sw) * 2.2 + 9, 6) * .9) * 1.55 - .42), 1.5) * 1.9; } }
+  // 1 画素 2 点。光の輪のきわ（衝突径数が臨界 2.598 の近く）だけ 16 点に増やして、ぎざぎざを消す
+  const near = (X, Y) => { const l = Math.hypot(X, Y, f); return Math.abs(D * Math.hypot(X, Y) / l - 2.598) < 38 / H; }, N = W * H * 3 + 200000, ps = new Uint32Array(W * H + 1), bu = new Float32Array(N).fill(-9), bv = new Float32Array(N), st0 = new Uint32Array(N + 1), hr = [], hp = [], g0 = [], g1 = [], g2 = []; let n = 0;
+  const lens = (X, Y) => { [X, Y] = [X * cr - Y * sr, X * sr + Y * cr]; let x = 0, y = D * se, z = -D * ce, l = Math.hypot(X, Y, f), dx = X / l, dy0 = Y / l, dz0 = f / l, dy = dy0 * ce - dz0 * se, dz = dy0 * se + dz0 * ce, hx = y * dz - z * dy, hy = z * dx - x * dz, hz = x * dy - y * dx, h2 = hx * hx + hy * hy + hz * hz;
+    for (let s = 0; s < 260; s++) { const r2 = x * x + y * y + z * z, q = Math.sqrt(r2); if (q < 1.01) return; if (q > D * 1.6 && x * dx + y * dy + z * dz > 0) break; const st = Math.max(.04, Math.min(.9, (q - .9) * .13)), a = -1.5 * h2 / (r2 * r2 * q), px_ = x, py_ = y, pz_ = z; dx += x * a * st; dy += y * a * st; dz += z * a * st; x += dx * st; y += dy * st; z += dz * st;
+      if (py_ * y < 0) { const k = py_ / (py_ - y), X_ = px_ + (x - px_) * k, Z_ = pz_ + (z - pz_) * k, rr = Math.hypot(X_, Z_); if (rr > RI && rr < RO && hr.length - st0[n] < 3) { const v = Math.sqrt(.5 / rr), dl = Math.hypot(dx, dy, dz), dop = Math.pow(1 / (1 + (-Z_ / rr * v * dx + X_ / rr * v * dz) / dl) * Math.sqrt(1 - 1.5 / rr), 2.6), tt = Math.pow(RI / rr, .7) * Math.pow(dop, .25), I = dop * 1.3; hr.push(rr); hp.push(Math.atan2(Z_, X_) / TAU); g0.push(I * 255); g1.push(I * (70 + 150 * tt)); g2.push(I * (22 + 165 * tt * tt)); } } }
+    const l2 = Math.hypot(dx, dy, dz); bu[n] = Math.atan2(dx, dz) / Math.PI + .5; bv[n] = .5 - Math.asin(dy / l2) / Math.PI * 1.8; };
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const c_ = near((i + .5 - W / 2) / H, (j + .5) / H - cyy) ? 16 : 2; ps[j * W + i] = n; for (let k = 0; k < c_; k++) { const a = c_ === 2 ? .25 + .5 * k : ((k & 3) + .5) / 4, b = c_ === 2 ? a : ((k >> 2) + .5) / 4; st0[n] = hr.length; lens((i + a - W / 2) / H, -((j + b) / H - cyy)); n++; } } ps[W * H] = n; st0[n] = hr.length;
+  const F = a => Float32Array.from(a); return { W, H, TW, TH, tex, den, NR, NP, RI, RO, ps, bu, bv, st0, hr: F(hr), hp: F(hp), g0: F(g0), g1: F(g1), g2: F(g2), o: mk(W, H), im: mk(W, H) }; }
+const LUT = (() => { const a = new Uint8ClampedArray(4096); for (let i = 0; i < 4096; i++) a[i] = 255 * (1 - Math.exp(-i / 2 / 190)) * 1.06; return a; })();
+export function drawHole(c, s, t) { const { W, H, TW, TH, tex, den, NR, NP, RI, RO, ps, bu, bv, st0, hr, hp, g0, g1, g2 } = s, x = s.im.getContext('2d'), im = x.createImageData(W, H), d = im.data, q1 = fr(t / LOOP), q2 = fr(t / LOOP + .5), w1 = tri(q1), w2 = 1 - w1, T1 = (q1 - .5) * LOOP / TAU, T2 = (q2 - .5) * LOOP / TAU, dr1 = (q1 - .5) * .022, dr2 = (q2 - .5) * .022;
+  const mir = q => { q = Math.abs(q) % 2; return Math.min(q > 1 ? 2 - q : q, .998); }, bg = [0, 0, 0];
+  const tx = (u, v, w, m) => { const X = mir(u) * TW - .5, Y = mir(v) * TH - .5, i = X | 0, j = Y | 0, a = X - i, b = Y - j, n = (j * TW + i) * 4, e = n + TW * 4, k0 = (1 - a) * (1 - b) * w * m, k1 = a * (1 - b) * w * m, k2 = (1 - a) * b * w * m, k3 = a * b * w * m; for (let z = 0; z < 3; z++) bg[z] += tex[n + z] * k0 + tex[n + 4 + z] * k1 + tex[e + z] * k2 + tex[e + 4 + z] * k3; };
+  const den_ = (r, p) => { const a = Math.min(NR - 1.01, Math.max(0, (r - RI) / (RO - RI) * NR - .5)), b = fr(p) * NP, i = a | 0, j = b | 0, u = a - i, v = b - j, j1 = (j + 1) % NP; j; return (den[i * NP + j % NP] * (1 - v) + den[i * NP + j1] * v) * (1 - u) + (den[i * NP + NP + j % NP] * (1 - v) + den[i * NP + NP + j1] * v) * u; };
+  for (let p = 0, n = 0; p < W * H; p++) { bg[0] = bg[1] = bg[2] = 0; const wt = 1 / (ps[p + 1] - n); for (; n < ps[p + 1]; n++) { let tr = 1; for (let h = st0[n]; h < st0[n + 1]; h++) { const r = hr[h], om = 8.6 / (r * Math.sqrt(r)), e = den_(r, hp[h] - om * T1) * w1 + den_(r, hp[h] - om * T2) * w2, E = e * tr * wt; bg[0] += E * g0[h]; bg[1] += E * g1[h]; bg[2] += E * g2[h]; tr *= 1 - cl(e * 1.1, 0, .96); } if (bu[n] > -8) { if (w1 > .01) tx(bu[n] + dr1, bv[n], w1, tr * wt); if (w2 > .01) tx(bu[n] + dr2, bv[n], w2, tr * wt); } }
+    const g = p * 4; d[g] = LUT[Math.min(4095, bg[0] * 2 | 0)]; d[g + 1] = LUT[Math.min(4095, bg[1] * 2 | 0)]; d[g + 2] = LUT[Math.min(4095, bg[2] * 2 | 0)]; d[g + 3] = 255; }
+  x.putImageData(im, 0, 0); c.drawImage(s.im, 0, 0); const o = s.o.getContext('2d'); o.filter = `blur(${H / 45}px) brightness(1.1)`; o.clearRect(0, 0, W, H); o.drawImage(s.im, 0, 0); c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .3; c.drawImage(s.o, 0, 0); c.restore(); }
+// トランジション：p 0（まだ何もない）→1（星の海が全体を覆う）。覆い終わりは A の最初のコマと同じ絵になる
+export function drawCover(c, s, p, t) { const q = p < .5 ? 2 * p * p * .55 + p * .45 : 1 - (2 * (1 - p) ** 2 * .55 + (1 - p) * .45); if (p <= 0) return; if (p >= 1) return drawSky(c, s.s, t, LOOP); drawSeep(c, s, t, .75, 1.44 - 1.66 * q); }

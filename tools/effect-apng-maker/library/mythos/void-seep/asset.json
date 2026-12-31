@@ -1,0 +1,85 @@
+{
+  "id": "mythos.void-seep",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 1,
+  "category": "mythos",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.3,
+  "name": {
+    "ja": "虚空の侵食",
+    "en": "Creeping void",
+    "ko": "허공의 침식",
+    "zh": "虚空侵蚀"
+  },
+  "desc": {
+    "ja": "画面の縁から星の虚空がしみ出し、境目がゆらぎ続ける。中央は空いているので、背景や立ち絵を残せる。つなぎ目なくループする。",
+    "en": "A starry void creeps in from the edges and its border keeps wavering. The centre stays clear for the background and standing art. Loops seamlessly.",
+    "ko": "화면 가장자리에서 별의 허공이 스며 나와 경계가 계속 일렁인다. 가운데가 비어 있어 배경과 스탠딩을 남길 수 있다. 이음매 없이 루프한다.",
+    "zh": "星之虚空从画面边缘渗入，边界不断摇曳。中央留空，可保留背景与立绘。无缝循环。"
+  },
+  "tags": [
+    "虚空",
+    "宇宙",
+    "侵食",
+    "縁",
+    "枠",
+    "神話",
+    "ループ",
+    "void",
+    "space",
+    "frame",
+    "허공",
+    "우주",
+    "侵蚀"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 4,
+    "min": 4,
+    "max": 8
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "amount",
+      "type": "range",
+      "label": {
+        "ja": "広がり",
+        "en": "Spread",
+        "ko": "퍼짐",
+        "zh": "范围"
+      },
+      "min": 0.6,
+      "max": 1.5,
+      "step": 0.05,
+      "default": 1
+    }
+  ],
+  "budget": {
+    "size": [
+      640,
+      360
+    ],
+    "fps": 15,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

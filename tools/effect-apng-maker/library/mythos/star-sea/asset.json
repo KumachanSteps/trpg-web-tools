@@ -1,0 +1,70 @@
+{
+  "id": "mythos.star-sea",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 0,
+  "category": "mythos",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.3,
+  "name": {
+    "ja": "星の海",
+    "en": "Sea of stars",
+    "ko": "별의 바다",
+    "zh": "星之海"
+  },
+  "desc": {
+    "ja": "画面全体が星雲の広がる深い宇宙になる。ゆっくり奥へ進み、星が手前へ流れてくる。つなぎ目なくループする。",
+    "en": "The whole screen becomes deep space filled with nebulae. The view drifts slowly forward as stars stream past. Loops seamlessly.",
+    "ko": "화면 전체가 성운이 펼쳐진 깊은 우주가 된다. 천천히 나아가며 별이 앞으로 흘러온다. 이음매 없이 루프한다.",
+    "zh": "整个画面化为星云弥漫的深邃宇宙，缓缓向前，星星迎面流过。无缝循环。"
+  },
+  "tags": [
+    "虚空",
+    "宇宙",
+    "星",
+    "星雲",
+    "背景",
+    "ループ",
+    "space",
+    "nebula",
+    "stars",
+    "void",
+    "우주",
+    "성운",
+    "星云"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 4,
+    "min": 4,
+    "max": 8
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      640,
+      360
+    ],
+    "fps": 15,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "mythos.black-hole",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 2,
+  "category": "mythos",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.27,
+  "name": {
+    "ja": "黒い星（ブラックホール）",
+    "en": "Black star (black hole)",
+    "ko": "검은 별 (블랙홀)",
+    "zh": "黑星（黑洞）"
+  },
+  "desc": {
+    "ja": "光を曲げる黒い星。まわりの円盤が渦を巻いて回り、背後の星も歪みながら流れる。つなぎ目なくループする。",
+    "en": "A black star that bends light. Its disk swirls around it while the stars behind drift and distort. Loops seamlessly.",
+    "ko": "빛을 휘게 하는 검은 별. 주위의 원반이 소용돌이치며 돌고 뒤쪽의 별도 일그러지며 흐른다. 이음매 없이 루프한다.",
+    "zh": "令光线弯曲的黑星。周围的圆盘旋转成涡，背后的星光扭曲流动。无缝循环。"
+  },
+  "tags": [
+    "ブラックホール",
+    "黒い星",
+    "宇宙",
+    "虚空",
+    "神話",
+    "ループ",
+    "black hole",
+    "space",
+    "void",
+    "블랙홀",
+    "우주",
+    "黑洞"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 2,
+    "min": 2,
+    "max": 6
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

@@ -56,6 +56,15 @@
    }
   },
   {
+   "id": "mythos",
+   "name": {
+    "ja": "神話・異界",
+    "en": "Mythos & otherworld",
+    "ko": "신화·이계",
+    "zh": "神话·异界"
+   }
+  },
+  {
    "id": "combat",
    "name": {
     "ja": "戦闘",
@@ -2380,6 +2389,76 @@
    },
    "poster": 0.32,
    "path": "transition/wall-break",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "transition.void-cover",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 16,
+   "category": "transition",
+   "kind": "procedural",
+   "type": "transition",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.52,
+   "name": {
+    "ja": "虚空に呑まれる",
+    "en": "Swallowed by the void",
+    "ko": "허공에 삼켜짐",
+    "zh": "被虚空吞没"
+   },
+   "desc": {
+    "ja": "画面の縁から星の虚空がしみ出し、全体を覆う。現れるときは中央から虚空が引いて次の場面が見える。覆い終わりは「星の海」の最初の絵と同じなので、続けて使える。",
+    "en": "A starry void seeps in from the edges until it covers the screen. When revealing, it draws back from the centre to show the next scene. The covered frame matches the first frame of “Sea of stars”, so the two can be chained.",
+    "ko": "화면 가장자리에서 별의 허공이 스며 나와 전체를 덮는다. 나타날 때는 중앙에서 허공이 물러나며 다음 장면이 보인다. 다 덮인 그림은 ‘별의 바다’의 첫 그림과 같아 이어서 쓸 수 있다.",
+    "zh": "星之虚空从画面边缘渗出，直至覆盖全屏。显现时虚空从中央退去，露出下一个场景。完全覆盖时的画面与“星之海”的第一帧相同，可连续使用。"
+   },
+   "tags": [
+    "虚空",
+    "宇宙",
+    "星",
+    "侵食",
+    "神話",
+    "クトゥルフ",
+    "void",
+    "space",
+    "stars",
+    "cosmic",
+    "허공",
+    "우주"
+   ],
+   "use": [
+    "transition"
+   ],
+   "playback": {
+    "default": "once",
+    "allowed": [
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 1,
+    "max": 5
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "transition/void-cover",
    "thumb": "thumb.webp?v=1"
   },
   {
@@ -8588,6 +8667,629 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "visual.bright-star",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 9,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.12,
+   "name": {
+    "ja": "輝く星",
+    "en": "Shining star",
+    "ko": "빛나는 별",
+    "zh": "闪耀之星"
+   },
+   "desc": {
+    "ja": "大きな星が 1 つ、光の筋を伸ばしながら瞬く。背景は透過。つなぎ目なくループする。",
+    "en": "A single large star twinkles, its rays stretching and shrinking. Transparent background. Loops seamlessly.",
+    "ko": "커다란 별 하나가 빛줄기를 뻗으며 반짝인다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "一颗大星伸展着光芒闪烁。背景透明，无缝循环。"
+   },
+   "tags": [
+    "星",
+    "きらめき",
+    "輝き",
+    "光",
+    "ループ",
+    "star",
+    "twinkle",
+    "sparkle",
+    "별",
+    "반짝임",
+    "星星",
+    "闪光"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 4,
+    "min": 2,
+    "max": 8
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "color",
+     "type": "color",
+     "label": {
+      "ja": "色",
+      "en": "Colour",
+      "ko": "색",
+      "zh": "颜色"
+     },
+     "default": "#96beff",
+     "swatches": [
+      "#96beff",
+      "#ffffff",
+      "#ffd08a",
+      "#ff9a8a",
+      "#c8a0ff"
+     ]
+    },
+    {
+     "key": "size",
+     "type": "range",
+     "label": {
+      "ja": "大きさ",
+      "en": "Size",
+      "ko": "크기",
+      "zh": "大小"
+     },
+     "min": 0.3,
+     "max": 1.6,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 20,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "visual/bright-star",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "visual.star-field",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 10,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.3,
+   "name": {
+    "ja": "煌めく星々",
+    "en": "Twinkling stars",
+    "ko": "반짝이는 별들",
+    "zh": "璀璨群星"
+   },
+   "desc": {
+    "ja": "色と明るさの違う星が、ばらばらに瞬く。背景は透過なので、夜空や流星と重ねられる。つなぎ目なくループする。",
+    "en": "Stars of different colours and brightness twinkle on their own rhythm. Transparent, so it layers over a night sky or meteors. Loops seamlessly.",
+    "ko": "색과 밝기가 다른 별들이 제각각 반짝인다. 배경이 투명해 밤하늘이나 유성과 겹칠 수 있다. 이음매 없이 루프한다.",
+    "zh": "颜色与亮度各异的星星各自闪烁。背景透明，可叠加在夜空或流星上。无缝循环。"
+   },
+   "tags": [
+    "星",
+    "星空",
+    "夜空",
+    "きらめき",
+    "瞬き",
+    "ループ",
+    "stars",
+    "starry sky",
+    "twinkle",
+    "별",
+    "밤하늘",
+    "星空"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 4,
+    "min": 4,
+    "max": 8
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "count",
+     "type": "range",
+     "label": {
+      "ja": "星の数",
+      "en": "Number of stars",
+      "ko": "별의 수",
+      "zh": "星星数量"
+     },
+     "min": 100,
+     "max": 800,
+     "step": 20,
+     "default": 420
+    },
+    {
+     "key": "area",
+     "type": "select",
+     "label": {
+      "ja": "範囲",
+      "en": "Area",
+      "ko": "범위",
+      "zh": "范围"
+     },
+     "default": "sky",
+     "options": [
+      {
+       "value": "sky",
+       "label": {
+        "ja": "空の部分だけ（上側）",
+        "en": "Sky only (upper part)",
+        "ko": "하늘 부분만 (위쪽)",
+        "zh": "仅天空（上部）"
+       }
+      },
+      {
+       "value": "full",
+       "label": {
+        "ja": "画面全体",
+        "en": "Whole screen",
+        "ko": "화면 전체",
+        "zh": "整个画面"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "visual/star-field",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "visual.meteor",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 11,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.3,
+   "name": {
+    "ja": "流星",
+    "en": "Meteor",
+    "ko": "유성",
+    "zh": "流星"
+   },
+   "desc": {
+    "ja": "流星が流れて明るく燃え、尾がまっすぐのまま細くなって消える。1 回のループで流れる数を 1〜3 本から選べ、色と流れる向きも変えられる。背景は透過。",
+    "en": "Meteors streak by and flare, and their straight tails thin out and fade away. Choose one to three per loop, plus the colour and direction. Transparent background.",
+    "ko": "유성이 흐르며 밝게 타오르고, 꼬리가 곧은 채로 가늘어지며 사라진다. 한 루프에 흐르는 수를 1~3개 중에서 고르고 색과 방향도 바꿀 수 있다. 배경은 투명.",
+    "zh": "流星划过并明亮燃烧，尾迹笔直地变细消失。每次循环可选 1～3 颗，颜色与方向也可更改。背景透明。"
+   },
+   "tags": [
+    "流星",
+    "流れ星",
+    "隕石",
+    "夜空",
+    "meteor",
+    "shooting star",
+    "유성",
+    "별똥별",
+    "ループ"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2.5,
+    "min": 1.5,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "hue",
+     "type": "select",
+     "label": {
+      "ja": "色",
+      "en": "Colour",
+      "ko": "색",
+      "zh": "颜色"
+     },
+     "default": "teal",
+     "options": [
+      {
+       "value": "teal",
+       "label": {
+        "ja": "青緑",
+        "en": "Teal",
+        "ko": "청록",
+        "zh": "青绿"
+       }
+      },
+      {
+       "value": "blue",
+       "label": {
+        "ja": "青",
+        "en": "Blue",
+        "ko": "파랑",
+        "zh": "蓝"
+       }
+      },
+      {
+       "value": "white",
+       "label": {
+        "ja": "白",
+        "en": "White",
+        "ko": "흰색",
+        "zh": "白"
+       }
+      },
+      {
+       "value": "gold",
+       "label": {
+        "ja": "金",
+        "en": "Gold",
+        "ko": "금색",
+        "zh": "金"
+       }
+      },
+      {
+       "value": "red",
+       "label": {
+        "ja": "赤",
+        "en": "Red",
+        "ko": "빨강",
+        "zh": "红"
+       }
+      },
+      {
+       "value": "violet",
+       "label": {
+        "ja": "紫",
+        "en": "Violet",
+        "ko": "보라",
+        "zh": "紫"
+       }
+      }
+     ]
+    },
+    {
+     "key": "dir",
+     "type": "select",
+     "label": {
+      "ja": "流れる向き",
+      "en": "Direction",
+      "ko": "방향",
+      "zh": "流动方向"
+     },
+     "default": "left",
+     "options": [
+      {
+       "value": "left",
+       "label": {
+        "ja": "左下へ",
+        "en": "Down left",
+        "ko": "왼쪽 아래로",
+        "zh": "向左下"
+       }
+      },
+      {
+       "value": "right",
+       "label": {
+        "ja": "右下へ",
+        "en": "Down right",
+        "ko": "오른쪽 아래로",
+        "zh": "向右下"
+       }
+      },
+      {
+       "value": "west",
+       "label": {
+        "ja": "左へ",
+        "en": "Left",
+        "ko": "왼쪽으로",
+        "zh": "向左"
+       }
+      },
+      {
+       "value": "east",
+       "label": {
+        "ja": "右へ",
+        "en": "Right",
+        "ko": "오른쪽으로",
+        "zh": "向右"
+       }
+      },
+      {
+       "value": "down",
+       "label": {
+        "ja": "下へ",
+        "en": "Down",
+        "ko": "아래로",
+        "zh": "向下"
+       }
+      }
+     ]
+    },
+    {
+     "key": "count",
+     "type": "select",
+     "label": {
+      "ja": "数",
+      "en": "Number",
+      "ko": "수",
+      "zh": "数量"
+     },
+     "default": "1",
+     "options": [
+      {
+       "value": "1",
+       "label": {
+        "ja": "1本",
+        "en": "1",
+        "ko": "1개",
+        "zh": "1颗"
+       }
+      },
+      {
+       "value": "2",
+       "label": {
+        "ja": "2本",
+        "en": "2",
+        "ko": "2개",
+        "zh": "2颗"
+       }
+      },
+      {
+       "value": "3",
+       "label": {
+        "ja": "3本",
+        "en": "3",
+        "ko": "3개",
+        "zh": "3颗"
+       }
+      }
+     ]
+    },
+    {
+     "key": "length",
+     "type": "range",
+     "label": {
+      "ja": "流れる長さ",
+      "en": "Path length",
+      "ko": "흐르는 길이",
+      "zh": "划过长度"
+     },
+     "min": 0.4,
+     "max": 1.3,
+     "step": 0.1,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 24,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "durationBy": {
+    "param": "count",
+    "values": {
+     "1": 2.5,
+     "2": 3.3,
+     "3": 4
+    }
+   },
+   "path": "visual/meteor",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "visual.meteor-shower",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 12,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "poster": 0.5,
+   "name": {
+    "ja": "流星群",
+    "en": "Meteor shower",
+    "ko": "유성우",
+    "zh": "流星雨"
+   },
+   "desc": {
+    "ja": "空の一点から四方へ、流星が次々に流れて消える。背景は透過。つなぎ目なくループする。",
+    "en": "Meteors streak out one after another from a single point in the sky. Transparent background. Loops seamlessly.",
+    "ko": "하늘의 한 점에서 사방으로 유성이 잇달아 흐르며 사라진다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "流星从天空一点向四方接连划过消失。背景透明，无缝循环。"
+   },
+   "tags": [
+    "流星群",
+    "流星",
+    "流れ星",
+    "夜空",
+    "ループ",
+    "meteor shower",
+    "shooting stars",
+    "유성우",
+    "流星雨"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 4,
+    "min": 3,
+    "max": 8
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "hue",
+     "type": "select",
+     "label": {
+      "ja": "色",
+      "en": "Colour",
+      "ko": "색",
+      "zh": "颜色"
+     },
+     "default": "teal",
+     "options": [
+      {
+       "value": "teal",
+       "label": {
+        "ja": "青緑",
+        "en": "Teal",
+        "ko": "청록",
+        "zh": "青绿"
+       }
+      },
+      {
+       "value": "blue",
+       "label": {
+        "ja": "青",
+        "en": "Blue",
+        "ko": "파랑",
+        "zh": "蓝"
+       }
+      },
+      {
+       "value": "white",
+       "label": {
+        "ja": "白",
+        "en": "White",
+        "ko": "흰색",
+        "zh": "白"
+       }
+      },
+      {
+       "value": "gold",
+       "label": {
+        "ja": "金",
+        "en": "Gold",
+        "ko": "금색",
+        "zh": "金"
+       }
+      },
+      {
+       "value": "red",
+       "label": {
+        "ja": "赤",
+        "en": "Red",
+        "ko": "빨강",
+        "zh": "红"
+       }
+      },
+      {
+       "value": "violet",
+       "label": {
+        "ja": "紫",
+        "en": "Violet",
+        "ko": "보라",
+        "zh": "紫"
+       }
+      }
+     ]
+    },
+    {
+     "key": "count",
+     "type": "range",
+     "label": {
+      "ja": "流星の数",
+      "en": "Number of meteors",
+      "ko": "유성의 수",
+      "zh": "流星数量"
+     },
+     "min": 6,
+     "max": 40,
+     "step": 1,
+     "default": 22
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 24,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "visual/meteor-shower",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "magic.circle-floor-cast",
    "version": 1,
    "status": "test",
@@ -9874,6 +10576,236 @@
     "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
    },
    "path": "magic/rift/loop",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "mythos.star-sea",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 0,
+   "category": "mythos",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.3,
+   "name": {
+    "ja": "星の海",
+    "en": "Sea of stars",
+    "ko": "별의 바다",
+    "zh": "星之海"
+   },
+   "desc": {
+    "ja": "画面全体が星雲の広がる深い宇宙になる。ゆっくり奥へ進み、星が手前へ流れてくる。つなぎ目なくループする。",
+    "en": "The whole screen becomes deep space filled with nebulae. The view drifts slowly forward as stars stream past. Loops seamlessly.",
+    "ko": "화면 전체가 성운이 펼쳐진 깊은 우주가 된다. 천천히 나아가며 별이 앞으로 흘러온다. 이음매 없이 루프한다.",
+    "zh": "整个画面化为星云弥漫的深邃宇宙，缓缓向前，星星迎面流过。无缝循环。"
+   },
+   "tags": [
+    "虚空",
+    "宇宙",
+    "星",
+    "星雲",
+    "背景",
+    "ループ",
+    "space",
+    "nebula",
+    "stars",
+    "void",
+    "우주",
+    "성운",
+    "星云"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 4,
+    "min": 4,
+    "max": 8
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 15,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "mythos/star-sea",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "mythos.void-seep",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 1,
+   "category": "mythos",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.3,
+   "name": {
+    "ja": "虚空の侵食",
+    "en": "Creeping void",
+    "ko": "허공의 침식",
+    "zh": "虚空侵蚀"
+   },
+   "desc": {
+    "ja": "画面の縁から星の虚空がしみ出し、境目がゆらぎ続ける。中央は空いているので、背景や立ち絵を残せる。つなぎ目なくループする。",
+    "en": "A starry void creeps in from the edges and its border keeps wavering. The centre stays clear for the background and standing art. Loops seamlessly.",
+    "ko": "화면 가장자리에서 별의 허공이 스며 나와 경계가 계속 일렁인다. 가운데가 비어 있어 배경과 스탠딩을 남길 수 있다. 이음매 없이 루프한다.",
+    "zh": "星之虚空从画面边缘渗入，边界不断摇曳。中央留空，可保留背景与立绘。无缝循环。"
+   },
+   "tags": [
+    "虚空",
+    "宇宙",
+    "侵食",
+    "縁",
+    "枠",
+    "神話",
+    "ループ",
+    "void",
+    "space",
+    "frame",
+    "허공",
+    "우주",
+    "侵蚀"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 4,
+    "min": 4,
+    "max": 8
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "amount",
+     "type": "range",
+     "label": {
+      "ja": "広がり",
+      "en": "Spread",
+      "ko": "퍼짐",
+      "zh": "范围"
+     },
+     "min": 0.6,
+     "max": 1.5,
+     "step": 0.05,
+     "default": 1
+    }
+   ],
+   "budget": {
+    "size": [
+     640,
+     360
+    ],
+    "fps": 15,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "mythos/void-seep",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "mythos.black-hole",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 2,
+   "category": "mythos",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.27,
+   "name": {
+    "ja": "黒い星（ブラックホール）",
+    "en": "Black star (black hole)",
+    "ko": "검은 별 (블랙홀)",
+    "zh": "黑星（黑洞）"
+   },
+   "desc": {
+    "ja": "光を曲げる黒い星。まわりの円盤が渦を巻いて回り、背後の星も歪みながら流れる。つなぎ目なくループする。",
+    "en": "A black star that bends light. Its disk swirls around it while the stars behind drift and distort. Loops seamlessly.",
+    "ko": "빛을 휘게 하는 검은 별. 주위의 원반이 소용돌이치며 돌고 뒤쪽의 별도 일그러지며 흐른다. 이음매 없이 루프한다.",
+    "zh": "令光线弯曲的黑星。周围的圆盘旋转成涡，背后的星光扭曲流动。无缝循环。"
+   },
+   "tags": [
+    "ブラックホール",
+    "黒い星",
+    "宇宙",
+    "虚空",
+    "神話",
+    "ループ",
+    "black hole",
+    "space",
+    "void",
+    "블랙홀",
+    "우주",
+    "黑洞"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 2,
+    "min": 2,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 128
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "mythos/black-hole",
    "thumb": "thumb.webp?v=1"
   },
   {

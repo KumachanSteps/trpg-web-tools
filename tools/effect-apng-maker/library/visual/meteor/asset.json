@@ -1,0 +1,253 @@
+{
+  "id": "visual.meteor",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 11,
+  "category": "visual",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "poster": 0.3,
+  "name": {
+    "ja": "流星",
+    "en": "Meteor",
+    "ko": "유성",
+    "zh": "流星"
+  },
+  "desc": {
+    "ja": "流星が流れて明るく燃え、尾がまっすぐのまま細くなって消える。1 回のループで流れる数を 1〜3 本から選べ、色と流れる向きも変えられる。背景は透過。",
+    "en": "Meteors streak by and flare, and their straight tails thin out and fade away. Choose one to three per loop, plus the colour and direction. Transparent background.",
+    "ko": "유성이 흐르며 밝게 타오르고, 꼬리가 곧은 채로 가늘어지며 사라진다. 한 루프에 흐르는 수를 1~3개 중에서 고르고 색과 방향도 바꿀 수 있다. 배경은 투명.",
+    "zh": "流星划过并明亮燃烧，尾迹笔直地变细消失。每次循环可选 1～3 颗，颜色与方向也可更改。背景透明。"
+  },
+  "tags": [
+    "流星",
+    "流れ星",
+    "隕石",
+    "夜空",
+    "meteor",
+    "shooting star",
+    "유성",
+    "별똥별",
+    "ループ"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 2.5,
+    "min": 1.5,
+    "max": 6
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "hue",
+      "type": "select",
+      "label": {
+        "ja": "色",
+        "en": "Colour",
+        "ko": "색",
+        "zh": "颜色"
+      },
+      "default": "teal",
+      "options": [
+        {
+          "value": "teal",
+          "label": {
+            "ja": "青緑",
+            "en": "Teal",
+            "ko": "청록",
+            "zh": "青绿"
+          }
+        },
+        {
+          "value": "blue",
+          "label": {
+            "ja": "青",
+            "en": "Blue",
+            "ko": "파랑",
+            "zh": "蓝"
+          }
+        },
+        {
+          "value": "white",
+          "label": {
+            "ja": "白",
+            "en": "White",
+            "ko": "흰색",
+            "zh": "白"
+          }
+        },
+        {
+          "value": "gold",
+          "label": {
+            "ja": "金",
+            "en": "Gold",
+            "ko": "금색",
+            "zh": "金"
+          }
+        },
+        {
+          "value": "red",
+          "label": {
+            "ja": "赤",
+            "en": "Red",
+            "ko": "빨강",
+            "zh": "红"
+          }
+        },
+        {
+          "value": "violet",
+          "label": {
+            "ja": "紫",
+            "en": "Violet",
+            "ko": "보라",
+            "zh": "紫"
+          }
+        }
+      ]
+    },
+    {
+      "key": "dir",
+      "type": "select",
+      "label": {
+        "ja": "流れる向き",
+        "en": "Direction",
+        "ko": "방향",
+        "zh": "流动方向"
+      },
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": {
+            "ja": "左下へ",
+            "en": "Down left",
+            "ko": "왼쪽 아래로",
+            "zh": "向左下"
+          }
+        },
+        {
+          "value": "right",
+          "label": {
+            "ja": "右下へ",
+            "en": "Down right",
+            "ko": "오른쪽 아래로",
+            "zh": "向右下"
+          }
+        },
+        {
+          "value": "west",
+          "label": {
+            "ja": "左へ",
+            "en": "Left",
+            "ko": "왼쪽으로",
+            "zh": "向左"
+          }
+        },
+        {
+          "value": "east",
+          "label": {
+            "ja": "右へ",
+            "en": "Right",
+            "ko": "오른쪽으로",
+            "zh": "向右"
+          }
+        },
+        {
+          "value": "down",
+          "label": {
+            "ja": "下へ",
+            "en": "Down",
+            "ko": "아래로",
+            "zh": "向下"
+          }
+        }
+      ]
+    },
+    {
+      "key": "count",
+      "type": "select",
+      "label": {
+        "ja": "数",
+        "en": "Number",
+        "ko": "수",
+        "zh": "数量"
+      },
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": {
+            "ja": "1本",
+            "en": "1",
+            "ko": "1개",
+            "zh": "1颗"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "ja": "2本",
+            "en": "2",
+            "ko": "2개",
+            "zh": "2颗"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "ja": "3本",
+            "en": "3",
+            "ko": "3개",
+            "zh": "3颗"
+          }
+        }
+      ]
+    },
+    {
+      "key": "length",
+      "type": "range",
+      "label": {
+        "ja": "流れる長さ",
+        "en": "Path length",
+        "ko": "흐르는 길이",
+        "zh": "划过长度"
+      },
+      "min": 0.4,
+      "max": 1.3,
+      "step": 0.1,
+      "default": 1
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 24,
+    "colors": 128
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  },
+  "durationBy": {
+    "param": "count",
+    "values": {
+      "1": 2.5,
+      "2": 3.3,
+      "3": 4
+    }
+  }
+}
