@@ -116,10 +116,10 @@ const presetColors = {
   transparent: [['#303946', '#788593']],
   minimal: [['#b8c4ce', '#637887'], ['#d8c6a8', '#877254'], ['#282c2e', '#747c7d'], ['#f0e9db', '#928878'], ['#e2e7ea', '#81939d']],
   horror: [['#707879', '#a7b2ae'], ['#877962', '#c6b28e'], ['#25272a', '#959894'], ['#b6beb0', '#555e52'], ['#b3b9b1', '#576461']],
-  antique: [['#b3c4bf', '#8b7550'], ['#c6b08a', '#95723f'], ['#292828', '#bca173'], ['#e0c994', '#92723f'], ['#ddd0aa', '#9e8151']],
+  antique: [['#b3c4bf', '#987546'], ['#c6b08a', '#9c7136'], ['#292828', '#bca173'], ['#e0c994', '#a17b42'], ['#ddd0aa', '#a68449']],
   industrial: [['#a2b1bb', '#475b69'], ['#b1ab97', '#57584b'], ['#383e43', '#879196'], ['#b3c5d4', '#516c80'], ['#b7c7d0', '#546d79']],
   parchment: [['#e1d6bd', '#8d7d68'], ['#d6bb8f', '#8f6b3e'], ['#332d27', '#96784e'], ['#ead8b4', '#9c8056'], ['#e4d9bf', '#937a58']],
-  digital: [['#94b6c1', '#2b637a'], ['#a3b5a0', '#4c6957'], ['#20333d', '#80b9c2'], ['#b9dbcf', '#417c6a'], ['#c8e0e7', '#467a8b']],
+  digital: [['#264b68', '#567ca2'], ['#4b5142', '#827e52'], ['#20333d', '#80b9c2'], ['#b3d5c7', '#36796c'], ['#c7ccdf', '#666e9b']],
   nebula: [['#243b68', '#a0c7ff']],
   neumorphic: [['#cdd7dd', '#8199a8'], ['#d9c9ad', '#9f8965'], ['#30363d', '#667680'], ['#e1dbea', '#9c91ae'], ['#ffffff', '#b9c0c8']],
   mapPin: [['#a6becd', '#415b70'], ['#cdb18b', '#795c39'], ['#272f39', '#9daeba'], ['#e9c1b4', '#996e63'], ['#ffffff', '#8c969f']],
@@ -557,6 +557,204 @@ function panelGrain(ctx, color, alpha, density, length) {
   }
 }
 
+// Deterministic material strokes, relative to the 100-unit panel canvas.
+function materialSpot(ctx,x,y,r,color,alpha) {
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,color);g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.globalAlpha=alpha;ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+}
+function materialLine(ctx,points,color,width,alpha=1) {
+  ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';
+  panelStroke(ctx,points);
+}
+function materialEdge(ctx, color, alpha, inset=6) {
+  // A soft patina around the panel without obscuring the icon.
+  const g=ctx.createRadialGradient(50,50,27,50,50,65);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,color);
+  ctx.globalAlpha=alpha;ctx.fillStyle=g;ctx.fillRect(0,0,100,100);
+}
+function materialDust(ctx,base,amount,seed,roughness) {
+  const r=seeded(seed);
+  for(let i=0;i<amount;i++){
+    const x=r()*100,y=r()*100,a=r(),b=r(),edge=Math.max(Math.abs(x-50),Math.abs(y-50))/50;
+    ctx.globalAlpha=roughness*(.09+a*.34+edge*.35);
+    ctx.fillStyle=i%3===0?shade(base,.70):shade(base,-.76);
+    ctx.fillRect(x,y,.15+b*.6,.10+r()*.50);
+  }
+}
+function materialMottling(ctx,base,seed,count,strength) {
+  const r=seeded(seed);
+  for(let i=0;i<count;i++){
+    const x=r()*100,y=r()*100,d=2+r()*14;
+    const edge=Math.max(Math.abs(x-50),Math.abs(y-50))/50;
+    materialSpot(ctx,x,y,d,shade(base,i%3===0?.45:-.57),strength*(.2+edge*.8)*(.3+r()*.7));
+  }
+}
+function drawHorrorMaterial(ctx,base,frameColor,frame,shape) {
+  const r=seeded(409);
+  materialMottling(ctx,base,144,68,.14);
+  materialDust(ctx,base,5200,213,.54);
+  materialEdge(ctx,shade(base,-.85),.69);
+  // Oxidised iron: irregular pits, flaking surface, diagonal cuts.
+  for(let i=0;i<260;i++){
+    const x=r()*100,y=r()*100,d=.25+r()*1.5;
+    if(Math.max(Math.abs(x-50),Math.abs(y-50))<31&&r()>.34)continue;
+    ctx.globalAlpha=.16+r()*.38;ctx.fillStyle=shade(base,-.86);
+    ctx.beginPath();
+    const a=r()*Math.PI*2;
+    for(let k=0;k<6;k++){const t=a+k*Math.PI/3,mag=d*(.45+r()*.75);const px=x+Math.cos(t)*mag,py=y+Math.sin(t)*mag*.72;k?ctx.lineTo(px,py):ctx.moveTo(px,py);}
+    ctx.closePath();ctx.fill();
+    materialLine(ctx,[[x-d*.8,y+d*.3],[x+d*.5,y+d*.5]],shade(base,.57),.18,.45);
+  }
+  for(let i=0;i<108;i++){
+    const x=r()*100,y=r()*100,edge=Math.max(Math.abs(x-50),Math.abs(y-50));
+    if(edge<26&&r()>.16)continue;
+    const len=1+r()*(edge>35?16:6),dx=len*(r()>.5?1:-1),dy=len*(-.18-r()*.5);
+    materialLine(ctx,[[x,y],[x+dx*.45,y+dy*.55],[x+dx,y+dy]],shade(base,-.8),.22+r()*.3,.38);
+    materialLine(ctx,[[x,y+.38],[x+dx,y+dy+.38]],shade(base,.8),.16,.42);
+  }
+  if(frame&&shape==='square'){
+    ctx.globalAlpha=.66;ctx.strokeStyle=shade(frameColor,.38);ctx.lineWidth=.55;ctx.setLineDash([6,2,1,3]);ctx.strokeRect(10,10,80,80);ctx.setLineDash([]);
+    for(const [x,y,dx,dy] of [[12,12,1,1],[88,12,-1,1],[12,88,1,-1],[88,88,-1,-1]]){
+      materialLine(ctx,[[x,y+dy*8],[x,y],[x+dx*8,y]],shade(frameColor,.5),.9,.86);
+    }
+  }
+}
+function drawIndustrialMaterial(ctx,base,frameColor,frame,shape){
+  const r=seeded(570);
+  // Long directional brushed steel, machined edge and convincing slotted rivets.
+  const metal=ctx.createLinearGradient(0,10,0,92);
+  metal.addColorStop(0,shade(base,-.22));metal.addColorStop(.17,shade(base,.24));metal.addColorStop(.42,base);metal.addColorStop(.49,shade(base,.1));metal.addColorStop(.78,shade(base,-.22));metal.addColorStop(.9,shade(base,.17));metal.addColorStop(1,shade(base,-.19));
+  ctx.globalAlpha=.74;ctx.fillStyle=metal;ctx.fillRect(0,0,100,100);
+  for(let i=0;i<1600;i++){
+    const x=r()*100,y=r()*100,l=4+r()*42;
+    materialLine(ctx,[[x,y],[x+l,y+(r()-.5)*.15]],shade(base,i%3===0?.78:-.55),.06+r()*.17,.07+r()*.15);
+  }
+  materialDust(ctx,base,1300,61,.19);
+  if(shape==='rounded'){
+    if(frame){
+      ctx.globalAlpha=.98;const bevel=ctx.createLinearGradient(0,0,100,100);bevel.addColorStop(0,shade(frameColor,.65));bevel.addColorStop(.47,frameColor);bevel.addColorStop(1,shade(frameColor,-.64));
+      ctx.strokeStyle=bevel;ctx.lineWidth=3.2;ctx.beginPath();ctx.roundRect(8,8,84,84,12);ctx.stroke();
+      ctx.strokeStyle=shade(frameColor,-.35);ctx.lineWidth=.45;ctx.beginPath();ctx.roundRect(12,12,76,76,8);ctx.stroke();
+      ctx.strokeStyle=shade(base,.63);ctx.lineWidth=.45;ctx.beginPath();ctx.roundRect(12.8,12.8,74.4,74.4,7.5);ctx.stroke();
+    }
+    for(const [x,y] of [[14,14],[86,14],[14,86],[86,86]]){
+      ctx.globalAlpha=.95;ctx.fillStyle=shade(frameColor,-.75);panelCircle(ctx,x+.45,y+.5,3.35,true);
+      const screw=ctx.createLinearGradient(x-2,y-2,x+2,y+2);screw.addColorStop(0,shade(base,.75));screw.addColorStop(.48,shade(base,.08));screw.addColorStop(1,shade(frameColor,-.32));ctx.fillStyle=screw;panelCircle(ctx,x,y,2.7,true);
+      materialLine(ctx,[[x-1.55,y-1.4],[x+1.5,y+1.4]],shade(frameColor,-.73),.72,.96);
+      materialLine(ctx,[[x-1.42,y-.85],[x+1.2,y+1.55]],shade(base,.7),.25,.9);
+    }
+  }
+}
+function drawParchmentMaterial(ctx,base,frameColor,frame,shape){
+  const r=seeded(869);
+  materialMottling(ctx,base,578,90,.14);
+  // Fine long paper fibres, irregular foxing and a warm aged perimeter.
+  for(let i=0;i<2900;i++){
+    const x=r()*100,y=r()*100,l=.25+r()*1.8,t=r()*Math.PI*2;
+    materialLine(ctx,[[x,y],[x+Math.cos(t)*l,y+Math.sin(t)*l]],shade(base,i%3===0?.75:-.55),.10+r()*.17,.14+r()*.25);
+  }
+  // Irregular warm discoloration at the paper edges, distinct from metal corrosion.
+  materialEdge(ctx,shade(base,-.48),.37);
+  for(let i=0;i<34;i++){
+    const side=i%4, pos=8+r()*84, depth=3+r()*7;
+    const x=side===0?6+depth:side===1?94-depth:pos;
+    const y=side===2?6+depth:side===3?94-depth:pos;
+    materialSpot(ctx,x,y,2+r()*8,shade(base,-.50),.08+r()*.15);
+  }
+  for(let i=0;i<90;i++){
+    const x=7+r()*86,y=7+r()*86;
+    if(Math.max(Math.abs(x-50),Math.abs(y-50))<30&&r()>.15)continue;
+    const d=.12+r()*.45;ctx.globalAlpha=.1+r()*.23;ctx.fillStyle=shade(base,-.64);panelCircle(ctx,x,y,d,true);
+  }
+  for(let i=0;i<110;i++){
+    const side=i%4,x=side===0?7+r()*13:side===1?80+r()*13:7+r()*86,y=side===2?7+r()*13:side===3?80+r()*13:7+r()*86;
+    const radius=.18+r()*1.3;
+    materialSpot(ctx,x,y,radius,shade(base,-.65),.12+r()*.19);
+  }
+  if(shape==='folded'){
+    // Paper edge compression and short wrinkles, not damage to the object.
+    materialLine(ctx,[[9,11],[10,17],[9.5,27],[10,38]],shade(base,-.35),.28,.52);
+    materialLine(ctx,[[10,11],[11,18],[10.5,27],[11,38]],shade(base,.63),.30,.54);
+    materialLine(ctx,[[15,88],[27,90],[35,89.5]],shade(base,-.35),.35,.52);
+    materialLine(ctx,[[7,81],[14,83],[23,83.5],[31,86]],shade(base,-.28),.45,.35);
+    materialLine(ctx,[[7,80.4],[14,82.4],[23,82.9],[31,85.4]],shade(base,.72),.36,.55);
+    materialLine(ctx,[[88,34],[89,42],[86.5,49]],shade(base,-.24),.35,.36);
+    ctx.globalAlpha=.9;ctx.fillStyle=shade(base,-.55);ctx.beginPath();polygon(ctx,[[72,6],[94,6],[94,28],[72,28]]);ctx.fill();
+    const fold=ctx.createLinearGradient(73,26,91,8);fold.addColorStop(0,shade(base,-.14));fold.addColorStop(.38,shade(base,.60));fold.addColorStop(1,shade(base,.30));ctx.fillStyle=fold;ctx.beginPath();polygon(ctx,[[73,6],[94,27],[73,27]]);ctx.fill();
+    materialLine(ctx,[[73,6],[73,27],[94,27]],shade(base,-.48),.55,.83);
+    materialLine(ctx,[[74,7],[74,26],[92,26]],shade(base,.75),.24,.92);
+  }
+  if(frame){ctx.globalAlpha=.39;ctx.strokeStyle=frameColor;ctx.lineWidth=.38;if(shape==='folded'||shape==='square')ctx.strokeRect(10,10,80,80);}
+}
+function drawAntiqueMaterial(ctx,base,frameColor,frame,shape){
+  const r=seeded(950);
+  materialMottling(ctx,base,43,64,.12);
+  materialDust(ctx,base,2400,772,.25);
+  materialEdge(ctx,shade(base,-.46),.53);
+  if(!frame||shape!=='circle')return;
+  const gold=ctx.createLinearGradient(13,10,89,90);
+  gold.addColorStop(0,shade(frameColor,.70));gold.addColorStop(.24,shade(frameColor,.19));gold.addColorStop(.46,shade(frameColor,-.38));gold.addColorStop(.65,shade(frameColor,.57));gold.addColorStop(1,shade(frameColor,-.48));
+  ctx.globalAlpha=1;ctx.strokeStyle=shade(frameColor,-.48);ctx.lineWidth=7.8;panelCircle(ctx,50,50,40.2);
+  ctx.strokeStyle=gold;ctx.lineWidth=6.4;panelCircle(ctx,50,50,40.3);
+  ctx.lineWidth=.7;ctx.strokeStyle=shade(frameColor,.64);panelCircle(ctx,50,50,43);
+  ctx.lineWidth=.9;ctx.strokeStyle=shade(frameColor,-.52);panelCircle(ctx,50,50,37);
+  ctx.lineWidth=.52;ctx.strokeStyle=shade(frameColor,.76);panelCircle(ctx,50,50,36.3);
+  // Repeating engraved vine / leaf motifs, alternating bright and shaded cuts.
+  for(let i=0;i<36;i++){
+    ctx.save();ctx.translate(50,50);ctx.rotate(i*Math.PI/18);ctx.translate(0,-40.1);
+    ctx.globalAlpha=.92;ctx.strokeStyle=shade(frameColor,-.65);ctx.lineWidth=.45;
+    ctx.beginPath();ctx.moveTo(-2.5,1.1);ctx.quadraticCurveTo(-.4,-2.5,2.6,-1);ctx.quadraticCurveTo(.9,2.7,-2.5,1.1);ctx.stroke();
+    ctx.strokeStyle=shade(frameColor,.65);ctx.lineWidth=.25;ctx.beginPath();ctx.moveTo(-2.15,1.35);ctx.quadraticCurveTo(.2,-1.95,2.25,-.85);ctx.stroke();ctx.restore();
+  }
+  for(let i=0;i<110;i++){
+    const t=r()*Math.PI*2,d=37+r()*6,x=50+Math.cos(t)*d,y=50+Math.sin(t)*d;
+    ctx.globalAlpha=.10+r()*.31;ctx.fillStyle=shade(frameColor,-.8);ctx.fillRect(x,y,.12+r()*.45,.12+r()*.45);
+  }
+
+}
+const cyberPalettes=[
+ ['#264b68','#567ca2','#72efff'], // midnight blue / cyan
+ ['#4b5142','#827e52','#f5c46f'], // olive / amber
+ ['#20333d','#80b9c2','#c2ffff'], // preserve gothic dark teal reference
+ ['#b3d5c7','#36796c','#b9ffe0'], // jade screen / mint
+ ['#c7ccdf','#666e9b','#c6caff'], // blue-white / violet
+];
+function cyberLineColor(settings){
+  const custom=settings.frameColor;
+  const preset=cyberPalettes.find(p=>p[1]===custom);
+  if(preset)return preset[2];
+  return shade(custom,.72);
+}
+function drawCyberMaterial(ctx,base,frameColor,frame,shape,settings){
+  const light=(parseInt(base.slice(1,3),16)*.2126+parseInt(base.slice(3,5),16)*.7152+parseInt(base.slice(5,7),16)*.0722)>145;
+  const hot=cyberLineColor(settings), rim=light?shade(frameColor,-.38):shade(frameColor,-.58);
+  const screen=ctx.createRadialGradient(49,45,4,50,50,66);screen.addColorStop(0,shade(base,.13));screen.addColorStop(.72,base);screen.addColorStop(1,shade(base,-.43));ctx.globalAlpha=1;ctx.fillStyle=screen;ctx.fillRect(0,0,100,100);
+  // Low-opacity circuit grid, keeping the artwork area calm.
+  for(let i=10;i<95;i+=8){
+    materialLine(ctx,[[i,6],[i,94]],frameColor,.18,.19);
+    materialLine(ctx,[[6,i],[94,i]],frameColor,.18,.19);
+  }
+  for(let i=11;i<94;i+=2.2)materialLine(ctx,[[6,i],[94,i]],shade(base,.5),.10,.08);
+  if(frame&&shape==='bevel'){
+    const inset=new Path2D();polygon(inset,[[18,10],[82,10],[90,18],[90,82],[82,90],[18,90],[10,82],[10,18]]);
+    ctx.globalAlpha=1;ctx.strokeStyle=rim;ctx.lineWidth=5.4;ctx.stroke(inset);
+    ctx.strokeStyle=frameColor;ctx.lineWidth=1.2;ctx.stroke(inset);
+    ctx.strokeStyle=hot;ctx.globalAlpha=.78;ctx.lineWidth=.38;ctx.stroke(inset);
+  }
+  const paths=[[[13,17],[23,17],[28,22],[36,22]],[[64,78],[73,78],[78,83],[87,83]],[[12,66],[12,74],[18,80]],[[82,20],[88,26],[88,35]]];
+  for(const p of paths){
+    materialLine(ctx,p,rim,2.6,.72);
+    materialLine(ctx,p,hot,2,.18);
+    materialLine(ctx,p,hot,.7,1);
+    const [x,y]=p[p.length-1];ctx.globalAlpha=1;ctx.fillStyle=rim;panelCircle(ctx,x,y,1.55,true);ctx.fillStyle=hot;panelCircle(ctx,x,y,.74,true);
+  }
+  for(let i=0;i<5;i++){
+    ctx.globalAlpha=.92;ctx.fillStyle=rim;ctx.fillRect(63+4.5*i,14,3.1,2.3);
+    ctx.fillStyle=i===4?frameColor:hot;ctx.fillRect(63.55+4.5*i,14.5,2,1.2);
+  }
+}
+
 function drawPanel(ctx, size, settings) {
   const { preset, shape, panelColor, frameColor, frame, frameWidth, opacity } = settings;
   if (preset === 'transparent') return;
@@ -616,91 +814,16 @@ function drawPanel(ctx, size, settings) {
     ctx.beginPath();
     ctx.roundRect(10, 10, 80, 80, 7);
     ctx.stroke();
-  } else if (preset === 'horror' || preset === 'industrial') {
-    const horror = preset === 'horror';
-    panelGrain(ctx, panelColor, alpha * (horror ? .37 : .19), horror ? 3400 : 1600, horror ? 3.9 : 2.5);
-    ctx.strokeStyle = frameColor;
-    ctx.fillStyle = frameColor;
-    ctx.globalAlpha = alpha * .8;
-    if (horror && frame && shape === 'square') {
-      ctx.save();
-      ctx.strokeStyle = shade(frameColor, .35);
-      ctx.setLineDash([8, 2, 1.5, 4]);
-      ctx.strokeRect(9, 9, 82, 82);
-      ctx.restore();
-    }
-    if (!horror && frame && shape === 'rounded') {
-      ctx.strokeStyle = frameColor;
-      ctx.beginPath();
-      ctx.roundRect(10, 10, 80, 80, 8);
-      ctx.stroke();
-    }
-    for (const [x, y, dx, dy] of corners) {
-      if (horror && frame && shape === 'square') {
-        panelStroke(ctx, [[x, y + dy * 7], [x, y], [x + dx * 7, y]]);
-      } else if (!horror && shape === 'rounded') {
-        ctx.fillStyle = shade(frameColor, -.26);
-        panelCircle(ctx, x + dx * 1.5, y + dy * 1.5, 2.1, true);
-        ctx.strokeStyle = shade(frameColor, .45);
-        panelStroke(ctx, [[x + dx * .4, y + dy * 2.3], [x + dx * 2.3, y + dy * .4]]);
-      }
-    }
-  } else if (preset === 'antique' && frame && shape === 'circle') {
-    ctx.globalAlpha = alpha * .94;
-    ctx.lineWidth = 2.2;
-    ctx.strokeStyle = frameColor;
-    panelCircle(ctx, 50, 50, 41);
-    ctx.lineWidth = .8;
-    ctx.strokeStyle = shade(frameColor, .65);
-    panelCircle(ctx, 50, 50, 39.5);
-    ctx.lineWidth = .5;
-    ctx.strokeStyle = frameColor;
-    panelCircle(ctx, 50, 50, 37.5);
-    ctx.fillStyle = shade(frameColor, .42);
-    for (let i = 0; i < 48; i++) {
-      const angle = i * Math.PI / 24;
-      panelCircle(ctx, 50 + 41 * Math.cos(angle), 50 + 41 * Math.sin(angle), i % 12 ? .52 : 1.05, true);
-    }
+  } else if (preset === 'horror') {
+    drawHorrorMaterial(ctx,panelColor,frameColor,frame,shape);
+  } else if (preset === 'industrial') {
+    drawIndustrialMaterial(ctx,panelColor,frameColor,frame,shape);
+  } else if (preset === 'antique') {
+    drawAntiqueMaterial(ctx,panelColor,frameColor,frame,shape);
   } else if (preset === 'parchment') {
-    panelGrain(ctx, panelColor, alpha * .22, 3000, 2.45);
-    if (shape === 'folded') {
-      ctx.globalAlpha = alpha * .73;
-      ctx.fillStyle = shade(panelColor, -.36);
-      ctx.beginPath();
-      polygon(ctx, [[73, 6], [94, 6], [94, 27], [73, 27]]);
-      ctx.fill();
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = shade(panelColor, .54);
-      ctx.beginPath();
-      polygon(ctx, [[73, 6], [94, 27], [73, 27]]);
-      ctx.fill();
-    }
+    drawParchmentMaterial(ctx,panelColor,frameColor,frame,shape);
   } else if (preset === 'digital') {
-    ctx.save();
-    ctx.globalAlpha = alpha * .10;
-    ctx.strokeStyle = frameColor;
-    ctx.lineWidth = .22;
-    for (let i = 12; i < 94; i += 8) {
-      panelStroke(ctx, [[i, 6], [i, 94]]);
-      panelStroke(ctx, [[6, i], [94, i]]);
-    }
-    ctx.restore();
-    ctx.globalAlpha = alpha * .86;
-    ctx.lineWidth = .85;
-    ctx.strokeStyle = shade(frameColor, .82);
-    ctx.fillStyle = shade(frameColor, .82);
-    panelStroke(ctx, [[13, 17], [23, 17], [27, 21], [35, 21]]);
-    panelStroke(ctx, [[64, 82], [72, 82], [76, 86], [86, 86]]);
-    panelCircle(ctx, 35, 21, .9, true);
-    panelCircle(ctx, 64, 82, .9, true);
-    for (let i = 0; i < 5; i++) panelCircle(ctx, 69 + 3 * i, 14, .65, true);
-    if (frame && shape === 'bevel') {
-      const inset = new Path2D();
-      polygon(inset, [[18, 10], [82, 10], [90, 18], [90, 82], [82, 90], [18, 90], [10, 82], [10, 18]]);
-      ctx.strokeStyle = frameColor;
-      ctx.lineWidth = .95;
-      ctx.stroke(inset);
-    }
+    drawCyberMaterial(ctx,panelColor,frameColor,frame,shape,settings);
   } else if (preset === 'nebula') {
     const random = seeded(83);
     const glow = ctx.createRadialGradient(24, 20, 1, 24, 20, 55);
