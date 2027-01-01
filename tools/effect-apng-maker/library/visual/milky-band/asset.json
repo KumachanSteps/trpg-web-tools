@@ -1,0 +1,69 @@
+{
+  "id": "visual.milky-band",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 13,
+  "category": "visual",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.35,
+  "name": {
+    "ja": "天の川",
+    "en": "Milky Way",
+    "ko": "은하수",
+    "zh": "银河"
+  },
+  "desc": {
+    "ja": "白い星々が帯になってゆっくり流れ、時折流れ星が通り過ぎる。背景は透過。つなぎ目なくループする。",
+    "en": "White stars drift slowly in a band, and now and then a shooting star passes. Transparent background. Loops seamlessly.",
+    "ko": "하얀 별들이 띠를 이루어 천천히 흐르고, 가끔 별똥별이 지나간다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "白色群星汇成光带缓缓流动，偶尔有流星划过。背景透明。无缝循环。"
+  },
+  "tags": [
+    "天の川",
+    "星",
+    "星空",
+    "流れ星",
+    "白",
+    "ループ",
+    "milky way",
+    "stars",
+    "은하수",
+    "별",
+    "银河",
+    "星空"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 6,
+    "min": 6,
+    "max": 12
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
