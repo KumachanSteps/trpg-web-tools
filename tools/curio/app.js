@@ -197,6 +197,13 @@ const selectedState = variant => {
 };
 const selectedEdition = variant => ({ ...variant, ...selectedState(variant) });
 
+function canTintEdition(edition) {
+  const style = edition.style.id;
+  return style !== 'illustration' && style !== 'gothic-horror'
+    && edition.id !== 'bloodied' && edition.renderMode !== 'monochrome';
+}
+
+
 function trackCurio(eventName, params) {
   try {
     window.gtag?.('event', eventName, { tool_id: 'curio', ...params });
@@ -485,15 +492,15 @@ function updateActive(focusState) {
   }
   $('favoriteActive').disabled = false;
   renderStatePicker(focusState);
-  const illustration = active.style.id === 'illustration';
-  const bloodied = selectedState(active)?.id === 'bloodied';
+  const edition = selectedEdition(active);
+  const illustration = edition.style.id === 'illustration';
   $('activeName').textContent = itemName(active.item);
-  $('activeStyle').textContent = styleName(active.style) + ' · ' + formatOf(selectedEdition(active)).toUpperCase();
+  $('activeStyle').textContent = styleName(active.style) + ' · ' + formatOf(edition).toUpperCase();
   $('favoriteActive').textContent = favorites.has(active.key) ? '★' : '☆';
   $('favoriteActive').setAttribute('aria-pressed', String(favorites.has(active.key)));
-  $('singleColorControls').hidden = illustration || bloodied || active.renderMode === 'monochrome';
+  $('singleColorControls').hidden = !canTintEdition(edition);
   $('hslControls').hidden = !illustration;
-  $('strokeControls').hidden = active.style.id !== 'system' || formatOf(selectedEdition(active)) !== 'svg';
+  $('strokeControls').hidden = edition.style.id !== 'system' || formatOf(edition) !== 'svg';
   $('download').disabled = busy;
   $('downloadTransparent').disabled = busy;
   $('downloadOriginal').disabled = busy;
@@ -947,7 +954,7 @@ function syncControls(){const values={...settings,...resolvedColors(settings,act
 const imageCache=new Map(),svgCache=new Map();
 function loadImg(url){if(!imageCache.has(url)){imageCache.set(url,new Promise((resolve,reject)=>{let img=new Image();img.onload=()=>resolve(img);img.onerror=()=>{imageCache.delete(url);reject(new Error('Image '+url))};img.src=url}))}return imageCache.get(url)}
 async function loadAsset(v,s){if(v.style.id!=='system'||formatOf(v)!=='svg'||s.stroke===3.2)return loadImg(v.asset);let cacheKey=v.asset+'@'+s.stroke;if(!imageCache.has(cacheKey)){imageCache.set(cacheKey,(async()=>{if(!svgCache.has(v.asset)){let r=await fetch(v.asset);if(!r.ok)throw Error('SVG load failed');svgCache.set(v.asset,await r.text())}let xml=svgCache.get(v.asset).replace(/stroke-width="[^"]*"/g,'stroke-width="'+s.stroke+'"');let url=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));try{return await new Promise((ok,bad)=>{let img=new Image();img.onload=()=>ok(img);img.onerror=bad;img.src=url})}finally{URL.revokeObjectURL(url)}})().catch(e=>{imageCache.delete(cacheKey);throw e}))}return imageCache.get(cacheKey)}
-async function compose(v,s,n,includePanel=true){s={...s,...resolvedColors(s,v)};let canvas=document.createElement('canvas');canvas.width=canvas.height=n;let ctx=canvas.getContext('2d');if(includePanel)drawPanel(ctx,n,s);let img=await loadAsset(v,s);let art=document.createElement('canvas');art.width=art.height=n;let a=art.getContext('2d');a.imageSmoothingQuality='high';if(v.style.id==='illustration')a.filter='hue-rotate('+s.hue+'deg) saturate('+s.saturation+'%) brightness('+s.brightness+'%)';a.drawImage(img,0,0,n,n);a.filter='none';if(v.style.id!=='illustration'&&v.id!=='bloodied'&&v.renderMode!=='monochrome'){a.globalCompositeOperation='source-in';a.fillStyle=s.iconColor;a.fillRect(0,0,n,n)}ctx.save();let pin=s.preset!=='transparent'&&s.shape==='pin';let scale=s.scale/100*(pin?(s.preset==='mapPin'?.69:.78):1);ctx.translate(n*(.5+s.posX/100),n*(.5+s.posY/100-(pin?(s.preset==='mapPin'?.09:.075):0)));ctx.rotate(s.rotate*Math.PI/180);ctx.scale(s.flip?-scale:scale,scale);if(s.shadow){ctx.shadowColor='#000b';ctx.shadowBlur=n*s.shadowBlur/100;ctx.shadowOffsetY=n*.015}ctx.drawImage(art,-n/2,-n/2,n,n);ctx.restore();return canvas}
+async function compose(v,s,n,includePanel=true){s={...s,...resolvedColors(s,v)};let canvas=document.createElement('canvas');canvas.width=canvas.height=n;let ctx=canvas.getContext('2d');if(includePanel)drawPanel(ctx,n,s);let img=await loadAsset(v,s);let art=document.createElement('canvas');art.width=art.height=n;let a=art.getContext('2d');a.imageSmoothingQuality='high';if(v.style.id==='illustration')a.filter='hue-rotate('+s.hue+'deg) saturate('+s.saturation+'%) brightness('+s.brightness+'%)';a.drawImage(img,0,0,n,n);a.filter='none';if(canTintEdition(v)){a.globalCompositeOperation='source-in';a.fillStyle=s.iconColor;a.fillRect(0,0,n,n)}ctx.save();let pin=s.preset!=='transparent'&&s.shape==='pin';let scale=s.scale/100*(pin?(s.preset==='mapPin'?.69:.78):1);ctx.translate(n*(.5+s.posX/100),n*(.5+s.posY/100-(pin?(s.preset==='mapPin'?.09:.075):0)));ctx.rotate(s.rotate*Math.PI/180);ctx.scale(s.flip?-scale:scale,scale);if(s.shadow){ctx.shadowColor='#000b';ctx.shadowBlur=n*s.shadowBlur/100;ctx.shadowOffsetY=n*.015}ctx.drawImage(art,-n/2,-n/2,n,n);ctx.restore();return canvas}
 async function renderPreview(){let seq=++drawSeq;if(!active){$('preview').getContext('2d').clearRect(0,0,512,512);return;}try{let c=await compose(selectedEdition(active),{...settings},512);if(seq!==drawSeq)return;let ctx=$('preview').getContext('2d');ctx.clearRect(0,0,512,512);ctx.drawImage(c,0,0)}catch(e){console.error(e);toast(tr('failed'))}}
 function toast(msg){$('toast').hidden=false;$('toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
 function toBlob(c){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('PNG export failed')),'image/png'))}
