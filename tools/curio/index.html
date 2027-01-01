@@ -7,9 +7,9 @@
 <title>CURIO | TRPGアイテム素材工房</title>
 <meta name="description" content="TRPG用のアイコン素材を選び、バックパネルや色をカスタマイズしてPNGで出力できるツール。">
 <link id="curioFavicon" rel="icon" type="image/png" sizes="64x64" href="./brand/curio-deep-space-favicon.png">
-<link rel="stylesheet" href="./style.css?v=3.58.3">
+<link rel="stylesheet" href="./style.css?v=3.58.7">
 <script src="../../assets/js/analytics.js" defer></script>
-<script src="./app.js?v=3.58.6" defer></script>
+<script src="./app.js?v=3.58.7" defer></script>
 </head>
 <body class="theme-deep-space">
 <div class="background-space" aria-hidden="true"></div>
@@ -110,7 +110,7 @@
       <div class="filter-group catalog-filters">
         <h3 id="eraLabel" data-i18n="era">時代</h3>
         <div class="era-options" id="eraFilter" role="group" aria-labelledby="eraLabel">
-          <button type="button" data-era="all" aria-pressed="true" data-i18n="all">すべて</button>
+          <button type="button" data-era="all" aria-pressed="true">ALL</button>
           <button type="button" data-era="modern" aria-pressed="false" data-i18n="modern">現代</button>
           <button type="button" data-era="1920s" aria-pressed="false" data-i18n="1920s">1920年代</button>
           <button type="button" data-era="shared" aria-pressed="false" data-i18n="sharedShort">共通</button>
@@ -156,9 +156,10 @@
     <div class="panel-heading"><h2 data-i18n="editor">カスタマイズ</h2><div class="editor-heading-actions"><button id="reset" class="text-button" data-i18n="reset">リセット</button><button id="closeEditor" class="icon-button mobile-only" aria-label="閉じる" data-i18n-aria="close">×</button></div></div>
     <div class="editor-preview">
       <div class="asset-heading"><div><h3 id="activeName">–</h3><span id="activeStyle" class="muted"></span></div><button class="favorite-button" id="favoriteActive" aria-label="お気に入り" data-i18n-aria="favorite">☆</button></div>
-      <label class="select-row state-picker" id="statePicker" hidden>
-        <span data-i18n="state">素材の状態</span><select id="assetState" aria-controls="preview"></select>
-      </label>
+      <div class="state-picker" id="statePicker" hidden>
+        <span id="stateLabel" data-i18n="state">素材の状態</span>
+        <div class="state-buttons" id="assetState" role="group" aria-labelledby="stateLabel"></div>
+      </div>
       <div class="preview-shell" id="previewShell"><canvas id="preview" width="512" height="512" aria-label="アイコンプレビュー" data-i18n-aria="iconPreview"></canvas></div>
       <div class="preview-info"><span data-i18n="preview">プレビュー</span><span id="previewDimensions">512 × 512 px</span></div>
       </div>
@@ -166,6 +167,16 @@
       <details open class="editor-section">
         <summary data-i18n="backpanel">バックパネル</summary>
         <div class="section-fields">
+          <label class="select-row panel-theme"><span data-i18n="panelTheme">配色テーマ</span>
+            <select id="panelTheme">
+              <option value="auto" data-i18n="auto">自動</option>
+              <option value="0" data-i18n="modernPalette">現代イラスト</option>
+              <option value="1" data-i18n="periodPalette">1920年代イラスト</option>
+              <option value="2" data-i18n="gothic-horror">ゴシックホラー</option>
+              <option value="3" data-i18n="silhouette">シルエット</option>
+              <option value="4" data-i18n="system">システム</option>
+            </select>
+          </label>
           <div id="panelPresets" class="panel-presets" role="group" aria-label="バックパネル" data-i18n-aria="backpanel"></div>
           <div id="panelFields">
             <label class="select-row"><span data-i18n="shape">形状</span><select id="shape"><option value="rounded" data-i18n="rounded">角丸</option><option value="square" data-i18n="square">正方形</option><option value="circle" data-i18n="circle">円形</option><option value="hex" data-i18n="hex">六角形</option><option value="diamond" data-i18n="diamond">ひし形</option><option value="bevel" data-i18n="bevel">角落とし</option><option value="folded" data-i18n="folded">角折れ</option><option value="pin" data-i18n="pin">マップピン</option></select></label>

@@ -68,14 +68,16 @@ h1,h2,h3,p{margin:0}h2{font-size:1rem;font-weight:720}h3{font-size:.875rem}a{col
 @media(max-height:500px){.editor-preview .preview-info{display:none}.editor-preview .preview-shell{height:90px;width:90px}.export-footer{gap:4px;padding:6px 8px}.download{min-height:34px}.editor-preview .asset-heading h3{font-size:.875rem}}
 @media(max-width:420px){.library .panel-heading{flex-wrap:wrap}.library .heading-line{flex:1 1 100%}.library .panel-heading .icon-button{flex:1}.style-tabs button{padding-inline:8px}.asset-grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}}
 
-.state-picker { margin: 0 0 8px; }
-.state-picker select { max-width: 72%; font-size: .875rem; }
+.state-picker { margin: 0 0 8px; color: var(--muted); font-size: .75rem; }
+.state-buttons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; padding: 3px; max-height: 96px; overflow-y: auto; }
+.state-button { min-height: 30px; max-width: 100%; padding: 3px 7px; font-size: .75rem; color: var(--text); }
+.panel-theme select { max-width: 67%; font-size: .8125rem; }
 .export-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .export-buttons button { padding-inline: 5px; }
 
 .era-options {
   display: grid;
-  grid-template-columns: repeat(4, minmax(max-content, 1fr));
+  grid-template-columns: minmax(max-content, .65fr) repeat(3, minmax(max-content, 1fr));
   gap: 2px;
 }
 .era-options button {
@@ -91,7 +93,21 @@ h1,h2,h3,p{margin:0}h2{font-size:1rem;font-weight:720}h3{font-size:.875rem}a{col
   gap: 5px;
   margin-top: 10px;
 }
-.condition-options .check-row { gap: 4px; font-size: .75rem; white-space: nowrap; }
+.condition-options .check-row {
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 2px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--control);
+  background: var(--raised);
+  font-size: .75rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.condition-options .check-row:hover { border-color: var(--edge); background: var(--hover); }
+.condition-options .check-row:has(input:checked) { border-color: var(--accent); background: var(--selected); color: var(--accent); }
+.condition-options .check-row:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .condition-hint { padding: 6px 14px; font-size: .75rem; color: var(--muted); }
 .hover-hint { display: none; }
 .card-conditions {
