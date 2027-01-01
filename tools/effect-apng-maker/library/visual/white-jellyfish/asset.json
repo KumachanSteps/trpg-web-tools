@@ -1,0 +1,70 @@
+{
+  "id": "visual.white-jellyfish",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 17,
+  "category": "visual",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.35,
+  "name": {
+    "ja": "白い海月",
+    "en": "White jellyfish",
+    "ko": "하얀 해파리",
+    "zh": "白色水母"
+  },
+  "desc": {
+    "ja": "透きとおる白い海月が、傘をすぼめながらゆっくり漂う。背景は透過。つなぎ目なくループする。",
+    "en": "Translucent white jellyfish drift slowly, pulsing their bells. Transparent background. Loops seamlessly.",
+    "ko": "투명한 하얀 해파리가 갓을 오므리며 천천히 떠다닌다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "通透的白色水母收缩伞盖，缓缓漂浮。背景透明。无缝循环。"
+  },
+  "tags": [
+    "海月",
+    "クラゲ",
+    "海中",
+    "水中",
+    "jellyfish",
+    "ocean",
+    "해파리",
+    "水母",
+    "白",
+    "幻想",
+    "ループ",
+    "white",
+    "dreamy"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 4.5,
+    "min": 4.5,
+    "max": 9.0
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 12,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

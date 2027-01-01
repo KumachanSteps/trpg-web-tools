@@ -1,0 +1,105 @@
+{
+  "id": "visual.white-undersea",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 16,
+  "category": "visual",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.35,
+  "name": {
+    "ja": "海中の光",
+    "en": "Light under the sea",
+    "ko": "바닷속의 빛",
+    "zh": "海中之光"
+  },
+  "desc": {
+    "ja": "水面から光の筋が差しこみ、泡が立ちのぼる白い海中。魚の群れも、あり・なしで選べる。背景は透過。つなぎ目なくループする。",
+    "en": "Shafts of light reach down from the surface and bubbles rise, all in white. A school of fish can be turned on or off. Transparent background. Loops seamlessly.",
+    "ko": "수면에서 빛줄기가 내리쬐고 거품이 떠오르는 하얀 바닷속. 물고기 떼를 켜고 끌 수 있다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "光柱自水面洒落、气泡升腾的白色海中。鱼群可开关。背景透明。无缝循环。"
+  },
+  "tags": [
+    "海中",
+    "海",
+    "水中",
+    "光",
+    "泡",
+    "魚",
+    "undersea",
+    "ocean",
+    "bubbles",
+    "바다",
+    "海底",
+    "白",
+    "幻想",
+    "ループ",
+    "white",
+    "dreamy"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 4.5,
+    "min": 4.5,
+    "max": 9.0
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "fish",
+      "type": "select",
+      "label": {
+        "ja": "魚の群れ",
+        "en": "School of fish",
+        "ko": "물고기 떼",
+        "zh": "鱼群"
+      },
+      "default": "off",
+      "options": [
+        {
+          "value": "on",
+          "label": {
+            "ja": "あり",
+            "en": "On",
+            "ko": "있음",
+            "zh": "有"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "ja": "なし",
+            "en": "Off",
+            "ko": "없음",
+            "zh": "无"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 12,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

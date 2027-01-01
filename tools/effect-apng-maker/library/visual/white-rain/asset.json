@@ -1,0 +1,70 @@
+{
+  "id": "visual.white-rain",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 20,
+  "category": "visual",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.35,
+  "name": {
+    "ja": "白い雨",
+    "en": "White rain",
+    "ko": "하얀 비",
+    "zh": "白色之雨"
+  },
+  "desc": {
+    "ja": "光の筋のような雨が水面に落ち、しぶきと波紋が広がる。背景は透過。つなぎ目なくループする。",
+    "en": "Rain falls like threads of light, splashing and rippling on the water. Transparent background. Loops seamlessly.",
+    "ko": "빛줄기 같은 비가 수면에 떨어져 물방울과 파문이 퍼진다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "如光线般的雨落在水面，溅起水花与涟漪。背景透明。无缝循环。"
+  },
+  "tags": [
+    "雨",
+    "水面",
+    "波紋",
+    "しぶき",
+    "rain",
+    "ripple",
+    "비",
+    "雨滴",
+    "白",
+    "幻想",
+    "ループ",
+    "white",
+    "dreamy"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 3,
+    "min": 3,
+    "max": 6
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
