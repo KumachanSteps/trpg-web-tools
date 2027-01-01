@@ -9589,6 +9589,466 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "visual.white-undersea",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 16,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.35,
+   "name": {
+    "ja": "海中の光",
+    "en": "Light under the sea",
+    "ko": "바닷속의 빛",
+    "zh": "海中之光"
+   },
+   "desc": {
+    "ja": "水面から光の筋が差しこみ、泡が立ちのぼる白い海中。魚の群れも、あり・なしで選べる。背景は透過。つなぎ目なくループする。",
+    "en": "Shafts of light reach down from the surface and bubbles rise, all in white. A school of fish can be turned on or off. Transparent background. Loops seamlessly.",
+    "ko": "수면에서 빛줄기가 내리쬐고 거품이 떠오르는 하얀 바닷속. 물고기 떼를 켜고 끌 수 있다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "光柱自水面洒落、气泡升腾的白色海中。鱼群可开关。背景透明。无缝循环。"
+   },
+   "tags": [
+    "海中",
+    "海",
+    "水中",
+    "光",
+    "泡",
+    "魚",
+    "undersea",
+    "ocean",
+    "bubbles",
+    "바다",
+    "海底",
+    "白",
+    "幻想",
+    "ループ",
+    "white",
+    "dreamy"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 4.5,
+    "min": 4.5,
+    "max": 9
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "fish",
+     "type": "select",
+     "label": {
+      "ja": "魚の群れ",
+      "en": "School of fish",
+      "ko": "물고기 떼",
+      "zh": "鱼群"
+     },
+     "default": "off",
+     "options": [
+      {
+       "value": "on",
+       "label": {
+        "ja": "あり",
+        "en": "On",
+        "ko": "있음",
+        "zh": "有"
+       }
+      },
+      {
+       "value": "off",
+       "label": {
+        "ja": "なし",
+        "en": "Off",
+        "ko": "없음",
+        "zh": "无"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 12,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "visual/white-undersea",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "visual.white-jellyfish",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 17,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.35,
+   "name": {
+    "ja": "白い海月",
+    "en": "White jellyfish",
+    "ko": "하얀 해파리",
+    "zh": "白色水母"
+   },
+   "desc": {
+    "ja": "透きとおる白い海月が、傘をすぼめながらゆっくり漂う。背景は透過。つなぎ目なくループする。",
+    "en": "Translucent white jellyfish drift slowly, pulsing their bells. Transparent background. Loops seamlessly.",
+    "ko": "투명한 하얀 해파리가 갓을 오므리며 천천히 떠다닌다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "通透的白色水母收缩伞盖，缓缓漂浮。背景透明。无缝循环。"
+   },
+   "tags": [
+    "海月",
+    "クラゲ",
+    "海中",
+    "水中",
+    "jellyfish",
+    "ocean",
+    "해파리",
+    "水母",
+    "白",
+    "幻想",
+    "ループ",
+    "white",
+    "dreamy"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 4.5,
+    "min": 4.5,
+    "max": 9
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 12,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "visual/white-jellyfish",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "visual.white-sakura",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 18,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.35,
+   "name": {
+    "ja": "白い桜",
+    "en": "White cherry petals",
+    "ko": "하얀 벚꽃잎",
+    "zh": "白色樱瓣"
+   },
+   "desc": {
+    "ja": "白い桜の花びらが翻りながら舞い落ちる。水面ありでは、花びらが触れたところから波紋が広がる。背景は透過。つなぎ目なくループする。",
+    "en": "White cherry petals flutter down. With the water surface on, ripples spread where each petal lands. Transparent background. Loops seamlessly.",
+    "ko": "하얀 벚꽃잎이 나풀거리며 떨어진다. 수면을 켜면 꽃잎이 닿은 곳에서 파문이 퍼진다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "白色樱瓣翻飞飘落。开启水面时，花瓣落处泛起涟漪。背景透明。无缝循环。"
+   },
+   "tags": [
+    "桜",
+    "花びら",
+    "春",
+    "水面",
+    "波紋",
+    "cherry blossom",
+    "petals",
+    "벚꽃",
+    "樱花",
+    "白",
+    "幻想",
+    "ループ",
+    "white",
+    "dreamy"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 6,
+    "min": 6,
+    "max": 12
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "water",
+     "type": "select",
+     "label": {
+      "ja": "水面",
+      "en": "Water surface",
+      "ko": "수면",
+      "zh": "水面"
+     },
+     "default": "on",
+     "options": [
+      {
+       "value": "on",
+       "label": {
+        "ja": "あり",
+        "en": "On",
+        "ko": "있음",
+        "zh": "有"
+       }
+      },
+      {
+       "value": "off",
+       "label": {
+        "ja": "なし",
+        "en": "Off",
+        "ko": "없음",
+        "zh": "无"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "visual/white-sakura",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "visual.white-butterflies",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 19,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.35,
+   "name": {
+    "ja": "白い蝶々",
+    "en": "White butterflies",
+    "ko": "하얀 나비",
+    "zh": "白色蝴蝶"
+   },
+   "desc": {
+    "ja": "透ける翅の白い蝶が、光の粉を残しながら左右に舞う。水面の波紋も、あり・なしで選べる。背景は透過。つなぎ目なくループする。",
+    "en": "White butterflies with translucent wings flit from side to side, trailing glittering dust. Ripples on water can be turned on or off. Transparent background. Loops seamlessly.",
+    "ko": "투명한 날개의 하얀 나비가 빛가루를 남기며 좌우로 춤춘다. 수면의 파문을 켜고 끌 수 있다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "翅膀通透的白色蝴蝶左右飞舞，洒下光粉。水面涟漪可开关。背景透明。无缝循环。"
+   },
+   "tags": [
+    "蝶",
+    "蝶々",
+    "光",
+    "水面",
+    "波紋",
+    "butterfly",
+    "나비",
+    "蝴蝶",
+    "白",
+    "幻想",
+    "ループ",
+    "white",
+    "dreamy"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 5,
+    "min": 5,
+    "max": 10
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "water",
+     "type": "select",
+     "label": {
+      "ja": "水面",
+      "en": "Water surface",
+      "ko": "수면",
+      "zh": "水面"
+     },
+     "default": "off",
+     "options": [
+      {
+       "value": "on",
+       "label": {
+        "ja": "あり",
+        "en": "On",
+        "ko": "있음",
+        "zh": "有"
+       }
+      },
+      {
+       "value": "off",
+       "label": {
+        "ja": "なし",
+        "en": "Off",
+        "ko": "없음",
+        "zh": "无"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "visual/white-butterflies",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "visual.white-rain",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 20,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.35,
+   "name": {
+    "ja": "白い雨",
+    "en": "White rain",
+    "ko": "하얀 비",
+    "zh": "白色之雨"
+   },
+   "desc": {
+    "ja": "光の筋のような雨が水面に落ち、しぶきと波紋が広がる。背景は透過。つなぎ目なくループする。",
+    "en": "Rain falls like threads of light, splashing and rippling on the water. Transparent background. Loops seamlessly.",
+    "ko": "빛줄기 같은 비가 수면에 떨어져 물방울과 파문이 퍼진다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "如光线般的雨落在水面，溅起水花与涟漪。背景透明。无缝循环。"
+   },
+   "tags": [
+    "雨",
+    "水面",
+    "波紋",
+    "しぶき",
+    "rain",
+    "ripple",
+    "비",
+    "雨滴",
+    "白",
+    "幻想",
+    "ループ",
+    "white",
+    "dreamy"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 3,
+    "min": 3,
+    "max": 6
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "visual/white-rain",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "magic.circle-floor-cast",
    "version": 1,
    "status": "test",

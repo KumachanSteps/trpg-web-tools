@@ -1,0 +1,102 @@
+{
+  "id": "visual.white-butterflies",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 19,
+  "category": "visual",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.35,
+  "name": {
+    "ja": "白い蝶々",
+    "en": "White butterflies",
+    "ko": "하얀 나비",
+    "zh": "白色蝴蝶"
+  },
+  "desc": {
+    "ja": "透ける翅の白い蝶が、光の粉を残しながら左右に舞う。水面の波紋も、あり・なしで選べる。背景は透過。つなぎ目なくループする。",
+    "en": "White butterflies with translucent wings flit from side to side, trailing glittering dust. Ripples on water can be turned on or off. Transparent background. Loops seamlessly.",
+    "ko": "투명한 날개의 하얀 나비가 빛가루를 남기며 좌우로 춤춘다. 수면의 파문을 켜고 끌 수 있다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "翅膀通透的白色蝴蝶左右飞舞，洒下光粉。水面涟漪可开关。背景透明。无缝循环。"
+  },
+  "tags": [
+    "蝶",
+    "蝶々",
+    "光",
+    "水面",
+    "波紋",
+    "butterfly",
+    "나비",
+    "蝴蝶",
+    "白",
+    "幻想",
+    "ループ",
+    "white",
+    "dreamy"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 5,
+    "min": 5,
+    "max": 10
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "water",
+      "type": "select",
+      "label": {
+        "ja": "水面",
+        "en": "Water surface",
+        "ko": "수면",
+        "zh": "水面"
+      },
+      "default": "off",
+      "options": [
+        {
+          "value": "on",
+          "label": {
+            "ja": "あり",
+            "en": "On",
+            "ko": "있음",
+            "zh": "有"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "ja": "なし",
+            "en": "Off",
+            "ko": "없음",
+            "zh": "无"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
