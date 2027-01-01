@@ -591,7 +591,7 @@
   },
   {
    "id": "transition.petals",
-   "version": 2,
+   "version": 3,
    "status": "test",
    "added": "2026-11-14",
    "order": 5,
@@ -607,10 +607,10 @@
     "zh": "花瓣剪影"
    },
    "desc": {
-    "ja": "花びらの影が舞いながら画面を覆う。",
-    "en": "Petal silhouettes swirl in until they cover the screen.",
-    "ko": "꽃잎 그림자가 흩날리며 화면을 덮는다.",
-    "zh": "花瓣的剪影飞舞着覆盖画面。"
+    "ja": "花びらが翻りながら風に乗って流れこみ、重なり合って画面を覆う。現れる側では、そのまま吹き抜けて散っていく。",
+    "en": "Petals tumble in on the wind and overlap until they cover the screen. When revealing, they blow on through and scatter.",
+    "ko": "꽃잎이 나풀거리며 바람을 타고 흘러들어 겹겹이 화면을 덮는다. 나타날 때는 그대로 흩날려 사라진다.",
+    "zh": "花瓣随风翻飞而来，层层叠叠覆盖画面。显现时则继续随风飘散。"
    },
    "tags": [
     "花びら",
@@ -631,7 +631,7 @@
     ]
    },
    "duration": {
-    "default": 1.6,
+    "default": 1.8,
     "min": 0.6,
     "max": 5
    },
@@ -652,6 +652,37 @@
       "#ffffff",
       "#000000",
       "#7a0f2a"
+     ]
+    },
+    {
+     "key": "tone",
+     "type": "select",
+     "label": {
+      "ja": "描き方",
+      "en": "Look",
+      "ko": "표현",
+      "zh": "画法"
+     },
+     "default": "shade",
+     "options": [
+      {
+       "value": "shade",
+       "label": {
+        "ja": "陰影あり",
+        "en": "Shaded",
+        "ko": "음영",
+        "zh": "有明暗"
+       }
+      },
+      {
+       "value": "flat",
+       "label": {
+        "ja": "シルエット",
+        "en": "Silhouette",
+        "ko": "실루엣",
+        "zh": "剪影"
+       }
+      }
      ]
     },
     {
@@ -817,8 +848,9 @@
     "type": "original",
     "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
    },
+   "heavy": true,
    "path": "transition/petals",
-   "thumb": "thumb.webp?v=2"
+   "thumb": "thumb.webp?v=3"
   },
   {
    "id": "transition.feathers",
