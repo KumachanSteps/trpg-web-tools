@@ -12492,8 +12492,13 @@
         },
         {
           "style": "gothic-horror",
-          "asset": "assets/shared/gothic-horror/shotgun.webp",
-          "thumbnail": "thumbnails/shared/gothic-horror/shotgun.webp",
+          "asset": "assets/updates/v3.59/shared/gothic-horror/shotgun.webp",
+          "thumbnail": "thumbnails/updates/v3.59/shared/gothic-horror/shotgun.webp",
+          "format": "png",
+          "sourceVersion": "v3.59",
+          "renderMode": "monochrome",
+          "sha256": "e0d784a77bbbebbaa30cfc217e4f59bc84f67ff76d4810098963ceda8c3bd647",
+          "sourcePngSha256": "14c4e769450144d77e927ac80db5e615ce049cbf74029f9829416b45ef17e0a2",
           "states": [
             {
               "id": "bloodied",
@@ -15966,7 +15971,7 @@
     }
   ],
   "bloodiedVersion": "v3.49",
-  "assetVersion": "v3.58",
+  "assetVersion": "v3.59",
   "categoryOrder": [
     "access",
     "money",
@@ -16027,6 +16032,7 @@
     "gothicMoneyTransit": "v3.55",
     "gothicDocumentStack1920s": "v3.56",
     "gothicNewspaper1920s": "v3.57",
-    "collection20IllustrationStates": "R3.3 / R1 + R2"
+    "collection20IllustrationStates": "R3.3 / R1 + R2",
+    "gothicShotgunNormal": "v3.59"
   }
 }
