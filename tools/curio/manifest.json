@@ -15588,6 +15588,50 @@
           "sourcePngSha256": "c3d4a0d44b3df00f52a6126a9725cb5bc1f3615f754d70154a94af24bf2b3a45",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "style": "gothic-horror",
+          "asset": "assets/updates/v3.60/shared/gothic-horror/shining-trapezohedron.webp",
+          "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/shining-trapezohedron.webp",
+          "format": "png",
+          "sourceVersion": "v3.60",
+          "renderMode": "monochrome",
+          "sourcePngSha256": "b78f2e6bfe7767f4e65c5098e7f55ef99d46b5bdee911e5a6f8279983b4271bc",
+          "sha256": "c3df7950cefac7d2a8935b22be58800fc731783f56605190202d6c69f40f7e3f",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/damaged/shining-trapezohedron.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/damaged/shining-trapezohedron.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "b4b1ca81851b136ab506f7194f0a1311e564dbccdf70450ef4decd01c249c451",
+              "sha256": "67565caca1a9e2250d692234e473b29b4ac643c2ecb21d6b02cd0035b1691244"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/bloodied/shining-trapezohedron.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/bloodied/shining-trapezohedron.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "e6e7390b27fc9db16254c19ac111ae4b9246970c31dacc43025cad00d174a039",
+              "sha256": "e747e878aa641b72d998e743d787eb5e31abd08e84d08187f306192c45e6b6f7"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/combined/damaged/shining-trapezohedron.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/combined/damaged/shining-trapezohedron.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "6857e9be8fbc1907d5f48507b4ea2676b69317781dd3bc0e275960d54f8f81d1",
+              "sha256": "484a736fb7e7e73b0199b9153df361ef842b82f31d26eb5dd6921e2695d2aef2"
+            }
+          ]
         }
       ]
     },
@@ -15651,6 +15695,50 @@
           "sourcePngSha256": "e8665635479b82ca1ebee15f72a3e690ceb5ac85978962d8be8115f1de6850b6",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "style": "gothic-horror",
+          "asset": "assets/updates/v3.60/shared/gothic-horror/dream-crystallizer.webp",
+          "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/dream-crystallizer.webp",
+          "format": "png",
+          "sourceVersion": "v3.60",
+          "renderMode": "monochrome",
+          "sourcePngSha256": "ca5e842d9b1435605a026fa4de94388aa208697979f137e2ffcbd9b95652cde1",
+          "sha256": "f554157b00d0b8767e0e7908a7d057dbb50ad7c7c4727f03dbf6535d2104e83d",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/damaged/dream-crystallizer.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/damaged/dream-crystallizer.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "31c0040d6faa5b2979896be16af96e8c51be10989c290fb41761a392368bc5bc",
+              "sha256": "fe67457394f91431ae07f5df16c3c90263d393bff7103b8b2c29636827969524"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/bloodied/dream-crystallizer.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/bloodied/dream-crystallizer.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "141865472016f2179780c8365febfa916dc4d0201121c4211fcd55ec8f242176",
+              "sha256": "5e24e4086831c2473f3fd773e01acce734ac83eb7414a8d7b63a14ed931744e9"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/combined/damaged/dream-crystallizer.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/combined/damaged/dream-crystallizer.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "e20f13a3c840b6f27561babc21025b21cf5a7b4ebabd8bc8bdb642b0fa527f63",
+              "sha256": "5887c8050895af98eb8204324e1c9c6a87050b32f3b7360f4dae9361953c3b0b"
+            }
+          ]
         }
       ]
     },
@@ -15714,6 +15802,50 @@
           "sourcePngSha256": "27958a1de07b0c007dd9363c5e19e81d2e536db379772c4c4a43b4787eb44420",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "style": "gothic-horror",
+          "asset": "assets/updates/v3.60/shared/gothic-horror/elder-sign-stone.webp",
+          "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/elder-sign-stone.webp",
+          "format": "png",
+          "sourceVersion": "v3.60",
+          "renderMode": "monochrome",
+          "sourcePngSha256": "12ebdfcff8feb362d582ee5739d64ed24fee39054cab562daa5cd41bc8484db4",
+          "sha256": "d05cc2ba94128c83cbb1828a061148b77ae760cc7190b52e80b710a73e8f3db7",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/damaged/elder-sign-stone.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/damaged/elder-sign-stone.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "977daf50f48c7a4944d4535395dd50eda375eb93b6a757756e9eaac4566249c4",
+              "sha256": "7b0ad57e2c169b89f73084cdbfaaced40f0d3b4d86aed4997f3a31ec0b71624d"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/bloodied/elder-sign-stone.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/bloodied/elder-sign-stone.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "87f214d8493684fb819152e894c1c29cdd0f5881737958ae665064733951db3f",
+              "sha256": "4de3df5d602107072e209a10820cbcf5ea8de28113d74627e7c5d89544605f21"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/combined/damaged/elder-sign-stone.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/combined/damaged/elder-sign-stone.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "5553bf85d6408ece6d3a9a512c41c3b1a786d149a4e78923bbe8eed5cf82199f",
+              "sha256": "51bcedbf5fd0873ba393c47b98430b77d106ad1c7974b0d3aa6bc74cb7b27239"
+            }
+          ]
         }
       ]
     },
@@ -15777,6 +15909,50 @@
           "sourcePngSha256": "7eaef3e40c475fa779b483ce5da7d28fe139aababd91a39af6cf420e03d20164",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "style": "gothic-horror",
+          "asset": "assets/updates/v3.60/shared/gothic-horror/eldritch-idol.webp",
+          "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/eldritch-idol.webp",
+          "format": "png",
+          "sourceVersion": "v3.60",
+          "renderMode": "monochrome",
+          "sourcePngSha256": "a890eb4c64c3fafc18e1515ef7164b6d9e4eb5169644f287b1dbc1b74fc51545",
+          "sha256": "3a9eb2ca898ff209f227d72caeb7a1f8d2bb588b8e7331ec979003a414719505",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/damaged/eldritch-idol.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/damaged/eldritch-idol.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "007fd151bf9b42cebe4fe98c8bc8ac5247437fde677005cb1519c249abe05f75",
+              "sha256": "79199c84efbc9e989a752e986996662d81e2721afb39616e05386519c15219e6"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/bloodied/eldritch-idol.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/bloodied/eldritch-idol.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "3f2a1b0263cc0593e98896293eda4e974099ee21b4a2f03e8aeb406d99537b51",
+              "sha256": "93abddb74c6f6bab211f2b6a4cc10e33546dd007a907aa16cbfdea07a1d7455f"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/combined/damaged/eldritch-idol.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/combined/damaged/eldritch-idol.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "950465b13e63b20fca595d991f05dc1be5d49254a11d4d2007e2862c7be497ff",
+              "sha256": "c0fe2ab3306759de65f86a51ea17f531843fbb01afea63ed805dca8a6b28d4cf"
+            }
+          ]
         }
       ]
     },
@@ -15840,6 +16016,50 @@
           "sourcePngSha256": "c4ba1b1c0456a5f4ae9c3e39d17a78917802910ec0e31b3eca8a3987603d6a03",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "style": "gothic-horror",
+          "asset": "assets/updates/v3.60/shared/gothic-horror/unknown-meteorite.webp",
+          "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/unknown-meteorite.webp",
+          "format": "png",
+          "sourceVersion": "v3.60",
+          "renderMode": "monochrome",
+          "sourcePngSha256": "e1a590f95a4ebe00995bedabe1c6a67a5bc969e7b172b573e692a61bcb7d4df1",
+          "sha256": "c7b7f7a3bf1e8b113eb34f4e15d7459225dcf165565732af2638d14f1a37cf87",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/damaged/unknown-meteorite.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/damaged/unknown-meteorite.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "580af09413e59bb39cb63c9806a6b5f7116ce9f7a30b0fde54f7c2acbea49c43",
+              "sha256": "63694beb0cf33c83904d7da127bdda62c1b34740c30c5a5693c2f3797a3f363c"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/bloodied/unknown-meteorite.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/bloodied/unknown-meteorite.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "e5b1ca5fc22a6d2a7959ed59652aa209257d9756cc777322ab2619dc7843c9a7",
+              "sha256": "4b39b5b377db98f298d3c7c84a16727235b5ea96918cf60aa106cc0e86ee3959"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/combined/damaged/unknown-meteorite.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/combined/damaged/unknown-meteorite.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "dbf7f3d4b94b7e25357f1c8ec7eee6354b2c6f93cde497b47be32815474e02f7",
+              "sha256": "39dac53a4a6eea0cf2d24e1d59e8224ef7e979cf7f0625096cca273acd5153cb"
+            }
+          ]
         }
       ]
     },
@@ -15903,6 +16123,50 @@
           "sourcePngSha256": "df57d8d645556ba7355667a8e8020816eb16eecff0928ddeebf115e8eab2c23c",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "style": "gothic-horror",
+          "asset": "assets/updates/v3.60/shared/gothic-horror/eldritch-specimen-jar.webp",
+          "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/eldritch-specimen-jar.webp",
+          "format": "png",
+          "sourceVersion": "v3.60",
+          "renderMode": "monochrome",
+          "sourcePngSha256": "21b23b1333cd004b52123e8571bd9559a72b71fc299ed316be69598f4a4d9b50",
+          "sha256": "cc7a13d7fc3342a3867469ea11e5c679b0b7e2e6aa305e5c50597b768a2d555d",
+          "states": [
+            {
+              "id": "damaged",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/damaged/eldritch-specimen-jar.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/damaged/eldritch-specimen-jar.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "f4facad4144ae7fc802fa1255ce3630fb8bfd14a5d94a139038e1a9761c42e5a",
+              "sha256": "4e535abd28f5d068e2981216b252be24534d6a84d6311c8c386297a50e81f9e2"
+            },
+            {
+              "id": "bloodied",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/bloodied/eldritch-specimen-jar.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/bloodied/eldritch-specimen-jar.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "0d426fd3bfcfd29241560be82d57830bfc9e1f524d41c114e1f21d2a98f0b22c",
+              "sha256": "859872f5343d8ae486705b73d0876b7fe71ac28ec5105e84cdd767c2c2e9d979"
+            },
+            {
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "asset": "assets/updates/v3.60/shared/gothic-horror/combined/damaged/eldritch-specimen-jar.webp",
+              "thumbnail": "thumbnails/updates/v3.60/shared/gothic-horror/combined/damaged/eldritch-specimen-jar.webp",
+              "format": "png",
+              "sourceVersion": "v3.60",
+              "renderMode": "monochrome",
+              "sourcePngSha256": "339a87d38930ff72076864d7bfaf12cde13b10f6878069df0086621d8c28fcf7",
+              "sha256": "5f3dd39790c22b3e4c2e2dad36fc560481d973ec1bb77eae0e18c5796aaf8ad8"
+            }
+          ]
         }
       ]
     },
@@ -15971,7 +16235,7 @@
     }
   ],
   "bloodiedVersion": "v3.49",
-  "assetVersion": "v3.59",
+  "assetVersion": "v3.60",
   "categoryOrder": [
     "access",
     "money",
@@ -16033,6 +16297,7 @@
     "gothicDocumentStack1920s": "v3.56",
     "gothicNewspaper1920s": "v3.57",
     "collection20IllustrationStates": "R3.3 / R1 + R2",
-    "gothicShotgunNormal": "v3.59"
+    "gothicShotgunNormal": "v3.59",
+    "collection20GothicOccultStates": "v3.60 / R1"
   }
 }
