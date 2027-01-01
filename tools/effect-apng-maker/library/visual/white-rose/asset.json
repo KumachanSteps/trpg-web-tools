@@ -1,0 +1,103 @@
+{
+  "id": "visual.white-rose",
+  "version": 1,
+  "status": "test",
+  "added": "2027-01-01",
+  "order": 21,
+  "category": "visual",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.35,
+  "name": {
+    "ja": "白い薔薇",
+    "en": "White rose petals",
+    "ko": "하얀 장미 꽃잎",
+    "zh": "白色玫瑰花瓣"
+  },
+  "desc": {
+    "ja": "縁の反り返った白い薔薇の花びらが、翻りながら舞い落ちる。水面ありでは、花びらが触れたところから波紋が広がる。背景は透過。つなぎ目なくループする。",
+    "en": "White rose petals with curled edges flutter down. With the water surface on, ripples spread where each petal lands. Transparent background. Loops seamlessly.",
+    "ko": "가장자리가 말린 하얀 장미 꽃잎이 나풀거리며 떨어진다. 수면을 켜면 꽃잎이 닿은 곳에서 파문이 퍼진다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "边缘微卷的白色玫瑰花瓣翻飞飘落。开启水面时，花瓣落处泛起涟漪。背景透明。无缝循环。"
+  },
+  "tags": [
+    "薔薇",
+    "バラ",
+    "花びら",
+    "水面",
+    "波紋",
+    "rose",
+    "petals",
+    "장미",
+    "玫瑰",
+    "白",
+    "幻想",
+    "ループ",
+    "white",
+    "dreamy"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 6,
+    "min": 6,
+    "max": 12
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "water",
+      "type": "select",
+      "label": {
+        "ja": "水面",
+        "en": "Water surface",
+        "ko": "수면",
+        "zh": "水面"
+      },
+      "default": "on",
+      "options": [
+        {
+          "value": "on",
+          "label": {
+            "ja": "あり",
+            "en": "On",
+            "ko": "있음",
+            "zh": "有"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "ja": "なし",
+            "en": "Off",
+            "ko": "없음",
+            "zh": "无"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 15,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}
