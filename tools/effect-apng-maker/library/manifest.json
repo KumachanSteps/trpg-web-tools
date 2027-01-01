@@ -8904,10 +8904,10 @@
     "zh": "流星"
    },
    "desc": {
-    "ja": "流星が流れて明るく燃え、尾がまっすぐのまま細くなって消える。1 回のループで流れる数を 1〜3 本から選べ、色と流れる向きも変えられる。背景は透過。",
-    "en": "Meteors streak by and flare, and their straight tails thin out and fade away. Choose one to three per loop, plus the colour and direction. Transparent background.",
-    "ko": "유성이 흐르며 밝게 타오르고, 꼬리가 곧은 채로 가늘어지며 사라진다. 한 루프에 흐르는 수를 1~3개 중에서 고르고 색과 방향도 바꿀 수 있다. 배경은 투명.",
-    "zh": "流星划过并明亮燃烧，尾迹笔直地变细消失。每次循环可选 1～3 颗，颜色与方向也可更改。背景透明。"
+    "ja": "流星が流れて明るく燃え、尾がまっすぐのまま細くなって消える。1 回のループで流れる数を 1・2・3・5・10 本から選べ、色と流れる向きも変えられる。背景は透過。",
+    "en": "Meteors streak by and flare, and their straight tails thin out and fade away. Choose 1, 2, 3, 5 or 10 per loop, plus the colour and direction. Transparent background.",
+    "ko": "유성이 흐르며 밝게 타오르고, 꼬리가 곧은 채로 가늘어지며 사라진다. 한 루프에 흐르는 수를 1·2·3·5·10개 중에서 고르고 색과 방향도 바꿀 수 있다. 배경은 투명.",
+    "zh": "流星划过并明亮燃烧，尾迹笔直地变细消失。每次循环可选 1、2、3、5、10 颗，颜色与方向也可更改。背景透明。"
    },
    "tags": [
     "流星",
