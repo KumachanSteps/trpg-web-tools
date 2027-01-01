@@ -430,6 +430,15 @@ function onControlInput(e) {
     const p = a.params.find(q => q.key === el.dataset.param);
     s.params[p.key] = p.type === 'toggle' ? el.checked : el.value;
     if (p.type === 'color') el.closest('.color-row').querySelectorAll('.swatch').forEach(b => b.classList.toggle('is-on', b.dataset.color.toLowerCase() === el.value.toLowerCase()));
+    // 選択肢が多くてプルダウンになった設定でも durationBy を効かせる
+    const db = a.durationBy;
+    if (db && db.param === p.key && db.values[el.value] !== undefined && s.duration !== db.values[el.value]) {
+      s.duration = db.values[el.value];
+      persist();
+      renderControls();
+      scheduleRebuild();
+      return;
+    }
   } else if (el.dataset.count !== undefined) {
     s.count = Math.max(1, Math.min(99, Number(el.value) || 1));
   } else if (el.dataset.outSelect) {
