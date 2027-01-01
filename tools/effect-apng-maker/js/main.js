@@ -2,9 +2,9 @@
  * 演出APNGメーカー — 画面のつなぎこみ
  *   ライブラリ（左）→ 選んだアセットを プレビュー（中央）に重ね、調整（右）で設定を変えて書き出す。
  */
-import { I18N } from './i18n.js?v=20261231-3';
-import { loadManifest, EffectInstance, defaultParams, frameTimes } from './engine.js?v=20261231-3';
-import { Stage, dbGet, dbSet } from './stage.js?v=20261231-3';
+import { I18N } from './i18n.js?v=20261231-4';
+import { loadManifest, EffectInstance, defaultParams, frameTimes } from './engine.js?v=20261231-4';
+import { Stage, dbGet, dbSet } from './stage.js?v=20261231-4';
 
 const C = window.TextApngCodec;
 const STORE_KEY = 'effectApngMaker.settings';
@@ -430,6 +430,15 @@ function onControlInput(e) {
     const p = a.params.find(q => q.key === el.dataset.param);
     s.params[p.key] = p.type === 'toggle' ? el.checked : el.value;
     if (p.type === 'color') el.closest('.color-row').querySelectorAll('.swatch').forEach(b => b.classList.toggle('is-on', b.dataset.color.toLowerCase() === el.value.toLowerCase()));
+    // 選択肢が多くてプルダウンになった設定でも durationBy を効かせる
+    const db = a.durationBy;
+    if (db && db.param === p.key && db.values[el.value] !== undefined && s.duration !== db.values[el.value]) {
+      s.duration = db.values[el.value];
+      persist();
+      renderControls();
+      scheduleRebuild();
+      return;
+    }
   } else if (el.dataset.count !== undefined) {
     s.count = Math.max(1, Math.min(99, Number(el.value) || 1));
   } else if (el.dataset.outSelect) {
