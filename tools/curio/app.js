@@ -82,7 +82,7 @@ const L={
  flashlightDamage:['破損・レンズ割れとへこみ','Cracked lens & dents','렌즈 균열·찌그러짐'],
  transparentDownload:['透過PNG','Transparent PNG','투명 PNG'],
  panelDownload:['プレビューのPNG','Preview PNG','미리보기 PNG'],
- system:['システム','System','시스템'],illustration:['イラスト','Illustration','일러스트'],'gothic-horror':['ゴシックホラー','Gothic Horror','고딕 호러'],silhouette:['シルエット','Silhouette','실루엣'],'deep-space':['深宇宙','Deep Space','심우주'],dawn:['夜明け','Dawn','새벽'],switchTheme:['テーマ切り替え','Switch theme','테마 변경'],close:['閉じる','Close','닫기'],background:['背景','Background','배경'],checker:['透過チェッカー','Transparency checker','투명 체크무늬'],style:['画風','Art style','화풍'],favorite:['お気に入り','Favorite','즐겨찾기'],iconPreview:['アイコンプレビュー','Icon preview','아이콘 미리보기'],subtitle:['TRPGアイテム素材工房','TRPG Item Icon Studio','TRPG 아이템 아이콘 공방'],filter:['素材検索','Filters','검색 필터'],searchLabel:['キーワード','Keyword','키워드'],searchPlaceholder:['名前・タグで検索','Search names or tags','이름・태그 검색'],categories:['カテゴリ','Categories','카테고리'],thumbBg:['一覧の背景','Thumbnail background','썸네일 배경'],auto:['自動','Auto','자동'],light:['白','Light','밝게'],dark:['黒','Dark','어둡게'],favorites:['お気に入りのみ','Favorites only','즐겨찾기만'],library:['素材ライブラリ','Asset library','소재 라이브러리'],selectVisible:['表示中を選択','Select visible','표시 전체 선택'],deselectVisible:['表示中を解除','Deselect visible','표시 선택 해제'],loading:['素材を読み込み中…','Loading assets…','소재 불러오는 중…'],selected:['点選択中','selected','개 선택'],clear:['解除','Clear','해제'],batch:['ZIP一括出力','Export ZIP','ZIP 일괄 출력'],editor:['カスタマイズ','Customize','편집'],reset:['リセット','Reset','초기화'],preview:['プレビュー','Preview','미리보기'],artwork:['アイコン','Artwork','아이콘'],iconColor:['アイコン色','Icon color','아이콘 색'],hue:['色相','Hue','색조'],saturation:['彩度','Saturation','채도'],brightness:['明度','Brightness','명도'],stroke:['線幅','Stroke width','선 굵기'],scale:['サイズ','Size','크기'],rotate:['回転','Rotation','회전'],positionX:['X位置','X position','X 위치'],positionY:['Y位置','Y position','Y 위치'],flip:['左右反転','Flip','좌우 반전'],backpanel:['バックパネル','Back panel','배경 패널'],shape:['形状','Shape','모양'],rounded:['角丸','Rounded','둥근 사각형'],square:['正方形','Square','정사각형'],circle:['円形','Circle','원형'],hex:['六角形','Hexagon','육각형'],diamond:['ひし形','Diamond','마름모'],pin:['マップピン','Map pin','지도 핀'],panelColor:['背景色','Panel color','배경색'],opacity:['背景不透明度','Panel opacity','배경 투명도'],frame:['フレーム','Frame','프레임'],frameColor:['フレーム色','Frame color','프레임 색'],frameWidth:['フレーム幅','Frame width','프레임 굵기'],effects:['効果','Effects','효과'],shadow:['ドロップシャドウ','Drop shadow','그림자'],shadowBlur:['ぼかし','Blur','흐림'],resolution:['出力サイズ','Output size','출력 크기'],download:['PNGダウンロード','Download PNG','PNG 다운로드'],original:['元の素材をダウンロード','Download original asset','원본 소재 다운로드'],all:['すべて','All','전체'],noResults:['条件に合う素材がありません。','No assets match your filters.','조건에 맞는 소재가 없습니다.'],evidence:['書類・記録','Documents & records','서류·기록'],electronics:['電子機器・通信','Electronics & communication','전자기기·통신'],daily:['日用品・携行品','Everyday & carry','일상용품·휴대품'],weapons:['武器・防具','Weapons & armor','무기・방어구'],occult:['魔術・怪異','Occult','마술・괴이'],medical:['医療・研究','Medical & research','의료·연구'],assets:['素材','assets','소재'],working:['出力中…','Exporting…','출력 중…'],done:['ダウンロードを開始しました','Download started','다운로드 시작'],failed:['出力に失敗しました。もう一度お試しください。','Export failed. Please try again.','출력에 실패했습니다. 다시 시도하세요.'],loadFailed:['素材を読み込めませんでした。再読み込みしてください。','Could not load assets. Please refresh.','소재를 불러오지 못했습니다. 새로고침하세요.'],transparent:['透過','Transparent','투명'],minimal:['シンプル','Minimal','심플'],nebula:['星雲','Nebula','성운'],antique:['アンティーク','Antique','앤티크'],parchment:['古紙','Parchment','고문서'],horror:['ホラー','Horror','호러'],industrial:['工業','Industrial','산업'],digital:['デジタル','Digital','디지털'],neumorphic:['ニューモフィズム','Neumorphism','뉴모피즘'],bevel:['角落とし','Chamfered','모따기'],folded:['角折れ','Folded corner','접힌 모서리'],mapPin:['マップピン','Map pin','지도 핀']
+ system:['システム','System','시스템'],illustration:['イラスト','Illustration','일러스트'],'gothic-horror':['ゴシックホラー','Gothic Horror','고딕 호러'],silhouette:['シルエット','Silhouette','실루엣'],'deep-space':['深宇宙','Deep Space','심우주'],dawn:['夜明け','Dawn','새벽'],switchTheme:['テーマ切り替え','Switch theme','테마 변경'],close:['閉じる','Close','닫기'],background:['背景','Background','배경'],checker:['透過チェッカー','Transparency checker','투명 체크무늬'],style:['画風','Art style','화풍'],favorite:['お気に入り','Favorite','즐겨찾기'],iconPreview:['アイコンプレビュー','Icon preview','아이콘 미리보기'],subtitle:['TRPGアイテム素材工房','TRPG Item Icon Studio','TRPG 아이템 아이콘 공방'],filter:['素材検索','Filters','검색 필터'],searchLabel:['キーワード','Keyword','키워드'],searchPlaceholder:['名前・タグで検索','Search names or tags','이름・태그 검색'],categories:['カテゴリ','Categories','카테고리'],thumbBg:['一覧の背景','Thumbnail background','썸네일 배경'],auto:['自動','Auto','자동'],light:['白','Light','밝게'],dark:['黒','Dark','어둡게'],favorites:['お気に入りのみ','Favorites only','즐겨찾기만'],library:['素材ライブラリ','Asset library','소재 라이브러리'],selectVisible:['表示中を選択','Select visible','표시 전체 선택'],deselectVisible:['表示中を解除','Deselect visible','표시 선택 해제'],loading:['素材を読み込み中…','Loading assets…','소재 불러오는 중…'],selected:['点選択中','selected','개 선택'],clear:['解除','Clear','해제'],batch:['ZIP一括出力','Export ZIP','ZIP 일괄 출력'],editor:['カスタマイズ','Customize','편집'],reset:['リセット','Reset','초기화'],preview:['プレビュー','Preview','미리보기'],artwork:['アイコン','Artwork','아이콘'],iconColor:['アイコン色','Icon color','아이콘 색'],hue:['色相','Hue','색조'],saturation:['彩度','Saturation','채도'],brightness:['明度','Brightness','명도'],stroke:['線幅','Stroke width','선 굵기'],scale:['サイズ','Size','크기'],rotate:['回転','Rotation','회전'],positionX:['X位置','X position','X 위치'],positionY:['Y位置','Y position','Y 위치'],flip:['左右反転','Flip','좌우 반전'],backpanel:['バックパネル','Back panel','배경 패널'],panelTheme:['配色テーマ','Color theme','색상 테마'],modernPalette:['現代イラスト','Modern illustration','현대 일러스트'],periodPalette:['1920年代イラスト','1920s illustration','1920년대 일러스트'],shape:['形状','Shape','모양'],rounded:['角丸','Rounded','둥근 사각형'],square:['正方形','Square','정사각형'],circle:['円形','Circle','원형'],hex:['六角形','Hexagon','육각형'],diamond:['ひし形','Diamond','마름모'],pin:['マップピン','Map pin','지도 핀'],panelColor:['背景色','Panel color','배경색'],opacity:['背景不透明度','Panel opacity','배경 투명도'],frame:['フレーム','Frame','프레임'],frameColor:['フレーム色','Frame color','프레임 색'],frameWidth:['フレーム幅','Frame width','프레임 굵기'],effects:['効果','Effects','효과'],shadow:['ドロップシャドウ','Drop shadow','그림자'],shadowBlur:['ぼかし','Blur','흐림'],resolution:['出力サイズ','Output size','출력 크기'],download:['PNGダウンロード','Download PNG','PNG 다운로드'],original:['元の素材をダウンロード','Download original asset','원본 소재 다운로드'],all:['すべて','All','전체'],noResults:['条件に合う素材がありません。','No assets match your filters.','조건에 맞는 소재가 없습니다.'],evidence:['書類・記録','Documents & records','서류·기록'],electronics:['電子機器・通信','Electronics & communication','전자기기·통신'],daily:['日用品・携行品','Everyday & carry','일상용품·휴대품'],weapons:['武器・防具','Weapons & armor','무기・방어구'],occult:['魔術・怪異','Occult','마술・괴이'],medical:['医療・研究','Medical & research','의료·연구'],assets:['素材','assets','소재'],working:['出力中…','Exporting…','출력 중…'],done:['ダウンロードを開始しました','Download started','다운로드 시작'],failed:['出力に失敗しました。もう一度お試しください。','Export failed. Please try again.','출력에 실패했습니다. 다시 시도하세요.'],loadFailed:['素材を読み込めませんでした。再読み込みしてください。','Could not load assets. Please refresh.','소재를 불러오지 못했습니다. 새로고침하세요.'],transparent:['透過','Transparent','투명'],minimal:['シンプル','Minimal','심플'],nebula:['星雲','Nebula','성운'],antique:['アンティーク','Antique','앤티크'],parchment:['古紙','Parchment','고문서'],horror:['ホラー','Horror','호러'],industrial:['工業','Industrial','산업'],digital:['デジタル','Digital','디지털'],neumorphic:['ニューモフィズム','Neumorphism','뉴모피즘'],bevel:['角落とし','Chamfered','모따기'],folded:['角折れ','Folded corner','접힌 모서리'],mapPin:['マップピン','Map pin','지도 핀']
 };
 let lang=readStorage('curio-lang','ja'),theme=readStorage('curio-theme','deep-space');
 if(!['ja','en','ko'].includes(lang))lang='ja';if(!['dawn','deep-space'].includes(theme))theme='deep-space';
@@ -136,7 +136,7 @@ function paletteIndex(variant) {
 
 function resolvedColors(state, variant) {
   const colors = presetColors[state.preset];
-  const [background, frame] = colors[paletteIndex(variant)] ?? colors[0];
+  const [background, frame] = colors[state.panelTheme ?? paletteIndex(variant)] ?? colors[0];
   const panelColor = state.panelColor ?? background;
   const [red, green, blue] = [1, 3, 5].map(index => parseInt(panelColor.slice(index, index + 2), 16));
   const darkPanel = .2126 * red + .7152 * green + .0722 * blue < 135;
@@ -157,7 +157,7 @@ function panelSettings(preset) {
 }
 
 const defaultState = () => ({
-  ...panelSettings(defaultPanel), frameWidth: 1, hue: 0, saturation: 100,
+  ...panelSettings(defaultPanel), panelTheme: null, frameWidth: 1, hue: 0, saturation: 100,
   brightness: 100, stroke: 3.2, scale: 100, rotate: 0, posX: 0, posY: 0,
   flip: false, shadow: false, shadowBlur: 5, resolution: 512,
 });
@@ -239,15 +239,28 @@ function stateName(variant, state) {
   return tr(state);
 }
 
-function renderStatePicker() {
-  const select = $('assetState');
+function renderStatePicker(focusState) {
+  const group = $('assetState');
   const states = active ? eligibleStates(active) : [];
   $('statePicker').hidden = !states.length;
-  select.replaceChildren();
+  group.replaceChildren();
   if (!states.length) return;
+
   const current = selectedState(active)?.id ?? 'normal';
-  for (const id of [...(conditionFiltering() ? [] : ['normal']), ...states.map(state => state.id)]) {
-    select.add(new Option(stateName(active, id), id, false, id === current));
+  const choices = conditionFiltering() ? states : [null, ...states];
+  for (const state of choices) {
+    const id = state?.id ?? 'normal';
+    const control = button(stateName(active, id), 'state-button', () => {
+      if (id === current) return;
+      setCardCondition(active, state ?? undefined);
+      trackCurio('curio_asset_state', assetAnalytics(selectedEdition(active)));
+      updateActive(id);
+      renderPreview();
+    });
+    control.setAttribute('aria-pressed', String(id === current));
+    control.setAttribute('aria-controls', 'preview');
+    group.append(control);
+    if (id === focusState) control.focus({ preventScroll: true });
   }
 }
 
@@ -459,7 +472,7 @@ function selectAsset(variant, open) {
   if (open && window.innerWidth <= 680) openDrawer('editorPanel');
 }
 
-function updateActive() {
+function updateActive(focusState) {
   syncPanelSwatches();
   syncControls();
   if (!active) {
@@ -471,7 +484,7 @@ function updateActive() {
     return;
   }
   $('favoriteActive').disabled = false;
-  renderStatePicker();
+  renderStatePicker(focusState);
   const illustration = active.style.id === 'illustration';
   const bloodied = selectedState(active)?.id === 'bloodied';
   $('activeName').textContent = itemName(active.item);
@@ -904,7 +917,7 @@ function renderPresets() {
     const thumbnail = document.createElement('canvas');
     thumbnail.width = thumbnail.height = 100;
     thumbnail.setAttribute('aria-hidden', 'true');
-    const sample = panelSettings(preset);
+    const sample = { ...panelSettings(preset), panelTheme: settings.panelTheme };
     drawPanel(thumbnail.getContext('2d'), 100, { ...sample, ...resolvedColors(sample, active), frameWidth: 1 });
     const caption = document.createElement('span');
     caption.textContent = label;
@@ -921,7 +934,7 @@ function applyPreset(preset) {
 }
 
 function syncPanelSwatches() {
-  const index = paletteIndex(active);
+  const index = settings.panelTheme ?? paletteIndex(active);
   if (index === displayedPalette) return;
   displayedPalette = index;
   paletteRender('panelPalette', panelSwatches[index], 'panelColor');
@@ -1131,7 +1144,7 @@ function wireHeaderTools() {
 function wire(){setTheme();$('themeButton').onclick=()=>{theme=theme==='dawn'?'deep-space':'dawn';setTheme()};$('langButton').onclick=()=>{lang=['ja','en','ko'][(lngIndex()+1)%3];translate()};$('search').oninput=e=>{query=e.target.value;renderGallery()};$('onlyFavorites').onclick=()=>{favOnly=!favOnly;$('onlyFavorites').setAttribute('aria-pressed',String(favOnly));renderGallery()};for(let b of qs('[data-bgmode]'))b.onclick=()=>{bgMode=b.dataset.bgmode;for(let el of qs('[data-bgmode]'))el.setAttribute('aria-pressed',String(el===b));renderGallery()};
 $('selectVisible').onclick=()=>{let v=visibleVariants(),all=v.every(a=>chosen.has(a.key));for(let a of v)all?chosen.delete(a.key):chosen.add(a.key);updateCards();updateSelection()};$('clearSelection').onclick=()=>{chosen.clear();updateCards();updateSelection()};$('favoriteActive').onclick=()=>{if(active)toggleFavorite(active.key)};
 for(let id of fields){let el=$(id);el.addEventListener(el.type==='checkbox'||el.type==='number'||el.tagName==='SELECT'?'change':'input',()=>{let value=el.type==='checkbox'?el.checked:el.type==='range'||el.type==='number'||id==='resolution'?Number(el.value):el.value;if(el.type==='number')value=Math.min(Number(el.max),Math.max(Number(el.min),value));settings[id]=value;syncControls();renderPreview()})}
-$('flip').onclick=()=>{settings.flip=!settings.flip;syncControls();renderPreview()};$('reset').onclick=()=>{settings=defaultState();renderPresets();syncControls();renderPreview()};$('download').onclick=()=>exportOne(false);$('downloadTransparent').onclick=()=>exportOne(true);$('downloadOriginal').onclick=original;$('batchDownload').onclick=exportBatch;$('openFilters').onclick=()=>openDrawer('filterPanel');$('closeFilters').onclick=closeDrawers;$('closeEditor').onclick=closeDrawers;$('drawerBackdrop').onclick=closeDrawers;window.addEventListener('resize',()=>{if(window.innerWidth>900)closeDrawers();else if(window.innerWidth>680&&$('editorPanel').classList.contains('drawer-open'))closeDrawers()});paletteRender('inkPalette',PALETTE,'iconColor');syncPanelSwatches();syncControls();translate()}
+$('flip').onclick=()=>{settings.flip=!settings.flip;syncControls();renderPreview()};$('reset').onclick=()=>{settings=defaultState();$('panelTheme').value='auto';syncPanelSwatches();renderPresets();syncControls();renderPreview()};$('download').onclick=()=>exportOne(false);$('downloadTransparent').onclick=()=>exportOne(true);$('downloadOriginal').onclick=original;$('batchDownload').onclick=exportBatch;$('openFilters').onclick=()=>openDrawer('filterPanel');$('closeFilters').onclick=closeDrawers;$('closeEditor').onclick=closeDrawers;$('drawerBackdrop').onclick=closeDrawers;window.addEventListener('resize',()=>{if(window.innerWidth>900)closeDrawers();else if(window.innerWidth>680&&$('editorPanel').classList.contains('drawer-open'))closeDrawers()});paletteRender('inkPalette',PALETTE,'iconColor');syncPanelSwatches();syncControls();translate()}
 function wireConditions() {
   const eraButtons = qs('[data-era]', $('eraFilter'));
   for (const control of eraButtons) {
@@ -1153,13 +1166,13 @@ function wireConditions() {
     trackFilter('bloodied', bloodiedOnly ? 'on' : 'off');
     if (manifest) renderGallery();
   });
-  $('assetState').addEventListener('change', event => {
-    if (!active) return;
-    const condition = eligibleStates(active).find(state => state.id === event.target.value);
-    setCardCondition(active, condition);
-    trackCurio('curio_asset_state', assetAnalytics(selectedEdition(active)));
-    updateActive();
-    $('assetState').focus();
+  $('panelTheme').addEventListener('change', event => {
+    const selected = event.target.value;
+    settings.panelTheme = selected === 'auto' ? null : Number(selected);
+    settings.panelColor = null;
+    settings.frameColor = null;
+    syncPanelSwatches();
+    syncControls();
     renderPreview();
   });
 }
