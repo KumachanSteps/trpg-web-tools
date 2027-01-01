@@ -1,0 +1,71 @@
+{
+  "id": "visual.milky-water",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 14,
+  "category": "visual",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.35,
+  "name": {
+    "ja": "水面に映る天の川",
+    "en": "Milky Way on water",
+    "ko": "수면에 비친 은하수",
+    "zh": "水面银河"
+  },
+  "desc": {
+    "ja": "水面に映った白い天の川。波紋が広がると、映った星の光がゆがむ。背景は透過。つなぎ目なくループする。",
+    "en": "A white Milky Way mirrored on water. Spreading ripples bend the reflected starlight. Transparent background. Loops seamlessly.",
+    "ko": "수면에 비친 하얀 은하수. 파문이 퍼지면 비친 별빛이 일그러진다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "映在水面上的白色银河。涟漪扩散时，倒映的星光随之扭曲。背景透明。无缝循环。"
+  },
+  "tags": [
+    "天の川",
+    "水面",
+    "波紋",
+    "反射",
+    "星",
+    "白",
+    "ループ",
+    "milky way",
+    "water",
+    "ripple",
+    "은하수",
+    "파문",
+    "银河",
+    "涟漪"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 6,
+    "min": 6,
+    "max": 12
+  },
+  "transparent": true,
+  "params": [],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 12,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

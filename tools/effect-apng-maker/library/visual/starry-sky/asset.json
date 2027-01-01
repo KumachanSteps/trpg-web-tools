@@ -1,0 +1,133 @@
+{
+  "id": "visual.starry-sky",
+  "version": 1,
+  "status": "test",
+  "added": "2026-12-31",
+  "order": 15,
+  "category": "visual",
+  "kind": "procedural",
+  "type": "effect",
+  "priority": "P1",
+  "origin": "TK",
+  "heavy": true,
+  "poster": 0.35,
+  "name": {
+    "ja": "星空",
+    "en": "Starry sky",
+    "ko": "별하늘",
+    "zh": "星空"
+  },
+  "desc": {
+    "ja": "画面いっぱいに広がる白い星空。うすいもやと、時折の流れ星を、それぞれあり・なしで選べる。背景は透過。つなぎ目なくループする。",
+    "en": "A white starry sky across the whole screen. Thin haze and occasional shooting stars can each be turned on or off. Transparent background. Loops seamlessly.",
+    "ko": "화면 가득 펼쳐지는 하얀 별하늘. 옅은 안개와 가끔 지나가는 별똥별을 각각 켜고 끌 수 있다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "铺满整个画面的白色星空。薄雾与偶尔划过的流星可分别开关。背景透明。无缝循环。"
+  },
+  "tags": [
+    "星空",
+    "星",
+    "夜空",
+    "流れ星",
+    "もや",
+    "白",
+    "ループ",
+    "starry sky",
+    "stars",
+    "night sky",
+    "별",
+    "밤하늘",
+    "夜空"
+  ],
+  "use": [
+    "overlay"
+  ],
+  "playback": {
+    "default": "loop",
+    "allowed": [
+      "loop",
+      "once"
+    ]
+  },
+  "duration": {
+    "default": 4,
+    "min": 4,
+    "max": 8
+  },
+  "transparent": true,
+  "params": [
+    {
+      "key": "haze",
+      "type": "select",
+      "label": {
+        "ja": "うすいもや",
+        "en": "Thin haze",
+        "ko": "옅은 안개",
+        "zh": "薄雾"
+      },
+      "default": "on",
+      "options": [
+        {
+          "value": "on",
+          "label": {
+            "ja": "あり",
+            "en": "On",
+            "ko": "있음",
+            "zh": "有"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "ja": "なし",
+            "en": "Off",
+            "ko": "없음",
+            "zh": "无"
+          }
+        }
+      ]
+    },
+    {
+      "key": "meteor",
+      "type": "select",
+      "label": {
+        "ja": "流れ星",
+        "en": "Shooting stars",
+        "ko": "별똥별",
+        "zh": "流星"
+      },
+      "default": "off",
+      "options": [
+        {
+          "value": "on",
+          "label": {
+            "ja": "あり",
+            "en": "On",
+            "ko": "있음",
+            "zh": "有"
+          }
+        },
+        {
+          "value": "off",
+          "label": {
+            "ja": "なし",
+            "en": "Off",
+            "ko": "없음",
+            "zh": "无"
+          }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "size": [
+      960,
+      540
+    ],
+    "fps": 12,
+    "colors": 64
+  },
+  "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+  }
+}

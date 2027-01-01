@@ -9290,6 +9290,285 @@
    "thumb": "thumb.webp?v=1"
   },
   {
+   "id": "visual.milky-band",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 13,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.35,
+   "name": {
+    "ja": "天の川",
+    "en": "Milky Way",
+    "ko": "은하수",
+    "zh": "银河"
+   },
+   "desc": {
+    "ja": "白い星々が帯になってゆっくり流れ、時折流れ星が通り過ぎる。背景は透過。つなぎ目なくループする。",
+    "en": "White stars drift slowly in a band, and now and then a shooting star passes. Transparent background. Loops seamlessly.",
+    "ko": "하얀 별들이 띠를 이루어 천천히 흐르고, 가끔 별똥별이 지나간다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "白色群星汇成光带缓缓流动，偶尔有流星划过。背景透明。无缝循环。"
+   },
+   "tags": [
+    "天の川",
+    "星",
+    "星空",
+    "流れ星",
+    "白",
+    "ループ",
+    "milky way",
+    "stars",
+    "은하수",
+    "별",
+    "银河",
+    "星空"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 6,
+    "min": 6,
+    "max": 12
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 15,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "visual/milky-band",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "visual.milky-water",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 14,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.35,
+   "name": {
+    "ja": "水面に映る天の川",
+    "en": "Milky Way on water",
+    "ko": "수면에 비친 은하수",
+    "zh": "水面银河"
+   },
+   "desc": {
+    "ja": "水面に映った白い天の川。波紋が広がると、映った星の光がゆがむ。背景は透過。つなぎ目なくループする。",
+    "en": "A white Milky Way mirrored on water. Spreading ripples bend the reflected starlight. Transparent background. Loops seamlessly.",
+    "ko": "수면에 비친 하얀 은하수. 파문이 퍼지면 비친 별빛이 일그러진다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "映在水面上的白色银河。涟漪扩散时，倒映的星光随之扭曲。背景透明。无缝循环。"
+   },
+   "tags": [
+    "天の川",
+    "水面",
+    "波紋",
+    "反射",
+    "星",
+    "白",
+    "ループ",
+    "milky way",
+    "water",
+    "ripple",
+    "은하수",
+    "파문",
+    "银河",
+    "涟漪"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 6,
+    "min": 6,
+    "max": 12
+   },
+   "transparent": true,
+   "params": [],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 12,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "visual/milky-water",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
+   "id": "visual.starry-sky",
+   "version": 1,
+   "status": "test",
+   "added": "2026-12-31",
+   "order": 15,
+   "category": "visual",
+   "kind": "procedural",
+   "type": "effect",
+   "priority": "P1",
+   "origin": "TK",
+   "heavy": true,
+   "poster": 0.35,
+   "name": {
+    "ja": "星空",
+    "en": "Starry sky",
+    "ko": "별하늘",
+    "zh": "星空"
+   },
+   "desc": {
+    "ja": "画面いっぱいに広がる白い星空。うすいもやと、時折の流れ星を、それぞれあり・なしで選べる。背景は透過。つなぎ目なくループする。",
+    "en": "A white starry sky across the whole screen. Thin haze and occasional shooting stars can each be turned on or off. Transparent background. Loops seamlessly.",
+    "ko": "화면 가득 펼쳐지는 하얀 별하늘. 옅은 안개와 가끔 지나가는 별똥별을 각각 켜고 끌 수 있다. 배경은 투명. 이음매 없이 루프한다.",
+    "zh": "铺满整个画面的白色星空。薄雾与偶尔划过的流星可分别开关。背景透明。无缝循环。"
+   },
+   "tags": [
+    "星空",
+    "星",
+    "夜空",
+    "流れ星",
+    "もや",
+    "白",
+    "ループ",
+    "starry sky",
+    "stars",
+    "night sky",
+    "별",
+    "밤하늘",
+    "夜空"
+   ],
+   "use": [
+    "overlay"
+   ],
+   "playback": {
+    "default": "loop",
+    "allowed": [
+     "loop",
+     "once"
+    ]
+   },
+   "duration": {
+    "default": 4,
+    "min": 4,
+    "max": 8
+   },
+   "transparent": true,
+   "params": [
+    {
+     "key": "haze",
+     "type": "select",
+     "label": {
+      "ja": "うすいもや",
+      "en": "Thin haze",
+      "ko": "옅은 안개",
+      "zh": "薄雾"
+     },
+     "default": "on",
+     "options": [
+      {
+       "value": "on",
+       "label": {
+        "ja": "あり",
+        "en": "On",
+        "ko": "있음",
+        "zh": "有"
+       }
+      },
+      {
+       "value": "off",
+       "label": {
+        "ja": "なし",
+        "en": "Off",
+        "ko": "없음",
+        "zh": "无"
+       }
+      }
+     ]
+    },
+    {
+     "key": "meteor",
+     "type": "select",
+     "label": {
+      "ja": "流れ星",
+      "en": "Shooting stars",
+      "ko": "별똥별",
+      "zh": "流星"
+     },
+     "default": "off",
+     "options": [
+      {
+       "value": "on",
+       "label": {
+        "ja": "あり",
+        "en": "On",
+        "ko": "있음",
+        "zh": "有"
+       }
+      },
+      {
+       "value": "off",
+       "label": {
+        "ja": "なし",
+        "en": "Off",
+        "ko": "없음",
+        "zh": "无"
+       }
+      }
+     ]
+    }
+   ],
+   "budget": {
+    "size": [
+     960,
+     540
+    ],
+    "fps": 12,
+    "colors": 64
+   },
+   "license": {
+    "type": "original",
+    "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
+   },
+   "path": "visual/starry-sky",
+   "thumb": "thumb.webp?v=1"
+  },
+  {
    "id": "magic.circle-floor-cast",
    "version": 1,
    "status": "test",
