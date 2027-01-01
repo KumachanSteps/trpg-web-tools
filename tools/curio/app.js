@@ -109,20 +109,20 @@ const panelSwatches = [
   ['#b8c4ce', '#576a7e', '#2c3948', '#e4e8ec', '#5c7c80'],
   ['#dbc9a5', '#af9b75', '#7c6548', '#4f453a', '#968f7a'],
   ['#141619', '#313436', '#525659', '#706b61', '#262b3b'],
-  ['#e5e8eb', '#d3c8ae', '#c7d2d8', '#cdd4ea', '#f1eee4'],
-  ['#e2e7ea', '#d2dadd', '#dae8eb', '#f1f2f2', '#bfcad5'],
+  ['#f0e9db', '#b6beb0', '#e0c994', '#b3c5d4', '#b9dbcf', '#e1dbea', '#e9c1b4', '#ffffff'],
+  ['#ffffff', '#e2e7ea', '#d2dadd', '#dae8eb', '#f1f2f2', '#bfcad5'],
 ];
 const presetColors = {
   transparent: [['#303946', '#788593']],
-  minimal: [['#b8c4ce', '#617887'], ['#dbc9a5', '#91754e'], ['#232729', '#747d81'], ['#e5e8eb', '#84959b'], ['#e2e7ea', '#7e939e']],
-  horror: [['#555f61', '#a7b2ae'], ['#6e6556', '#c6b28e'], ['#232426', '#959894'], ['#b1b3a9', '#60675c'], ['#aab1ac', '#576461']],
-  antique: [['#a6bcb8', '#9b7a45'], ['#c8ad80', '#9c763f'], ['#292828', '#bca173'], ['#ddc9a2', '#a78951'], ['#ddd0aa', '#9e8151']],
-  industrial: [['#889daa', '#495d68'], ['#a5a18e', '#666652'], ['#383e43', '#879196'], ['#b1c3cc', '#5c747f'], ['#afc2cb', '#546d79']],
-  parchment: [['#d8c9a7', '#97825d'], ['#cdb48e', '#897053'], ['#39332a', '#96784e'], ['#e3d5b3', '#9c8560'], ['#dfcfaa', '#937a58']],
-  digital: [['#7ea8b7', '#29617a'], ['#8fa68f', '#4c6e59'], ['#182d37', '#80b9c2'], ['#b9dce3', '#4c7b87'], ['#b5d9e3', '#467a8b']],
+  minimal: [['#b8c4ce', '#637887'], ['#d8c6a8', '#877254'], ['#282c2e', '#747c7d'], ['#f0e9db', '#928878'], ['#e2e7ea', '#81939d']],
+  horror: [['#707879', '#a7b2ae'], ['#877962', '#c6b28e'], ['#25272a', '#959894'], ['#b6beb0', '#555e52'], ['#b3b9b1', '#576461']],
+  antique: [['#b3c4bf', '#8b7550'], ['#c6b08a', '#95723f'], ['#292828', '#bca173'], ['#e0c994', '#92723f'], ['#ddd0aa', '#9e8151']],
+  industrial: [['#a2b1bb', '#475b69'], ['#b1ab97', '#57584b'], ['#383e43', '#879196'], ['#b3c5d4', '#516c80'], ['#b7c7d0', '#546d79']],
+  parchment: [['#e1d6bd', '#8d7d68'], ['#d6bb8f', '#8f6b3e'], ['#332d27', '#96784e'], ['#ead8b4', '#9c8056'], ['#e4d9bf', '#937a58']],
+  digital: [['#94b6c1', '#2b637a'], ['#a3b5a0', '#4c6957'], ['#20333d', '#80b9c2'], ['#b9dbcf', '#417c6a'], ['#c8e0e7', '#467a8b']],
   nebula: [['#243b68', '#a0c7ff']],
-  neumorphic: [['#c1cdd4', '#8199a8'], ['#d7c6a6', '#9f8965'], ['#30363d', '#667680'], ['#e0e7ea', '#a0b2bb'], ['#dbe6eb', '#9bafba']],
-  mapPin: [['#89a9bc', '#4d6e84'], ['#bc9e71', '#795c39'], ['#272f39', '#9daeba'], ['#c6dbe6', '#5a768b'], ['#bed5e2', '#517286']],
+  neumorphic: [['#cdd7dd', '#8199a8'], ['#d9c9ad', '#9f8965'], ['#30363d', '#667680'], ['#e1dbea', '#9c91ae'], ['#ffffff', '#b9c0c8']],
+  mapPin: [['#a6becd', '#415b70'], ['#cdb18b', '#795c39'], ['#272f39', '#9daeba'], ['#e9c1b4', '#996e63'], ['#ffffff', '#8c969f']],
 };
 
 function paletteIndex(variant) {
@@ -145,7 +145,7 @@ function resolvedColors(state, variant) {
     frameColor: state.frameColor ?? frame,
     iconColor: state.iconColor ?? (state.preset === 'transparent'
       ? (variant?.style.id === 'gothic-horror' ? '#ffffff' : '#000000')
-      : (darkPanel ? '#f0f3ff' : '#14191c')),
+      : (darkPanel ? '#f0f3ff' : (state.preset !== 'nebula' && (variant?.style.id === 'silhouette' || variant?.style.id === 'system') ? '#000000' : '#14191c'))),
   };
 }
 
@@ -560,11 +560,33 @@ function panelGrain(ctx, color, alpha, density, length) {
 function drawPanel(ctx, size, settings) {
   const { preset, shape, panelColor, frameColor, frame, frameWidth, opacity } = settings;
   if (preset === 'transparent') return;
+  // Apply opacity once to the entire new panel, including grain and frame.
+  // Nebula intentionally retains its existing renderer and opacity behavior.
+  if (preset !== 'nebula' && opacity < 100) {
+    if (opacity <= 0) return;
+    const layer = document.createElement('canvas');
+    layer.width = layer.height = size;
+    drawPanel(layer.getContext('2d'), size, { ...settings, opacity: 100 });
+    ctx.save();
+    ctx.globalAlpha *= opacity / 100;
+    ctx.drawImage(layer, 0, 0, size, size);
+    ctx.restore();
+    return;
+  }
 
   const alpha = opacity / 100;
   ctx.save();
   ctx.scale(size / 100, size / 100);
-  const path = shapePath(shape);
+  let path = shapePath(shape);
+  if (preset === 'parchment' && shape === 'folded') path = shapePath('square');
+  if (preset === 'neumorphic' && shape === 'rounded') {
+    path = new Path2D();
+    path.roundRect(6, 6, 88, 88, 17);
+  }
+  if (preset === 'minimal' && shape === 'rounded') {
+    path = new Path2D();
+    path.roundRect(6, 6, 88, 88, 9);
+  }
   ctx.save();
   ctx.clip(path);
 
@@ -579,7 +601,7 @@ function drawPanel(ctx, size, settings) {
     background.addColorStop(.72, panelColor);
     background.addColorStop(1, shade(panelColor, preset === 'horror' ? -.42 : -.19));
   }
-  ctx.fillStyle = preset === 'minimal' || preset === 'mapPin' ? panelColor : background;
+  ctx.fillStyle = background;
   ctx.globalAlpha = alpha;
   ctx.fillRect(0, 0, 100, 100);
 
@@ -592,14 +614,27 @@ function drawPanel(ctx, size, settings) {
     ctx.globalAlpha = alpha * .64;
     ctx.strokeStyle = shade(frameColor, .6);
     ctx.beginPath();
-    ctx.roundRect(9, 9, 82, 82, 10);
+    ctx.roundRect(10, 10, 80, 80, 7);
     ctx.stroke();
   } else if (preset === 'horror' || preset === 'industrial') {
     const horror = preset === 'horror';
-    panelGrain(ctx, panelColor, alpha * (horror ? .37 : .19), horror ? 1550 : 950, horror ? 3.9 : 2.5);
+    panelGrain(ctx, panelColor, alpha * (horror ? .37 : .19), horror ? 3400 : 1600, horror ? 3.9 : 2.5);
     ctx.strokeStyle = frameColor;
     ctx.fillStyle = frameColor;
     ctx.globalAlpha = alpha * .8;
+    if (horror && frame && shape === 'square') {
+      ctx.save();
+      ctx.strokeStyle = shade(frameColor, .35);
+      ctx.setLineDash([8, 2, 1.5, 4]);
+      ctx.strokeRect(9, 9, 82, 82);
+      ctx.restore();
+    }
+    if (!horror && frame && shape === 'rounded') {
+      ctx.strokeStyle = frameColor;
+      ctx.beginPath();
+      ctx.roundRect(10, 10, 80, 80, 8);
+      ctx.stroke();
+    }
     for (const [x, y, dx, dy] of corners) {
       if (horror && frame && shape === 'square') {
         panelStroke(ctx, [[x, y + dy * 7], [x, y], [x + dx * 7, y]]);
@@ -611,25 +646,28 @@ function drawPanel(ctx, size, settings) {
       }
     }
   } else if (preset === 'antique' && frame && shape === 'circle') {
-    ctx.globalAlpha = alpha * .84;
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = shade(frameColor, .3);
+    ctx.globalAlpha = alpha * .94;
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = frameColor;
     panelCircle(ctx, 50, 50, 41);
+    ctx.lineWidth = .8;
+    ctx.strokeStyle = shade(frameColor, .65);
+    panelCircle(ctx, 50, 50, 39.5);
     ctx.lineWidth = .5;
     ctx.strokeStyle = frameColor;
     panelCircle(ctx, 50, 50, 37.5);
     ctx.fillStyle = shade(frameColor, .42);
-    for (let i = 0; i < 32; i++) {
-      const angle = i * Math.PI / 16;
-      panelCircle(ctx, 50 + 39.6 * Math.cos(angle), 50 + 39.6 * Math.sin(angle), i % 8 ? .45 : 1.05, true);
+    for (let i = 0; i < 48; i++) {
+      const angle = i * Math.PI / 24;
+      panelCircle(ctx, 50 + 41 * Math.cos(angle), 50 + 41 * Math.sin(angle), i % 12 ? .52 : 1.05, true);
     }
   } else if (preset === 'parchment') {
-    panelGrain(ctx, panelColor, alpha * .22, 1350, 2.45);
+    panelGrain(ctx, panelColor, alpha * .22, 3000, 2.45);
     if (shape === 'folded') {
       ctx.globalAlpha = alpha * .73;
       ctx.fillStyle = shade(panelColor, -.36);
       ctx.beginPath();
-      polygon(ctx, [[72, 6], [95, 28], [72, 29]]);
+      polygon(ctx, [[73, 6], [94, 6], [94, 27], [73, 27]]);
       ctx.fill();
       ctx.globalAlpha = alpha;
       ctx.fillStyle = shade(panelColor, .54);
@@ -638,10 +676,19 @@ function drawPanel(ctx, size, settings) {
       ctx.fill();
     }
   } else if (preset === 'digital') {
-    ctx.globalAlpha = alpha * .55;
-    ctx.lineWidth = .72;
-    ctx.strokeStyle = shade(frameColor, .52);
-    ctx.fillStyle = shade(frameColor, .52);
+    ctx.save();
+    ctx.globalAlpha = alpha * .10;
+    ctx.strokeStyle = frameColor;
+    ctx.lineWidth = .22;
+    for (let i = 12; i < 94; i += 8) {
+      panelStroke(ctx, [[i, 6], [i, 94]]);
+      panelStroke(ctx, [[6, i], [94, i]]);
+    }
+    ctx.restore();
+    ctx.globalAlpha = alpha * .86;
+    ctx.lineWidth = .85;
+    ctx.strokeStyle = shade(frameColor, .82);
+    ctx.fillStyle = shade(frameColor, .82);
     panelStroke(ctx, [[13, 17], [23, 17], [27, 21], [35, 21]]);
     panelStroke(ctx, [[64, 82], [72, 82], [76, 86], [86, 86]]);
     panelCircle(ctx, 35, 21, .9, true);
@@ -650,6 +697,8 @@ function drawPanel(ctx, size, settings) {
     if (frame && shape === 'bevel') {
       const inset = new Path2D();
       polygon(inset, [[18, 10], [82, 10], [90, 18], [90, 82], [82, 90], [18, 90], [10, 82], [10, 18]]);
+      ctx.strokeStyle = frameColor;
+      ctx.lineWidth = .95;
       ctx.stroke(inset);
     }
   } else if (preset === 'nebula') {
@@ -682,7 +731,7 @@ function drawPanel(ctx, size, settings) {
     const relief = ctx.createLinearGradient(11, 10, 90, 91);
     relief.addColorStop(0, shade(panelColor, .72));
     relief.addColorStop(.47, shade(panelColor, .12));
-    relief.addColorStop(1, shade(frameColor, -.28));
+    relief.addColorStop(1, shade(frameColor, -.08));
     ctx.globalAlpha = alpha * .8;
     ctx.strokeStyle = relief;
     ctx.lineWidth = 8;
@@ -692,11 +741,14 @@ function drawPanel(ctx, size, settings) {
     ctx.fillStyle = shade(panelColor, .2);
     panelCircle(ctx, 50, 42, 28, true);
     if (frame) {
-      ctx.lineWidth = 1.4;
-      ctx.strokeStyle = shade(frameColor, .55);
-      panelCircle(ctx, 50, 42, 28);
-      ctx.lineWidth = .55;
+      ctx.lineWidth = 1.9;
+      ctx.strokeStyle = shade(frameColor, .72);
+      panelCircle(ctx, 50, 42, 29);
+      ctx.lineWidth = 1.25;
       ctx.strokeStyle = shade(frameColor, -.12);
+      panelCircle(ctx, 50, 42, 27.3);
+      ctx.lineWidth = .55;
+      ctx.strokeStyle = shade(frameColor, .45);
       panelCircle(ctx, 50, 42, 25.8);
     }
     ctx.fillStyle = shade(frameColor, .55);
