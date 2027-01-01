@@ -14768,6 +14768,109 @@
           "sourcePngSha256": "fcd674e1b6008690be015fdd100c54f2f14ea46b038bd8087b52a45f1d5be157",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/modern/system/cctv-camera-modern.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/modern/system/cctv-camera-modern.png",
+          "format": "svg",
+          "sha256": "f7289dd427de7e1678d172240dc02ebab85f10aa9595c0ca6fb5cba1831f36bd",
+          "sourcePngSha256": "f94e2f1f9fa5e198b54293d9d64ba9ccd14bb138b08415de94d29eb8530f912a",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/cctv-camera-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/cctv-camera-modern.webp",
+          "format": "png",
+          "sha256": "7b7536f90185ea62cb2759908b48af39b03edb02c3b7e99dfad14ebf87ce82ac",
+          "sourcePngSha256": "6178171dfb03fcdce5465185c344a7ff4e13706a8ef8fa3be5ec6fc3b20a2a8c",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/bloodied/cctv-camera-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/bloodied/cctv-camera-modern.webp",
+              "format": "png",
+              "sha256": "f0247ff641230cd57903e751d4dc39725431b7c5ca6f3ef2eae37c73a8040175",
+              "sourcePngSha256": "1ad0745bd2da35d19fa64957c0ece1604b13cbbd4387685d51390882f228d82c",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/damaged/cctv-camera-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/damaged/cctv-camera-modern.webp",
+              "format": "png",
+              "sha256": "e9952c87241759b77cc7323f12fef471ee5e0012b50afaf30711f237acb11c43",
+              "sourcePngSha256": "f4406646dbb5a9699dad2bfe825f22009cbfb00a1db22f63bfd4e5b11244e731",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/combined/damaged/cctv-camera-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/combined/damaged/cctv-camera-modern.webp",
+              "format": "png",
+              "sha256": "f20ef9dc2dc9d7f81019a6bff4c422fd72624fc7786f04b37e439ce9fb23c48e",
+              "sourcePngSha256": "7c2e496f98bc55ee2d299173f2f12f9622f83743b29bbfb1262560c8f9643a0e",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/cctv-camera-modern.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/cctv-camera-modern.png",
+          "format": "svg",
+          "sha256": "ce99b389668c200b0820310e80e80eff559a04087f4f8e9872928d9984f41841",
+          "sourcePngSha256": "50429d773572fd7f3d0a68ec1c4241e5a1b5ce8c3ef084d122db30022ecaece2",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/bloodied/cctv-camera-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/bloodied/cctv-camera-modern.webp",
+              "format": "png",
+              "sha256": "07569c618e64792470fb5237ff2422ebf26b4e5bbd9cfc29bf5b387726e9f13f",
+              "sourcePngSha256": "8acea5b6bb24030435f227643917409c84b939baf1627dc3e48de1d2a1967d31",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/damaged/cctv-camera-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/damaged/cctv-camera-modern.webp",
+              "format": "png",
+              "sha256": "378ac3da92c0d7bdbf3a4f8feb4aa0f2fffa9d6f5694d555b17e0617435413aa",
+              "sourcePngSha256": "be669b35669ebec270062ab840d84b43e249ab4f5467b798282d5bcdda7b3718",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/combined/damaged/cctv-camera-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/combined/damaged/cctv-camera-modern.webp",
+              "format": "png",
+              "sha256": "0d19f4634f295c30f22e30a82bdb5eb401d1317002164247d7e16b5b58d58702",
+              "sourcePngSha256": "11383ae859da98ebffb8c0c74fc0e117a6280acfd8b2f99c299f29c466615641",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -14831,6 +14934,109 @@
           "sourcePngSha256": "34809b5670564bcced25f8aa16b050d4a13d47c752b4c03ccbd9f350537b5db5",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/modern/system/dome-camera-modern.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/modern/system/dome-camera-modern.png",
+          "format": "svg",
+          "sha256": "3eeb62de5c09754003af0a23a725b7553040d3b8e95c20cd91456f35bae9d9ed",
+          "sourcePngSha256": "0e970c043e1d60585aa64fecb649f750b2a0c7b9f0f349b52c3458670e1cf3a1",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/dome-camera-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/dome-camera-modern.webp",
+          "format": "png",
+          "sha256": "decb6ed4e221e3b2379bd9c72dbd2ac2761c02ebdf048fdedac45acc3bf9adb8",
+          "sourcePngSha256": "80e17b2d3ee62254178152f83368661d252ca50223ac227b6781621d60dff218",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/bloodied/dome-camera-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/bloodied/dome-camera-modern.webp",
+              "format": "png",
+              "sha256": "0b8b5c2cdb8a4386dbb033943fe7e33a552fbe61224b8f1aa922ffe50488fd5d",
+              "sourcePngSha256": "eabf0e31e894c6df00541ba345a4ff67516d7a7583dc6da318ab7b7dcb818d46",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/damaged/dome-camera-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/damaged/dome-camera-modern.webp",
+              "format": "png",
+              "sha256": "4c3753ad625d29cf5b739372cb5dccbd28f7257b55919b26e7895cf31ce57b29",
+              "sourcePngSha256": "b5e65fbf7e43dbbc69b99c1b12c972e63710c2cad5386c667f531a89aaaa3231",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/combined/damaged/dome-camera-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/combined/damaged/dome-camera-modern.webp",
+              "format": "png",
+              "sha256": "503e67e207dfacc8bc435264f53dbd5a23c8d888d86e25c3b2f68d06646e1c88",
+              "sourcePngSha256": "126c74b9c5331738ea6a5fd77dcb8674bd24f739a056ba7ac6b7cc24ef763bd6",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/dome-camera-modern.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/dome-camera-modern.png",
+          "format": "svg",
+          "sha256": "5592d095a3f091810046f3c9f8d303f5221588b17d57dda2ec1a45ca246d3df2",
+          "sourcePngSha256": "c66a1c5bc9ae98ff162646c05d9968e23f07f949365739fd658e56c41e774913",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/bloodied/dome-camera-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/bloodied/dome-camera-modern.webp",
+              "format": "png",
+              "sha256": "2396343c5097731c6a4704a30111999ac4d799e6da09112be073ff23c91117de",
+              "sourcePngSha256": "994e7bf51cc4e194b0437533200a007e47518819b25716b93f886929460921bd",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/damaged/dome-camera-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/damaged/dome-camera-modern.webp",
+              "format": "png",
+              "sha256": "fafe31586cb4644e132d3c164c54e3d0e8b0ae1a1dc13a0e22c317ca90e82abc",
+              "sourcePngSha256": "12618c25f5351640117af847fb1b84101c650da17a85af61afaeb077105bb89c",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/combined/damaged/dome-camera-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/combined/damaged/dome-camera-modern.webp",
+              "format": "png",
+              "sha256": "2eb63d4d795ae50aa3bccc8d0499b831a32351de15f0445ea38397d0904ab81d",
+              "sourcePngSha256": "b5a6e633b6e5f6aee86768a6b069d01c2d9b615fd06aa36f79fb88fd535250e4",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -14894,6 +15100,109 @@
           "sourcePngSha256": "9075c598ebcde016b80626efb23c6b560dc5ab4502adf50c5591f97bba4e8825",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/modern/system/gps-tracker-modern.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/modern/system/gps-tracker-modern.png",
+          "format": "svg",
+          "sha256": "a1042fc78e69956ca8b06eb1f7b0886da3afdb04c81bac169c97303f6811a717",
+          "sourcePngSha256": "e3b3467d6245616fa97a3c38e530a79dd09b19879fb7a4c4272942f467f78b9f",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/gps-tracker-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/gps-tracker-modern.webp",
+          "format": "png",
+          "sha256": "45b51bafe78623310de63f0784b706b87c9e6e9213fa88bc816d950df94d6d86",
+          "sourcePngSha256": "d057e909695886e6b8e34b41f5c0b281d012a502c7e1add09ba297c8e1d40d7f",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/bloodied/gps-tracker-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/bloodied/gps-tracker-modern.webp",
+              "format": "png",
+              "sha256": "2d13e763fa0f7286b0ebe54536dd70eb6dbbe10255041204c01aa3b44d9d77ee",
+              "sourcePngSha256": "ce3533e6376b04285c4a26ed0907e44e8e0e1777085828b2666ce536d5c01b89",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/damaged/gps-tracker-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/damaged/gps-tracker-modern.webp",
+              "format": "png",
+              "sha256": "a2e6c57f8fe72e22aa9c2113d5e5862a48dbd9646cdbe3c08a069565dfb215f2",
+              "sourcePngSha256": "726055e4ba41de76c30bcecc344c565f135369361eb7078e3201c139e04c14b9",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/combined/damaged/gps-tracker-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/combined/damaged/gps-tracker-modern.webp",
+              "format": "png",
+              "sha256": "061d67f9647120d6428027fc06dd989ce7e6fce643dbab8afe297c7fb8e04687",
+              "sourcePngSha256": "fa3870a949221da19456cd773d747ba96d5c35cc4bb237da7638f79303ef664b",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/gps-tracker-modern.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/gps-tracker-modern.png",
+          "format": "svg",
+          "sha256": "9e987f685052721556cbcf7b59427ba88838875f90307491018ed5d2beea9c4c",
+          "sourcePngSha256": "87983793e655e59dd0a0de32f7abe2c8da08d1323d2583969c9a06197cae5bbd",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/bloodied/gps-tracker-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/bloodied/gps-tracker-modern.webp",
+              "format": "png",
+              "sha256": "318e806f01042d4e6efdb0938b54be66232dc34066b324aabf56a5c83c25d8c5",
+              "sourcePngSha256": "c8585b771b99b4f82cbf87f597cf39d07256bdc388c4d9708383587b15c4ad5b",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/damaged/gps-tracker-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/damaged/gps-tracker-modern.webp",
+              "format": "png",
+              "sha256": "a8f76cad5f858ea99f6a2452e4b9a229c9b421bdb55e3a2c7fb1f3823489fc77",
+              "sourcePngSha256": "47fc5f3598495383a73521b76bae495d55c0149f4592cdaab61e36850199c119",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/combined/damaged/gps-tracker-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/combined/damaged/gps-tracker-modern.webp",
+              "format": "png",
+              "sha256": "964453501e96e54115dc54f205efe0967cd9ec75c8492ffbf713ccb8cf9b4aae",
+              "sourcePngSha256": "ae7149fe4872d561807110b629a7dd292b00c91e68ec9dad642a0b118d4de34f",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -14957,6 +15266,109 @@
           "sourcePngSha256": "dd1bd58ff7d4c413d36030acc8ba7a76a479edf5950064e0a3407416364cbb69",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/modern/system/radio-receiver-modern.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/modern/system/radio-receiver-modern.png",
+          "format": "svg",
+          "sha256": "cf0674a5eb74a3db4e09f6acb41ef3d382846710de1732d13210f130ecba58c9",
+          "sourcePngSha256": "e90ee9054f090a7583808970cc2b499b9b5da0e0ede4830a01f1256a338478d6",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/radio-receiver-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/radio-receiver-modern.webp",
+          "format": "png",
+          "sha256": "dcb8a795a18b4695a82290e927637f4414704988b46fbc86d9443c240d6a8f1a",
+          "sourcePngSha256": "658fe5e7c0976e08d9cca18b834a588000b724fe7141b744a56082c76383c17e",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/bloodied/radio-receiver-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/bloodied/radio-receiver-modern.webp",
+              "format": "png",
+              "sha256": "342011b53d5a88d0572d513ddf5abe05db4727c1bc8d28cc63460485b64d5945",
+              "sourcePngSha256": "6b6b3ec3dee62da7e626766cbb0a26d2deffcba107d19a7f3e7e1f8c69008ea8",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/damaged/radio-receiver-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/damaged/radio-receiver-modern.webp",
+              "format": "png",
+              "sha256": "e1859ba9b6d8fa54643b3d090879412e6dfdeb65d6f1a09c923d5eb69b44eb8b",
+              "sourcePngSha256": "b4d6eaf488323862511d21ad91028edfe4076ecf2e0dbd2c34162e78dfab41ad",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/combined/damaged/radio-receiver-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/combined/damaged/radio-receiver-modern.webp",
+              "format": "png",
+              "sha256": "69823f26e8bd0647616a34148ec0804abd249d066294941b8a692e84bd62bca4",
+              "sourcePngSha256": "fda9d0a4179a6b1dc5f3e7e19197d97350905add7643692bb28fec823fc70f75",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/radio-receiver-modern.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/radio-receiver-modern.png",
+          "format": "svg",
+          "sha256": "61ee47c8c201084ccbe4de14f656c1f081bb103a3e4050c494f3d5f0648d5a78",
+          "sourcePngSha256": "a0b694beced320783bb5b27671db2543f7920750227bcf5c98cca12fc16018f2",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/bloodied/radio-receiver-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/bloodied/radio-receiver-modern.webp",
+              "format": "png",
+              "sha256": "3b7337cf7ffdde297cec5f3fc676c61573c7f41c2d1770e40c5095432a1c229a",
+              "sourcePngSha256": "e55a887609f3c8038c07f7d4ade4a78e797a1938bd5ccd595176347a514b919d",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/damaged/radio-receiver-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/damaged/radio-receiver-modern.webp",
+              "format": "png",
+              "sha256": "09ba0dc02abb74eaa0c241fd716b914d34bf6081ac8849e172acea9f1ad7850f",
+              "sourcePngSha256": "e28a2ec87539ee5670411815009052d3ac94a29f5f85475267c68000771185a5",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/combined/damaged/radio-receiver-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/combined/damaged/radio-receiver-modern.webp",
+              "format": "png",
+              "sha256": "597f9cb2a8013f11e6d1acf3a229d509d24cae41f33ec53bb8e5818c945889cf",
+              "sourcePngSha256": "3485e1e46f74d2dbe8102236c1f0e1ee14abe2345b13cdd17b64842044d8d222",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -15021,6 +15433,109 @@
           "sourcePngSha256": "e28827607f1641a3c5498ce5e6d68e6cfae5a6da87eeb862e83278cbad6937a3",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/modern/system/external-hdd-modern.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/modern/system/external-hdd-modern.png",
+          "format": "svg",
+          "sha256": "46486723528933ffdf5c09ab7e93f8753e01dc0586df3cdf3149409d548bef8f",
+          "sourcePngSha256": "2dfd5a4a51b7a8d08c0b2b3cd347981f091d925ce7b7bef819228203c7e544d8",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/external-hdd-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/external-hdd-modern.webp",
+          "format": "png",
+          "sha256": "2838fd240822ffaaa3aec22abb964f9987d97898c6b2aa30187a1cc30f689245",
+          "sourcePngSha256": "90e2cf8fd785f04d7b0b94f1ada599c44114cc947d734d198e565464b2bc01e1",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/bloodied/external-hdd-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/bloodied/external-hdd-modern.webp",
+              "format": "png",
+              "sha256": "c019d70b1676cdf18028782aa2e5dcac31383a0de6a5824134cff9bbf4dcf253",
+              "sourcePngSha256": "5c7346e3bcfcda896e541a536ad03e9493b23bfbb0d6ab9443efe669da1431c2",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/damaged/external-hdd-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/damaged/external-hdd-modern.webp",
+              "format": "png",
+              "sha256": "f9c74eaaa94d84995d8a25b189027edd43329a7ef9297737691e3e598be73eaa",
+              "sourcePngSha256": "a117d7cf8868bc9f2a155ce491bb9f5828fd964a7e74e3e931b81b50c2845c4b",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/combined/damaged/external-hdd-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/modern/gothic-horror/combined/damaged/external-hdd-modern.webp",
+              "format": "png",
+              "sha256": "8f5e3162de0eda4475ad996ab6926be0dfbc734636f73a1f381b948b38001a03",
+              "sourcePngSha256": "1d0cdab0dc44442c566ac609f61fb9a7011fa12027bd2682689f25620390f92f",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/external-hdd-modern.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/external-hdd-modern.png",
+          "format": "svg",
+          "sha256": "9eb83eab96fb23e869dbd440863285782e0ccfdaa409a2fc4f34e11facc1c524",
+          "sourcePngSha256": "df78f74180a33630285443a6999335aa2d6ffe70167f9863f217b4e588f206aa",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/bloodied/external-hdd-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/bloodied/external-hdd-modern.webp",
+              "format": "png",
+              "sha256": "d3ca1ba359a5e941ef0042ca80dcfaa3d8e4fd095597f6876d301b7a5258461c",
+              "sourcePngSha256": "65413158d622a026a507311adb1908ed174cba329f197c07ed9950cadd1e4db3",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/damaged/external-hdd-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/damaged/external-hdd-modern.webp",
+              "format": "png",
+              "sha256": "98ff3e09f00401f1bdb7dfc978a31fbd24de9b636e28478fdfbb74b01cfeeae5",
+              "sourcePngSha256": "c10052c6101429439c76681eedaadc4237e56625a23fd0c70135898778c881b5",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-approved/modern/silhouette/combined/damaged/external-hdd-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/modern/silhouette/combined/damaged/external-hdd-modern.webp",
+              "format": "png",
+              "sha256": "5e5e61ea0c863d357856a2f2e45246b920adc1f1a4159771ea1b5e84e91af92f",
+              "sourcePngSha256": "eabaf7beadace61fc3ce7cefa1800e3fae23e9bc6e7ba14d76f81031685968ab",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -15084,6 +15599,76 @@
           "sourcePngSha256": "b90656fd06526b3143378b0b9d1c588ed2e77765da960eeae80228beae4e7a91",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/japanese-scroll.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/japanese-scroll.png",
+          "format": "svg",
+          "sha256": "aeb1a04950593bdc1fbe3c9f6dbb8537a9381b6e6877ec0d1c1fdd3193983b8a",
+          "sourcePngSha256": "a1742f1b01f2297e0dc1b4655718558ca4980930d83e901cff261fd77613c652",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/japanese-scroll.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/japanese-scroll.webp",
+          "format": "png",
+          "sha256": "e70bf37f2d073b7aa10c0d031fe8c48cda6540481357235b9519cd6846487720",
+          "sourcePngSha256": "129a687236b40be0edc04ce2026c73803f5d1a59ce4c29f4d323bd413cf0676c",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/japanese-scroll.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/japanese-scroll.webp",
+              "format": "png",
+              "sha256": "0dff14b535d42c8c88c76df44d0f889446009919a228cd08be15f0d635b7ad37",
+              "sourcePngSha256": "b8ed6f94dec7953cad73a9ed69946002d0bdde4497527c11cca29121bf5c0507",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/japanese-scroll.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/japanese-scroll.webp",
+              "format": "png",
+              "sha256": "4725be1921406ccf6d0f1217bd8c567c298d881017114347fe623318173f3013",
+              "sourcePngSha256": "3862e567708c267d67e650ab30f587281a96df68fc0f7826e25031a4f6729c7a",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/japanese-scroll.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/japanese-scroll.webp",
+              "format": "png",
+              "sha256": "14e810cd6d0dedd05829944b041d25e8113896deccc78657dc7c006a4345ef86",
+              "sourcePngSha256": "5c808a9804b14c958e50549fc771f498b3bb2a540c487df452f4981fdadd4925",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/japanese-scroll.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/japanese-scroll.png",
+          "format": "svg",
+          "sha256": "7c458e13184f9efcaf248e16575e75e4b4549f7b44f83abcc50fab3a2e4c6d93",
+          "sourcePngSha256": "f1c645949487acc21e336a60819424fc22a48e6438f99b0b7575492de7139c0e",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -15147,6 +15732,76 @@
           "sourcePngSha256": "65290df128d723b8fcba8d21410e0c0924a4cf5d528ff7e749b6e5930f8980f1",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/japanese-manuscript.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/japanese-manuscript.png",
+          "format": "svg",
+          "sha256": "c0b1af44b47163de654064bdc44eb1890e3bd844259da4764b3915ca0182d0e7",
+          "sourcePngSha256": "a9f1de2fe8cad03e6af0583c80eb91950c429902914cef3932e17f7c0dbb3439",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/japanese-manuscript.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/japanese-manuscript.webp",
+          "format": "png",
+          "sha256": "70dda47b33ed290b9370c7e64af384faec665ff49dc4e92cca02c0d9e89a7e95",
+          "sourcePngSha256": "868ece0af7e2253110e439d0f8196ff2100972095e5c9d492f85c3c06575480e",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/japanese-manuscript.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/japanese-manuscript.webp",
+              "format": "png",
+              "sha256": "423a57b9a1701490c3b8a477d02d3e8861ab0a3ee31b2c655df4fd4d3ff964ca",
+              "sourcePngSha256": "deaf03c434e52c5acf5646b240b0cdf037aa39d9dbf22872e7e1bc43c5fe685c",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/japanese-manuscript.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/japanese-manuscript.webp",
+              "format": "png",
+              "sha256": "cdaafb03ce94ea4549a5fc240d8857165ab7db7bb33eb516b2be70b0d9112bff",
+              "sourcePngSha256": "e7725aa81a8ac0be4f449461117b1c500362a401db53b2463b1324d25d73c11a",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/japanese-manuscript.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/japanese-manuscript.webp",
+              "format": "png",
+              "sha256": "54a034ecb78b3898902974470d8c181fa73c0396b6bfe2a2f0200f076478fd36",
+              "sourcePngSha256": "25251f2cdd06e4cb1c9892e726018fa49a02ab42389b5349ed2635189b671f21",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/japanese-manuscript.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/japanese-manuscript.png",
+          "format": "svg",
+          "sha256": "6aaceea797cf994141c06e4e812c71441851bf2a0e1806c666e69301cffe8348",
+          "sourcePngSha256": "e060127522090c4d6a398fe9d2be4048f61a4c1f4684eb7c4f7ba5654db9321c",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -15210,6 +15865,76 @@
           "sourcePngSha256": "c7fa6a298cd66f4cfa757e379f6d737682e2c52fdf3a2942f176e45a308fe4d4",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/ofuda.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/ofuda.png",
+          "format": "svg",
+          "sha256": "74faa0b0f849ad3fa754c57f775d6051670316e42636d7a8a34a927d0ca98021",
+          "sourcePngSha256": "cc4e93a7342a37cd6a8db01e7629e5a1762c40d75e819ce22c08ce51d680dcc1",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/ofuda.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/ofuda.webp",
+          "format": "png",
+          "sha256": "cb96b157712772bf507d65293fd2c3b8ce8d333b41ba278e5b0bc97af1d56e4b",
+          "sourcePngSha256": "ff0e23cca2077eb68557a2fe28595a1feafb0207a4c0899d8341d1f670df2eaa",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/ofuda.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/ofuda.webp",
+              "format": "png",
+              "sha256": "cde4576bec69c4a2c1162af7c09a5db59911a8061cc6e7de013794214cd63aa6",
+              "sourcePngSha256": "fa9ce89fe403ababef72b4f7eb87d9e54c142cbba8e60b9aed6dd1a29ab84fa5",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/ofuda.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/ofuda.webp",
+              "format": "png",
+              "sha256": "ee7f3547b0f42c0e2a05148eb818d7912181f58441aeb43d943a826f971501d8",
+              "sourcePngSha256": "23ad5fbda698b765a725ed444f8cecdb53e69d6dcf5cedf7d6797a8d4b3becd7",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/ofuda.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/ofuda.webp",
+              "format": "png",
+              "sha256": "aac75f0bb7b020efcca00dd786ec16a8ba0644b8d1bf89f114fc08afeb9f2c02",
+              "sourcePngSha256": "7dc8c7c390a4c0300430e19b297404a20106b02d66ca3c6818cd1ef32a9a41a8",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/ofuda.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/ofuda.png",
+          "format": "svg",
+          "sha256": "05b5d3ce33ad3664ad640157981c15680ba534b25bd8a13f8c8c06169684ee7f",
+          "sourcePngSha256": "8d0d6b426241a34155e28dd3c346ae9d581dfc5ba9f003a9b3209636af07eae2",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -15273,6 +15998,76 @@
           "sourcePngSha256": "03b14fb59c24683f3e4988f1824a7b2e7fa20391b485999cd01b084d79512767",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/omamori.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/omamori.png",
+          "format": "svg",
+          "sha256": "1e3a8c3fd8ad7714fa9ac6e26e0ea39c30b3dc10cbf5c9b3cb3192feb2a8db7d",
+          "sourcePngSha256": "e690e8f7eaf399e546458735ca06da7a3a029caa155f452124a2899d9ea9095a",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/omamori.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/omamori.webp",
+          "format": "png",
+          "sha256": "e677e2f6f8a8c4b7679a78c5b67219a2a196621974b94c19536e723cb2121a1e",
+          "sourcePngSha256": "ed25148d73c9def5087ba14559e3d3f95aa7bee3565ad59a13591eafb3a8cf69",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/omamori.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/omamori.webp",
+              "format": "png",
+              "sha256": "eb1eeeb3d000a1285b54c06fc1a45abc914509f3370cb9ac48aa5afda6de513e",
+              "sourcePngSha256": "5ca3f14be19da36eda4c9a256d3d1d632f1d84273fcda42a0e122750b66d0347",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/omamori.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/omamori.webp",
+              "format": "png",
+              "sha256": "f9add9f29c38fb5c5eef24f3d16fa2b8e43f527c26ec949317ebf4539f6bf567",
+              "sourcePngSha256": "2e8f4d1aad066be9926a195ffedb114b2b129762d6ee91364727bcc8fbe1a083",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/omamori.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/omamori.webp",
+              "format": "png",
+              "sha256": "9c941c0c0b2b7c2067d19e4bbb9f0f05433983e4c44278a638ca989001f76eef",
+              "sourcePngSha256": "48f123a7dc8ff55baeea7cca565dc294027cb433e1990aeab2f3d2f4dd5147b4",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/omamori.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/omamori.png",
+          "format": "svg",
+          "sha256": "eca3ab5d2bcddf2844da72e51e4e9101251ff0a37ad1c1721dd2bb14bbcf9b0f",
+          "sourcePngSha256": "e7d203dda90014e8372de5acca06019d7eeb05f6fe221a4ba344600fe287e9b6",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -15336,6 +16131,76 @@
           "sourcePngSha256": "e06a2c2545e141bbf192cb50093f479148beeb5ff760c07fc7c957cdeb423f1a",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/magatama.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/magatama.png",
+          "format": "svg",
+          "sha256": "77723a8d67df9e22ac03de7f406097a9f83a680ffd5657f5b1b142baf323ff0f",
+          "sourcePngSha256": "84622561934f5400758aacdb1c18cfab2545c2fff6ac5fe7ac5a754a4cbc537c",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/magatama.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/magatama.webp",
+          "format": "png",
+          "sha256": "a3b203258ed8bfb2c681711b5665cf4cccd386920f0ef20f93d77cfffdd7aa74",
+          "sourcePngSha256": "90f0dba39e3043ab9edf26ee4c7e8d834e98fd1c3ca7508de05a6f4726878542",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/magatama.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/magatama.webp",
+              "format": "png",
+              "sha256": "269695e01dd6517c331b59f063041a63e8e2993df7160257d4ff9d89ffe41b0e",
+              "sourcePngSha256": "270f6d1ec5e379cd45c23ec2f6f21d6c1f3187d3fd6a70d976647836824581eb",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/magatama.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/magatama.webp",
+              "format": "png",
+              "sha256": "e84bc4b992bfbecd135d00b668e20d16897c29b8d7ff15263e1227f864b5b10f",
+              "sourcePngSha256": "b70c37ce751977aec53787533fd2ed1755c4053906224aa04e0d7f9fb7d41914",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/magatama.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/magatama.webp",
+              "format": "png",
+              "sha256": "ec9d94f84c1dcfbd924dd1762b67006aa2ed9b145c0de8a378a8f45df3da2b86",
+              "sourcePngSha256": "e9f1fc9e764de7e37476386500b6f166092892f01a73e3a93bf4577c1c007411",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/magatama.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/magatama.png",
+          "format": "svg",
+          "sha256": "c49b004f9c2aea090864196d663d7992a004bf73f6fa86662a614d129c487255",
+          "sourcePngSha256": "1e997b58d19ac1838eb20ffbdaad4fd3efca7a721336b02587f20be17b5056d4",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -15399,6 +16264,76 @@
           "sourcePngSha256": "b8c54b95d39dca01da42b14c6e5d307395eddbe7f4b6d7f0db1aed525a2482c5",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/kagura-suzu.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/kagura-suzu.png",
+          "format": "svg",
+          "sha256": "d222c27b9793d8a93f3d68420ead6881e0e9ef2ed15cd7f1280d96f86db89b31",
+          "sourcePngSha256": "9d6bbabbd0f3d852aca3b730dd43f5d1ea3b259a6955b3955eb27506956cbcb0",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/kagura-suzu.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/kagura-suzu.webp",
+          "format": "png",
+          "sha256": "767cd00bfeb1fc8ae0742906cb071978fa4fb45990abb304431587c7be2ac527",
+          "sourcePngSha256": "58f8aab4670d6e0a4bb86f6a4b232e4060bab410252b5655d8f679466d934d03",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/kagura-suzu.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/kagura-suzu.webp",
+              "format": "png",
+              "sha256": "806f32a353ca68883bd4a9a745443cab6d3ced8d6e34b6e64dfc74fbee2c5e6c",
+              "sourcePngSha256": "c1d19d36f54388815a7aa99091c79fceb38c22160663b45166b9936a614e3474",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/kagura-suzu.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/kagura-suzu.webp",
+              "format": "png",
+              "sha256": "497c28aa874e625ec7d1b332c97a7071bfd61d720e56f3cf122718150c8098d1",
+              "sourcePngSha256": "0a864ea3ac707a8d3acfde46a86363a81edb5144f62afe4b6d221b97aa5f47cf",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/kagura-suzu.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/kagura-suzu.webp",
+              "format": "png",
+              "sha256": "2d25d41034473766712e85091251f10177f9d2fe029d357680311848afa62ffb",
+              "sourcePngSha256": "16937644006c6df73c084caa7b6e1a4ce59316bf8772f44f428962bdf9ca293c",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/kagura-suzu.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/kagura-suzu.png",
+          "format": "svg",
+          "sha256": "63b2c77b763a0152edae26da48ce8700fcd7dbd90117a3a6e034934bb0e20c5f",
+          "sourcePngSha256": "104ccc7cb81038da347c748b9102c5cca60a833fa03fe03784930ba6f4cb2e4a",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -15462,6 +16397,76 @@
           "sourcePngSha256": "ad5f65dbf97a1fce48d8df4d8c31dae553d57cf0afb21a2e681fda99221f4b3c",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/bronze-mirror.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/bronze-mirror.png",
+          "format": "svg",
+          "sha256": "3496fbf816a15396d00d384c794a06c9734822df6c9afb8f672d0c4fba44d995",
+          "sourcePngSha256": "615114b82d39798983cd0c1307ef4892135abd6c9054c34863948d1aadbe5f72",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bronze-mirror.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bronze-mirror.webp",
+          "format": "png",
+          "sha256": "54fa43126ba7275b71498bbf42ad8babb8c0bf8e65d8e256f82650f297829e69",
+          "sourcePngSha256": "26bf6524ae14332078e4746f2c7ad958af1ddd0f765367b48abed85c6c1123bc",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/bronze-mirror.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/bronze-mirror.webp",
+              "format": "png",
+              "sha256": "38ef116ee68eec505015c4e0b987f27b2335f1ee29d120cc3e395e44eea81876",
+              "sourcePngSha256": "5f9d0d40101c12300c30ac8fe9718cfa84c81bc088584d7235b2afedfa69d830",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/bronze-mirror.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/bronze-mirror.webp",
+              "format": "png",
+              "sha256": "36a715da14003e2ff65f5546ed60270a452293158eb0a93bc30b25a5ffb18aa5",
+              "sourcePngSha256": "4a609d0d846af07e97d56d502981201be519eaf9b99fd1bfc7d2855070c4d307",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/bronze-mirror.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/bronze-mirror.webp",
+              "format": "png",
+              "sha256": "9a5d53bc133e26e669cdfdb7d17caa90bdb812a0b4d7823c3119741432913024",
+              "sourcePngSha256": "8c135850b5b2c62dd939c5d83afcd3624fec4bf0cda3b4722f33bbe4609901c4",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/bronze-mirror.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/bronze-mirror.png",
+          "format": "svg",
+          "sha256": "2752c54a977db7e50af642df268088f1f81759fd08d88fa75d8e9ddedcce530d",
+          "sourcePngSha256": "0f61ec3286d84bf12af6e4e0b8c5aef11204bb9ab19a1f9b1ddd2f543b73afb0",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -15525,6 +16530,76 @@
           "sourcePngSha256": "826277fe4747dba34164621cbc4c2f0c7e3fd22121dfc78cfd7199e6b2fe50a8",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/sealed-kiribako.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/sealed-kiribako.png",
+          "format": "svg",
+          "sha256": "5af6fe156752a5a88ed29c5c0e946f919cece68d66dd1df141c8fa1e0b1ecc59",
+          "sourcePngSha256": "2969ac4e578b019bc5ec549f4f76731f7d989706ca1d53a331afe0c7779627bf",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/sealed-kiribako.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/sealed-kiribako.webp",
+          "format": "png",
+          "sha256": "5306370a9af9226db4f4003aded7546e7bf7c13ac5a6cc533dac58a5f3187aca",
+          "sourcePngSha256": "bbbdfccd17ea2e0cd18217cb6646a02e8fdc76133220e229e7654fe510b96fb2",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/sealed-kiribako.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/sealed-kiribako.webp",
+              "format": "png",
+              "sha256": "4c3ac1bee6cd6cd401b6c87c90d1ee378f4ddaf75ecbd75289bbcf7dd1612843",
+              "sourcePngSha256": "e6eb09b26a7b19c23f848bcbda3c26f2021ebed551f78808558272fe0fbe74c2",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/sealed-kiribako.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/sealed-kiribako.webp",
+              "format": "png",
+              "sha256": "76acbfb5ba47d13849300e6d5d93e99dccef34d4eaa0e9879c1a989c6d86943e",
+              "sourcePngSha256": "45473fbc1959b80fe7b8d1f5ad86e3ac6937ee9fd3973da67346cc66e634aad6",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/sealed-kiribako.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/sealed-kiribako.webp",
+              "format": "png",
+              "sha256": "0226a9d900e05b83bd864b3b87aa4bae72b6701a1c81e48f4589da32a31977dd",
+              "sourcePngSha256": "6de65335a38bd31234e686bff91a4706ab80f7d97af4c2a3ae75c392434d889b",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/sealed-kiribako.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/sealed-kiribako.png",
+          "format": "svg",
+          "sha256": "4a5254d33ee660fbaafc1c54f7379b8f517e3ea2b0bbdf120d8b9a0245d5969e",
+          "sourcePngSha256": "932636022387c62ec1c2ab4c7d2f20e53cb545b11a47e62a5635ad7a6fc94282",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -15632,6 +16707,28 @@
               "sha256": "484a736fb7e7e73b0199b9153df361ef842b82f31d26eb5dd6921e2695d2aef2"
             }
           ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/shining-trapezohedron.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/shining-trapezohedron.png",
+          "format": "svg",
+          "sha256": "ad67f63695f742f6a4c4314a5fd626ff61658364456cc84f2a364af37bc20e70",
+          "sourcePngSha256": "75722d99e9322b624e4e69fc0dfc1dd88a5a80255b8b36cd553e8a8a0bf6cb2e",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/shining-trapezohedron.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/shining-trapezohedron.png",
+          "format": "svg",
+          "sha256": "e427e3d89e1b13b1bd2f37a140862436b44b954ce29bf11ef1aecc6119ee1b25",
+          "sourcePngSha256": "9b5915eab5286f03a120bcad64a825878293407abe7a01d795c28eb1bdbd5c45",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -15739,6 +16836,28 @@
               "sha256": "5887c8050895af98eb8204324e1c9c6a87050b32f3b7360f4dae9361953c3b0b"
             }
           ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/dream-crystallizer.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/dream-crystallizer.png",
+          "format": "svg",
+          "sha256": "08ddc0aeb683d9ae8dac5328a74c6e212726d5dbc3824be7f7c3cd62eed7e0ed",
+          "sourcePngSha256": "3de35be7fcfa1ba59a54ddafddb99bed419615c17a482b09e6bb996cd6852528",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/dream-crystallizer.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/dream-crystallizer.png",
+          "format": "svg",
+          "sha256": "9d697549dd5fcebf62cae2df6763f620564763adb25686406a5d4b96bd441564",
+          "sourcePngSha256": "55f1f920e6816e88f69e5caa829ead79b87926d06392967b2927140586053a3b",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -15846,6 +16965,28 @@
               "sha256": "51bcedbf5fd0873ba393c47b98430b77d106ad1c7974b0d3aa6bc74cb7b27239"
             }
           ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/elder-sign-stone.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/elder-sign-stone.png",
+          "format": "svg",
+          "sha256": "47ccb3466ae86e7c8d39ce837a95f0fd3eb1420d1f2350ac7d3b4edf2dfef3ee",
+          "sourcePngSha256": "d39b1de0b0f5c51c56674a893df314ccd90d43e9de20133ed2a41502dabcdef6",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/elder-sign-stone.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/elder-sign-stone.png",
+          "format": "svg",
+          "sha256": "9c32b550892bdd5bcaa5f0ab90971762aa011a05f33c38680bb74360796d778f",
+          "sourcePngSha256": "574f26b54b033d770b121792c05485488d09bedb531ac9acc14130d7e05254d1",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -15953,6 +17094,28 @@
               "sha256": "c0fe2ab3306759de65f86a51ea17f531843fbb01afea63ed805dca8a6b28d4cf"
             }
           ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/eldritch-idol.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/eldritch-idol.png",
+          "format": "svg",
+          "sha256": "d7bbeaad3ec68d4b002da0fd36fae4dd86e35bc18b911bef1b35cfa84b58e1e2",
+          "sourcePngSha256": "6b8ce4ca393364003c422ba96a62f2b02bd6c8e6bd1cdfcee674fb526d2d1001",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/eldritch-idol.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/eldritch-idol.png",
+          "format": "svg",
+          "sha256": "8c8ac35c1be982a20ab3ff6750db72b4314763c90b9f86554f28c67f45f6e30b",
+          "sourcePngSha256": "d741a3e53e968349bc643fb23e9c84cd8b8cac34f0c02a9dbd2a81d2f59e3ea1",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -16060,6 +17223,28 @@
               "sha256": "39dac53a4a6eea0cf2d24e1d59e8224ef7e979cf7f0625096cca273acd5153cb"
             }
           ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/unknown-meteorite.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/unknown-meteorite.png",
+          "format": "svg",
+          "sha256": "8a896a0b6ca1a1b7310223908940fe13958ad91a2c65bc9f92fde80951ca1f3d",
+          "sourcePngSha256": "f0f46f2dfe5dd711cfe240b00a59ec504f345d1e48e03ea8b1e0221728876bc6",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/unknown-meteorite.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/unknown-meteorite.png",
+          "format": "svg",
+          "sha256": "99917d3561b4a4153ed006d4c38b36138b79f3bfda8d82be48dd0714add48411",
+          "sourcePngSha256": "22e71ff0b2b0ec31483d021d751378519c9f3351f330169245344a8112601b64",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -16167,6 +17352,28 @@
               "sha256": "5f3dd39790c22b3e4c2e2dad36fc560481d973ec1bb77eae0e18c5796aaf8ad8"
             }
           ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/eldritch-specimen-jar.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/eldritch-specimen-jar.png",
+          "format": "svg",
+          "sha256": "68c64fae5fb2e0e669b3f219acdf8d8865ebf87b52726bf2d9ea0844cb5c0e06",
+          "sourcePngSha256": "672e196d2c66523d900c26c634d384c77930c074a10731a1378f319bc3149456",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/eldritch-specimen-jar.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/eldritch-specimen-jar.png",
+          "format": "svg",
+          "sha256": "301ac3606d3846458ae9a7802c5b7d124cbdd95e5492ee59e3a60a5f15019d40",
+          "sourcePngSha256": "1f07f8fbffe3f71ee0b048ec0d5e206d778a4101e71033b4641e6654316728b7",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
         }
       ]
     },
@@ -16230,12 +17437,919 @@
           "sourcePngSha256": "f5f88540484983dce398d6675b8642ffb61b867ea0337013ae300d707e71e5ea",
           "sourceVersion": "v3.58",
           "sourceRevision": "R3.3"
+        },
+        {
+          "asset": "assets/curio-batches/collection20-system-approved/shared/system/mysterious-armillary.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-system-approved/shared/system/mysterious-armillary.png",
+          "format": "svg",
+          "sha256": "2045f871bf584fcd5883cba03a996dd2865a54c7fd9cec03277654fc1733c11e",
+          "sourcePngSha256": "0db2b5911e460f66afd74579cffa52a6e0fb416d684cc234f6c9f6b2da96507d",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "system",
+          "states": []
+        },
+        {
+          "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/mysterious-armillary.webp",
+          "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/mysterious-armillary.webp",
+          "format": "png",
+          "sha256": "169be6f2135b78cacbda296f42d58f194f7c19eb3ab49c1ffa2e6eddf0e9b03c",
+          "sourcePngSha256": "6e25a7c82917a66ef452ff59bf93deaaf4f89f14156bf68946f63749e4d0af01",
+          "sourceVersion": "collection20",
+          "sourceRevision": "R1.1",
+          "renderMode": "monochrome",
+          "style": "gothic-horror",
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/mysterious-armillary.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/bloodied/mysterious-armillary.webp",
+              "format": "png",
+              "sha256": "2db13bf39d69cc24198f428f16416e2ac61c6988c68625f244ad1d182b38506f",
+              "sourcePngSha256": "bdc412f6b17a1d71dd02b8abc8af4621a4ac1fb85aa4e1056477cbe054ebb894",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "bloodied",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/mysterious-armillary.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/damaged/mysterious-armillary.webp",
+              "format": "png",
+              "sha256": "b8d54a8f34ccf8e9a71b80df7bb9b653f3bf768271cd23262f561280f8e00d6e",
+              "sourcePngSha256": "01acfb4a812deaeb6c188f1f6f515fda283c0d5f6deb4fd0c5dfc5c3a9697609",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged",
+              "renderMode": "monochrome"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/mysterious-armillary.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-gothic-r1.1/shared/gothic-horror/combined/damaged/mysterious-armillary.webp",
+              "format": "png",
+              "sha256": "1ea52fbf8a8730c6feb880ac8d73028b280897ff5126814282cb3e390a069099",
+              "sourcePngSha256": "9a88237757b6c35c31e18e162aeedf68df0915bcb19bc278d5ab20fd654b5eca",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1.1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "monochrome"
+            }
+          ]
+        },
+        {
+          "asset": "assets/curio-batches/collection20-silhouette-approved/shared/silhouette/mysterious-armillary.svg",
+          "thumbnail": "thumbnails/curio-batches/collection20-silhouette-approved/shared/silhouette/mysterious-armillary.png",
+          "format": "svg",
+          "sha256": "ca68d7cab751a4f426fded811f2956610ca69ccd88680e65feb73d325e11b4b5",
+          "sourcePngSha256": "27cb66d013c07dde69c4bd91e7464165efd8d406c87172a2da889846a22a3369",
+          "sourceVersion": "collection20",
+          "sourceRevision": "approved-normal",
+          "style": "silhouette",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "walkie-talkie-modern",
+      "name": {
+        "ja": "トランシーバー",
+        "en": "Walkie-talkie"
+      },
+      "era": "modern",
+      "category": "electronics",
+      "legacyId": "walkie-talkie-modern",
+      "tags": [
+        "トランシーバー",
+        "Walkie-talkie"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/additional8-illustration-approved/modern/illustration/walkie-talkie-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/additional8-illustration-approved/modern/illustration/walkie-talkie-modern.webp",
+          "format": "png",
+          "sha256": "e95ca466aac11f6101934abc495422272f98e44d70343b546984af9731d749a6",
+          "sourcePngSha256": "2aec2a5d61f9170b609fbe62e9d4c635db93718e24545d0dcae561d4bb03ece2",
+          "sourceVersion": "additional8",
+          "sourceRevision": "approved-normal",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "keyring-modern",
+      "name": {
+        "ja": "鍵束（現代）",
+        "en": "Keyring (Modern)"
+      },
+      "era": "modern",
+      "category": "access",
+      "legacyId": "keyring-modern",
+      "tags": [
+        "鍵束（現代）",
+        "Keyring (Modern)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/additional8-illustration-approved/modern/illustration/keyring-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/additional8-illustration-approved/modern/illustration/keyring-modern.webp",
+          "format": "png",
+          "sha256": "d625054bf9d392d1468b6cfbb809bbf469d6530f509e2c81a3f09663e365d5ec",
+          "sourcePngSha256": "6da44cb9eb43ea3e4d453c6aa7ecf4d667bd6c0838d9836758ef9d85a2356444",
+          "sourceVersion": "additional8",
+          "sourceRevision": "approved-normal",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "keyring-1920s",
+      "name": {
+        "ja": "鍵束（1920年代）",
+        "en": "Keyring (1920s)"
+      },
+      "era": "1920s",
+      "category": "access",
+      "legacyId": "keyring-1920s",
+      "tags": [
+        "鍵束（1920年代）",
+        "Keyring (1920s)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/additional8-illustration-approved/1920s/illustration/keyring-1920s.webp",
+          "thumbnail": "thumbnails/curio-batches/additional8-illustration-approved/1920s/illustration/keyring-1920s.webp",
+          "format": "png",
+          "sha256": "b1ffaa7222c43e4e5ca2dc8215065a062e2f208dde0af5bee9390dc2f5719a74",
+          "sourcePngSha256": "fb17853594a76fc316ac54b3b100143912b7978a9cb6df8a6ea583be6a7212ad",
+          "sourceVersion": "additional8",
+          "sourceRevision": "approved-normal",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "car-key-modern",
+      "name": {
+        "ja": "車の鍵",
+        "en": "Car Key"
+      },
+      "era": "modern",
+      "category": "access",
+      "legacyId": "car-key-modern",
+      "tags": [
+        "車の鍵",
+        "Car Key"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/additional8-illustration-approved/modern/illustration/car-key-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/additional8-illustration-approved/modern/illustration/car-key-modern.webp",
+          "format": "png",
+          "sha256": "f3143efc38e4726f1175fc3ae53a83aa4260b1defbf3ec17496c86eb1c653fae",
+          "sourcePngSha256": "1c4a511ca64446939dcab4c59886c575c2f20237135e40ee8b94737987d0bd57",
+          "sourceVersion": "additional8",
+          "sourceRevision": "approved-normal",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "handkerchief",
+      "name": {
+        "ja": "ハンカチ",
+        "en": "Handkerchief"
+      },
+      "era": "shared",
+      "category": "daily",
+      "legacyId": "handkerchief",
+      "tags": [
+        "ハンカチ",
+        "Handkerchief"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/additional8-illustration-approved/shared/illustration/handkerchief.webp",
+          "thumbnail": "thumbnails/curio-batches/additional8-illustration-approved/shared/illustration/handkerchief.webp",
+          "format": "png",
+          "sha256": "02aeb9eb79a1c9b5163199c66ae36046b9c4e2743a84c1542682aaa7a25020f5",
+          "sourcePngSha256": "0a3e52d9e459c9e151de453933881ce127d585e400e1ee8b06c210531bf2529d",
+          "sourceVersion": "additional8",
+          "sourceRevision": "approved-normal",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "locked-diary",
+      "name": {
+        "ja": "鍵付き日記帳",
+        "en": "Locked Diary"
+      },
+      "era": "shared",
+      "category": "evidence",
+      "legacyId": "locked-diary",
+      "tags": [
+        "鍵付き日記帳",
+        "Locked Diary"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/additional8-illustration-approved/shared/illustration/locked-diary.webp",
+          "thumbnail": "thumbnails/curio-batches/additional8-illustration-approved/shared/illustration/locked-diary.webp",
+          "format": "png",
+          "sha256": "b666984368c68c4e86a31a353160f86201ba1800cb23cf8b620172c0298765b4",
+          "sourcePngSha256": "d6f9bd09d3048914f9a3cd087de89e7d21b8b0585a1aef7acee2cd0c95c33a97",
+          "sourceVersion": "additional8",
+          "sourceRevision": "approved-normal",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "drinking-glass",
+      "name": {
+        "ja": "グラス",
+        "en": "Drinking Glass"
+      },
+      "era": "shared",
+      "category": "daily",
+      "legacyId": "drinking-glass",
+      "tags": [
+        "グラス",
+        "Drinking Glass"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/additional8-illustration-approved/shared/illustration/drinking-glass.webp",
+          "thumbnail": "thumbnails/curio-batches/additional8-illustration-approved/shared/illustration/drinking-glass.webp",
+          "format": "png",
+          "sha256": "f65444e7d81b3f351af819c2d4a33be4eddc8784b9b6f751b85a211c7f2cac0d",
+          "sourcePngSha256": "d7788bd3f6019fa2d4edea1c7e8bd3a56d4b8a16e716a875b77f76de65754b29",
+          "sourceVersion": "additional8",
+          "sourceRevision": "approved-normal",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "poison-bottle",
+      "name": {
+        "ja": "毒瓶",
+        "en": "Poison Bottle"
+      },
+      "era": "shared",
+      "category": "medical",
+      "legacyId": "poison-bottle",
+      "tags": [
+        "毒瓶",
+        "Poison Bottle"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/additional8-illustration-approved/shared/illustration/poison-bottle.webp",
+          "thumbnail": "thumbnails/curio-batches/additional8-illustration-approved/shared/illustration/poison-bottle.webp",
+          "format": "png",
+          "sha256": "bda60d0225752432b447173448786788442a516aa09f017ed2e8921efff9837b",
+          "sourcePngSha256": "d5c391bf1c37b76ad848a13eacfe56eed951b58999324751764825e8ae8c5a2e",
+          "sourceVersion": "additional8",
+          "sourceRevision": "approved-normal",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "receipt-modern",
+      "name": {
+        "ja": "レシート・領収書（現代）",
+        "en": "Receipt (modern)"
+      },
+      "era": "modern",
+      "category": "evidence",
+      "legacyId": "receipt-modern",
+      "tags": [
+        "レシート・領収書（現代）",
+        "Receipt (modern)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/modern/illustration/receipt-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/modern/illustration/receipt-modern.webp",
+          "format": "png",
+          "sha256": "626cccfbf2568ba05d690a06548a799966594adaac89be4c3f602146b43091be",
+          "sourcePngSha256": "9149456acb044c3a687bdc95cfee01eafafcb521601968fdfb4d17f33d9049d5",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "receipt-1920s",
+      "name": {
+        "ja": "レシート・領収書（1920年代）",
+        "en": "Receipt (1920s)"
+      },
+      "era": "1920s",
+      "category": "evidence",
+      "legacyId": "receipt-1920s",
+      "tags": [
+        "レシート・領収書（1920年代）",
+        "Receipt (1920s)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/1920s/illustration/receipt-1920s.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/1920s/illustration/receipt-1920s.webp",
+          "format": "png",
+          "sha256": "717b0e31f73314a0907d3ed0d055f2e42f2396071d25a81010ba34b9477fc37a",
+          "sourcePngSha256": "46fb665667138c20e2c2e231398097aa2008e4d3ffeea75f7511eafefaabd634",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "newspaper-clipping-modern",
+      "name": {
+        "ja": "新聞の切り抜き（現代）",
+        "en": "Newspaper clipping (modern)"
+      },
+      "era": "modern",
+      "category": "evidence",
+      "legacyId": "newspaper-clipping-modern",
+      "tags": [
+        "新聞の切り抜き（現代）",
+        "Newspaper clipping (modern)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/modern/illustration/newspaper-clipping-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/modern/illustration/newspaper-clipping-modern.webp",
+          "format": "png",
+          "sha256": "8748aceac918565595b2d8c707c38618d4ca95ebbd9ee8847c47a8efb6e20bb3",
+          "sourcePngSha256": "564b1656b226307e37007fb7759f253f8468161941a431f3aa99bf8813277970",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "newspaper-clipping-1920s",
+      "name": {
+        "ja": "新聞の切り抜き（1920年代）",
+        "en": "Newspaper clipping (1920s)"
+      },
+      "era": "1920s",
+      "category": "evidence",
+      "legacyId": "newspaper-clipping-1920s",
+      "tags": [
+        "新聞の切り抜き（1920年代）",
+        "Newspaper clipping (1920s)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/1920s/illustration/newspaper-clipping-1920s.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/1920s/illustration/newspaper-clipping-1920s.webp",
+          "format": "png",
+          "sha256": "3d3fc505f4b00162ee7384ead199be5b0df96f8dfa8abd7f66f76ceb1ebe4ba7",
+          "sourcePngSha256": "b41211094ac89aa6eb81456680535a9e895c90ae97a6e1e860c96948a2458223",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "evidence-bag-modern",
+      "name": {
+        "ja": "証拠品袋（現代）",
+        "en": "Evidence bag (modern)"
+      },
+      "era": "modern",
+      "category": "evidence",
+      "legacyId": "evidence-bag-modern",
+      "tags": [
+        "証拠品袋（現代）",
+        "Evidence bag (modern)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/modern/illustration/evidence-bag-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/modern/illustration/evidence-bag-modern.webp",
+          "format": "png",
+          "sha256": "dc2bdc66da9c7012599da684a2dd7922a7e7c95bd39bf57467216bc09d3e7328",
+          "sourcePngSha256": "93d3eae5c3656edb0b69ce912a8b2fbfe5e8a72442091550797228a64b77157b",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "xray-film",
+      "name": {
+        "ja": "レントゲン写真（共通）",
+        "en": "X-ray film"
+      },
+      "era": "shared",
+      "category": "medical",
+      "legacyId": "xray-film",
+      "tags": [
+        "レントゲン写真（共通）",
+        "X-ray film"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/shared/illustration/xray-film.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/shared/illustration/xray-film.webp",
+          "format": "png",
+          "sha256": "6fb56c61951672b466988b207c07c327dc9efb8635ea3739d4a17a28dfacdc2c",
+          "sourcePngSha256": "a45bc23f956c377e8f7fc3396e3e743d2e77b42d836a4813011decb4cbdceafd",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "cassette-tape-modern",
+      "name": {
+        "ja": "カセットテープ（現代）",
+        "en": "Cassette tape (modern)"
+      },
+      "era": "modern",
+      "category": "electronics",
+      "legacyId": "cassette-tape-modern",
+      "tags": [
+        "カセットテープ（現代）",
+        "Cassette tape (modern)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/modern/illustration/cassette-tape-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/modern/illustration/cassette-tape-modern.webp",
+          "format": "png",
+          "sha256": "b7ab6b471271d4a95f79452ab935a4e46afbd4e6c7e2c7c2d05886f608299645",
+          "sourcePngSha256": "4ae86333a7ecebcbbe8bd56eae0a3d2e3fa445971277ece56577e218a02b506e",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "sd-card-modern",
+      "name": {
+        "ja": "SDカード（現代）",
+        "en": "SD card (modern)"
+      },
+      "era": "modern",
+      "category": "electronics",
+      "legacyId": "sd-card-modern",
+      "tags": [
+        "SDカード（現代）",
+        "SD card (modern)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/modern/illustration/sd-card-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/modern/illustration/sd-card-modern.webp",
+          "format": "png",
+          "sha256": "b62f8114fa596ce27230167fa50bf9166710002ede4ffeb2a6da899646eb565f",
+          "sourcePngSha256": "d7df01364ede47a13b4c6adeec899cd289fb9167d85639ea3a64d0a4eef02a48",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "ring",
+      "name": {
+        "ja": "指輪（共通）",
+        "en": "Ring"
+      },
+      "era": "shared",
+      "category": "daily",
+      "legacyId": "ring",
+      "tags": [
+        "指輪（共通）",
+        "Ring"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/shared/illustration/ring.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/shared/illustration/ring.webp",
+          "format": "png",
+          "sha256": "4d1f198f42837c7559a7f9cb9370fe423817a28c4618146e4247321390509f6c",
+          "sourcePngSha256": "24473f1f370fde7c9e39e298e3da850c7877d1fb2f01410bc3f810ff4dc8189f",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "locket-pendant",
+      "name": {
+        "ja": "ロケットペンダント（共通）",
+        "en": "Locket pendant"
+      },
+      "era": "shared",
+      "category": "daily",
+      "legacyId": "locket-pendant",
+      "tags": [
+        "ロケットペンダント（共通）",
+        "Locket pendant"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/shared/illustration/locket-pendant.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/shared/illustration/locket-pendant.webp",
+          "format": "png",
+          "sha256": "dfe7f178b361e0acfa2d0b8ab73b1f92c448733e0ac8b99eddcd0e227a45d418",
+          "sourcePngSha256": "b2fd014858b1546c56a67754f869884b61b67f04801081736fc6689850609569",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "cigarette-pack-modern",
+      "name": {
+        "ja": "煙草（現代）",
+        "en": "Cigarettes (modern)"
+      },
+      "era": "modern",
+      "category": "daily",
+      "legacyId": "cigarette-pack-modern",
+      "tags": [
+        "煙草（現代）",
+        "Cigarettes (modern)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/modern/illustration/cigarette-pack-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/modern/illustration/cigarette-pack-modern.webp",
+          "format": "png",
+          "sha256": "21180bbb70393a41d489661f91b5f4e9408fd50bb2e308b7a7f2e009a37e3413",
+          "sourcePngSha256": "3bb885d9ce06d66caf25d56788a442a4af8cc7687be5392fb1f0d1942a7d0b0c",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "cigar-1920s",
+      "name": {
+        "ja": "葉巻（1920年代）",
+        "en": "Cigars (1920s)"
+      },
+      "era": "1920s",
+      "category": "daily",
+      "legacyId": "cigar-1920s",
+      "tags": [
+        "葉巻（1920年代）",
+        "Cigars (1920s)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/1920s/illustration/cigar-1920s.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/1920s/illustration/cigar-1920s.webp",
+          "format": "png",
+          "sha256": "7bfd78fe68d02be5d20bfd493be948202f57bc67ca0451e08d1cd9ef5a51e706",
+          "sourcePngSha256": "2d1b84c36c2b5103213c32ef83c4466c2458dda6cf1bbecd530954d49fb28b17",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "ashtray",
+      "name": {
+        "ja": "灰皿（共通）",
+        "en": "Ashtray"
+      },
+      "era": "shared",
+      "category": "daily",
+      "legacyId": "ashtray",
+      "tags": [
+        "灰皿（共通）",
+        "Ashtray"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/shared/illustration/ashtray.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/shared/illustration/ashtray.webp",
+          "format": "png",
+          "sha256": "6e839e1108394786754265c58521eac8ec64e1d363b8d6d4c737b43946a5face",
+          "sourcePngSha256": "736ee7e23516258383f5003f1f227843302000c96ce2762a20092f894554104f",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "gloves-modern",
+      "name": {
+        "ja": "手袋（現代）",
+        "en": "Gloves (modern)"
+      },
+      "era": "modern",
+      "category": "daily",
+      "legacyId": "gloves-modern",
+      "tags": [
+        "手袋（現代）",
+        "Gloves (modern)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/modern/illustration/gloves-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/modern/illustration/gloves-modern.webp",
+          "format": "png",
+          "sha256": "714b4391401572f3c7c899b4eddd481d5f99761c676a16188e70f45a5559dad4",
+          "sourcePngSha256": "6c852a936654e0e49b486e12905ce7dec7946ccbb420e448047cd0d8219ffe0e",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "gloves-1920s",
+      "name": {
+        "ja": "手袋（1920年代）",
+        "en": "Gloves (1920s)"
+      },
+      "era": "1920s",
+      "category": "daily",
+      "legacyId": "gloves-1920s",
+      "tags": [
+        "手袋（1920年代）",
+        "Gloves (1920s)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/1920s/illustration/gloves-1920s.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/1920s/illustration/gloves-1920s.webp",
+          "format": "png",
+          "sha256": "7d5ef9758480ee76d77681ed22975da9379c35ecb4263168f663de3787207f5b",
+          "sourcePngSha256": "388082c8580ebaba8019c8a203fdbac80d16eeb72bf7add1f3636c675ce1561d",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "medicine-bottle-amber-1920s",
+      "name": {
+        "ja": "薬瓶（1920年代）",
+        "en": "Amber medicine bottle (1920s)"
+      },
+      "era": "1920s",
+      "category": "medical",
+      "legacyId": "medicine-bottle-amber-1920s",
+      "tags": [
+        "薬瓶（1920年代）",
+        "Amber medicine bottle (1920s)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/1920s/illustration/medicine-bottle-amber-1920s.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/1920s/illustration/medicine-bottle-amber-1920s.webp",
+          "format": "png",
+          "sha256": "ac50af4e6850560511c3d1f4e48062074dc0e90bc140516cc338540aa07b6b1b",
+          "sourcePngSha256": "c77b32c8bad233bdab3c4149ded94dc92100e56c099f34037d1dc90917406c8f",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "liquor-bottle",
+      "name": {
+        "ja": "酒瓶（共通）",
+        "en": "Liquor bottle"
+      },
+      "era": "shared",
+      "category": "daily",
+      "legacyId": "liquor-bottle",
+      "tags": [
+        "酒瓶（共通）",
+        "Liquor bottle"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/shared/illustration/liquor-bottle.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/shared/illustration/liquor-bottle.webp",
+          "format": "png",
+          "sha256": "8fb8b32bfb33cd17fb808eb75b11e4432e3e871cef8976e55709c44dc9e0ed5d",
+          "sourcePngSha256": "95eed18a1e7ca3a7c0bd4531eb99de5f192d0997162636c31c91b56380d44e10",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "tea-cup",
+      "name": {
+        "ja": "ティーカップ（共通）",
+        "en": "Tea cup"
+      },
+      "era": "shared",
+      "category": "daily",
+      "legacyId": "tea-cup",
+      "tags": [
+        "ティーカップ（共通）",
+        "Tea cup"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/shared/illustration/tea-cup.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/shared/illustration/tea-cup.webp",
+          "format": "png",
+          "sha256": "5e5dbb747337294e25c863a7e6ba31ba56667e186543c2c3e69dcd0f61e78c2a",
+          "sourcePngSha256": "ab74ac53841567775b992eeabd0f5f4f306ff0f5cfc41488770f7c18bf20aa76",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "negative-film",
+      "name": {
+        "ja": "ネガフィルム（共通）",
+        "en": "Negative film"
+      },
+      "era": "shared",
+      "category": "evidence",
+      "legacyId": "negative-film",
+      "tags": [
+        "ネガフィルム（共通）",
+        "Negative film"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/shared/illustration/negative-film.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/shared/illustration/negative-film.webp",
+          "format": "png",
+          "sha256": "4b92a557c52eca3b5552b92d5dbc6ea81fff609ed19cf9eee148214c2898b036",
+          "sourcePngSha256": "46593f1b6bba81dd302d2230905d99994d656b32d09ff38154cc87ba084135d1",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "backpack-modern",
+      "name": {
+        "ja": "リュックサック（現代）",
+        "en": "Backpack (modern)"
+      },
+      "era": "modern",
+      "category": "daily",
+      "legacyId": "backpack-modern",
+      "tags": [
+        "リュックサック（現代）",
+        "Backpack (modern)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/modern/illustration/backpack-modern.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/modern/illustration/backpack-modern.webp",
+          "format": "png",
+          "sha256": "33bc9206c7325887b3a99b814772d46560a49b105f2589376d91b54b2b40b35e",
+          "sourcePngSha256": "e2d331db42500dfb61c9854a2c34529d941361b72f8ecfdffc3def84296ef55f",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "backpack-1920s",
+      "name": {
+        "ja": "リュックサック（1920年代）",
+        "en": "Backpack (1920s)"
+      },
+      "era": "1920s",
+      "category": "daily",
+      "legacyId": "backpack-1920s",
+      "tags": [
+        "リュックサック（1920年代）",
+        "Backpack (1920s)"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/1920s/illustration/backpack-1920s.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/1920s/illustration/backpack-1920s.webp",
+          "format": "png",
+          "sha256": "25a254dfb4ff1ac2fc3679b237ea9e5cf1f49bf91d9d6dcb92c9031c4e18a4b6",
+          "sourcePngSha256": "b891623bac007b760d2e22b5d010171d040b62c5293461477b09e9566943d950",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "ritual-dagger",
+      "name": {
+        "ja": "儀式用短剣（共通）",
+        "en": "Ritual dagger"
+      },
+      "era": "shared",
+      "category": "occult",
+      "legacyId": "ritual-dagger",
+      "tags": [
+        "儀式用短剣（共通）",
+        "Ritual dagger"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/shared/illustration/ritual-dagger.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/shared/illustration/ritual-dagger.webp",
+          "format": "png",
+          "sha256": "0abf22401e5bafe8cabfcfc61e73eac9e56643de8892c524441968a27bde9ccd",
+          "sourcePngSha256": "4b1a45502755046c956fb5778fca775636bc26722bb4fd01c6ee0c70cff591f4",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
+        }
+      ]
+    },
+    {
+      "id": "mystery-box",
+      "name": {
+        "ja": "謎の小箱（共通）",
+        "en": "Mystery box"
+      },
+      "era": "shared",
+      "category": "occult",
+      "legacyId": "mystery-box",
+      "tags": [
+        "謎の小箱（共通）",
+        "Mystery box"
+      ],
+      "variants": [
+        {
+          "asset": "assets/curio-batches/expansion23-illustration-approved/shared/illustration/mystery-box.webp",
+          "thumbnail": "thumbnails/curio-batches/expansion23-illustration-approved/shared/illustration/mystery-box.webp",
+          "format": "png",
+          "sha256": "d535c7835c2c0566380f8aa6abb957cb16e224b057fa421a30c557d0dbb3d707",
+          "sourcePngSha256": "e9de8845e42a9ca21e6a9832f6b64c9c2afa1a8e754f11be1b09ae7c317a19fa",
+          "sourceVersion": "expansion23",
+          "sourceRevision": "R6",
+          "style": "illustration",
+          "states": []
         }
       ]
     }
   ],
   "bloodiedVersion": "v3.49",
-  "assetVersion": "v3.60",
+  "assetVersion": "v3.61",
   "categoryOrder": [
     "access",
     "money",
@@ -16247,7 +18361,7 @@
     "weapons",
     "occult"
   ],
-  "catalogVersion": "v3.58",
+  "catalogVersion": "v3.61",
   "combinedVersion": "v3.52",
   "approvedVersions": {
     "ticket": "v3.23",
@@ -16298,6 +18412,11 @@
     "gothicNewspaper1920s": "v3.57",
     "collection20IllustrationStates": "R3.3 / R1 + R2",
     "gothicShotgunNormal": "v3.59",
-    "collection20GothicOccultStates": "v3.60 / R1"
+    "collection20GothicOccultStates": "v3.60 / R1",
+    "additional8-illustration-approved": "2027-01-01 batch",
+    "collection20-gothic-r1.1": "2027-01-01 batch",
+    "collection20-silhouette-approved": "2027-01-01 batch",
+    "collection20-system-approved": "2027-01-01 batch",
+    "expansion23-illustration-approved": "2027-01-01 batch"
   }
 }
