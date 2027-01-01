@@ -120,7 +120,7 @@ const presetColors = {
   industrial: [['#889daa', '#495d68'], ['#a5a18e', '#666652'], ['#383e43', '#879196'], ['#b1c3cc', '#5c747f'], ['#afc2cb', '#546d79']],
   parchment: [['#d8c9a7', '#97825d'], ['#cdb48e', '#897053'], ['#39332a', '#96784e'], ['#e3d5b3', '#9c8560'], ['#dfcfaa', '#937a58']],
   digital: [['#7ea8b7', '#29617a'], ['#8fa68f', '#4c6e59'], ['#182d37', '#80b9c2'], ['#b9dce3', '#4c7b87'], ['#b5d9e3', '#467a8b']],
-  nebula: [['#303b60', '#8596c2']],
+  nebula: [['#243b68', '#a0c7ff']],
   neumorphic: [['#c1cdd4', '#8199a8'], ['#d7c6a6', '#9f8965'], ['#30363d', '#667680'], ['#e0e7ea', '#a0b2bb'], ['#dbe6eb', '#9bafba']],
   mapPin: [['#89a9bc', '#4d6e84'], ['#bc9e71', '#795c39'], ['#272f39', '#9daeba'], ['#c6dbe6', '#5a768b'], ['#bed5e2', '#517286']],
 };
@@ -568,10 +568,17 @@ function drawPanel(ctx, size, settings) {
   ctx.save();
   ctx.clip(path);
 
-  const background = ctx.createRadialGradient(50, 43, 6, 50, 50, 61);
-  background.addColorStop(0, shade(panelColor, preset === 'parchment' ? .14 : .07));
-  background.addColorStop(.72, panelColor);
-  background.addColorStop(1, shade(panelColor, preset === 'horror' ? -.42 : -.19));
+  const background = preset === 'nebula'
+    ? ctx.createRadialGradient(40, 25, 5, 50, 62, 70)
+    : ctx.createRadialGradient(50, 43, 6, 50, 50, 61);
+  if (preset === 'nebula') {
+    background.addColorStop(0, shade(panelColor, .18));
+    background.addColorStop(1, shade(panelColor, -.38));
+  } else {
+    background.addColorStop(0, shade(panelColor, preset === 'parchment' ? .14 : .07));
+    background.addColorStop(.72, panelColor);
+    background.addColorStop(1, shade(panelColor, preset === 'horror' ? -.42 : -.19));
+  }
   ctx.fillStyle = preset === 'minimal' || preset === 'mapPin' ? panelColor : background;
   ctx.globalAlpha = alpha;
   ctx.fillRect(0, 0, 100, 100);
@@ -647,22 +654,30 @@ function drawPanel(ctx, size, settings) {
     }
   } else if (preset === 'nebula') {
     const random = seeded(83);
-    const glow = ctx.createRadialGradient(28, 72, 2, 28, 72, 44);
-    glow.addColorStop(0, frameColor);
-    glow.addColorStop(1, frameColor + '00');
+    const glow = ctx.createRadialGradient(24, 20, 1, 24, 20, 55);
+    glow.addColorStop(0, '#a398e766');
+    glow.addColorStop(1, '#0000');
     ctx.fillStyle = glow;
-    ctx.globalAlpha = alpha * .22;
     ctx.fillRect(0, 0, 100, 100);
+
     ctx.fillStyle = frameColor;
-    ctx.globalAlpha = alpha * .52;
-    for (let i = 0; i < 18; i++) {
+    for (let i = 0; i < 65; i++) {
       const x = random() * 100;
       const y = random() * 100;
-      if (Math.hypot(x - 50, y - 50) < 29) continue;
-      ctx.beginPath();
-      ctx.arc(x, y, .22 + random() * .38, 0, 2 * Math.PI);
-      ctx.fill();
+      const radius = .15 + random() * .55;
+      ctx.globalAlpha = alpha * (.25 + random() * .6);
+      panelCircle(ctx, x, y, radius, true);
     }
+
+    ctx.globalAlpha = alpha * .32;
+    ctx.lineWidth = .6;
+    ctx.save();
+    ctx.translate(50, 50);
+    ctx.rotate(-.55);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 43, 17, 0, 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.restore();
   } else if (preset === 'neumorphic') {
     const relief = ctx.createLinearGradient(11, 10, 90, 91);
     relief.addColorStop(0, shade(panelColor, .72));
