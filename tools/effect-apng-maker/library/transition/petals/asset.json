@@ -1,6 +1,6 @@
 {
   "id": "transition.petals",
-  "version": 2,
+  "version": 3,
   "status": "test",
   "added": "2026-11-14",
   "order": 5,
@@ -16,10 +16,10 @@
     "zh": "花瓣剪影"
   },
   "desc": {
-    "ja": "花びらの影が舞いながら画面を覆う。",
-    "en": "Petal silhouettes swirl in until they cover the screen.",
-    "ko": "꽃잎 그림자가 흩날리며 화면을 덮는다.",
-    "zh": "花瓣的剪影飞舞着覆盖画面。"
+    "ja": "一色の花びらが画面の隅からバッと舞い上がり、そのまま画面全体を埋める。現れる側では、反対の隅へ吹き抜けて散っていく。",
+    "en": "Single-colour petals burst up from a corner and fill the whole screen. When revealing, they blow away to the opposite corner.",
+    "ko": "단색 꽃잎이 화면 구석에서 확 날아올라 그대로 화면 전체를 메운다. 나타날 때는 반대쪽 구석으로 흩날려 사라진다.",
+    "zh": "单色花瓣从画面一角骤然飞起，填满整个画面。显现时则吹向对角散去。"
   },
   "tags": [
     "花びら",
@@ -40,7 +40,7 @@
     ]
   },
   "duration": {
-    "default": 1.6,
+    "default": 1.8,
     "min": 0.6,
     "max": 5
   },
@@ -61,6 +61,37 @@
         "#ffffff",
         "#000000",
         "#7a0f2a"
+      ]
+    },
+    {
+      "key": "style",
+      "type": "select",
+      "label": {
+        "ja": "舞い方",
+        "en": "Motion",
+        "ko": "움직임",
+        "zh": "飞舞方式"
+      },
+      "default": "gust",
+      "options": [
+        {
+          "value": "gust",
+          "label": {
+            "ja": "舞い上がり",
+            "en": "Burst",
+            "ko": "날아오름",
+            "zh": "飞扬"
+          }
+        },
+        {
+          "value": "swirl",
+          "label": {
+            "ja": "渦",
+            "en": "Swirl",
+            "ko": "소용돌이",
+            "zh": "漩涡"
+          }
+        }
       ]
     },
     {
@@ -98,67 +129,13 @@
       "key": "from",
       "type": "select",
       "label": {
-        "ja": "始まる側",
+        "ja": "始まる隅",
         "en": "Starts from",
-        "ko": "시작 방향",
-        "zh": "起始方向"
+        "ko": "시작 구석",
+        "zh": "起始角"
       },
-      "default": "left",
+      "default": "bottomleft",
       "options": [
-        {
-          "value": "left",
-          "label": {
-            "ja": "左",
-            "en": "Left",
-            "ko": "왼쪽",
-            "zh": "左"
-          }
-        },
-        {
-          "value": "right",
-          "label": {
-            "ja": "右",
-            "en": "Right",
-            "ko": "오른쪽",
-            "zh": "右"
-          }
-        },
-        {
-          "value": "top",
-          "label": {
-            "ja": "上",
-            "en": "Top",
-            "ko": "위",
-            "zh": "上"
-          }
-        },
-        {
-          "value": "bottom",
-          "label": {
-            "ja": "下",
-            "en": "Bottom",
-            "ko": "아래",
-            "zh": "下"
-          }
-        },
-        {
-          "value": "topleft",
-          "label": {
-            "ja": "左上",
-            "en": "Top left",
-            "ko": "왼쪽 위",
-            "zh": "左上"
-          }
-        },
-        {
-          "value": "topright",
-          "label": {
-            "ja": "右上",
-            "en": "Top right",
-            "ko": "오른쪽 위",
-            "zh": "右上"
-          }
-        },
         {
           "value": "bottomleft",
           "label": {
@@ -178,12 +155,21 @@
           }
         },
         {
-          "value": "center",
+          "value": "topleft",
           "label": {
-            "ja": "中央",
-            "en": "Centre",
-            "ko": "중앙",
-            "zh": "中央"
+            "ja": "左上",
+            "en": "Top left",
+            "ko": "왼쪽 위",
+            "zh": "左上"
+          }
+        },
+        {
+          "value": "topright",
+          "label": {
+            "ja": "右上",
+            "en": "Top right",
+            "ko": "오른쪽 위",
+            "zh": "右上"
           }
         }
       ]
@@ -219,11 +205,12 @@
       960,
       540
     ],
-    "fps": 20,
+    "fps": 24,
     "colors": 128
   },
   "license": {
     "type": "original",
     "credit": "演出APNGメーカー / くま。TRPG WEBツール観測所"
-  }
+  },
+  "heavy": true
 }

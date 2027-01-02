@@ -1,7 +1,7 @@
-import { shapeCover } from '../../kit.js';
+// 花びらの場面転換。描画は petal-cover.js
+import { prepPetalCover, drawPetalCover } from '../../petal-cover.js';
 
 export default {
-  cover(ctx, p, P, st, S) {
-    shapeCover(ctx, p, S, { shape: P.shape, color: P.color, from: P.from, size: P.size, spin: P.spin ? 1 : 0, fall: 0.3, seed: S.seed });
-  }
+  setup(P, S) { return prepPetalCover(S.w, S.h, S.seed, { shape: P.shape, color: P.color, size: P.size, spin: P.spin, style: P.style }); },
+  cover(ctx, p, P, st, S) { drawPetalCover(ctx, st, p, P.from, S.revealing); }
 };
