@@ -19,29 +19,44 @@ function rose(r) {
     V.push([x0 * Math.cos(q), -Math.sin(a) / bend, (1 - Math.cos(a)) / bend * .9 + cup * x0 * x0 * 1.4 + x0 * Math.sin(q) - roll * roll * (.06 + .04 * Math.sin(th * 3 + sd))]); }
   return centre(V);
 }
+// 羽 1 枚：曲がった羽軸の両側に、先へ向かって流れる細い毛の束を並べる。束の間に割れ目、付け根に綿毛
+function feather(r) {
+  const S = [], sd = r() * 9, bend = (r() < .5 ? -1 : 1) * (.25 + .45 * r()), arch = .5 + .7 * r(), fluff = r() < .3 ? 1 : 0, W = fluff ? .20 + .05 * r() : .15 + .05 * r(), asym = .16 * (r() - .5), twist = (r() - .5) * .8, spine = v => { const a = bend * (v - .25); return [Math.sin(a * 1.1) * (v - .1) * .62, .5 - v, arch * (v - .5) ** 2 * .5]; };
+  const vane = v => Math.pow(cl((v - .12) / (fluff ? .16 : .26)), .55) * Math.pow(cl((1.10 - v) / .48), .55), strip = (P, w0, w1) => { const Q = []; for (let i = 0; i < P.length; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, w = mix(w0, w1, i / (P.length - 1)) / 2; Q.push([P[i][0] - dy / l * w, P[i][1] + dx / l * w, P[i][2]], [P[i][0] + dy / l * w, P[i][1] - dx / l * w, P[i][2]]); } S.push(Q); };
+  const q = []; for (let i = 0; i <= 12; i++) q.push(spine(-.06 + 1.04 * i / 12)); strip(q, .017, .004);
+  for (const sg of [-1, 1]) { let gap = 0, next = .30 + .2 * r(), lift = 0; const N = 66;
+    for (let i = 0; i < N; i++) { const v = .10 + .875 * i / (N - 1); if (v > next) { gap = .5 + .9 * r(); next = v + .10 + .22 * r(); } else gap *= .62; lift = gap * .11;
+      const down = Math.max(ss(.36, .14, v), fluff * (.30 - .2 * v)), top = ss(.80, 1, v), L = W * (1 + sg * asym) * vane(v) * (1 - .30 * gap * (.6 + .4 * r())) * (1 + .07 * (r() - .5) + .05 * Math.sin(i * .9 + sd) + down * (r() - .40) * .60), B = [], sweep = mix(1.15, .55, down) + .75 * top;
+      for (let k = 0; k <= 4; k++) { const t = k / 4, [x, y, z] = spine(Math.min(1, v + 0)), o = sg * L * t * (1 - .52 * top * top), up = L * (sweep * t * t * .75 + .25 * t) - lift * t * .35 + down * .035 * Math.sin(t * 5 + i * 1.7) * t; B.push([x + o * (1 - .10 * t), y - up, z + o * o * 3.4 * arch + o * Math.sin(twist * (v - .4))]); }
+      strip(B, .0200, mix(.0135, .0035, down)); } }
+  const V = S.flat(), m = [0, 0, 0]; for (const p of V) for (let k = 0; k < 3; k++) m[k] += p[k] / V.length; return S.map(Q => Q.map(p => p.map((c, k) => c - m[k])));
+}
 // 面を 1 枚ずつ同じ向きの道にして、まとめて塗る（重なっても継ぎ目や穴が出ない）
-function paint(V, rx, ry, D, color) {
-  const c = canvas(D, D), g = c.getContext('2d'), K = D / 1.5, cX = Math.cos(rx), sX = Math.sin(rx), cY = Math.cos(ry), sY = Math.sin(ry), Q = V.map(([x, y, z]) => { const y1 = y * cX - z * sX, z1 = y * sX + z * cX; return [(x * cY + z1 * sY) * K + D / 2, y1 * K + D / 2]; }), n = NT + 1;
-  g.fillStyle = g.strokeStyle = color; g.lineWidth = Math.max(.7, D / 190); g.lineJoin = 'round'; g.beginPath();
-  for (let i = 0; i < NL; i++) for (let j = 0; j < NT; j++) { const q = [Q[i * n + j], Q[i * n + j + 1], Q[(i + 1) * n + j + 1], Q[(i + 1) * n + j]]; let s = 0; for (let k = 0; k < 4; k++) { const a = q[k], b = q[(k + 1) % 4]; s += a[0] * b[1] - b[0] * a[1]; } if (s < 0) q.reverse(); g.moveTo(q[0][0], q[0][1]); for (let k = 1; k < 4; k++) g.lineTo(q[k][0], q[k][1]); g.closePath(); }
+function paint(M, rx, ry, D, color) {
+  const c = canvas(D, D), g = c.getContext('2d'), K = D / 1.5, cX = Math.cos(rx), sX = Math.sin(rx), cY = Math.cos(ry), sY = Math.sin(ry), pr = ([x, y, z]) => { const y1 = y * cX - z * sX, z1 = y * sX + z * cX; return [(x * cY + z1 * sY) * K + D / 2, y1 * K + D / 2]; };
+  const quad = q => { let s = 0; for (let k = 0; k < 4; k++) { const a = q[k], b = q[(k + 1) % 4]; s += a[0] * b[1] - b[0] * a[1]; } if (s < 0) q.reverse(); g.moveTo(q[0][0], q[0][1]); for (let k = 1; k < 4; k++) g.lineTo(q[k][0], q[k][1]); g.closePath(); };
+  g.fillStyle = g.strokeStyle = color; g.lineWidth = M.strips ? Math.max(.35, D / 700) : Math.max(.7, D / 190); g.lineJoin = 'round'; g.beginPath();
+  if (M.strips) for (const S of M.strips) { const Q = S.map(pr); for (let i = 0; i + 3 < Q.length; i += 2) quad([Q[i], Q[i + 1], Q[i + 3], Q[i + 2]]); }
+  else { const Q = M.map(pr), n = NT + 1; for (let i = 0; i < NL; i++) for (let j = 0; j < NT; j++) quad([Q[i * n + j], Q[i * n + j + 1], Q[(i + 1) * n + j + 1], Q[(i + 1) * n + j]]); }
   g.fill(); g.stroke(); return c;
 }
 
 // o: { shape, color, size, spin, style }
 export function prepPetalCover(w, h, seed, o) {
-  const k = h / 540, W = w / k, cell = o.size * 540, full = cell * 2.5, D = Math.min(300, Math.ceil(full * 1.5 * k)), r = rng(seed * 31 + 5), A = [];
-  for (let v = 0; v < VARS; v++) { const M = (o.shape === 'rose' ? rose : sakura)(r), e = r() < .5 ? -1 : 1, row = []; for (let i = 0; i < POSES; i++) { const a = i / POSES * TAU; row.push(paint(M, a, e * .9 * Math.sin(a), D, o.color)); } A.push(row); }
+  const k = h / 540, W = w / k, cell = o.size * 540, fe = o.shape === 'feather', full = cell * (fe ? 3.5 : 2.5), D = Math.min(fe ? 360 : 300, Math.ceil(full * 1.5 * k)), r = rng(seed * 31 + 5), A = [];
+  for (let v = 0; v < VARS; v++) { const M = o.shape === 'feather' ? { strips: feather(r) } : (o.shape === 'rose' ? rose : sakura)(r), e = r() < .5 ? -1 : 1, row = []; for (let i = 0; i < POSES; i++) { const a = i / POSES * TAU; row.push(paint(M, a, e * .9 * Math.sin(a), D, o.color)); } A.push(row); }
   const P = [], nx = Math.ceil(W / cell) + 2, ny = Math.ceil(540 / (cell * .88)) + 2;
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) P.push(one((i - .5 + (j % 2 ? .5 : 0) + (r() - .5) * .5) * cell, (j - .5 + (r() - .5) * .5) * cell * .88));
+  if (fe) for (let i = 0, n = P.length * .75 | 0; i < n; i++) P.push(one((r() * 1.1 - .05) * W, (r() * 1.1 - .05) * 540));
   // 先に舞う花びら：画面の外まで飛んでいく
-  const F = []; for (let i = 0, n = Math.round(9 / o.size); i < n; i++) F.push(one(r() * W, r() * 540));
-  function one(x, y) { return { x, y, v: r() * VARS | 0, rz: r() * TAU, sp: (r() < .5 ? -1 : 1) * (.6 + 1.8 * r()), n: (1 + r() * 1.6), a: r(), b: r(), c: r(), d: r(), z: r(), ph: r() * TAU }; }
+  const F = []; for (let i = 0, n = Math.round(9 / o.size); i < n * (fe ? .7 : 1); i++) F.push(one(r() * W, r() * 540));
+  function one(x, y) { return { x, y, v: r() * VARS | 0, rz: r() * TAU, sp: (r() < .5 ? -1 : 1) * (.6 + 1.8 * r()), n: (1 + r() * 1.6) * (fe ? .6 : 1), a: r(), b: r(), c: r(), d: r(), z: r(), ph: r() * TAU }; }
   return { k, W, A, P, F, o, full };
 }
 const FLIP = { bottomleft: [0, 0], bottomright: [1, 0], topleft: [0, 1], topright: [1, 1] };
 // p：覆い具合 0..1。rev：現れる側。花びらは来た向きのまま、反対の隅へ吹き抜けていく
 export function drawPetalCover(ctx, st, p, from, rev) {
-  const { k, W, A, P, F, o, full } = st, H = 540, f = FLIP[from] || FLIP.bottomleft, fx = f[0] ^ (rev ? 1 : 0), fy = f[1] ^ (rev ? 1 : 0), X = x => fx ? W - x : x, Y = y => fy ? H - y : y;
+  const { k, W, A, P, F, o, full } = st, H = 540, f = (o.style === 'fall' || o.style === 'wing' ? 0 : FLIP[from]) || FLIP.bottomleft, fx = f[0] ^ (rev ? 1 : 0), fy = f[1] ^ (rev ? 1 : 0), X = x => fx ? W - x : x, Y = y => fy ? H - y : y;
   ctx.save(); ctx.scale(k, k); ctx.imageSmoothingQuality = 'high';
   const put = (q, x, y, s, rz, turn) => { if (s <= .01) return; const fr = (turn % 1 + 1) % 1, im = A[q.v][Math.round(fr * POSES) % POSES], z = full * 1.5 * s; ctx.save(); ctx.translate(X(x), Y(y)); ctx.rotate(rz); ctx.drawImage(im, -z / 2, -z / 2, z, z); ctx.restore(); };
   (STYLES[o.style] || STYLES.gust)({ p: p * .88, P, F, W, H, put, spin: o.spin === false ? .12 : 1 });
@@ -62,4 +77,16 @@ const STYLES = {
     for (const q of F) { const t0 = -.05 + .34 * q.a, l = (p - t0) / .95; if (l <= 0 || l >= 1) continue; const Q = { ...q, x: W / 2 + (q.x - W / 2) * 1.35, y: H / 2 + (q.y - H / 2) * 1.5 }, [x, y] = go(Q, l, 2.4, 3.4); put(q, x, y, mix(.14, .28 + .36 * q.z ** 2, l), q.rz - 3.6 * l, q.n * 1.8 * l * spin + q.ph); }
     for (const q of P.map(q => ({ ...q, t: .0 + .30 * (.3 * Math.hypot(q.x / W - .5, q.y / H - .5) * 1.4 + .7 * q.a) })).sort((a, b) => a.t - b.t)) { const l = cl((p - q.t) / (1.0 - q.t - .14 * q.b)); if (l <= 0) continue; const [x, y] = go(q, l, 2.7, 3.1), b = 1 - out(l, 1.8); put(q, x, y, mix(.14 + .16 * q.z, 1, ss(.22, 1, l) ** 1.3), q.rz + 3.2 * b + q.sp * b, q.n * b * spin); }
   },
+  // 舞い落ちる：左右にゆれながら次々と落ちてきて、降り積もるように埋まる
+  fall({ p, P, F, W, H, put, spin }) {
+    const go = (q, l, y0, x1, y1) => { const w = TAU * (.9 + .8 * q.b) * l + q.ph, b = 1 - l, A = (46 + 70 * q.z) * Math.pow(b, .6); return [x1 + A * (Math.sin(w) - Math.sin(q.ph + TAU * (.9 + .8 * q.b)) * l), mix(y0, y1, out(l, 1.5)) + 16 * Math.cos(2 * w) * b, Math.cos(w) * b]; };
+    for (const q of F) { const t0 = -.10 + .62 * q.a, l = (p - t0) / (.55 + .25 * q.c); if (l <= 0 || l >= 1) continue; const [x, y, k] = go(q, l, -110, q.x, H + 190); put(q, x, y, .20 + .34 * q.z ** 2, q.rz * .35 + 1.1 * k, .10 * k * spin + q.n * .55 * l * spin + q.ph); }
+    for (const q of P.map(q => ({ ...q, t: .02 + .36 * (.35 * (1 - q.y / H) + .65 * q.a) })).sort((a, b) => a.t - b.t)) { const l = cl((p - q.t) / (1.0 - q.t - .14 * q.c)); if (l <= 0) continue; const [x, y, k] = go(q, l, -120, q.x, q.y); put(q, x, y, mix(.20 + .16 * q.z, 1, ss(.28, 1, l) ** 1.3), q.rz + 1.0 * k, q.n * .8 * (1 - out(l, 1.6)) * spin); }
+  },
+  // 羽ばたき：下の中央から左右へ、翼を広げるように開いて埋まる
+  wing({ p, P, F, W, H, put, spin }) {
+    const ox = W / 2, oy = H + 70, go = (q, x1, y1, g, l) => { const X = x1 - ox, Y = oy - y1, R = Math.hypot(X, Y), th = Math.atan2(X, Y), a = th * (mix(.12, 1, ss(0, .95, g)) + .16 * Math.sin(l * TAU * 1.15) * (1 - l)), d = R * g; return [ox + Math.sin(a) * d + 150 * (q.d * 2 - 1) * (1 - g), oy - Math.cos(a) * d, a]; };
+    for (const q of F) { const t0 = -.05 + .46 * q.a ** 1.4, l = (p - t0) / (.60 + .25 * q.b); if (l <= 0 || l >= 1) continue; const s = q.x < ox ? -1 : 1, [x, y, a] = go(q, ox + s * (60 + Math.abs(q.x - ox) * 1.5), q.y * 1.1 - 150, .75 * out(l, 2.8) + .25 * l, l); put(q, x, y + 40 * l * l, .18 + .36 * q.z ** 2, a + s * .5 * l + .5 * (q.c - .5) + q.sp * .8 * l, (q.n * .8 * l + .06 * Math.sin(q.ph)) * spin); }
+    for (const q of P.map(q => ({ ...q, t: .02 + .34 * (.35 * Math.hypot((q.x - ox) / W, (oy - q.y) / H) / 1.1 + .65 * q.a) })).sort((a, b) => a.t - b.t)) { const l = cl((p - q.t) / (1.0 - q.t - .14 * q.b)); if (l <= 0) continue; const g = out(l, 3.3), b = 1 - out(l, 2), [x, y, a] = go(q, q.x, q.y, g, l); put(q, x, y, mix(.16 + .2 * q.z, 1, ss(.16, 1, l) ** 1.3), a + .9 * (q.c - .5) + q.sp * .7 * b, q.n * .9 * b * spin); }
+  }
 };
