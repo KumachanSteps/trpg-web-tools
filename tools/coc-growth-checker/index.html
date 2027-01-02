@@ -8,200 +8,229 @@
   <link rel="icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <link rel="shortcut icon" href="../../assets/img/kuma_icon.png?v=20260910" type="image/png" />
   <title>CoC 6版 / 7版 成長チェッカーv2｜TRPG WEBツール観測所</title>
-  <link rel="stylesheet" href="./css/growth_checker_style.css?v=2.72" />
+  <link rel="stylesheet" href="./css/growth_checker_style.css?v=mobile-flow-03" />
+  <link rel="stylesheet" href="../../assets/css/tool-header.css?v=20261230-maker-tooltip" />
+  <link rel="stylesheet" href="../../assets/css/mobile-tool-ui.css?v=1" />
 </head>
 
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="header-top-row">
-        <div class="header-top-tags">
-          <a class="portal-link" href="https://kumachansteps.github.io/trpg-web-tools/" data-i18n="nav.backToTools">
-            ← TRPG Webツール観測所
-            <span class="portal-tooltip">Return to TRPG Web Tools Portal</span>
-          </a>
-          <span class="header-pill header-pill-cyan" data-i18n="tag.logInput">セッションログインプット</span>
-          <span class="header-pill header-pill-violet" data-i18n="tag.coc67">CoC 6版 / 7版</span>
-          <span class="header-pill header-pill-amber" data-i18n="tag.growthCandidates">成長候補抽出</span>
+<body class="growth-page" data-mobile-tool-width="900" data-mobile-tool-help="howtoDrawer">
+  <div class="growth-workspace">
+    <div class="app-shell growth-header-shell">
+      <header class="app-header maker-header workbench-header">
+        <div class="title-block">
+          <span class="maker-title-icon" aria-hidden="true"></span>
+          <h1 id="appTitle" data-i18n="header.title">CoC 成長チェッカー</h1>
         </div>
-
+        <div class="maker-header-description">
+          <p id="headerLead" class="maker-header-lead"><span></span><span></span></p>
+        </div>
         <div class="header-actions">
-          <a id="xShareBtn" class="x-link-button" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer" aria-label="このツールを使ったことをXに投稿" data-i18n-aria-label="aria.xShare">X</a>
-          <div class="language-switcher" role="group" aria-label="表示言語を選択" data-i18n-aria-label="language.select">
-            <button class="language-choice is-active" type="button" data-language="ja" aria-pressed="true">JP</button>
-            <button class="language-choice" type="button" data-language="en" aria-pressed="false">EN</button>
-            <button class="language-choice" type="button" data-language="ko" aria-pressed="false">KR</button>
+          <a id="portalLink" class="workbench-back" href="../../" aria-label="観測所へ戻る" data-i18n-aria-label="nav.backToTools">
+            <span class="maker-portal-icon" aria-hidden="true"></span>
+          </a>
+          <button id="helpBtn" type="button" aria-expanded="false" aria-controls="howtoDrawer" aria-label="使い方" data-i18n-aria-label="button.howto">
+            <svg class="maker-help-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+            <span id="helpLabel" class="maker-control-label" data-i18n="button.howto">使い方</span>
+          </button>
+          <div id="growthHeaderSecondary" class="growth-header-secondary">
+            <button id="rulesBtn" type="button" aria-expanded="false" aria-controls="rulesDrawer"><span class="maker-control-label" data-i18n="rules.title">利用ルール</span></button>
+            <a id="xShareBtn" class="growth-x-share" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer" aria-label="このツールを使ったことをXに投稿" data-i18n-aria-label="aria.xShare"><span aria-hidden="true">𝕏</span></a>
           </div>
-          <button id="howtoHelpBtn" class="howto-help-button" type="button" aria-expanded="false" aria-controls="howtoDrawer" data-i18n="button.howto">使い方</button>
-          <button id="shortcutHelpBtn" class="shortcut-help-button" type="button" aria-expanded="false" aria-controls="shortcutDrawer" data-i18n="button.shortcuts">ショートカット</button>
-          <button id="themeToggleBtn" class="theme-switch" type="button" aria-label="ナイトモードに切替" aria-pressed="false" title="ナイトモードに切替">
-            <span class="theme-switch-track">
-              <span class="theme-switch-side theme-switch-side-sun">☀</span>
-              <span class="theme-switch-side theme-switch-side-moon">☾</span>
-              <span class="theme-switch-thumb"><span class="theme-switch-thumb-icon theme-switch-thumb-sun">☀</span><span class="theme-switch-thumb-icon theme-switch-thumb-moon">☾</span></span>
+          <button id="shortcutBtn" type="button" aria-expanded="false" aria-controls="shortcutDrawer" aria-label="ショートカット" data-i18n-aria-label="button.shortcuts"><span aria-hidden="true">?</span></button>
+          <div id="languageSwitcher" class="language-switcher" role="group" aria-label="表示言語を選択" data-i18n-aria-label="language.select">
+            <button class="language-choice lang-choice-button is-active" type="button" data-language="ja" aria-pressed="true">JP</button>
+            <button class="language-choice lang-choice-button" type="button" data-language="en" aria-pressed="false">EN</button>
+            <button class="language-choice lang-choice-button" type="button" data-language="ko" aria-pressed="false">KR</button>
+          </div>
+          <button id="themeBtn" class="theme-button" type="button" role="switch" aria-checked="false" aria-label="ナイトモードに切替">
+            <span class="maker-theme-knob" aria-hidden="true">
+              <svg class="maker-theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4"/></svg>
+              <svg class="maker-theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20.7 14.2A8.9 8.9 0 0 1 9.8 3.3 8.9 8.9 0 1 0 20.7 14.2Z"/></svg>
             </span>
           </button>
         </div>
-      </div>
+      </header>
+    </div>
 
-      <div class="header-main-row">
-        <div class="header-title-area">
-          <div class="title-row">
-            <div class="tool-icon" aria-hidden="true">
-              <svg class="tool-icon-dice" viewBox="0 0 64 64" role="img">
-                <rect x="13" y="13" width="38" height="38" rx="10" ry="10" fill="currentColor"/>
-                <circle cx="24" cy="24" r="3.4" fill="#020617"/>
-                <circle cx="40" cy="24" r="3.4" fill="#020617"/>
-                <circle cx="32" cy="32" r="3.4" fill="#020617"/>
-                <circle cx="24" cy="40" r="3.4" fill="#020617"/>
-                <circle cx="40" cy="40" r="3.4" fill="#020617"/>
-              </svg>
-              <span class="tool-icon-star">✦</span>
-              <span class="tool-icon-growth-check">✓</span>
-            </div>
-            <h1 class="site-title" data-i18n="app.title">CoC 6版 / 7版 成長チェッカーv2</h1>
-          </div>
-          <p class="site-description" data-i18n="app.description">セッションログHTML / テキストからd100ロールを抽出し、ハウスルールに応じた探索者ごとの成長チェック候補技能を整理します。</p>
+    <section id="howtoDrawer" class="howto-drawer growth-drawer" aria-labelledby="growthHelpTitle" hidden>
+      <div class="howto-drawer-inner">
+        <div class="howto-drawer-title">
+          <h2 id="growthHelpTitle" data-i18n="howto.title">使い方</h2>
+          <button id="howtoDrawerCloseBtn" class="howto-drawer-close" data-close-drawer type="button" aria-label="使い方を閉じる" data-i18n-aria-label="aria.closeHowto">×</button>
         </div>
-        <div class="version-stamp">v2.74 2026.12.05</div>
+        <div class="howto-list">
+          <div class="howto-item" data-i18n="howto.step1">1. セッションログHTML / txtファイルを選択、またはログ本文を貼り付けます。</div>
+          <div class="howto-item" data-i18n="howto.step2">2. 必要に応じて、左パネルの成長チェック出力ルールを選択します。</div>
+          <div class="howto-item" data-i18n="howto.step3">3. 右パネルの成長候補サマリーを確認し、必要に応じて手動で編集・コピーしてください。</div>
+        </div>
+        <div id="helpHeaderActions" class="maker-help-actions"></div>
       </div>
-    </div>
-  </header>
+    </section>
 
-  <div id="howtoDrawer" class="howto-drawer" aria-hidden="true">
-    <div class="howto-drawer-inner">
-      <div class="howto-drawer-title">
-        <span data-i18n="howto.title">使い方</span>
-        <button id="howtoDrawerCloseBtn" class="howto-drawer-close" type="button" aria-label="使い方を閉じる" data-i18n-aria-label="aria.closeHowto">×</button>
+    <section id="rulesDrawer" class="howto-drawer growth-drawer" aria-labelledby="growthRulesTitle" hidden>
+      <div class="howto-drawer-inner">
+        <div class="howto-drawer-title">
+          <h2 id="growthRulesTitle" data-i18n="rules.title">利用ルール</h2>
+          <button id="rulesDrawerCloseBtn" class="howto-drawer-close" type="button" data-close-drawer aria-label="閉じる" data-i18n-aria-label="rules.close">×</button>
+        </div>
+        <p data-i18n="rules.notice">非公式のTRPG支援ツールです。利用するTRPGシステム・シナリオ・外部サービスの利用規約や権利表記をご確認ください。</p>
+        <a href="../../terms.html" data-i18n="rules.link">観測所の利用規約・免責事項</a>
       </div>
-      <div class="howto-list">
-        <div class="howto-item" data-i18n="howto.step1">1. セッションログHTML / txtファイルを選択、またはログ本文を貼り付けます。</div>
-        <div class="howto-item" data-i18n="howto.step2">2. 必要に応じて、左パネルの成長チェック出力ルールを選択します。</div>
-        <div class="howto-item" data-i18n="howto.step3">3. 右パネルの成長候補サマリーを確認し、必要に応じて手動で編集・コピーしてください。</div>
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <div id="shortcutDrawer" class="shortcut-drawer" aria-hidden="true">
-        <div class="shortcut-drawer-inner">
-          <div class="shortcut-drawer-title">
-            <span data-i18n="shortcut.title">ショートカット一覧</span>
-            <button id="shortcutDrawerCloseBtn" class="shortcut-drawer-close" type="button" aria-label="ショートカットを閉じる" data-i18n-aria-label="aria.closeShortcuts">×</button>
-          </div>
-          <div class="shortcut-list">
-            <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>O</kbd></div><div class="shortcut-desc" data-i18n="shortcut.file">ファイル選択</div></div>
-            <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>I</kbd></div><div class="shortcut-desc" data-i18n="shortcut.toggleInput">入力パネルの開閉</div></div>
-            <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>S</kbd></div><div class="shortcut-desc" data-i18n="shortcut.toggleShortcuts">ショートカットパネルの開閉</div></div>
-            <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>T</kbd></div><div class="shortcut-desc" data-i18n="shortcut.theme">ナイトモード切り替え</div></div>
-            <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>V</kbd></div><div class="shortcut-desc" data-i18n="shortcut.screenshot">スクショ表示切り替え</div></div>
-            <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>C</kbd></div><div class="shortcut-desc" data-i18n="shortcut.copy">出力結果のコピー</div></div>
-            <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Backspace</kbd></div><div class="shortcut-desc" data-i18n="shortcut.clear">確認後クリア</div></div>
-            <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>1</kbd></div><div class="shortcut-desc" data-i18n="shortcut.rulebook">「基本ルルブ準拠」に設定</div></div>
-            <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>2</kbd></div><div class="shortcut-desc" data-i18n="shortcut.critFumble">「クリファン+初期値」に設定</div></div>
-            <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>3</kbd></div><div class="shortcut-desc" data-i18n="shortcut.both">「クリファン+成功技能」に設定</div></div>
-            <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>4</kbd></div><div class="shortcut-desc" data-i18n="shortcut.bothPrime">「クリティカル+成功技能」に設定</div></div>
-            <div class="shortcut-item"><div class="shortcut-keys"><kbd>Esc</kbd></div><div class="shortcut-desc" data-i18n="shortcut.esc">ドロワー / スクショ表示を閉じる</div></div>
-          </div>
+    <section id="shortcutDrawer" class="shortcut-drawer growth-drawer" aria-labelledby="growthShortcutsTitle" hidden>
+      <div class="shortcut-drawer-inner">
+        <div class="shortcut-drawer-title">
+          <h2 id="growthShortcutsTitle" data-i18n="shortcut.title">ショートカット一覧</h2>
+          <button id="shortcutDrawerCloseBtn" class="shortcut-drawer-close" type="button" aria-label="ショートカットを閉じる" data-i18n-aria-label="aria.closeShortcuts">×</button>
+        </div>
+        <div class="shortcut-list">
+          <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>O</kbd></div><div class="shortcut-desc" data-i18n="shortcut.file">ファイル選択</div></div>
+          <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>I</kbd></div><div class="shortcut-desc" data-i18n="shortcut.toggleInput">入力パネルの開閉</div></div>
+          <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>S</kbd></div><div class="shortcut-desc" data-i18n="shortcut.toggleShortcuts">ショートカットパネルの開閉</div></div>
+          <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>T</kbd></div><div class="shortcut-desc" data-i18n="shortcut.theme">ナイトモード切り替え</div></div>
+          <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>V</kbd></div><div class="shortcut-desc" data-i18n="shortcut.screenshot">スクショ表示切り替え</div></div>
+          <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>C</kbd></div><div class="shortcut-desc" data-i18n="shortcut.copy">出力結果のコピー</div></div>
+          <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>Backspace</kbd></div><div class="shortcut-desc" data-i18n="shortcut.clear">確認後クリア</div></div>
+          <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>1</kbd></div><div class="shortcut-desc" data-i18n="shortcut.rulebook">「基本ルルブ準拠」に設定</div></div>
+          <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>2</kbd></div><div class="shortcut-desc" data-i18n="shortcut.critFumble">「クリファン+初期値」に設定</div></div>
+          <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>3</kbd></div><div class="shortcut-desc" data-i18n="shortcut.both">「クリファン+成功技能」に設定</div></div>
+          <div class="shortcut-item"><div class="shortcut-keys"><kbd>Ctrl/Cmd</kbd><span>+</span><kbd>4</kbd></div><div class="shortcut-desc" data-i18n="shortcut.bothPrime">「クリティカル+成功技能」に設定</div></div>
+          <div class="shortcut-item"><div class="shortcut-keys"><kbd>Esc</kbd></div><div class="shortcut-desc" data-i18n="shortcut.esc">ドロワー / スクショ表示を閉じる</div></div>
         </div>
       </div>
+    </section>
 
-  <div id="screenshotActionBar" class="screenshot-action-bar">
-    <button id="screenshotExitBtn" class="screenshot-exit-button" type="button" data-i18n="button.exitScreenshot">通常表示に戻す</button>
-  </div>
+    <div id="screenshotActionBar" class="screenshot-action-bar">
+      <button id="screenshotExitBtn" class="screenshot-exit-button" type="button" data-i18n="button.exitScreenshot">通常表示に戻す</button>
+    </div>
 
-  <main id="appLayout" class="app-layout">
-    <section id="inputPanel" class="app-panel input-panel">
-      <div class="input-panel-top">
-        <h2 data-i18n="input.title">入力</h2>
-        <button id="inputToggleBtn" class="input-toggle-button" type="button" aria-label="入力パネルを畳む">⇤</button>
-      </div>
+    <main id="appLayout" class="app-layout">
+      <section id="inputPanel" class="app-panel input-panel">
+        <div class="input-panel-top">
+          <h2 id="inputPanelTitle" tabindex="-1" data-i18n="input.title">入力</h2>
+          <button id="inputToggleBtn" class="input-toggle-button" type="button" aria-label="入力パネルを畳む">⇤</button>
+        </div>
 
-      <div class="input-content">
-        <label>
-          <span data-i18n="input.fileLabel">セッションログHTML / テキストファイル</span>
-          <input id="fileInput" type="file" accept=".html,.htm,.txt" />
-        </label>
-
-        <label>
-          <span data-i18n="input.pasteLabel">またはログ本文を貼り付け</span>
-          <textarea id="rawInput" placeholder="HTMLまたはテキストログを貼り付け" data-i18n-placeholder="input.placeholder"></textarea>
-        </label>
-
-        <section class="rule-panel" aria-labelledby="rulePanelTitle">
-          <h3 id="rulePanelTitle" data-i18n="input.ruleTitle">成長チェック出力ルール</h3>
-          <div class="rule-options" role="radiogroup" aria-labelledby="rulePanelTitle">
-            <label class="rule-option"><input type="radio" name="ruleMode" value="rulebook" checked /><span class="rule-dot"></span><span data-i18n="rule.rulebook">基本ルルブ準拠（全成功技能を1回づつ表示）</span></label>
-            <label class="rule-option"><input type="radio" name="ruleMode" value="critFumble" /><span class="rule-dot"></span><span data-i18n="rule.critFumble">クリティカル / ファンブル / 初期値（該当ロールを全て表示）</span></label>
-            <label class="rule-option"><input type="radio" name="ruleMode" value="both" /><span class="rule-dot"></span><span data-i18n="rule.both">合算① クリファン全件 + 成功技能1回づつ</span></label>
-            <label class="rule-option"><input type="radio" name="ruleMode" value="bothPrime" /><span class="rule-dot"></span><span data-i18n="rule.bothPrime">合算② クリティカル全件 + 成功技能1回づつ</span></label>
-          </div>
-
-          <label class="extra-rule-option">
-            <input id="includeParamRolls" type="checkbox" />
-            <span class="extra-checkbox" aria-hidden="true"></span>
-            <span data-i18n="input.includeParamRolls">アイデア、知識、能力値ロールを加える</span>
+        <div class="input-content">
+          <label>
+            <span data-i18n="input.fileLabel">セッションログHTML / テキストファイル</span>
+            <input id="fileInput" type="file" accept=".html,.htm,.txt" />
           </label>
-        </section>
 
-        <label class="auto-hide-field">
-          <span data-i18n="input.autoHideMaxRolls">自動非表示にする総ロール数</span>
-          <input id="autoHideMaxRolls" type="number" min="0" max="999" value="15" />
-        </label>
+          <label>
+            <span data-i18n="input.pasteLabel">またはログ本文を貼り付け</span>
+            <textarea id="rawInput" placeholder="HTMLまたはテキストログを貼り付け" data-i18n-placeholder="input.placeholder"></textarea>
+          </label>
 
-        <div class="input-actions">
-          <button id="analyzeBtn" data-i18n="button.analyze">成長候補を抽出</button>
-          <button id="clearBtn" class="secondary" data-i18n="button.clear">クリア</button>
-        </div>
+          <section class="rule-panel" aria-labelledby="rulePanelTitle">
+            <h3 id="rulePanelTitle"><span data-i18n="input.ruleTitle">成長チェック出力ルール</span></h3>
+            <div class="rule-options" role="radiogroup" aria-labelledby="rulePanelTitle">
+              <label class="rule-option"><input type="radio" name="ruleMode" value="rulebook" checked /><span class="rule-dot"></span><span data-i18n="rule.rulebook">基本ルルブ準拠（全成功技能を1回づつ表示）</span><span class="mobile-rule-text"><strong data-i18n="mobile.rule.rulebook">基本ルルブ準拠</strong><small data-i18n="mobile.ruleDetail.rulebook">成功した技能を各1回</small></span></label>
+              <label class="rule-option"><input type="radio" name="ruleMode" value="critFumble" /><span class="rule-dot"></span><span data-i18n="rule.critFumble">クリティカル / ファンブル / 初期値（該当ロールを全て表示）</span><span class="mobile-rule-text"><strong data-i18n="mobile.rule.critFumble">クリファン＋初期値</strong><small data-i18n="mobile.ruleDetail.critFumble">該当するロールを全件</small></span></label>
+              <label class="rule-option"><input type="radio" name="ruleMode" value="both" /><span class="rule-dot"></span><span data-i18n="rule.both">合算① クリファン全件 + 成功技能1回づつ</span><span class="mobile-rule-text"><strong data-i18n="mobile.rule.both">クリファン＋成功技能</strong><small data-i18n="mobile.ruleDetail.both">クリファン全件と成功技能を各1回</small></span></label>
+              <label class="rule-option"><input type="radio" name="ruleMode" value="bothPrime" /><span class="rule-dot"></span><span data-i18n="rule.bothPrime">合算② クリティカル全件 + 成功技能1回づつ</span><span class="mobile-rule-text"><strong data-i18n="mobile.rule.bothPrime">クリティカル＋成功技能</strong><small data-i18n="mobile.ruleDetail.bothPrime">クリティカル全件と成功技能を各1回</small></span></label>
+            </div>
 
-        <p class="note input-help" data-i18n="input.note">対応例：CCB&lt;=80 【目星】、CC&lt;=60 【図書館】、CBRB(80,60)、1d100&lt;=55 など。
+            <label class="extra-rule-option">
+              <input id="includeParamRolls" type="checkbox" />
+              <span class="extra-checkbox" aria-hidden="true"></span>
+              <span data-i18n="input.includeParamRolls">アイデア、知識、能力値ロールを加える</span>
+            </label>
+          </section>
+
+          <label class="auto-hide-field">
+            <span data-i18n="input.autoHideMaxRolls">自動非表示にする総ロール数</span>
+            <input id="autoHideMaxRolls" type="number" min="0" max="999" value="15" />
+          </label>
+
+          <div class="input-actions">
+            <button id="analyzeBtn" data-i18n="button.analyze">成長候補を抽出</button>
+            <button id="clearBtn" class="secondary" type="button">
+              <span class="desktop-clear-label" data-i18n="button.clear">クリア</span>
+              <span class="mobile-clear-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 14h10l1-14M10 10v6m4-6v6"/></svg><span data-i18n="mobile.clear">入力をクリア</span></span>
+            </button>
+          </div>
+
+          <details id="inputHelpDetails" class="growth-flow-details" open>
+            <summary data-i18n="mobile.logExamples">対応するログ形式・例</summary>
+            <p class="note input-help" data-i18n="input.note">対応例：CCB&lt;=80 【目星】、CC&lt;=60 【図書館】、CBRB(80,60)、1d100&lt;=55 など。
 キャラクター名は「名前：CC」や「[main] 名前：CCB」形式から自動検出します。
 また、雑談やおはらいなどのタブでのロールは検出範囲から除外しております。
 
 デフォルト設定では知識、アイデア、能力値ロールは検出しません。
 幸運は1クリティカルの場合のみ、POW成長判定として検出します。</p>
-      </div>
-    </section>
-
-    <section class="app-panel output-panel">
-      <div class="output-toolbar">
-        <div class="character-control-bar">
-          <button id="characterControlToggleBtn" class="character-control-toggle" type="button" data-i18n="button.showCharacterControls">表示キャラ設定を開く▼</button>
+          </details>
         </div>
-        <div class="output-actions">
-          <button id="summaryShotBtn" class="summary-shot-button" type="button" data-i18n="button.screenshot">📷 スクショ表示</button>
-          <a id="diceAnalystLink" class="dice-analyst-link-button" href="https://kumachansteps.github.io/trpg-web-tools/tools/dice-stat-analyst/" data-i18n="button.diceAnalyst">ダイス解析ツール →</a>
-        </div>
-      </div>
-      <div id="characterControls" class="character-controls"></div>
+      </section>
 
-      <div class="growth-output-wrap">
-        <div class="growth-output-head">
-          <h2 class="growth-output-title" data-i18n="output.title">成長候補サマリー</h2>
-          <div class="growth-output-actions">
-            <button id="copySummaryBtn" class="growth-copy-button" type="button" data-i18n="button.copy">コピー</button>
-            <button id="deleteSummaryBtn" class="growth-delete-button" type="button" data-i18n="button.delete">削除</button>
+      <section id="outputPanel" class="app-panel output-panel">
+        <div class="output-toolbar">
+          <div class="character-control-bar">
+            <button id="characterControlToggleBtn" class="character-control-toggle" type="button" aria-controls="characterControls" aria-expanded="false" data-i18n="button.showCharacterControls">表示キャラ設定を開く▼</button>
+          </div>
+          <div class="output-actions">
+            <button id="summaryShotBtn" class="summary-shot-button" type="button"><span class="growth-desktop-label" data-i18n="button.screenshot">📷 スクショ表示</span><span class="growth-mobile-label" data-i18n="mobile.toolbar.screenshot">スクショ表示</span></button>
+            <a id="diceAnalystLink" class="dice-analyst-link-button" href="https://kumachansteps.github.io/trpg-web-tools/tools/dice-stat-analyst/"><span class="growth-desktop-label" data-i18n="button.diceAnalyst">ダイス解析ツール →</span><span class="growth-mobile-label" data-i18n="mobile.toolbar.diceAnalyst">ダイス解析 →</span></a>
           </div>
         </div>
-        <textarea id="growthSummaryOutput" class="growth-output-box" spellcheck="false"></textarea>
-        <section id="summaryGuidePanel" class="summary-guide-panel">
-          <p id="summaryGuideText">現在は「基本ルルブ準拠」の設定でログを解析、成長判定が可能な技能をリストします。
+        <div id="characterControls" class="character-controls"></div>
+
+        <div class="growth-output-wrap">
+          <div class="growth-output-head">
+            <h2 id="outputPanelTitle" class="growth-output-title" tabindex="-1" data-i18n="output.title">成長候補サマリー</h2>
+            <div class="growth-output-actions">
+              <button id="copySummaryBtn" class="growth-copy-button" type="button" data-i18n="button.copy">コピー</button>
+              <button id="deleteSummaryBtn" class="growth-delete-button" type="button"><span class="growth-desktop-label" data-i18n="button.delete">削除</span><span class="growth-mobile-label" data-i18n="mobile.toolbar.delete">クリア</span></button>
+            </div>
+          </div>
+          <p id="growthFlowCopyStatus" role="status" class="growth-flow-copy-status"></p>
+          <textarea id="growthSummaryOutput" class="growth-output-box" spellcheck="false"></textarea>
+          <details id="summaryHelpDetails" class="growth-flow-details" open>
+            <summary data-i18n="mobile.ruleExplanation">抽出ルールの説明</summary>
+            <section id="summaryGuidePanel" class="summary-guide-panel">
+            <p id="summaryGuideText">現在は「基本ルルブ準拠」の設定でログを解析、成長判定が可能な技能をリストします。
 
 他の出力ルールをご使用の場合は左のパネルからご希望の出力ルールをお選びください。</p>
-        </section>
-      </div>
-    </section>
-  </main>
+            </section>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
 
-  <section class="tool-footer-note">
+  <div class="growth-flow-dock">
+    <nav id="growthFlowBar" class="growth-flow-bar" aria-label="入力と結果" data-i18n-aria-label="mobile.navigation">
+      <button id="growthFlowInput" type="button" aria-pressed="true" aria-controls="inputPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5v14h14v-3M10 14l1-4 7-7 3 3-7 7-4 1z"/></svg>
+        <span data-i18n="input.title">入力</span>
+      </button>
+      <button id="growthFlowResult" type="button" aria-pressed="false" aria-controls="outputPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 5h12M8 12h12M8 19h9M3 5h.01M3 12h.01M3 19h.01"/></svg>
+        <span data-i18n="mobile.result">結果</span>
+      </button>
+      <button id="growthFlowAction" type="button" class="growth-flow-action">
+        <svg class="growth-flow-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>
+        <span class="growth-flow-analyze-label" data-i18n="button.analyze">成長候補を抽出</span>
+        <span class="growth-flow-copy-label" data-i18n="mobile.copyResult">結果をコピー</span>
+        <svg class="growth-flow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <footer class="tool-footer-note" data-mobile-tool-footer>
     <h2 data-i18n="footer.title">利用上の注意</h2>
     <p data-i18n-html="footer.body1">本ツールは、開発者 <a class="footer-x-link" href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> による個人制作の非公式TRPG支援ツールです。各TRPGシステム、シナリオ、外部サービスの利用規約・権利表記については、利用者自身でご確認ください。</p>
     <p data-i18n-html="footer.body2">不具合報告や要望は、Xの <a class="footer-x-link" href="https://x.com/KumachanSteps" target="_blank" rel="noopener noreferrer">@KumachanSteps</a> 宛のDMにてお送りください。ただし、すべての報告や要望に返信・対応できるとは限りません。</p>
-  </section>
+    <p class="growth-footer-version" data-footer-stamp>v2.74 · <time datetime="2026-12-05">2026.12.05</time></p>
+  </footer>
 
-  <script src="./js/i18n.js?v=2.72"></script>
+  <script src="../../assets/js/tool-header.js?v=20261230-maker-tooltip"></script>
+  <script src="./js/i18n.js?v=mobile-flow-02"></script>
   <script src="./js/language.js?v=2.72"></script>
   <script src="../../shared/session-log/growth-parser.js?v=20261205-01"></script>
-  <script src="./js/parser.js?v=2.72.1"></script>
-  <script src="./js/shortcut.js"></script>
+  <script src="./js/parser.js?v=mobile-flow-02"></script>
+  <script src="./js/shortcut.js?v=common-header-01"></script>
+  <script src="../../assets/js/mobile-tool-ui.js?v=1"></script>
 </body>
 </html>

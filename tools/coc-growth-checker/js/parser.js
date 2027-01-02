@@ -111,10 +111,11 @@ function updateDynamicTexts(){
     inputToggle.setAttribute("aria-label", t(collapsed ? "button.openInputPanel" : "button.collapseInputPanel"));
   }
 
-  const themeToggle = $("themeToggleBtn");
+  const themeToggle = $("themeBtn");
   if (themeToggle) {
     const isDark = document.body.classList.contains("dark");
     const label = t(isDark ? "theme.switchToLight" : "theme.switchToDark");
+    themeToggle.setAttribute("aria-checked", String(isDark));
     themeToggle.setAttribute("aria-label", label);
     themeToggle.setAttribute("title", label);
   }
@@ -133,6 +134,7 @@ function applyAutoVisibility(){
 }
 
 function analyze(){
+  clearTimeout(state.debounceTimer);
   const rawInput = $("rawInput");
   const originalRaw = rawInput?.value || "";
   const raw = normalizeEscapedNewlines(originalRaw);
@@ -155,7 +157,12 @@ function renderCharacterControls(){
   if (!controls || !button) return;
   const counts = countByCharacter(state.allRolls);
   controls.classList.toggle("visible", state.showCharacterControls);
-  button.textContent = state.showCharacterControls ? t("button.hideCharacterControls") : t("button.showCharacterControls");
+  const compact = Boolean(document.body.dataset.growthPanel);
+  const labels = compact
+    ? ["mobile.toolbar.showCharacters", "mobile.toolbar.hideCharacters"]
+    : ["button.showCharacterControls", "button.hideCharacterControls"];
+  button.textContent = t(labels[state.showCharacterControls ? 1 : 0]);
+  button.setAttribute("aria-expanded", String(state.showCharacterControls));
   controls.innerHTML = Object.entries(counts).map(([character, count]) => {
     const checked = state.visibleCharacters.has(character) ? "checked" : "";
     return `<label class="character-toggle"><input type="checkbox" data-character="${escapeHtml(character)}" ${checked}>${escapeHtml(character)} <span class="note">${count}</span></label>`;
@@ -211,6 +218,7 @@ function renderSummaryText(){
 }
 
 function clearAll(){
+  clearTimeout(state.debounceTimer);
   if ($("rawInput")) $("rawInput").value = "";
   if ($("fileInput")) $("fileInput").value = "";
   state.allRolls = [];
@@ -226,19 +234,35 @@ function scheduleAnalyze(delay = 350){
   state.debounceTimer = setTimeout(() => analyze(), delay);
 }
 
-function copySummary(){
+async function copySummary(){
   const output = $("growthSummaryOutput");
-  if (!output) return;
   output.select();
-  navigator.clipboard?.writeText(output.value).catch(() => document.execCommand("copy"));
+  try {
+    if (navigator.clipboard) {
+      await navigator.clipboard.writeText(output.value);
+      return true;
+    }
+  } catch {
+    // The selected text can still be copied through the browser's fallback.
+  }
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  }
 }
 
 function deleteSummary(){
   const output = $("growthSummaryOutput");
   if (output) output.value = "";
+  $("growthFlowCopyStatus").textContent = "";
 }
 
 function toggleInputPanel(){
+  if (document.body.dataset.growthPanel) {
+    $("growthFlowInput").click();
+    return;
+  }
   const layout = $("appLayout");
   const button = $("inputToggleBtn");
   layout?.classList.toggle("input-collapsed");
@@ -249,11 +273,8 @@ function toggleInputPanel(){
 function toggleTheme(){
   const isDark = document.body.classList.toggle("dark");
   localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
-  const button = $("themeToggleBtn");
-  if (button) {
-    button.setAttribute("aria-pressed", isDark ? "true" : "false");
-    button.setAttribute("title", isDark ? t("theme.switchToLight") : t("theme.switchToDark"));
-  }
+  document.body.classList.toggle("is-dark", isDark);
+  updateDynamicTexts();
 }
 
 function buildShareUrl(){
@@ -387,11 +408,68 @@ function setupFileInput(){
     state.sessionName = file.name;
     const reader = new FileReader();
     reader.onload = () => {
+      if (fileInput.files?.[0] !== file) return;
       if ($("rawInput")) $("rawInput").value = normalizeEscapedNewlines(reader.result || "");
       analyze();
     };
     reader.readAsText(file, "UTF-8");
   });
+}
+
+function setupMobileFlow(){
+  const mobile = matchMedia(`(max-width: ${document.body.dataset.mobileToolWidth}px)`);
+  const input = $("growthFlowInput");
+  const result = $("growthFlowResult");
+  const action = $("growthFlowAction");
+  const clear = $("clearBtn");
+  const desktopActions = clear.parentElement;
+  const inputHeader = document.querySelector(".input-panel-top");
+  const copyStatus = $("growthFlowCopyStatus");
+  const outputHeading = document.querySelector(".growth-output-head");
+  const outputBody = outputHeading.parentElement;
+
+  function showPanel(panel, moveFocus = true){
+    const showingResult = panel === "result";
+    document.body.dataset.growthPanel = panel;
+    input.setAttribute("aria-pressed", String(!showingResult));
+    result.setAttribute("aria-pressed", String(showingResult));
+    copyStatus.textContent = "";
+    if (!moveFocus) return;
+    $(showingResult ? "outputPanelTitle" : "inputPanelTitle").focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function syncLayout(){
+    $("inputHelpDetails").open = !mobile.matches;
+    $("summaryHelpDetails").open = !mobile.matches;
+    if (mobile.matches) {
+      inputHeader.append(clear);
+      $("outputPanel").prepend(outputHeading);
+      showPanel("input", false);
+    } else {
+      desktopActions.append(clear);
+      outputBody.prepend(outputHeading);
+      delete document.body.dataset.growthPanel;
+    }
+    renderCharacterControls();
+  }
+
+  input.addEventListener("click", () => showPanel("input"));
+  result.addEventListener("click", () => showPanel("result"));
+  action.addEventListener("click", async () => {
+    if (document.body.dataset.growthPanel === "input") {
+      analyze();
+      showPanel("result");
+      return;
+    }
+
+    const copied = await copySummary();
+    if (document.body.dataset.growthPanel === "result") {
+      copyStatus.textContent = t(copied ? "mobile.copied" : "mobile.copyFailed");
+    }
+  });
+  mobile.addEventListener("change", syncLayout);
+  syncLayout();
 }
 
 function setupEvents(){
@@ -407,7 +485,7 @@ function setupEvents(){
   $("characterControlToggleBtn")?.addEventListener("click", () => { state.showCharacterControls = !state.showCharacterControls; renderCharacterControls(); });
   $("summaryShotBtn")?.addEventListener("click", () => document.body.classList.add("screenshot-mode"));
   $("screenshotExitBtn")?.addEventListener("click", () => document.body.classList.remove("screenshot-mode"));
-  $("themeToggleBtn")?.addEventListener("click", toggleTheme);
+  $("themeBtn")?.addEventListener("click", toggleTheme);
   document.querySelectorAll("[data-language]").forEach(button => {
     button.addEventListener("click", () => setLanguage(button.dataset.language));
   });
@@ -421,6 +499,7 @@ function init(){
   document.body.classList.remove("dark");
   localStorage.setItem(THEME_STORAGE_KEY, "light");
   setupEvents();
+  setupMobileFlow();
   applyTranslations();
   const imported = importSessionLogFromStorageIfRequested();
   if (!imported) renderAll();

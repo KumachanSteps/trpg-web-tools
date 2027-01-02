@@ -1,51 +1,27 @@
-function openHowtoDrawer(){
-  const drawer = document.getElementById("howtoDrawer");
-  const button = document.getElementById("howtoHelpBtn");
-  if (!drawer) return;
-  closeShortcutDrawer?.();
-  closeHowtoDrawer?.();
-  drawer.classList.add("open");
-  drawer.setAttribute("aria-hidden", "false");
-  button?.setAttribute("aria-expanded", "true");
+const growthDrawerControls = [
+  ["howtoDrawer", "helpBtn", "howtoDrawerCloseBtn"],
+  ["rulesDrawer", "rulesBtn", "rulesDrawerCloseBtn"],
+  ["shortcutDrawer", "shortcutBtn", "shortcutDrawerCloseBtn"],
+];
+
+function closeGrowthDrawers(){
+  const open = growthDrawerControls.find(([panelId]) => document.getElementById(panelId).classList.contains("open"));
+  for (const [panelId, buttonId] of growthDrawerControls) {
+    const panel = document.getElementById(panelId);
+    panel.classList.remove("open");
+    panel.hidden = true;
+    document.getElementById(buttonId).setAttribute("aria-expanded", "false");
+  }
+  return open;
 }
 
-function closeHowtoDrawer(){
-  const drawer = document.getElementById("howtoDrawer");
-  const button = document.getElementById("howtoHelpBtn");
-  if (!drawer) return;
-  drawer.classList.remove("open");
-  drawer.setAttribute("aria-hidden", "true");
-  button?.setAttribute("aria-expanded", "false");
-}
-
-function toggleHowtoDrawer(){
-  const drawer = document.getElementById("howtoDrawer");
-  if (!drawer) return;
-  drawer.classList.contains("open") ? closeHowtoDrawer() : openHowtoDrawer();
-}
-
-function openShortcutDrawer(){
-  const drawer = document.getElementById("shortcutDrawer");
-  const button = document.getElementById("shortcutHelpBtn");
-  if (!drawer) return;
-  drawer.classList.add("open");
-  drawer.setAttribute("aria-hidden", "false");
-  button?.setAttribute("aria-expanded", "true");
-}
-
-function closeShortcutDrawer(){
-  const drawer = document.getElementById("shortcutDrawer");
-  const button = document.getElementById("shortcutHelpBtn");
-  if (!drawer) return;
-  drawer.classList.remove("open");
-  drawer.setAttribute("aria-hidden", "true");
-  button?.setAttribute("aria-expanded", "false");
-}
-
-function toggleShortcutDrawer(){
-  const drawer = document.getElementById("shortcutDrawer");
-  if (!drawer) return;
-  drawer.classList.contains("open") ? closeShortcutDrawer() : openShortcutDrawer();
+function toggleGrowthDrawer(panelId, buttonId){
+  const update = closeGrowthDrawers();
+  if (update?.[0] === panelId) return;
+  const panel = document.getElementById(panelId);
+  panel.hidden = false;
+  panel.classList.add("open");
+  document.getElementById(buttonId).setAttribute("aria-expanded", "true");
 }
 
 function enterScreenshotMode(){ document.body.classList.add("screenshot-mode"); }
@@ -72,14 +48,10 @@ function handleGlobalKeydown(event){
   const isCommandShift = isCommand && event.shiftKey;
 
   if (event.key === "Escape") {
-    if (document.getElementById("howtoDrawer")?.classList.contains("open")) {
+    if (growthDrawerControls.some(([id]) => document.getElementById(id).classList.contains("open"))) {
       event.preventDefault();
-      closeHowtoDrawer();
-      return;
-    }
-    if (document.getElementById("shortcutDrawer")?.classList.contains("open")) {
-      event.preventDefault();
-      closeShortcutDrawer();
+      const [, buttonId] = closeGrowthDrawers();
+      document.getElementById(buttonId).focus({ preventScroll:true });
       return;
     }
     if (document.body.classList.contains("screenshot-mode")) {
@@ -103,7 +75,7 @@ function handleGlobalKeydown(event){
 
   if (isCommandShift && key === "s") {
     event.preventDefault();
-    toggleShortcutDrawer();
+    if (!document.body.hasAttribute("data-mobile-tool-layout")) toggleGrowthDrawer("shortcutDrawer", "shortcutBtn");
     return;
   }
 
@@ -145,10 +117,20 @@ function handleGlobalKeydown(event){
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("howtoHelpBtn")?.addEventListener("click", toggleHowtoDrawer);
-  document.getElementById("howtoDrawerCloseBtn")?.addEventListener("click", closeHowtoDrawer);
-  document.getElementById("shortcutHelpBtn")?.addEventListener("click", toggleShortcutDrawer);
-  document.getElementById("shortcutDrawerCloseBtn")?.addEventListener("click", closeShortcutDrawer);
+  for (const [panelId, buttonId, closeId] of growthDrawerControls) {
+    const button = document.getElementById(buttonId);
+    button.addEventListener("click", () => toggleGrowthDrawer(panelId, buttonId));
+    document.getElementById(closeId).addEventListener("click", () => {
+      closeGrowthDrawers();
+      button.focus({ preventScroll:true });
+    });
+  }
+  matchMedia("(max-width: 900px)").addEventListener("change", closeGrowthDrawers);
+  const header = window.WorkbenchHeader.init(document.querySelector(".workbench-header"),
+    document.getElementById("helpHeaderActions"), document.getElementById("growthHeaderSecondary"));
+  const syncHeaderLead = () => header.setLead([t("header.lead1"), t("header.lead2")]);
+  document.addEventListener("languagechange", syncHeaderLead);
+  syncHeaderLead();
 });
 
 document.addEventListener("keydown", handleGlobalKeydown);
