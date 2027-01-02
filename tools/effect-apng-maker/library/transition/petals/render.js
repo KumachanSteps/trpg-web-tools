@@ -2,6 +2,6 @@
 import { prepPetalCover, drawPetalCover } from '../../petal-cover.js';
 
 export default {
-  setup(P, S) { return prepPetalCover(S.w, S.h, S.seed, { shape: P.shape, color: P.color, size: P.size, spin: P.spin, flat: P.tone === 'flat' }); },
+  setup(P, S) { return prepPetalCover(S.w, S.h, S.seed, { shape: P.shape, color: P.color, size: P.size, spin: P.spin, style: P.style, line: P.line }); },
   cover(ctx, p, P, st, S) { drawPetalCover(ctx, st, p, P.from, S.revealing); }
 };
