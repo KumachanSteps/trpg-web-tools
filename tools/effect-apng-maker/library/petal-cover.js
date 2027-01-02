@@ -19,32 +19,40 @@ function rose(r) {
     V.push([x0 * Math.cos(q), -Math.sin(a) / bend, (1 - Math.cos(a)) / bend * .9 + cup * x0 * x0 * 1.4 + x0 * Math.sin(q) - roll * roll * (.06 + .04 * Math.sin(th * 3 + sd))]); }
   return centre(V);
 }
-// 羽 1 枚：曲がった羽軸の両側に、先へ向かって流れる細い毛の束を並べる。束の間に割れ目、付け根に綿毛
-function feather(r) {
-  const S = [], sd = r() * 9, bend = (r() < .5 ? -1 : 1) * (.25 + .45 * r()), arch = .5 + .7 * r(), fluff = r() < .3 ? 1 : 0, W = fluff ? .20 + .05 * r() : .15 + .05 * r(), asym = .16 * (r() - .5), twist = (r() - .5) * .8, spine = v => { const a = bend * (v - .25); return [Math.sin(a * 1.1) * (v - .1) * .62, .5 - v, arch * (v - .5) ** 2 * .5]; };
-  const vane = v => Math.pow(cl((v - .12) / (fluff ? .16 : .26)), .55) * Math.pow(cl((1.10 - v) / .48), .55), strip = (P, w0, w1) => { const Q = []; for (let i = 0; i < P.length; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, w = mix(w0, w1, i / (P.length - 1)) / 2; Q.push([P[i][0] - dy / l * w, P[i][1] + dx / l * w, P[i][2]], [P[i][0] + dy / l * w, P[i][1] - dx / l * w, P[i][2]]); } S.push(Q); };
-  const q = []; for (let i = 0; i <= 12; i++) q.push(spine(-.06 + 1.04 * i / 12)); strip(q, .017, .004);
-  for (const sg of [-1, 1]) { let gap = 0, next = .30 + .2 * r(), lift = 0; const N = 66;
-    for (let i = 0; i < N; i++) { const v = .10 + .875 * i / (N - 1); if (v > next) { gap = .5 + .9 * r(); next = v + .10 + .22 * r(); } else gap *= .62; lift = gap * .11;
-      const down = Math.max(ss(.36, .14, v), fluff * (.30 - .2 * v)), top = ss(.80, 1, v), L = W * (1 + sg * asym) * vane(v) * (1 - .30 * gap * (.6 + .4 * r())) * (1 + .07 * (r() - .5) + .05 * Math.sin(i * .9 + sd) + down * (r() - .40) * .60), B = [], sweep = mix(1.15, .55, down) + .75 * top;
-      for (let k = 0; k <= 4; k++) { const t = k / 4, [x, y, z] = spine(Math.min(1, v + 0)), o = sg * L * t * (1 - .52 * top * top), up = L * (sweep * t * t * .75 + .25 * t) - lift * t * .35 + down * .035 * Math.sin(t * 5 + i * 1.7) * t; B.push([x + o * (1 - .10 * t), y - up, z + o * o * 3.4 * arch + o * Math.sin(twist * (v - .4))]); }
-      strip(B, .0200, mix(.0135, .0035, down)); } }
+// 羽 1 枚：弓なりの羽軸と、先の丸いなめらかな羽弁。毛の流れに沿った細い切れこみと、付け根の綿毛。[整った羽・櫛のように割れた羽・細く反った羽] の 3 種
+function feather(r, kind) {
+  const S = [], comb = kind === 1, slim = kind === 2, dir = r() < .5 ? -1 : 1, turn = dir * (slim ? 1.15 + .5 * r() : .55 + .85 * r()), W = slim ? .095 + .02 * r() : .140 + .035 * r(), asym = dir * (.10 + .14 * r()), arch = .35 + .45 * r(), twist = (r() - .5) * .7, M = 40, A = [];
+  // 羽軸：先へ行くほど曲がりが変わる弧を、少しずつ足して作る
+  for (let i = 0, x = 0, y = 0, k = .7 + .8 * r(); i <= M; i++) { const v = i / M, a = turn * (Math.pow(v, k) - .5); A.push([x, y, a]); x += Math.sin(a) / M; y -= Math.cos(a) / M; }
+  const at = v => { const f = cl(v) * M, i = Math.min(M - 1, f | 0), t = f - i, a = A[i], b = A[i + 1], e = Math.min(0, v), g = mix(a[2], b[2], t); return [mix(a[0], b[0], t) + Math.sin(g) * e, mix(a[1], b[1], t) - Math.cos(g) * e, g]; };
+  const put = (v, o) => { const [x, y, g] = at(v); return [x + Math.cos(g) * o, y + Math.sin(g) * o, arch * (v - .5) ** 2 * .55 + o * o * 2.6 * arch + o * Math.sin(twist * (v - .4))]; };
+  const half = v => W * Math.pow(ss(.03, slim ? .50 : .30, v), .62) * mix(.80, 1, ss(.15, .62, v)) * Math.sqrt(Math.max(0, 1 - Math.pow(cl((v - .66) / .34), 2.3))), line = (P, w0, w1) => { const Q = []; for (let i = 0; i < P.length; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, w = mix(w0, w1, i / (P.length - 1)) / 2; Q.push([P[i][0] - dy / l * w, P[i][1] + dx / l * w, P[i][2]], [P[i][0] + dy / l * w, P[i][1] - dx / l * w, P[i][2]]); } S.push(Q); };
+  const q = []; for (let i = 0; i <= 14; i++) q.push(put(mix(-.11, .93, i / 14), 0)); line(q, .019, .005);
+  const N = 60, v0 = .05;
+  for (const sg of [-1, 1]) {
+    // 切れこみ：境目ごとに [深さ, 幅]
+    const cut = Array.from({ length: N + 1 }, () => null); let c = 3 + r() * 5; while (c < N - 2) { const v = c / N; cut[c | 0] = comb ? [.25 + .45 * r(), .010 + .010 * r()] : [.45 + .40 * r(), .010 + .020 * r() * (1 - .4 * v)]; c += comb ? 2 + 1.4 * r() : 4 + 8 * r(); }
+    const edge = (i, t, side) => { const u = i / N, v = mix(v0, .995, u), sw = Math.min(.17, (1 - v) * .92) * Math.pow(t, 1.35), k = cut[i]; let e = 0; if (k && t > k[0]) e = side * k[1] * Math.pow((t - k[0]) / (1 - k[0]), 1.15); const V = Math.min(1, v + sw + e); return put(V, sg * half(V) * (1 + sg * asym) * t); };
+    for (let i = 0; i < N; i++) { const Q = []; for (let k = 0; k <= 5; k++) { const t = k / 5; Q.push(edge(i, t, 1), edge(i + 1, t, -1)); } S.push(Q); }
+  }
+  // 綿毛
+  for (let i = 0, n = slim ? 10 : 30; i < n; i++) { const v = .01 + .15 * r(), sg = i % 2 ? 1 : -1, L = (slim ? .035 : .05) + .065 * r(), a0 = (.25 + 1.35 * r()) * sg, cu = (r() - .5) * 3.4, P = []; let [x, y, z] = put(v, 0), g = at(v)[2] + a0; for (let k = 0; k <= 5; k++) { P.push([x, y, z]); x += Math.sin(g) * L / 5; y -= Math.cos(g) * L / 5; g += cu / 5; } line(P, .0060, .0025); }
   const V = S.flat(), m = [0, 0, 0]; for (const p of V) for (let k = 0; k < 3; k++) m[k] += p[k] / V.length; return S.map(Q => Q.map(p => p.map((c, k) => c - m[k])));
 }
 // 面を 1 枚ずつ同じ向きの道にして、まとめて塗る（重なっても継ぎ目や穴が出ない）
 function paint(M, rx, ry, D, color) {
   const c = canvas(D, D), g = c.getContext('2d'), K = D / 1.5, cX = Math.cos(rx), sX = Math.sin(rx), cY = Math.cos(ry), sY = Math.sin(ry), pr = ([x, y, z]) => { const y1 = y * cX - z * sX, z1 = y * sX + z * cX; return [(x * cY + z1 * sY) * K + D / 2, y1 * K + D / 2]; };
   const quad = q => { let s = 0; for (let k = 0; k < 4; k++) { const a = q[k], b = q[(k + 1) % 4]; s += a[0] * b[1] - b[0] * a[1]; } if (s < 0) q.reverse(); g.moveTo(q[0][0], q[0][1]); for (let k = 1; k < 4; k++) g.lineTo(q[k][0], q[k][1]); g.closePath(); };
-  g.fillStyle = g.strokeStyle = color; g.lineWidth = M.strips ? Math.max(.35, D / 700) : Math.max(.7, D / 190); g.lineJoin = 'round'; g.beginPath();
+  g.fillStyle = g.strokeStyle = color; g.lineWidth = Math.max(.7, D / 190); g.lineJoin = 'round'; g.beginPath();
   if (M.strips) for (const S of M.strips) { const Q = S.map(pr); for (let i = 0; i + 3 < Q.length; i += 2) quad([Q[i], Q[i + 1], Q[i + 3], Q[i + 2]]); }
   else { const Q = M.map(pr), n = NT + 1; for (let i = 0; i < NL; i++) for (let j = 0; j < NT; j++) quad([Q[i * n + j], Q[i * n + j + 1], Q[(i + 1) * n + j + 1], Q[(i + 1) * n + j]]); }
-  g.fill(); g.stroke(); return c;
+  g.fill(); if (!M.strips) g.stroke(); return c;
 }
 
 // o: { shape: 'sakura' | 'rose' | 'feather', color, size, spin, style: 'gust' | 'swirl' | 'fall' }
 export function prepPetalCover(w, h, seed, o) {
   const k = h / 540, W = w / k, cell = o.size * 540, fe = o.shape === 'feather', full = cell * (fe ? 3.5 : 2.5), D = Math.min(fe ? 360 : 300, Math.ceil(full * 1.5 * k)), r = rng(seed * 31 + 5), A = [];
-  for (let v = 0; v < VARS; v++) { const M = o.shape === 'feather' ? { strips: feather(r) } : (o.shape === 'rose' ? rose : sakura)(r), e = r() < .5 ? -1 : 1, row = []; for (let i = 0; i < POSES; i++) { const a = i / POSES * TAU; row.push(paint(M, a, e * .9 * Math.sin(a), D, o.color)); } A.push(row); }
+  for (let v = 0; v < VARS; v++) { const M = o.shape === 'feather' ? { strips: feather(r, [0, 1, 2, 0, 1, 0, 1][v]) } : (o.shape === 'rose' ? rose : sakura)(r), e = r() < .5 ? -1 : 1, row = []; for (let i = 0; i < POSES; i++) { const a = i / POSES * TAU; row.push(paint(M, a, e * .9 * Math.sin(a), D, o.color)); } A.push(row); }
   const P = [], nx = Math.ceil(W / cell) + 2, ny = Math.ceil(540 / (cell * .88)) + 2;
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) P.push(one((i - .5 + (j % 2 ? .5 : 0) + (r() - .5) * .5) * cell, (j - .5 + (r() - .5) * .5) * cell * .88));
   if (fe) for (let i = 0, n = P.length * .75 | 0; i < n; i++) P.push(one((r() * 1.1 - .05) * W, (r() * 1.1 - .05) * 540));
