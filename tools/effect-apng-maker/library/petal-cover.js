@@ -1,4 +1,4 @@
-// 花びらの場面転換（TK 2027-01-02）。一色の花びらの影が、隅からバッと舞い上がり、そのまま画面を埋める。
+// 花びらと羽の場面転換（TK 2027-01-02）。一色の花びらの影が、隅からバッと舞い上がり、そのまま画面を埋める。
 // 花びらは反りのある立体の輪郭を「形 × 向き」の小さな絵にしておき、毎コマはそれを並べるだけにする
 import { rng } from './kit.js';
 const TAU = Math.PI * 2, cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t;
@@ -41,7 +41,7 @@ function paint(M, rx, ry, D, color) {
   g.fill(); g.stroke(); return c;
 }
 
-// o: { shape, color, size, spin, style }
+// o: { shape: 'sakura' | 'rose' | 'feather', color, size, spin, style: 'gust' | 'swirl' | 'fall' }
 export function prepPetalCover(w, h, seed, o) {
   const k = h / 540, W = w / k, cell = o.size * 540, fe = o.shape === 'feather', full = cell * (fe ? 3.5 : 2.5), D = Math.min(fe ? 360 : 300, Math.ceil(full * 1.5 * k)), r = rng(seed * 31 + 5), A = [];
   for (let v = 0; v < VARS; v++) { const M = o.shape === 'feather' ? { strips: feather(r) } : (o.shape === 'rose' ? rose : sakura)(r), e = r() < .5 ? -1 : 1, row = []; for (let i = 0; i < POSES; i++) { const a = i / POSES * TAU; row.push(paint(M, a, e * .9 * Math.sin(a), D, o.color)); } A.push(row); }
@@ -56,10 +56,10 @@ export function prepPetalCover(w, h, seed, o) {
 const FLIP = { bottomleft: [0, 0], bottomright: [1, 0], topleft: [0, 1], topright: [1, 1] };
 // p：覆い具合 0..1。rev：現れる側。花びらは来た向きのまま、反対の隅へ吹き抜けていく
 export function drawPetalCover(ctx, st, p, from, rev) {
-  const { k, W, A, P, F, o, full } = st, H = 540, f = (o.style === 'fall' || o.style === 'wing' ? 0 : FLIP[from]) || FLIP.bottomleft, fx = f[0] ^ (rev ? 1 : 0), fy = f[1] ^ (rev ? 1 : 0), X = x => fx ? W - x : x, Y = y => fy ? H - y : y;
+  const { k, W, A, P, F, o, full } = st, H = 540, f = (o.style === 'fall' ? 0 : FLIP[from]) || FLIP.bottomleft, turn = rev && o.style !== 'fall' ? 1 : 0, fx = f[0] ^ turn, fy = f[1] ^ turn, X = x => fx ? W - x : x, Y = y => fy ? H - y : y;
   ctx.save(); ctx.scale(k, k); ctx.imageSmoothingQuality = 'high';
-  const put = (q, x, y, s, rz, turn) => { if (s <= .01) return; const fr = (turn % 1 + 1) % 1, im = A[q.v][Math.round(fr * POSES) % POSES], z = full * 1.5 * s; ctx.save(); ctx.translate(X(x), Y(y)); ctx.rotate(rz); ctx.drawImage(im, -z / 2, -z / 2, z, z); ctx.restore(); };
-  (STYLES[o.style] || STYLES.gust)({ p: p * .88, P, F, W, H, put, spin: o.spin === false ? .12 : 1 });
+  const put = (q, x, y, s, rz, tb) => { if (s <= .01) return; const fr = (tb % 1 + 1) % 1, im = A[q.v][Math.round(fr * POSES) % POSES], z = full * 1.5 * s; ctx.save(); ctx.translate(X(x), Y(y)); ctx.rotate(rz); ctx.drawImage(im, -z / 2, -z / 2, z, z); ctx.restore(); };
+  (STYLES[o.style] || STYLES.gust)({ p: p * .88, P, F, W, H, rev, put, spin: o.spin === false ? .12 : 1 });
   const e = ss(.955, .995, p); if (e > 0) { ctx.globalAlpha = e; ctx.fillStyle = o.color; ctx.fillRect(-2, -2, W + 4, H + 4); }
   ctx.restore();
 }
@@ -77,16 +77,11 @@ const STYLES = {
     for (const q of F) { const t0 = -.05 + .34 * q.a, l = (p - t0) / .95; if (l <= 0 || l >= 1) continue; const Q = { ...q, x: W / 2 + (q.x - W / 2) * 1.35, y: H / 2 + (q.y - H / 2) * 1.5 }, [x, y] = go(Q, l, 2.4, 3.4); put(q, x, y, mix(.14, .28 + .36 * q.z ** 2, l), q.rz - 3.6 * l, q.n * 1.8 * l * spin + q.ph); }
     for (const q of P.map(q => ({ ...q, t: .0 + .30 * (.3 * Math.hypot(q.x / W - .5, q.y / H - .5) * 1.4 + .7 * q.a) })).sort((a, b) => a.t - b.t)) { const l = cl((p - q.t) / (1.0 - q.t - .14 * q.b)); if (l <= 0) continue; const [x, y] = go(q, l, 2.7, 3.1), b = 1 - out(l, 1.8); put(q, x, y, mix(.14 + .16 * q.z, 1, ss(.22, 1, l) ** 1.3), q.rz + 3.2 * b + q.sp * b, q.n * b * spin); }
   },
-  // 舞い落ちる：左右にゆれながら次々と落ちてきて、降り積もるように埋まる
-  fall({ p, P, F, W, H, put, spin }) {
-    const go = (q, l, y0, x1, y1) => { const w = TAU * (.9 + .8 * q.b) * l + q.ph, b = 1 - l, A = (46 + 70 * q.z) * Math.pow(b, .6); return [x1 + A * (Math.sin(w) - Math.sin(q.ph + TAU * (.9 + .8 * q.b)) * l), mix(y0, y1, out(l, 1.5)) + 16 * Math.cos(2 * w) * b, Math.cos(w) * b]; };
-    for (const q of F) { const t0 = -.10 + .62 * q.a, l = (p - t0) / (.55 + .25 * q.c); if (l <= 0 || l >= 1) continue; const [x, y, k] = go(q, l, -110, q.x, H + 190); put(q, x, y, .20 + .34 * q.z ** 2, q.rz * .35 + 1.1 * k, .10 * k * spin + q.n * .55 * l * spin + q.ph); }
-    for (const q of P.map(q => ({ ...q, t: .02 + .36 * (.35 * (1 - q.y / H) + .65 * q.a) })).sort((a, b) => a.t - b.t)) { const l = cl((p - q.t) / (1.0 - q.t - .14 * q.c)); if (l <= 0) continue; const [x, y, k] = go(q, l, -120, q.x, q.y); put(q, x, y, mix(.20 + .16 * q.z, 1, ss(.28, 1, l) ** 1.3), q.rz + 1.0 * k, q.n * .8 * (1 - out(l, 1.6)) * spin); }
-  },
-  // 羽ばたき：下の中央から左右へ、翼を広げるように開いて埋まる
-  wing({ p, P, F, W, H, put, spin }) {
-    const ox = W / 2, oy = H + 70, go = (q, x1, y1, g, l) => { const X = x1 - ox, Y = oy - y1, R = Math.hypot(X, Y), th = Math.atan2(X, Y), a = th * (mix(.12, 1, ss(0, .95, g)) + .16 * Math.sin(l * TAU * 1.15) * (1 - l)), d = R * g; return [ox + Math.sin(a) * d + 150 * (q.d * 2 - 1) * (1 - g), oy - Math.cos(a) * d, a]; };
-    for (const q of F) { const t0 = -.05 + .46 * q.a ** 1.4, l = (p - t0) / (.60 + .25 * q.b); if (l <= 0 || l >= 1) continue; const s = q.x < ox ? -1 : 1, [x, y, a] = go(q, ox + s * (60 + Math.abs(q.x - ox) * 1.5), q.y * 1.1 - 150, .75 * out(l, 2.8) + .25 * l, l); put(q, x, y + 40 * l * l, .18 + .36 * q.z ** 2, a + s * .5 * l + .5 * (q.c - .5) + q.sp * .8 * l, (q.n * .8 * l + .06 * Math.sin(q.ph)) * spin); }
-    for (const q of P.map(q => ({ ...q, t: .02 + .34 * (.35 * Math.hypot((q.x - ox) / W, (oy - q.y) / H) / 1.1 + .65 * q.a) })).sort((a, b) => a.t - b.t)) { const l = cl((p - q.t) / (1.0 - q.t - .14 * q.b)); if (l <= 0) continue; const g = out(l, 3.3), b = 1 - out(l, 2), [x, y, a] = go(q, q.x, q.y, g, l); put(q, x, y, mix(.16 + .2 * q.z, 1, ss(.16, 1, l) ** 1.3), a + .9 * (q.c - .5) + q.sp * .7 * b, q.n * .9 * b * spin); }
+  // 舞い落ちる：左右にゆれながら上からハラハラと落ちてきて、上から下へ埋まる。現れる側では、ふわっと浮いて上へ舞い上がる（p は 1 → 0 と逆に進む）
+  fall({ p, P, F, W, H, rev, put, spin }) {
+    const ss2 = (q, l) => { // 振り子のようなゆれ。[横のずれ, 傾き, 浮き沈み]
+      const b = 1 - l, n = (rev ? .55 : 1.05) + .55 * q.b, w = TAU * n * b + q.ph, A = (rev ? 70 + 90 * q.z : 62 + 74 * q.z) * Math.min(1, b * 2.4) * (.55 + .45 * b); return [A * Math.sin(w) + (rev ? 130 * (q.c - .5) * b * b * 2 : 0), Math.cos(w) * Math.min(1, b * 2.2), -15 * Math.cos(2 * w) * Math.min(1, b * 2.4)]; };
+    for (const q of F) { const t0 = rev ? -.14 + .56 * q.a : -.22 + .76 * q.a, l = (p - t0) / ((rev ? .50 : .62) + .25 * q.c); if (l <= 0 || l >= 1) continue; const [dx, k, dy] = ss2(q, l * .8); put(q, q.x + dx, mix(-120, H + 160, rev ? out(l, 1.5) : l) + dy, .18 + .30 * q.z ** 2, q.rz * .5 + .85 * k, (.13 * k + q.v * .11) * spin); }
+    for (const q of P.map(q => ({ ...q, t: (rev ? 0 : -.05) + (rev ? .44 : .48) * (.42 * cl(q.y / H) + .58 * q.a) })).sort((a, b) => a.t - b.t)) { const l = cl((p - q.t) / (1.0 - q.t - .12 * q.c)); if (l <= 0) continue; const [dx, k, dy] = ss2(q, l), g = rev ? out(l, 2.3) : out(l, 1.25); put(q, q.x + dx, mix(-130, q.y, g) + dy, mix(.19 + .15 * q.z, 1, ss(rev ? .30 : .42, 1, l) ** 1.3), q.rz * mix(.6, 1, l) + .85 * k, (.15 * k + (rev ? .5 : .35) * q.n * (1 - l) * (q.d - .3)) * spin); }
   }
 };

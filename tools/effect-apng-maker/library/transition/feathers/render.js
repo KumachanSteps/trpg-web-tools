@@ -1,7 +1,7 @@
-import { shapeCover } from '../../kit.js';
+// 羽の場面転換（TK 2027-01-02）。上からハラハラと落ちて覆い、ふわっと舞い上がって消える。描画は petal-cover.js
+import { prepPetalCover, drawPetalCover } from '../../petal-cover.js';
 
 export default {
-  cover(ctx, p, P, st, S) {
-    shapeCover(ctx, p, S, { shape: 'feather', color: P.color, from: P.from, size: P.size, spin: 0.35, fall: P.fall ? 1 : 0, seed: S.seed + 11 });
-  }
+  setup(P, S) { return prepPetalCover(S.w, S.h, S.seed, { shape: 'feather', style: 'fall', color: P.color, size: P.size }); },
+  cover(ctx, p, P, st, S) { drawPetalCover(ctx, st, p, 'top', S.revealing); }
 };
