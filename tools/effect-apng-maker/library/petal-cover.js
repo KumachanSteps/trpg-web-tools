@@ -21,7 +21,7 @@ function paint(V, rx, ry, D, color) {
   g.fill(); g.stroke(); return c;
 }
 
-// o: { shape, color, size, spin, style, line }
+// o: { shape, color, size, spin, style, band }
 export function prepPetalCover(w, h, seed, o) {
   const k = h / 540, W = w / k, cell = o.size * 540, full = cell * 2.5, D = Math.min(300, Math.ceil(full * 1.5 * k)), r = rng(seed * 31 + 5), A = [], B = [];
   for (let v = 0; v < VARS; v++) { const M = petal(o.shape, r), e = r() < .5 ? -1 : 1, row = [], cut = []; for (let i = 0; i < POSES; i++) { const a = i / POSES * TAU; row.push(paint(M, a, e * .9 * Math.sin(a), D, o.color)); } A.push(row); B.push(cut); }
@@ -37,14 +37,19 @@ const FLIP = { bottomleft: [0, 0], bottomright: [1, 0], topleft: [0, 1], toprigh
 export function drawPetalCover(ctx, st, p, from, rev) {
   const { k, W, A, P, F, o, full } = st, H = 540, f = FLIP[from] || FLIP.bottomleft, fx = f[0] ^ (rev ? 1 : 0), fy = f[1] ^ (rev ? 1 : 0), X = x => fx ? W - x : x, Y = y => fy ? H - y : y;
   ctx.save(); ctx.scale(k, k); ctx.imageSmoothingQuality = 'high';
-  const gap = o.line ? 2.1 * (1 - ss(.84, .97, p)) : 0;
-  const put = (q, x, y, s, rz, turn) => { if (s <= .01) return; const fr = (turn % 1 + 1) % 1, im = A[q.v][Math.round(fr * POSES) % POSES], z = full * 1.5 * s; ctx.save(); ctx.translate(X(x), Y(y)); ctx.rotate(rz); if (gap > .1) { ctx.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; ctx.drawImage(im, -z / 2 + Math.cos(a) * gap, -z / 2 + Math.sin(a) * gap, z, z); } ctx.globalCompositeOperation = 'source-over'; } ctx.drawImage(im, -z / 2, -z / 2, z, z); ctx.restore(); };
+  const put = (q, x, y, s, rz, turn) => { if (s <= .01) return; const fr = (turn % 1 + 1) % 1, im = A[q.v][Math.round(fr * POSES) % POSES], z = full * 1.5 * s; ctx.save(); ctx.translate(X(x), Y(y)); ctx.rotate(rz); ctx.drawImage(im, -z / 2, -z / 2, z, z); ctx.restore(); };
   STYLES[o.style || 'burst']({ p: p * .88, P, F, W, H, o, full, put, spin: o.spin === false ? .12 : 1 });
   const e = ss(.955, .995, p); if (e > 0) { ctx.globalAlpha = e; ctx.fillStyle = o.color; ctx.fillRect(-2, -2, W + 4, H + 4); }
   ctx.restore();
 }
 const out = (l, n) => 1 - Math.pow(1 - l, n), diag = (q, W, H) => cl((q.x / W + 1 - q.y / H) / 2);
 const STYLES = {
+  // 突風：隅から弾けた花びらが、ゆるい S 字の風に乗って走り、途中から帯をほどいて全体へ散り、重なって埋まる。band が大きいほど長く帯のまま
+  gust({ p, P, F, W, H, o, put, spin }) {
+    const L = Math.hypot(W, H), ux = W / L, uy = -H / L, K = o.band ?? 2.2, at = (s, off, c) => [ux * s * L - uy * (off + c), H + uy * s * L + ux * (off + c)], wave = s => 92 * Math.sin(s * TAU * .80 + .5 - p * 1.6), pos = (x, y) => [(x * ux + (y - H) * uy) / L, -x * uy + (y - H) * ux];
+    for (const q of [...F, ...F.map(q => ({ ...q, a: q.b, b: q.c, c: q.d, d: q.a, rz: q.rz + 2, ph: q.ph + 2.6 }))]) { const t0 = -.03 + .60 * q.a ** 1.5, l = (p - t0) / (.52 + .22 * q.b); if (l <= 0 || l >= 1) continue; const g = .72 * out(l, 2.6) + .28 * l, s = -.10 + 1.34 * g, f = (q.c + q.d - 1) * L * (.10 + .52 * Math.pow(g, K)) * (.6 + .8 * p); const [x, y] = at(s, f + 15 * Math.sin(l * 9 + q.ph), wave(s) * (1 - .5 * g)); put(q, x, y, mix(.13, .26 + .40 * q.z ** 2, out(l, 2.5)), q.rz + q.sp * 2.8 * out(l, 1.6), q.n * 1.7 * l * spin + q.ph); }
+    for (const q of P.map(q => { const [s, f] = pos(q.x, q.y); return { ...q, s, f, t: .03 + .36 * (.20 * s + .30 * Math.min(1, Math.abs(f) / (L * .42)) + .50 * q.a) }; }).sort((a, b) => a.t - b.t)) { const l = cl((p - q.t) / (1.01 - q.t - .14 * q.b)); if (l <= 0) continue; const g = out(l, 3.6), b = 1 - out(l, 2), s = mix(-.12, q.s, g), [x, y] = at(s, (q.f + (q.c - .5) * 90 * b) * Math.pow(g, K) + 14 * Math.sin(l * 7 + q.ph) * b, wave(s) * (1 - ss(.15, .85, l)) * Math.min(1, K / 2)); put(q, x, y, mix(.14 + .2 * q.z, 1, ss(.14, 1, l) ** 1.35), q.rz + q.sp * 2.6 * b, q.n * b * spin); }
+  },
   // 1 舞い上がり：隅から扇のように一気に弾け、宙にただよう間に次々と重なって埋まる
   burst({ p, P, F, W, H, put, spin }) {
     const ox = -50, oy = H + 50, go = (q, l, len, bend) => { const g = out(l, 4.2), tx = ox + (q.x - ox) * len, ty = oy + (q.y - oy) * len, dx = tx - ox, dy = ty - oy, c = bend * (4 * g * (1 - g)); return [ox + dx * g - dy * c + 9 * Math.sin(l * 7 + q.ph), oy + dy * g + dx * c + 12 * Math.cos(l * 6 + q.ph) - 26 * l * (1 - g)]; };
