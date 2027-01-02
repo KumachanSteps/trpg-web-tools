@@ -15668,7 +15668,41 @@
           "sourceVersion": "collection20",
           "sourceRevision": "approved-normal",
           "style": "silhouette",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/bloodied/japanese-scroll.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/bloodied/japanese-scroll.webp",
+              "format": "png",
+              "sha256": "6cc03ee0d699ce7a0789fd20b340b526d3884353df0625cab079bf39ad73413d",
+              "sourcePngSha256": "9ea538ea9988253fb74e720e33e52704a304a3bc9d6182bd7049c52f9ed8312e",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/damaged/japanese-scroll.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/damaged/japanese-scroll.webp",
+              "format": "png",
+              "sha256": "a333dd57a070ed86fe4f2512e9b205bb79a5fcf6c2d29a7f82638349ea9bb151",
+              "sourcePngSha256": "d859c981e6f50c1b60999cd80793c92e5fe6df1c8a7a902274c41fa36424177f",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/combined/damaged/japanese-scroll.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/combined/damaged/japanese-scroll.webp",
+              "format": "png",
+              "sha256": "5b73e1e05c78a43dd9978c26b8fb982448decccdbc686cea9ee27a1204082d04",
+              "sourcePngSha256": "d3a36d093551178e65cc682fb6f54a833d2f8ffbf594e83ba2967649326ca190",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "original"
+            }
+          ]
         }
       ]
     },
@@ -15801,7 +15835,41 @@
           "sourceVersion": "collection20",
           "sourceRevision": "approved-normal",
           "style": "silhouette",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/bloodied/japanese-manuscript.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/bloodied/japanese-manuscript.webp",
+              "format": "png",
+              "sha256": "4ffa9c28c1b9972a93ef72b747138666967e39574fe85e4d293cae68b964c988",
+              "sourcePngSha256": "57babd9101095beb4fb81ae614a1891af1d5fe1bfae43d45dcc8bfe21df67504",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/damaged/japanese-manuscript.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/damaged/japanese-manuscript.webp",
+              "format": "png",
+              "sha256": "cf24f92733ddb0498ea904ad62d52dc3901fd0b857f0ef664724661d0da9d294",
+              "sourcePngSha256": "248cd7f4cc9b4140e514e85e69e5e449e0c37de46f2dfa268461458e72d4854c",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/combined/damaged/japanese-manuscript.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/combined/damaged/japanese-manuscript.webp",
+              "format": "png",
+              "sha256": "a6ae8479f511778550867c2d76363df679178624ae612be5da9d8300a41c2b75",
+              "sourcePngSha256": "0e9b10ae817bffa95f0ef359433d4426807d48592a38981e429f9a361a46c53e",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "original"
+            }
+          ]
         }
       ]
     },
@@ -15934,7 +16002,41 @@
           "sourceVersion": "collection20",
           "sourceRevision": "approved-normal",
           "style": "silhouette",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/bloodied/ofuda.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/bloodied/ofuda.webp",
+              "format": "png",
+              "sha256": "13354ff69292e344a15592e2510fd5561427c7156802e92cc1ed8316ec8bd6bf",
+              "sourcePngSha256": "ebe68e659f947af7052873e2c30fbef9f13ff1ae727e53c1fe353f912aed2e4d",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/damaged/ofuda.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/damaged/ofuda.webp",
+              "format": "png",
+              "sha256": "9d0d170538a8901758cbab144e66c4327d6c8616a438223c28b01c110900abcd",
+              "sourcePngSha256": "2fcefdae0f2d91367f5929cc4479109aac95b264ef5e9a0fc3bfced0516a3df1",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/combined/damaged/ofuda.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/combined/damaged/ofuda.webp",
+              "format": "png",
+              "sha256": "d9e9b57924693453c29060382e8f3b35677f8a0780fdf8676011df140b7a618c",
+              "sourcePngSha256": "b0ff86326bfe47b14b8a26235257dc81db12cb537bbf4f6a2f5047cb1939a289",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "original"
+            }
+          ]
         }
       ]
     },
@@ -16067,7 +16169,41 @@
           "sourceVersion": "collection20",
           "sourceRevision": "approved-normal",
           "style": "silhouette",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/bloodied/omamori.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/bloodied/omamori.webp",
+              "format": "png",
+              "sha256": "b206c042b304a9fcd652c1fbee6fd4a3679b0a6fab3ce669b295472c86316fb0",
+              "sourcePngSha256": "ec0b31d4b3f6b4e22b8ba807b4ca8f94669889ae7997413dc6ec193d75e9d819",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/damaged/omamori.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/damaged/omamori.webp",
+              "format": "png",
+              "sha256": "63a06ba57ac54740ed59a8b84861d7c96585a12298d5eb5d132f1c65df270de6",
+              "sourcePngSha256": "3b8ad639d1a53284d5cfcf0210510a0661773ea2fb080f80c4d1e0a8caa6315e",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/combined/damaged/omamori.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/combined/damaged/omamori.webp",
+              "format": "png",
+              "sha256": "1664dad412ef684f664d7eaaa4086765ec63d5c96b4aed4dc5a90a6357520bdf",
+              "sourcePngSha256": "5d57686de821af51aac97a4216f19c798dc144da134f20a9a8ba30eaa2a4cdce",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "original"
+            }
+          ]
         }
       ]
     },
@@ -16200,7 +16336,41 @@
           "sourceVersion": "collection20",
           "sourceRevision": "approved-normal",
           "style": "silhouette",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/bloodied/magatama.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/bloodied/magatama.webp",
+              "format": "png",
+              "sha256": "284902defb1d116ebf3ba2ddfac4e6ce7aed1b82cf618294f6e89194c1ac6b4c",
+              "sourcePngSha256": "482c1bc8deaa662faa75c5ab1e36f6060786822df9e2630d47f5b645c5076f96",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/damaged/magatama.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/damaged/magatama.webp",
+              "format": "png",
+              "sha256": "7032e4023999f58b326e75adfd7ddb11adf91a070017f4a24ee98e303af1b79f",
+              "sourcePngSha256": "bf838c151544703bfafab850a79a404dffee30a799b80e5e7cf61ab7be04f3a7",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/combined/damaged/magatama.webp",
+              "thumbnail": "thumbnails/curio-batches/collection20-silhouette-japanese-review/shared/silhouette/combined/damaged/magatama.webp",
+              "format": "png",
+              "sha256": "934eb9e63fd65aa8c3c0242a5622a313455d3f072b8801765d29ea2b3fbe86d6",
+              "sourcePngSha256": "0be5b166a327d3ccbb024a2186222bd8a951f0268a0035c3ff21ed51439c5935",
+              "sourceVersion": "collection20",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged",
+              "renderMode": "original"
+            }
+          ]
         }
       ]
     },
@@ -17533,7 +17703,40 @@
           "sourceVersion": "additional8",
           "sourceRevision": "approved-normal",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/modern/illustration/bloodied/walkie-talkie-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/modern/illustration/bloodied/walkie-talkie-modern.webp",
+              "format": "png",
+              "sha256": "b2aa89c775f896362ad9d92c26f024bd6fb6cedb0dffed4045f52718c81c7427",
+              "sourcePngSha256": "04051c24aa325275f73446eef145e123c31a73d84f16d735b46d2a9f71beba14",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/modern/illustration/damaged/walkie-talkie-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/modern/illustration/damaged/walkie-talkie-modern.webp",
+              "format": "png",
+              "sha256": "7ab1981c85d79678bbdc8c00cdcad47b6e01662b82d2afd5eaaf4de01601f631",
+              "sourcePngSha256": "a2c22b1751dd188c35e63972ba8280f170f4fb613fba6635a194e07ab1d8cdca",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/modern/illustration/combined/damaged/walkie-talkie-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/modern/illustration/combined/damaged/walkie-talkie-modern.webp",
+              "format": "png",
+              "sha256": "cb0e2e7a73a5f3b8cb6f93dccae65c7eefa6b225092ec9c393f0bdca059bdcb4",
+              "sourcePngSha256": "73b9b5c5a54a90b9d2f767bdd60ae7fe3082cf41d9c7e9796228a85c1f956df8",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -17560,7 +17763,40 @@
           "sourceVersion": "additional8",
           "sourceRevision": "approved-normal",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/modern/illustration/bloodied/keyring-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/modern/illustration/bloodied/keyring-modern.webp",
+              "format": "png",
+              "sha256": "b991f0f751d17316449f8fcac4b6bc2b425674d5ad23210760e23f1a65798e83",
+              "sourcePngSha256": "09722186d64d58d9d2f9de05dc226aa31341c864c0e53c72a4260f2953800c78",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/modern/illustration/snapped/keyring-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/modern/illustration/snapped/keyring-modern.webp",
+              "format": "png",
+              "sha256": "96ccf645014e9d8e3838f2aaa0209fedd0c9476e14d1be802a70de5e7da139ab",
+              "sourcePngSha256": "0573cc9660857414a49ec83d458681cb9ed0abd4e5f52b0d71ebde0b1232c880",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "snapped"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/modern/illustration/combined/snapped/keyring-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/modern/illustration/combined/snapped/keyring-modern.webp",
+              "format": "png",
+              "sha256": "c1d8ce91f5882a0198e88d6885debd90192bc8ae8c46bcdfe1def77f5ec1f7cc",
+              "sourcePngSha256": "18e6877b479837aab987a490f00f1cd6e99d9f1e5d5a5ad303f87befdfae96be",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "snapped-bloodied",
+              "group": "combined",
+              "damageId": "snapped"
+            }
+          ]
         }
       ]
     },
@@ -17587,7 +17823,40 @@
           "sourceVersion": "additional8",
           "sourceRevision": "approved-normal",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/1920s/illustration/bloodied/keyring-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/1920s/illustration/bloodied/keyring-1920s.webp",
+              "format": "png",
+              "sha256": "a5582e990baf5269799609b55d2ca0a5fb43d0fd62f83c125be619df9169931e",
+              "sourcePngSha256": "20c94c0806ab788c35cc95f25b2eb5e0316cdb77aae388822a21d31454e26994",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/1920s/illustration/bent/keyring-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/1920s/illustration/bent/keyring-1920s.webp",
+              "format": "png",
+              "sha256": "4f452616d2225455dd8ef9ef1bb62a8ecaf682a324e813c4a8a355392f17715d",
+              "sourcePngSha256": "1c7d061d46d1ab106e62be6f1570c51f3eb6e13eb40f93e5d9243e28a1e4a4b8",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "bent"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/1920s/illustration/combined/bent/keyring-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/1920s/illustration/combined/bent/keyring-1920s.webp",
+              "format": "png",
+              "sha256": "b498336620db72742ba0ec159b225015d93138cb447ab00477427e830b19e6a1",
+              "sourcePngSha256": "a047d37be91a6d128dcbaf88545f30aa80388694434729aea339b3fd77c43eec",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "bent-bloodied",
+              "group": "combined",
+              "damageId": "bent"
+            }
+          ]
         }
       ]
     },
@@ -17614,7 +17883,40 @@
           "sourceVersion": "additional8",
           "sourceRevision": "approved-normal",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/modern/illustration/bloodied/car-key-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/modern/illustration/bloodied/car-key-modern.webp",
+              "format": "png",
+              "sha256": "c47616244b6ab975de3a5164c9d6d55f5966d6e91749fc9618ff543ff1768512",
+              "sourcePngSha256": "918ca6ab962af9f88cbcc336f9fa7be9e7cf965d7382c49e8cefd8b931424816",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/modern/illustration/damaged/car-key-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/modern/illustration/damaged/car-key-modern.webp",
+              "format": "png",
+              "sha256": "be001f610a07d0afed20b4aaf1eae39a4c94ee5cf55b77199e39e049ee988dd7",
+              "sourcePngSha256": "44846462ea2394ba16b6a050720d9456079855c3c31fedfda8289b70e0fcd6c9",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/modern/illustration/combined/damaged/car-key-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/modern/illustration/combined/damaged/car-key-modern.webp",
+              "format": "png",
+              "sha256": "aefeac8b243baea5a3811798df2b2e94b7cbc6b14f6e1ea4fc49a53219821ea7",
+              "sourcePngSha256": "29c875cf26c68a34180507142aad67731ea62b8383e64cb3e7291c10d93ab01a",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -17641,7 +17943,40 @@
           "sourceVersion": "additional8",
           "sourceRevision": "approved-normal",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/shared/illustration/bloodied/handkerchief.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/shared/illustration/bloodied/handkerchief.webp",
+              "format": "png",
+              "sha256": "e8dedfb05b34fac585202a6661fa1f0b76c6b1cd21b6f7ffcfdf6b55dc8e4d35",
+              "sourcePngSha256": "2f45b3a85079dfe9d57f75c0da2d0b3cc0b59b1f6e5cf62f09aa7d56a94752a6",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/shared/illustration/torn/handkerchief.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/shared/illustration/torn/handkerchief.webp",
+              "format": "png",
+              "sha256": "1479d1f9305721e8d3dee798e2efd40566cc539fba41a3da758bc5c6fd42fa9a",
+              "sourcePngSha256": "ec744f8bc77bb48804b5f37554da59b9d9174c69b385c3398191e3e0cc2e5c79",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "torn"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/shared/illustration/combined/torn/handkerchief.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/shared/illustration/combined/torn/handkerchief.webp",
+              "format": "png",
+              "sha256": "4d89ba152ee42cb55ae51cfe35f941e40a0632aa0ba905aa4e8f10d671d72807",
+              "sourcePngSha256": "8f22f2149b42c8d6ec976c90cfa23f8e79283b65c916838c77b2a51b61897047",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "torn-bloodied",
+              "group": "combined",
+              "damageId": "torn"
+            }
+          ]
         }
       ]
     },
@@ -17668,7 +18003,40 @@
           "sourceVersion": "additional8",
           "sourceRevision": "approved-normal",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/shared/illustration/bloodied/locked-diary.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/shared/illustration/bloodied/locked-diary.webp",
+              "format": "png",
+              "sha256": "19c4d4a6393625618813864d456ebcc3a125f04af8861b2b82db8919d677a241",
+              "sourcePngSha256": "f1c823d71400d64e4e93fcb7353f486de9283de681f75a192aa7444d12307eec",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/shared/illustration/damaged/locked-diary.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/shared/illustration/damaged/locked-diary.webp",
+              "format": "png",
+              "sha256": "e5709af4f25f93be782bfdc957b7de51d0fc5ad12edc387b6144a802db593e73",
+              "sourcePngSha256": "914a9a2500d56f046484da87d721c5875d1db7353474852630323c486fa42ed5",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/shared/illustration/combined/damaged/locked-diary.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/shared/illustration/combined/damaged/locked-diary.webp",
+              "format": "png",
+              "sha256": "286ae55cf5eee0fe71c522641b3241cca368b5d3cd08f6cad4ebddc3739f2e7d",
+              "sourcePngSha256": "dcc4995fe86d884146c66923fba043fab042035c04561a510c57d3f885dc4f59",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -17695,7 +18063,40 @@
           "sourceVersion": "additional8",
           "sourceRevision": "approved-normal",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/shared/illustration/bloodied/drinking-glass.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/shared/illustration/bloodied/drinking-glass.webp",
+              "format": "png",
+              "sha256": "ef9df724f108fc91a8974b31f14376e608a4ee1e1169c0c2191b6b21a63cd541",
+              "sourcePngSha256": "ea8edd7994ef4079ebf6a0c7ca5f4769e92c8d082a73f6087c406a9c94a03887",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/shared/illustration/cracked/drinking-glass.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/shared/illustration/cracked/drinking-glass.webp",
+              "format": "png",
+              "sha256": "acc7170e9b5bc1ccb79f8ed7bb7562df41c64c4b331d22c262aebf9c000d6d2c",
+              "sourcePngSha256": "a07e1e5f8b67760c0afa71eb169b0443caf65c0590bcf54e1e66e3b251b028c8",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "cracked"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/shared/illustration/combined/cracked/drinking-glass.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/shared/illustration/combined/cracked/drinking-glass.webp",
+              "format": "png",
+              "sha256": "c0f7e9c24935934652da32c3b93987f71d25b74471de78f7b099f3138a421d60",
+              "sourcePngSha256": "156bf0b9df963d9e65217f37e00f7d35646db922156fc379b6249fbb142840af",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "cracked-bloodied",
+              "group": "combined",
+              "damageId": "cracked"
+            }
+          ]
         }
       ]
     },
@@ -17722,7 +18123,40 @@
           "sourceVersion": "additional8",
           "sourceRevision": "approved-normal",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/shared/illustration/bloodied/poison-bottle.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/shared/illustration/bloodied/poison-bottle.webp",
+              "format": "png",
+              "sha256": "b5586f63e2b0d212b0e1463c890dfb9f67bdd0d8d2c1c948f679bd4e64d6da96",
+              "sourcePngSha256": "78407399ef458d2dcdc37dfe50915d3f233e6859291e091b15a8791d4d06ef58",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/shared/illustration/cracked/poison-bottle.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/shared/illustration/cracked/poison-bottle.webp",
+              "format": "png",
+              "sha256": "1069757ebeac5df787107cf20b7f5cd6c37aa9bb96f5f317d5dae2ca85261d95",
+              "sourcePngSha256": "5575ee98e4cc0da402c57cdb3fc32fd1f74389911a255d56f3d58e206f7378ce",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "cracked"
+            },
+            {
+              "asset": "assets/curio-batches/additional8-illustration-review/shared/illustration/combined/cracked/poison-bottle.webp",
+              "thumbnail": "thumbnails/curio-batches/additional8-illustration-review/shared/illustration/combined/cracked/poison-bottle.webp",
+              "format": "png",
+              "sha256": "482bc761deed29a0cbc88f8b6c0e5310bfd4cb0b611ff4f0a9243f773071766a",
+              "sourcePngSha256": "bc9811ed8ce7a18cfb2f9f5ae3ff5b6d53e64726fe31d6198f818ef69b9187d7",
+              "sourceVersion": "additional8",
+              "sourceRevision": "review-R1",
+              "id": "cracked-bloodied",
+              "group": "combined",
+              "damageId": "cracked"
+            }
+          ]
         }
       ]
     },
@@ -17749,7 +18183,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/receipt-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/receipt-modern.webp",
+              "format": "png",
+              "sha256": "9166a3c9890c8e259c98a80494cfe2bb1633c7d9e4e97000a2a791a801413a97",
+              "sourcePngSha256": "77676295487ca29f077f98ceaac16a065a7d5845df5a6f5ea6b298a27dde3778",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/damaged/receipt-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/damaged/receipt-modern.webp",
+              "format": "png",
+              "sha256": "4df5ef175267571aa63b7eba0b3ed8afd32d84155e68be57a0dd01a5b57b76e4",
+              "sourcePngSha256": "c39693806e85a878f87b2b6c1a0434ff0ad9e0e749ef9a76b8d80153e4486e0c",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/receipt-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/receipt-modern.webp",
+              "format": "png",
+              "sha256": "a52c87ba047de7e2a77265761134a9d739fb6d7517881325f15af73343e15bb3",
+              "sourcePngSha256": "df08a1b7e13c3365046c3f3d37ce656b3476a804f7f3187a554ec3a290e490c3",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -17776,7 +18243,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/bloodied/receipt-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/bloodied/receipt-1920s.webp",
+              "format": "png",
+              "sha256": "25f301fc84c79d5f603d65b6625087585ec4b125e6497366b2a13c1fa0accd84",
+              "sourcePngSha256": "08efded484d50133630cb9a1fe1d9b4efa3591fb9d8f38d1153d47e9b8e82b74",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/damaged/receipt-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/damaged/receipt-1920s.webp",
+              "format": "png",
+              "sha256": "a63453aeb77c5265a9657eb814f126b333101534098f5f4f00e9c5e31e4c2af1",
+              "sourcePngSha256": "0faa7a1420069c8d37204ff871979d2ffdbf156f92fdb4e71c554e3956b4f99a",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/combined/damaged/receipt-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/combined/damaged/receipt-1920s.webp",
+              "format": "png",
+              "sha256": "20e1d647536aa275416071ac21b17960303d8a1023f1ac18bdf1dfa1f0b2a6cc",
+              "sourcePngSha256": "fc5066e029bba41a7e373499b29c54c62d406761c764688e0d3fdd828fa4c401",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -17803,7 +18303,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/newspaper-clipping-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/newspaper-clipping-modern.webp",
+              "format": "png",
+              "sha256": "33d7c8ec62f68e6f243dd728d8a3e668910d7fc155af2e972965423b42788ffb",
+              "sourcePngSha256": "7d295b1e0f255d3f7bf2d9f5d9564701e3dbd77a2c93715be5f2bf2d4f8395cb",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/damaged/newspaper-clipping-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/damaged/newspaper-clipping-modern.webp",
+              "format": "png",
+              "sha256": "443280ee94683caf834771fb9f28a03cb56713e54219590ca2eca27c84c844f5",
+              "sourcePngSha256": "1b21b1b0449d72d7eaee82203eea7865762e7b7bb8e53c110cabd335e1e1293e",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/newspaper-clipping-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/newspaper-clipping-modern.webp",
+              "format": "png",
+              "sha256": "c8a62b0eeb1479429b7cb5397f85fd3a3a2701007ba4118610a8881ea28f4a0c",
+              "sourcePngSha256": "64be99e55f17e78ab3141af742ca6de4d5af44073f645393c2352379c2084231",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -17830,7 +18363,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/bloodied/newspaper-clipping-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/bloodied/newspaper-clipping-1920s.webp",
+              "format": "png",
+              "sha256": "e957af4a122b438ee9658216e269c8cfa19e985a60bf632f4a7a022876c37f6a",
+              "sourcePngSha256": "ff5ee91b73e072eee8b4f02bef71894291490916b3545b8df64cb193096e480f",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/damaged/newspaper-clipping-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/damaged/newspaper-clipping-1920s.webp",
+              "format": "png",
+              "sha256": "3157913332a011358553a9b9b3151d05ea888cf985a69cc43f2043261c24f16f",
+              "sourcePngSha256": "13bef894df954db9951e33cd92fff093df9a7685ab0460f627b8a6f8f5e4bbf1",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/combined/damaged/newspaper-clipping-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/combined/damaged/newspaper-clipping-1920s.webp",
+              "format": "png",
+              "sha256": "3afbdec9748f802f3f8671473ba06cb1d0183641c7a7953c23fda417a67f263e",
+              "sourcePngSha256": "22026e01bb9f830489cb870fad932b39adb0c68b0ec386ea37f1f0e3b2b29ed0",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -17857,7 +18423,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/evidence-bag-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/evidence-bag-modern.webp",
+              "format": "png",
+              "sha256": "d14343b0c8267bbb1f4923cb6b912e3d9ebe1e494c4680c511c5ec8fe9039f1a",
+              "sourcePngSha256": "89069d9a99d51795e15d9ad9b62d1401b9f2437f3f92612d993aa2bf803c8acb",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R3",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/damaged/evidence-bag-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/damaged/evidence-bag-modern.webp",
+              "format": "png",
+              "sha256": "15d8031ca36d72f8401a33cfa4f1653571a030fbe43a65d30c81c2321ee9a239",
+              "sourcePngSha256": "00c4aa84c04fadf6a49e481c77300baf9c48eecb45f1e689bdd037a85765c5cd",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R3",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/evidence-bag-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/evidence-bag-modern.webp",
+              "format": "png",
+              "sha256": "224fb1754cc9618f44fc9d57ce0c18003a48a61a86be803439805a2b5bc38bae",
+              "sourcePngSha256": "f7eb7b09bd2b4e3a9e1fb8dfab6a0a38cc3f5967b4a3c5e646fd439054bbc530",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R3",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -17884,7 +18483,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/xray-film.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/xray-film.webp",
+              "format": "png",
+              "sha256": "6dfd95d0486ee5140e8d38dc17f0b7ee8f5ce3aa93873f5e7302d72b4daa2de3",
+              "sourcePngSha256": "30b1028960fc85d2bebb74518ca9446de64ba26d3b8a3fe3758865ae263def12",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/damaged/xray-film.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/damaged/xray-film.webp",
+              "format": "png",
+              "sha256": "c5600a749ddd6813473db1275d76dd272070ef603cb56d8164a13d6d9e2ab117",
+              "sourcePngSha256": "89c73554babef584c93eceb57270e37a083d61d4fbad515078630a5857053e43",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/xray-film.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/xray-film.webp",
+              "format": "png",
+              "sha256": "afb39200e6d9e86ab912d64cbb92c11948c8318c53a12d2624c94d5e96f60d60",
+              "sourcePngSha256": "0817f4c30da1f5eae953a31c43610732df45e8b6074855f79f4e0818f58a5513",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -17911,7 +18543,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/cassette-tape-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/cassette-tape-modern.webp",
+              "format": "png",
+              "sha256": "50fcc15de03fc1db099f0cf0858b5db10a9f8d28e359cbd2c6cd6e3d48afd0a9",
+              "sourcePngSha256": "ea89edf5552e47b31870d6761b444b4d3dc08e2683007a27d11938e075b2c96b",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/damaged/cassette-tape-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/damaged/cassette-tape-modern.webp",
+              "format": "png",
+              "sha256": "64de9d243968130b266712ce14cee8246fdcc4aee452e3c386f577898ee554c6",
+              "sourcePngSha256": "162faa0e2948acf7498347a5096a5444544a3b207dcac128825fdbb0dd289af3",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/cassette-tape-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/cassette-tape-modern.webp",
+              "format": "png",
+              "sha256": "b43f9c9131e29c468a648ba3d3291783cc7e9160351f2ef772a18e0cd0877b6d",
+              "sourcePngSha256": "322a52b511c4647cbd7095eaa3c596102fb6347f13eb1c0bb5898298f666486b",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -17938,7 +18603,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/sd-card-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/sd-card-modern.webp",
+              "format": "png",
+              "sha256": "3f542d56883585d5ce783fcb07d3372596e6c220098f21541658cdde34593234",
+              "sourcePngSha256": "5cea9cc81536403f04367349db0f0a11cd9a11951c8d70c4c0c4649846c008b8",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/damaged/sd-card-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/damaged/sd-card-modern.webp",
+              "format": "png",
+              "sha256": "7d0a663c3940e199ea70fb9793371f957e62591b2399ee180c12f538addd3bdf",
+              "sourcePngSha256": "fd59c29e9bd0bdc4cc19695855f025cd53329e549d0f03a54344b50dc166e20a",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/sd-card-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/sd-card-modern.webp",
+              "format": "png",
+              "sha256": "0fba2057c76c58879d9718779c7ea822e5bbf321377188896eecf1f669f7472c",
+              "sourcePngSha256": "f34302a4ee6ee2c816a34fc1e65e7e3d0c617a9d29a5038d182865e94a64b8b9",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -17965,7 +18663,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/ring.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/ring.webp",
+              "format": "png",
+              "sha256": "7817eea718f4efc3b04183d98d50bb3510d0817aadef4995e09d9e872f5a3d0d",
+              "sourcePngSha256": "697156149c0497980ec5d45227d808f8c66d29f576a8a0591a2962f9f344ff15",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/damaged/ring.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/damaged/ring.webp",
+              "format": "png",
+              "sha256": "bf91a8961c527f7095fd7ff71afbf413166d3c858463c5b34adde115381e132a",
+              "sourcePngSha256": "dcade8af5c7703ed3b2aca239db45f3e77932fe95f229d6cf2cfe5d70c800abb",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/ring.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/ring.webp",
+              "format": "png",
+              "sha256": "f8d195317d13e9b48351dcc98f27b4c4f1f8c4f080f787045d277ba39798f383",
+              "sourcePngSha256": "dba9a00da66c8f8092c17cb3df4dc8bb55d71705b56d056ee2da436b37848f6a",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -17992,7 +18723,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/locket-pendant.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/locket-pendant.webp",
+              "format": "png",
+              "sha256": "f9c8bf7058fc620ad4ee1555b094d86b7de48a168a2a3d8d017b70714c257d73",
+              "sourcePngSha256": "d5cf8be9261d9aaa06c816d7ee63c2ac41c5c67dd59d60493950e5dc1fd69391",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/damaged/locket-pendant.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/damaged/locket-pendant.webp",
+              "format": "png",
+              "sha256": "704cae0776c4e853e163cd5f9d559f7dea90334387c9ca67d9b2e0b950628b79",
+              "sourcePngSha256": "3afbbdf8903978139d95c167b8e6abcf04e58b6c2ca0513a32c7bf625e5cba1d",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/locket-pendant.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/locket-pendant.webp",
+              "format": "png",
+              "sha256": "6592da64189ece9f2f449f6105e9872f6fed94710d962aeab72d3cefc4658e17",
+              "sourcePngSha256": "5e795c4c16349362cda53146ad9fd4acc4b9a4245a8c51a8a3bc572238d6fb83",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18019,7 +18783,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/cigarette-pack-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/cigarette-pack-modern.webp",
+              "format": "png",
+              "sha256": "eb4a8d5d704bfb6d9efc98af334a6f50c10786610dbdfc2e8fa626f3b0ec7471",
+              "sourcePngSha256": "77d24370bfa5d8e8ab1d84918699840352b7b42d800ab686f5ea9e6dbcc7b862",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/damaged/cigarette-pack-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/damaged/cigarette-pack-modern.webp",
+              "format": "png",
+              "sha256": "9370ed00a7da94b46ac7c65649a3bcc032de6cf7849943a917610c97cdfb8afe",
+              "sourcePngSha256": "96b5397a7310ac4666b02b098be2cf511d50ce497f530b77ebac6a9543a96f72",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/cigarette-pack-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/cigarette-pack-modern.webp",
+              "format": "png",
+              "sha256": "a75e6ea3d476d28cbcafd1f5d646ee8322af53f211e6c91f6d0fbfeb7b379f37",
+              "sourcePngSha256": "6c3965b7ef6fc5b4d63038a8bb0031df8985a8849ba42e0b44b9c48696dc1cfd",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18046,7 +18843,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/bloodied/cigar-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/bloodied/cigar-1920s.webp",
+              "format": "png",
+              "sha256": "8863e539be2e47b557646d4baf6f5c4978f50bdd6a2ccfdddd77eb6dff246059",
+              "sourcePngSha256": "3c46fbd27607520feaa74813ee012cac73d5a56ceff4b45170d0e67264fd6319",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/damaged/cigar-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/damaged/cigar-1920s.webp",
+              "format": "png",
+              "sha256": "4faa0e886b5b25f6be026cf9833831a429969d0d04216e850344140257326134",
+              "sourcePngSha256": "f835bf32e8a89798722fc7e8be506abd9e526c3196c556adb7deeb7f38a54b59",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/combined/damaged/cigar-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/combined/damaged/cigar-1920s.webp",
+              "format": "png",
+              "sha256": "d26b06f6e227b98748cf2481c27f44a4a682e572fd069e92aee88d03077de3d3",
+              "sourcePngSha256": "6bcc0b3884b189483e5c52d1407d290b6576bb911a86a84c51f875875f819aa5",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18073,7 +18903,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/ashtray.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/ashtray.webp",
+              "format": "png",
+              "sha256": "8fdcb38e4d7d13749556c72072043e25e345d48796fa68694f288c6c6138d738",
+              "sourcePngSha256": "180838a66bd8b3249b7ba6b9f3a4b8ad5bcfb3244d0c6e56a04dfa644ac09082",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/damaged/ashtray.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/damaged/ashtray.webp",
+              "format": "png",
+              "sha256": "e67fec61c6875d6c73ee0f80b64d3819fbd6a8070e82a41becce85e4b31162ab",
+              "sourcePngSha256": "22884ce3d6f83afe9db59f41708737a00f2f740747f3141b930e5d31fcb58f22",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/ashtray.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/ashtray.webp",
+              "format": "png",
+              "sha256": "6bb9b5b3d9a64c4b80018bf69cac0dde197e04b7a78a73608953c59e3b15eefd",
+              "sourcePngSha256": "5a408079d1383facf9035428bbb51efee1980b1f7bd4a258d45959588b8d728f",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18100,7 +18963,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/gloves-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/gloves-modern.webp",
+              "format": "png",
+              "sha256": "05b3d90791adcef80199fb23b1e652ebabbc38917a1e41fa8e433ac4c9a0c4b1",
+              "sourcePngSha256": "84ebc6d07ea7fe180a68a01f9ccf5627c3e7455cd47075a85ae7c4794b844530",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/damaged/gloves-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/damaged/gloves-modern.webp",
+              "format": "png",
+              "sha256": "bbde7cc9e439104bc7cebe782478ef7bee999ca550f95c2ca7cf49dd2a778edf",
+              "sourcePngSha256": "f3a47f0290a956d0cb980f942501ecc224bb99225938a4893e88d807caf104a4",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/gloves-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/gloves-modern.webp",
+              "format": "png",
+              "sha256": "409e6577706524460b3932645bcd03942272294115c30e0f5f4bf5358200b3bf",
+              "sourcePngSha256": "c7987186c00b57aa6d5ba27847afe822dfe66768cea80adc055be4d907979176",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18127,7 +19023,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/bloodied/gloves-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/bloodied/gloves-1920s.webp",
+              "format": "png",
+              "sha256": "b41f97dfa7cbd4bc46e7d9d55af4c3fd1f6e7efa741e1158a9cea556ead6c3d0",
+              "sourcePngSha256": "e863cff86113e8f60af93c1711de675076afc5bc74e22bf18913d3ac6b977e7b",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/damaged/gloves-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/damaged/gloves-1920s.webp",
+              "format": "png",
+              "sha256": "034d84fb36961ccc181ad9d51b8d26d22cf158809f1e654c17b75c004a7ba67a",
+              "sourcePngSha256": "f3766f668bbeba0cf616666405954a6f887987459aceb49c32260667eca9dc6b",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/combined/damaged/gloves-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/combined/damaged/gloves-1920s.webp",
+              "format": "png",
+              "sha256": "2588b093d00b6bb0ce90a4c1ca2fc4dfcf57dad922df5995c1dc1a7f3d549b91",
+              "sourcePngSha256": "5b911731f271bea82522da68481cc85efebe42bf998e9195af2ffd0781833854",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18154,7 +19083,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/bloodied/medicine-bottle-amber-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/bloodied/medicine-bottle-amber-1920s.webp",
+              "format": "png",
+              "sha256": "c1d5cc241ce6c17434af62722b40e15e063d37856da3298bd0fac83466a746f7",
+              "sourcePngSha256": "885cc33e8171b69e78b9dca92e9d5baf9403c812e46888e881cf881aff624f21",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/damaged/medicine-bottle-amber-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/damaged/medicine-bottle-amber-1920s.webp",
+              "format": "png",
+              "sha256": "4298f0b528cf4962a70f948e0a1ff5d0c1d989b86df9098e0b138be6a4e259c9",
+              "sourcePngSha256": "7f81bbbe61e3f26239b31cac0963b4eca86599e535b92dc154f65a83129a46d2",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/combined/damaged/medicine-bottle-amber-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/combined/damaged/medicine-bottle-amber-1920s.webp",
+              "format": "png",
+              "sha256": "c83a2560f327812155e4527cdfd91751f3cb96a92f14e15642a9f9170a7e6bfa",
+              "sourcePngSha256": "ce6829463be73ae8bcf6f36387dc13314a1037164e8dbb564f89975008a8c4ec",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18181,7 +19143,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/liquor-bottle.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/liquor-bottle.webp",
+              "format": "png",
+              "sha256": "46029dad7cc06a47c765c95bf59cf240efe1626edb91e3f9ded70d06dc9da26d",
+              "sourcePngSha256": "255e08f7b09bfa5c6f6f4d3946a1f4b8dfa885e682243d21265819ed6db94963",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/damaged/liquor-bottle.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/damaged/liquor-bottle.webp",
+              "format": "png",
+              "sha256": "3dae0bdb46f3528b47f2ef214ed59b9b04066997a76febc09c341e21532538f5",
+              "sourcePngSha256": "1833a4278929ae528fc53d44aa12b758e59b85ce9daf1f45ff273ba9e141250e",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/liquor-bottle.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/liquor-bottle.webp",
+              "format": "png",
+              "sha256": "f9b44f77857bd37993deeaf1b9fa1b78e57dcf3ae38cc4d2eca2bf04bc26669f",
+              "sourcePngSha256": "bffb58e647e31ecf1c7942c5f47dd94e0c0b2062e5e9336b4d4fc37a00bd7ab2",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18208,7 +19203,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/tea-cup.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/tea-cup.webp",
+              "format": "png",
+              "sha256": "9b4aa69b21cd21bf6eb8e55bb860f8bf924c2f3fe331c1792e84b2715fd05c14",
+              "sourcePngSha256": "50a1c9443dd7b6fd7c8b9b096457cd4b6ddd194f0548a30b617bc0d9c795573d",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/damaged/tea-cup.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/damaged/tea-cup.webp",
+              "format": "png",
+              "sha256": "850b2a6fba97c1602c1d15e478e84bd8db9d335dc7fcad71f6e72882128ea25e",
+              "sourcePngSha256": "c6264a395592db7211c37f810116914ce7f87f3b5b24010a4d175fc26e281ce4",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/tea-cup.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/tea-cup.webp",
+              "format": "png",
+              "sha256": "e33d0d339defe76ea24b0f9590fdad82d7d91e6986b1c8d5f7a063258e683580",
+              "sourcePngSha256": "94b4718f0c738a43ec7cce43482512e4e95bee0a2fdcdf71b587a499578a4873",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18235,7 +19263,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/negative-film.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/negative-film.webp",
+              "format": "png",
+              "sha256": "3e7b566d6b7e86d3b65394e4a20ef27827e3d80e6421ab668e44c962c4dee021",
+              "sourcePngSha256": "c576d5c15966648c49f6ed0de0166846c2b3cb11158f6bac6d7cc0f44cf5514f",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/damaged/negative-film.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/damaged/negative-film.webp",
+              "format": "png",
+              "sha256": "5e7420830f9e1e92aff3845c5f11913c44ec492b9a82b9e28771d99d46f9e331",
+              "sourcePngSha256": "4f63bd8cf563896533441a28a3927a3b65e5d83733d8fe986a52a7748324d1af",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/negative-film.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/negative-film.webp",
+              "format": "png",
+              "sha256": "679af0358309bd061a2e16abceccc75551b45b62f154ec33ff14c26094edc4c6",
+              "sourcePngSha256": "a9ae0978ba7379e59c25a2b081730aa99ca2cb6e0eef188396e2541ad7f259e2",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18262,7 +19323,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/backpack-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/bloodied/backpack-modern.webp",
+              "format": "png",
+              "sha256": "1539717c623f3509d00f5807440a8ee191111447f79eecf598d32e3a25f8e01b",
+              "sourcePngSha256": "4079924b6780ad4f45da5a08a4b2526fa4c20ce6dc4421a281ec577daebfcc51",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/damaged/backpack-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/damaged/backpack-modern.webp",
+              "format": "png",
+              "sha256": "d00d99c06acf10c51b75bc885064ac6b939352c88d6fa83e6078ccda08f5894f",
+              "sourcePngSha256": "f9d6978d8742b5209cd238011b592037a88bc63c46b4d170f08ee17e857f6d2b",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/backpack-modern.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/modern/illustration/combined/damaged/backpack-modern.webp",
+              "format": "png",
+              "sha256": "9e5d46f9fcca2188735430afe937f1587eb3fef0d4db327eab1bb49256c29261",
+              "sourcePngSha256": "1a7f3c0c7e4b973732f1932142b90cd39a7f38ba80d7b425fefcb85250c7b443",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18289,7 +19383,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/bloodied/backpack-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/bloodied/backpack-1920s.webp",
+              "format": "png",
+              "sha256": "53ed70cdc803fddca85b34a01f552ae66b37b43999693b096ebccd62c2b2bdbc",
+              "sourcePngSha256": "cd6770bc06aa5512e039b8449b80a0bfbac05403184d4941845bb4227663f64d",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/damaged/backpack-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/damaged/backpack-1920s.webp",
+              "format": "png",
+              "sha256": "38d41288c67323969fa3cce0799430b8dd5d36ca0b127551910510dfe43fd134",
+              "sourcePngSha256": "804ef51aab2e24edba3ba25179d2e2d31a5177862b1425272896ddd28b2a1dbb",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/1920s/illustration/combined/damaged/backpack-1920s.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/1920s/illustration/combined/damaged/backpack-1920s.webp",
+              "format": "png",
+              "sha256": "e28cd040ab517d8a9a20c9d78fb5b6f89217a3485500f226d4a394090877ffb8",
+              "sourcePngSha256": "5d24a49dec4947f7be89a8539b0c354374335139ef37d7a6ca15764c21c932a7",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R1",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18316,7 +19443,40 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/ritual-dagger.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/ritual-dagger.webp",
+              "format": "png",
+              "sha256": "6d8ad16aa97ed113da2b186a532ac8ddeb7f42a9ead8504c37f0c4d5a4e93fa8",
+              "sourcePngSha256": "7034ef79de856a2b76bbad373e52f069e5ce60d6cfc2a5763679b136097edc65",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/damaged/ritual-dagger.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/damaged/ritual-dagger.webp",
+              "format": "png",
+              "sha256": "ffb8791ba965558d4a34d2ad5b66e2316ba4c23659c30c70971369074d3a68a3",
+              "sourcePngSha256": "b7bea8e7396fb17522a1076e0a5a2fea9620bc2b23182794c0ad5eb401f53fdc",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/ritual-dagger.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/ritual-dagger.webp",
+              "format": "png",
+              "sha256": "26fc96071dfadbd6dc0555d1a19a58502527f6cafb710bf7e89a9d118267bd7b",
+              "sourcePngSha256": "6c78c71ebe0940dc14a18f463d76e2caba72327bcff8506ecb7298248e6f85d9",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     },
@@ -18343,13 +19503,46 @@
           "sourceVersion": "expansion23",
           "sourceRevision": "R6",
           "style": "illustration",
-          "states": []
+          "states": [
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/mystery-box.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/bloodied/mystery-box.webp",
+              "format": "png",
+              "sha256": "57fdae6db7d8da40d5789966ec0528924fa85f8a046b0c7288997261e7bfdbed",
+              "sourcePngSha256": "41a5f42c9422d9b0eaa024d7bb8ce11fb0ff4d9fc21651910f851352d7a6524b",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "bloodied"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/damaged/mystery-box.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/damaged/mystery-box.webp",
+              "format": "png",
+              "sha256": "4c2b6d7d0091e64235e57c9aa7643a3b1b0a4231d013a65ab08be831f5340e20",
+              "sourcePngSha256": "b2e23f1f3bb96a18bdec10658e90d515d9a35ecc1fa5643f7a1b0b598f602d33",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged"
+            },
+            {
+              "asset": "assets/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/mystery-box.webp",
+              "thumbnail": "thumbnails/curio-batches/expansion23-illustration-review/shared/illustration/combined/damaged/mystery-box.webp",
+              "format": "png",
+              "sha256": "227bd1d0b4bc6b100a342c8201f19430e4a8ba1ca9f402877513c6b6ba74eb1b",
+              "sourcePngSha256": "4b4bfd6cd6777ccd324388181deda0caa8c07986196f7e009cfeca931fbb460d",
+              "sourceVersion": "expansion23",
+              "sourceRevision": "R2",
+              "id": "damaged-bloodied",
+              "group": "combined",
+              "damageId": "damaged"
+            }
+          ]
         }
       ]
     }
   ],
   "bloodiedVersion": "v3.49",
-  "assetVersion": "v3.61",
+  "assetVersion": "v3.62",
   "categoryOrder": [
     "access",
     "money",
@@ -18417,6 +19610,9 @@
     "collection20-gothic-r1.1": "2027-01-01 batch",
     "collection20-silhouette-approved": "2027-01-01 batch",
     "collection20-system-approved": "2027-01-01 batch",
-    "expansion23-illustration-approved": "2027-01-01 batch"
+    "expansion23-illustration-approved": "2027-01-01 batch",
+    "additional8-illustration-review": "2027-01-01 batch",
+    "collection20-silhouette-japanese-review": "2027-01-01 batch",
+    "expansion23-illustration-review": "2027-01-01 batch"
   }
 }
