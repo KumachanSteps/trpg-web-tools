@@ -200,7 +200,7 @@ const selectedEdition = variant => ({ ...variant, ...selectedState(variant) });
 function canTintEdition(edition) {
   const style = edition.style.id;
   return style !== 'illustration' && style !== 'gothic-horror'
-    && edition.id !== 'bloodied' && edition.renderMode !== 'monochrome';
+    && edition.id !== 'bloodied' && edition.renderMode !== 'monochrome' && edition.renderMode !== 'original';
 }
 
 
@@ -1184,5 +1184,5 @@ function wireConditions() {
   });
 }
 
-async function init(){wire();wireConditions();wireHeaderTools();try{const r=await fetch('./manifest.json?v=3.61');if(!r.ok)throw Error('Manifest missing');manifest=await r.json();variants=manifest.items.flatMap(item=>item.variants.map(v=>({...v,item,style:manifest.styles.find(s=>s.id===v.style),key:keyOf(item,v.style)})));active=variants.find(v=>v.item.id==='key-modern'&&v.style.id==='illustration')??variants[0];renderCategories();renderTabs();renderGallery();updateActive();syncControls();await renderPreview()}catch(e){console.error(e);$('gallery').textContent=tr('loadFailed')}}
+async function init(){wire();wireConditions();wireHeaderTools();try{const r=await fetch('./manifest.json?v=3.62');if(!r.ok)throw Error('Manifest missing');manifest=await r.json();variants=manifest.items.flatMap(item=>item.variants.map(v=>({...v,item,style:manifest.styles.find(s=>s.id===v.style),key:keyOf(item,v.style)})));active=variants.find(v=>v.item.id==='key-modern'&&v.style.id==='illustration')??variants[0];renderCategories();renderTabs();renderGallery();updateActive();syncControls();await renderPreview()}catch(e){console.error(e);$('gallery').textContent=tr('loadFailed')}}
 init();
